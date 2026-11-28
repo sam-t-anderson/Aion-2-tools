@@ -1,3 +1,13 @@
+## The fifth stigma on My Character, and the 25 November patch kept (0.2.515)
+
+**My Character now keeps a looked-up character's fifth stigma, and its optimizer fills five stigma slots**, where both stopped at four. The patch's fifth slot (0.2.510) was in the app's own copy of the class data, but the database sync at launch writes metabot.gg's copy into your data folder, the app reads that copy first, and metabot.gg still shows the game from before the patch. So on every computer the sync had run on, the patch was undone:
+- every class had four stigma slots: a character's fifth equipped stigma was dropped, and the optimizer searched four;
+- a Spiritmaster's Element Unification gave 1.1 % Critical Damage instead of 5.5 %, so Spiritmaster results read about 1.8 % low;
+- Bow of Blessing's cooldown went back to 2 minutes, taking back the Ranger's 1.4 %;
+- the changed options showed their old words.
+
+The app now makes the patch's changes to the class data whichever copy it reads, wherever that copy still holds the value from before the patch, and leaves a copy that has caught up as it is. Look the character up again, or run the optimization again, to see five.
+
 ## Bosses with more than 100 million HP, and Corroded Decontamination Facility's last boss (0.2.514)
 
 **The live meter now follows Terminator Bargott's HP from the pull**, where the overlay held the boss at full until it was below 41 %. The meter took HP readings only up to 100 million, and the 25 November raid's bosses have more: Black Blood Blatt 171,460,800 HP, Terminator Bargott 244,944,000. The overlay's boss HP and time to kill, the fight's HP graph and an attempt's progress now follow them from the start.
