@@ -84,7 +84,10 @@ def _load_class(cls: str, bundled: bool) -> dict:
         if not valid_base_stats(fallback.get("base_stats"), raw.get("level_cap", 45)):
             raise ValueError(f"Base stats unavailable for {cls}; no complete bundled table covers this level cap")
         raw = {**raw, "base_stats": fallback["base_stats"], "base_stats_source": "bundled fallback"}
-    return raw
+    # The launch sync's copy comes from a source that may not have caught up with a game patch the shipped copy holds:
+    # the 25 November 2026 patch's changes, wherever the data still holds their values from before it (0.2.515).
+    from .game_patches import apply as apply_game_patches
+    return apply_game_patches(raw)
 
 
 @lru_cache(maxsize=None)

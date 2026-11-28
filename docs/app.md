@@ -941,6 +941,16 @@ When the app starts, a background sync checks for new and changed data. The sync
   offline too: an empty item takes the bundled seed's copy (or goes, to be fetched
   again), an empty entry of the gear reference takes the shipped one, and the
   title list is put back in its columns.
+* **A game patch the site has not caught up with (0.2.515).** The 25 November
+  2026 patch was applied to the bundled class data in 0.2.510, but metabot.gg
+  still showed the game from before it on 28 November, and the class pages the
+  sync writes take the reader's preference: every class went back to four
+  stigma slots (a character looked up on My Character lost its fifth stigma, and
+  the optimizer searched four), Bow of Blessing to its 2 min cooldown and
+  Element Unification to a fifth of its Critical Damage. The app now makes the
+  patch's changes to the class data whichever copy it reads, where that copy
+  still holds the value from before the patch, and leaves a copy that has caught
+  up as it is ([method](methodology.md#the-25-november-patch-on-the-class-data-the-launch-sync-writes-02515)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit.
 

@@ -2928,3 +2928,31 @@ at the Surveillance Device keeps its record, and the run analysis gives it *The 
 dungeon's final boss*, as for the two dungeons corrected in 0.2.372. The log server sorts a boss's fights by the same
 table, so until its analyzer takes this version's, its pages count Terminator Bargott as one of the raid's mini-bosses
 (which Community Combat Logs hide unless asked) and the Surveillance Device as its final boss.
+
+## The 25 November patch on the class data the launch sync writes (0.2.515)
+
+**What went wrong.** The patch's changes (above) were made to the bundled class data, `data/global/classes`. The
+app's launch sync writes metabot.gg's copy of each class page into the user data overlay whenever the page changes or
+the copy is a day old (`db.sync._classes`), and every reader prefers the overlay (`paths.data_file`). On 28 November
+metabot.gg still showed the client from before the patch, for every class: stigma slot levels 22, 27, 32 and 37 and
+four slots at level 45, Marking Shot's +5 %, Bow of Blessing's 120 s, the Chanter's Lv 16 options that ignore Block
+and Evasion, Cold Shock's +2 % a stack and Element Unification's 1.1 % at level 1, a stack of five. So wherever the
+sync had run since 0.2.510, the overlay undid the patch:
+
+* **My Character.** The import keeps a character's equipped stigmas up to its level's slots (`sources.character`), so
+  of five it kept the four at the highest levels, and the optimizer's stigma search filled four slots.
+* **Element Unification.** Since 0.2.510 the Spiritmaster kit takes it as one stack, the patch's one of five times the
+  old value; with the old value it counted a fifth of the Critical Damage (1.1 % at level 1 instead of 5.5 %). The
+  typical Spiritmaster's boss DPS read 12,124 instead of 12,345 (−1.8 %).
+* **Bow of Blessing.** Its 2 min cooldown came back: the typical Ranger's boss DPS read 10,348 instead of 10,499, the
+  patch's 1.4 % undone.
+
+**Since 0.2.515** the class loader makes the patch's changes to the data it reads, from either copy
+(`kit.game_patches`): each where the data still holds the value from before the patch, and only there. The fifth slot
+level (45) is added to slot levels that are the old four, and the level-45 budget's slots become the slot levels it
+reaches, as in every shipped budget row; each skill's cooldowns, values, option texts and description change only
+from the old value to the new. The bundled copy already holds every change, and a source that has caught up, even
+another way (a fifth slot at another level, another cooldown), is left as it is: the overlay rules again once its
+source holds the patch. With metabot.gg's copy as it stood on 28 November in the overlay, the loader now reads the
+bundled data exactly, for all eight classes (`tests/test_synced_class_data_patch.py`), and the two typical builds above
+read 12,345 and 10,499 again.
