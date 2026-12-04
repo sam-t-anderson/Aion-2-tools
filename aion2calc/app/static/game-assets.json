@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-11-28T17:44:56.057514+00:00",
+  "retrieved_at": "2026-12-04T18:11:48.650928+00:00",
   "sources": [
     "https://metabot.gg/",
     "https://gamers4.life/aion-2/database/en/crafting-calculator/"
@@ -34368,8 +34368,8 @@
   "missing": [],
   "npc_portrait_source": {
     "url": "https://dbaion2.ru/data-en/npcs.json",
-    "sha256": "4f29b37c1ce85d96f4f41cf1064f9a5fdd5feb9b96c6aa63cfcc83bb3e394915",
-    "retrieved_at": "2026-11-28T17:44:51.837609+00:00",
+    "sha256": "af466762b6408318d77e13c1633cb97393c7724d4db2386aac8b840b087cfcb9",
+    "retrieved_at": "2026-12-04T18:11:44.403629+00:00",
     "matched_npcs": 1321,
     "rule": "Only existing boss-category NPC IDs with exact case-insensitive English name agreement. Portraits do not alter NPC roles, zone, difficulty or game build."
   },
