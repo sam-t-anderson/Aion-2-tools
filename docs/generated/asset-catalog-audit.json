@@ -5,8 +5,8 @@
     "format": "a2catalog-source",
     "version": 1,
     "repository": "taengu/A2Tools-DPS-Meter",
-    "revision": "a1cd1a6489a67140147b7ac6f39127cf1a4551d9",
-    "checked_at": "2026-12-08T21:32:16.482806+00:00",
+    "revision": "82eb65b8db0e60d0be72b507319b1cd10a650869",
+    "checked_at": "2026-12-10T00:13:37.899118+00:00",
     "game_build": null,
     "files": [
       {
@@ -71,27 +71,27 @@
       },
       {
         "file": "dungeons/en.json",
-        "records": 86,
-        "sha256": "b1499d986d41ff25170d3e4ea21da110fb33d86b2a77d10a2270aa85217527b9",
-        "source_sha256": "7b01b0965114fbd8d157a05854df0cb3d95bc3edc21916fb1c499efd4bec9051"
+        "records": 87,
+        "sha256": "454a9332b3cef191c035452429a253d1154cb58e37dff5601b4e527d0f0289ec",
+        "source_sha256": "a62fc67a3cebdf371cefde2f1ca40dbe918bbbe9d6c9c6d700a2e5c944b7707d"
       },
       {
         "file": "dungeons/ko.json",
-        "records": 86,
-        "sha256": "65826f655f6a1cc6613dbe3920dd90e17588a0e6d9ecade6436c0e5fb0906601",
-        "source_sha256": "cd7eba71c9c812e7b3a39ce42a900b53e20857a7d5265c1e9bbc1e8458ad6504"
+        "records": 87,
+        "sha256": "62ebbe094a232d5376154c1ad28985d15a89ee810e9f3ef0f1dff02eafa851df",
+        "source_sha256": "97f0d3743988c4bcb03e50e74750659611d594f47d7d9bd5c67095d1d81d3f26"
       },
       {
         "file": "dungeons/zh-Hans.json",
-        "records": 86,
-        "sha256": "a53be71422050195e9870a0454ccb8ff044853c08d6dce337a6adf6f2010a5ce",
-        "source_sha256": "4f7247422c0419f17752cb25215bfa54c6696172e318fae104e92cf1efa95027"
+        "records": 87,
+        "sha256": "68a1df77492b07f96d9326dc68a6b96986f8b56f63a5c0c43a0db192543e08a4",
+        "source_sha256": "3f97f50b9b00b0c3d52aff83e234e9728d8e370b675ef7021862a56760cfee89"
       },
       {
         "file": "dungeons/zh-Hant.json",
-        "records": 86,
-        "sha256": "9b18c4c18fe5cf14830d1311f891300b747928458f92f39813b4513e0c6f46da",
-        "source_sha256": "b3afc9a6b60d1bbf51f333565804b559b0798270bf89a352b0b8ee61b96c3afe"
+        "records": 87,
+        "sha256": "e42d9cad4d2d65149c0f3226abc6379d6651d2323912f5b11178ab08a5858fb4",
+        "source_sha256": "2669e2bfb60c7ef00ca89a3d02879e8139ef913cc219c146b9df580640d0a5d7"
       }
     ],
     "note": "Community parser catalog, not an official game-build mapping. Broad boss flags may include minibosses. No inferred IDs, portraits or difficulty values."
@@ -4189,7 +4189,7 @@
     },
     {
       "file": "dungeons/en.json",
-      "added": 26,
+      "added": 27,
       "removed": 0,
       "changed": 0,
       "changes": [
@@ -4251,6 +4251,10 @@
         },
         {
           "id": "610030",
+          "change": "added"
+        },
+        {
+          "id": "610031",
           "change": "added"
         },
         {
@@ -4302,7 +4306,7 @@
     },
     {
       "file": "dungeons/ko.json",
-      "added": 26,
+      "added": 27,
       "removed": 0,
       "changed": 0,
       "changes": [
@@ -4364,6 +4368,10 @@
         },
         {
           "id": "610030",
+          "change": "added"
+        },
+        {
+          "id": "610031",
           "change": "added"
         },
         {
@@ -4415,7 +4423,7 @@
     },
     {
       "file": "dungeons/zh-Hans.json",
-      "added": 26,
+      "added": 27,
       "removed": 0,
       "changed": 0,
       "changes": [
@@ -4477,6 +4485,10 @@
         },
         {
           "id": "610030",
+          "change": "added"
+        },
+        {
+          "id": "610031",
           "change": "added"
         },
         {
@@ -4528,7 +4540,7 @@
     },
     {
       "file": "dungeons/zh-Hant.json",
-      "added": 26,
+      "added": 27,
       "removed": 0,
       "changed": 0,
       "changes": [
@@ -4590,6 +4602,10 @@
         },
         {
           "id": "610030",
+          "change": "added"
+        },
+        {
+          "id": "610031",
           "change": "added"
         },
         {
