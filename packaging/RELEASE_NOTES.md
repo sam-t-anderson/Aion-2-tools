@@ -1,3 +1,15 @@
+## The Assassin on Season 2 (0.2.519)
+
+**The Assassin's calculations now use Season 2's values**, the second class after the Chanter. They had stopped with an error on them, so the app had kept the data from before Season 2. The model follows the 16 December patch notes:
+
+- **Insignias are your own now.** Savage Back Kick (Savage Roar's chain) gains one, Savage Fang five, each Exploit Weakness clone one, and Shadowstep's level-10 option one, up to five for 15 seconds. Insignia Explosion, on a 5-second cooldown, spends them and hits for the count it spends (110 % of its base for one, 250 % for five). Five at once reset Heart Gore's cooldown.
+- **Bloodlust**, the patch notes' Killing Intent: Ambush (15-second cooldown) gives it for 7 seconds, up to three stacks of +2 % Double Chance, and so does Savage Fang's level-5 option. Heart Gore deals 80 % more while it lasts.
+- **Heart Gore** can be cast three times in a row (five with its level-16 option, which used to reset it on a crit). Illusive Clone no longer removes its cooldown. The app keeps its 5-second cooldown: Season 2's data gives none for a skill cast several times in a row, and the patch notes change only its casts.
+- **The options:** Quick Slice gives +30 % skill Critical Hit and ignores Block and Evasion (no certain Critical Hit any more); Savage Roar's last option gives +30 % skill Critical Hit; Ambush and Triniel's Dagger add 20 % to their Back Attack bonus; Heart Gore gains 30 % on a Back Attack; Triniel's Dagger's level-15 option takes 15 seconds off its cooldown; Swift Contract gives +10 % Weapon Damage Boost; Assault Ambush takes no cooldown reduction and casts 50 % faster.
+- **Savage Smash is gone** from Savage Roar's chain.
+
+The optimizer's best boss build for the median level-45 loadout reads 16,730 DPS, 36 % above the same search before Season 2 (12,334). Heart Gore is 41 % of it and Insignia Explosion 15 %. No Season 2 Assassin fight has been uploaded yet to check it against.
+
 ## The Chanter on Season 2 (0.2.518)
 
 **The Chanter's calculations now use Season 2's values**, the first class to. The app ships the class's data as metabot.gg shows it since the 16 December update, and the database sync keeps it up to date again (since 0.2.516 it had kept the data from before Season 2). The model follows the patch notes:
