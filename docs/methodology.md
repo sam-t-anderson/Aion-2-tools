@@ -3144,3 +3144,61 @@ before Season 2; on Season 2's values the kit before this version stopped with a
 41 % of it (114 casts in the 180 s fight: three a cooldown, and Savage Fang's five Insignias reset it), Insignia
 Explosion 15 %. No Season 2 Assassin fight has been uploaded to compare it with; the measured values (the action
 times, Heart Gore's 28 % share before Season 2) are from the recordings before it.
+
+## The Gladiator on Season 2 (0.2.521)
+
+The third class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit before this version ran on Season 2's values but
+read them the old way: Ruinous Blow's Furor values as Prepare for Battle's (20 % PvE Damage Boost and 3 Critical Hit
+for 20 s), and Overhead Slam's level-12 and level-16 options as a certain Critical Hit and the removal of its cooldown.
+The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Furor*, the patch notes' Frenzy: Mocking Blade and Rush Strike grant it for 5 s on hit, Ruinous Blow for 10 s
+  (in Prepare for Battle's place) and Rage Burst for 5 s. Each stack is +20 % PvE Damage Boost and +3 % Front Attack
+  Damage Boost, up to two, the values and times read from each skill's tooltip. A grant adds a stack and renews the
+  time; the game doesn't say whether a shorter grant cuts a longer one short, and the kit doesn't.
+* *Overhead Slam* (and its Upward Strike chain): the cooldown is gone and the damage halved (the data: 44 % of its
+  value before), and it now "activates while Furor is active". A boss is immune to Knockdown, so on a boss Furor is
+  what lets it be pressed: the kit gates it on Furor. With no cooldown the kit keeps the ~1 s cycle the recordings
+  showed when the "Remove cooldown" option took it away before (`ASSUME["overhead_spam_cd"]`). Its level-12 option
+  is "+30% skill Critical Hit" (a certain Critical Hit before): 30 % more of the Critical Hit stat on both hits. Its
+  level-16 option is "Extra damage on 2 stacks of Furor" (it removed the cooldown), with no number: the kit takes 30 %
+  on both hits while two stacks last, the value it already takes for Ruinous Blow's "Extra damage on hit".
+* *Keeping Furor up.* Pressed on cooldown, the four grants overlap and Furor lasts about half the fight on the
+  calibration build. A player renews it instead, so Rush Strike and Mocking Blade wait while Furor has more than 1 s
+  left (`ASSUME["furor_refresh"]`): it then lasts 74-77 % of a 120-300 s fight on that build, 90 % on the optimizer's,
+  and the calibration build deals 10 % more. Waiting 0.5 s or 2 s instead gives results within 1 % of each other.
+* *Ruinous Blow*: 40 s and 100 MP (45 s and 250 MP), 20 % more damage. Its level-8 option is "+1 consecutive use" (it
+  was +30 % skill Critical Hit), two presses a cooldown; the notes' charge times "(40s / 20s)" don't say how the two
+  presses share it, so both come in the one 40 s cooldown here. Rending Blow's level-16 option takes 1 s off its
+  cooldown on hit (it restored MP on a Critical Hit).
+* *MP*: Mocking Blade restores 100 MP and Aerial Snare 150 instead of costing 200 and 150; Rending Blow costs 50 (120),
+  and so Smashing Blow, which costs what it costs in the recordings.
+* *Smashing Blow*, which has no coefficient of its own, was measured as 0.47 of an Overhead Slam press (0.2.319). The
+  notes halve Overhead Slam and raise Rending Blow and Smashing Blow by about 20 %, so the kit measures it against
+  Rending Blow's tooltip now: 1.05 of it, what the 0.47 was at the same skill levels on the data before Season 2
+  (1.04-1.06 at levels 10-20; `ASSUME["smashing_frac"]`).
+* *Rage Burst*: +10 % PvE Damage Boost for 10 s as before, Wounded for 20 s (10 s), and Furor. Its level-20 option
+  adds a 10 % PvE Damage Tolerance cut to Wounded (it added 10 % PvE Damage Boost to the buff).
+* *The other options*: Keen Strike's level-12 option takes 1 s off Aerial Snare's cooldown (Ruinous Blow's before);
+  Leaping Slam's level-8 option cuts Impact-type Resist (it gave Prepare for Battle for 3 s); Sword Aura Rampage's
+  level-16 option takes 0.5 s off the active skills' cooldowns (`kit.common.add_stagger_skill`, as for the Chanter).
+  Assault Strike takes no cooldown reduction and casts 50 % faster, as every class's Assault skill. The rest come with
+  the data: Keen Strike's chain about 30 % more damage, Rush Strike 100 %, Zikel's Blessing a 60 s cooldown (120 s).
+
+**The meter.** The decoder tells an MP or Stamina restore from healing by the amount the skill's own text names
+([0.2.355](#stamina-and-mp-restores-are-not-healing-02355)), read from the class data. Season 2's text names Mocking
+Blade's 100 MP and Aerial Snare's 150, and no longer Rending Blow's level-16 option's 50 MP (Smashing Blow's records)
+or Heart Gore's 100 MP (the Assassin, 0.2.519): those two stay known for the recordings made before it
+(`meter.a2parser.lookup.BEFORE_SEASON_2_MP`).
+
+**Not modelled.** Focused Block's level-15 option grants Furor for 10 s on a Parry: the kit plays no Parry against a
+boss. Experienced Counterstrike's PvE Damage Boost for the party on a Block (0.4 % at level 1, 5.4 % before) was not
+modelled before either; its Front Attack Damage Boost is unchanged.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 13,949 DPS on the data from before
+Season 2, 17,879 on Season 2's values with the kit before this version, 18,683 now. Overhead Slam and Upward Strike
+are 36 % of it (146 Overhead Slams in the 180 s fight), Ruinous Blow 19 %, Rending Blow and Smashing Blow 19 %. The
+bundled presets, whose specializations Season 2 reworded, are searched again
+([0.2.520](#the-bundled-presets-load-again-02520)): 32,824 boss DPS at the reported budgets (31,875 before) and 20,470.6
+weighted PvP (17,486.5). No Season 2 Gladiator fight has been uploaded to compare it with; the measured values (the
+action times, Upward Strike's 1.08 of an Overhead Slam press, the basic chain) are from the recordings before it.

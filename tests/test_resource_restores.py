@@ -15,6 +15,7 @@ from aion2calc.meter.a2parser.parser import decode_stream, parse_damage_packet
 
 DEFIANCE, PROTECTION, SHIELD_RUSH, INFILTRATE = 12260000, 12110000, 12430000, 13360000
 POACH_SHIELD, SMASHING_BLOW, ABSORB_ESSENCE, HEALING_TOUCH = 12130040, 11010047, 15760000, 18170000
+MOCKING_BLADE, AERIAL_SNARE, HEART_GORE = 11290000, 11300000, 13350000
 ME = 4321
 
 
@@ -45,6 +46,10 @@ def test_the_stamina_and_mp_a_skill_names_are_told_from_its_hp_restores():
     assert restored_resource(PROTECTION, 7600) is None                      # "Restores 10% HP once on Block"
     assert restored_resource(SHIELD_RUSH, 30_000) == restored_resource(INFILTRATE, 30_000) == "Stamina"
     assert restored_resource(SMASHING_BLOW, 50) == "MP"                     # Rending Blow's "Restores 50 MP on ... Critical Hit"
+    # Season 2: Mocking Blade and Aerial Snare restore MP; the Rending Blow and Heart Gore restores its text dropped
+    # stay known for the recordings made before it (0.2.521)
+    assert restored_resource(MOCKING_BLADE, 100) == restored_resource(AERIAL_SNARE, 150) == "MP"
+    assert restored_resource(HEART_GORE, 100) == "MP"
     assert restored_resource(ABSORB_ESSENCE, 60) == "MP"                    # "restores {1} MP", at its level
     assert restored_resource(HEALING_TOUCH, 100_000) == "Stamina" and restored_resource(HEALING_TOUCH, 1892) is None
     assert restored_resource(POACH_SHIELD, 3544) is None                    # a shield is no restore

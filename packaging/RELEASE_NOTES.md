@@ -1,3 +1,20 @@
+## The Gladiator on Season 2 (0.2.521)
+
+**The Gladiator's calculations now use Season 2's values**, the third class after the Chanter and the Assassin. The model follows the 16 December patch notes:
+
+- **Furor** (the patch notes' Frenzy): Mocking Blade, Rush Strike and Rage Burst grant it for 5 seconds on hit, and Ruinous Blow for 10 seconds in place of Prepare for Battle. Each stack gives +20 % PvE Damage Boost and +3 % Front Attack Damage Boost, up to two stacks.
+- **Overhead Slam** has no cooldown now and deals about half its damage before. On a boss you can press it only while Furor lasts, so the app does the same. Rush Strike and Mocking Blade wait for Furor's last second to renew it, as a player keeping it up would.
+- **Overhead Slam's options:** the level-12 option gives +30 % skill Critical Hit, no longer a certain Critical Hit. The level-16 option adds damage while you have two Furor stacks; the game gives no number, so the app takes 30 %.
+- **Ruinous Blow** has a 40-second cooldown and costs 100 MP. Its level-8 option gives a second press per cooldown, and Rending Blow's level-16 option takes 1 second off its cooldown on hit.
+- **MP:** Mocking Blade restores 100 MP and Aerial Snare 150, where both cost MP before. Rending Blow and Smashing Blow cost 50.
+- **Rage Burst's** level-20 option now cuts the boss's PvE Damage Tolerance by 10 % for Wounded's 20 seconds. Assault Strike takes no cooldown reduction and casts 50 % faster.
+- **Damage changes** come with the data: Keen Strike's chain does about 30 % more, Rending Blow and Ruinous Blow about 20 % more, and Rush Strike double. Zikel's Blessing has a 60-second cooldown.
+- **The live meter** no longer counts Mocking Blade's and Aerial Snare's MP restores as healing. Rending Blow's and Heart Gore's old MP restores are still left out of fights recorded before Season 2.
+
+The optimizer's best boss build for the median level-45 loadout reads 18,683 DPS, 34 % above the same search before Season 2 (13,949). Overhead Slam and Upward Strike make up 36 % of it. No Season 2 Gladiator fight has been uploaded yet to check it against.
+
+The Gladiator's bundled builds in the planner are searched again on Season 2's data, since their option wording changed: 32,824 boss DPS (31,875 before) and 20,470.6 PvP (17,486.5).
+
 ## The Assassin on Season 2 (0.2.519)
 
 **The Assassin's calculations now use Season 2's values**, the second class after the Chanter. They had stopped with an error on them, so the app had kept the data from before Season 2. The model follows the 16 December patch notes:
