@@ -3064,7 +3064,9 @@ it are `kit.game_patches.BEFORE_SEASON_2`; the Chanter is the first to leave it.
   without the stamp: the sync wrote those before 12 November, with Sprint Mantra and the old layout, and a player
   whose sync can't run keeps one;
 * the build catalog (`tools/export_build_catalog.py`) applies the 25 November patch layer as the loader does, since
-  Season 2's data still has the four stigma slot levels from before that patch.
+  Season 2's data still has the four stigma slot levels from before that patch;
+* its bundled presets are searched again (`tools/export_bundled_presets.py <class>`), as they name their
+  specializations by their text ([0.2.520](#the-bundled-presets-load-again-02520)).
 
 **The Chanter's changes**, from the 16 December patch notes and the class's tooltips:
 
@@ -3144,6 +3146,55 @@ before Season 2; on Season 2's values the kit before this version stopped with a
 41 % of it (114 casts in the 180 s fight: three a cooldown, and Savage Fang's five Insignias reset it), Insignia
 Explosion 15 %. No Season 2 Assassin fight has been uploaded to compare it with; the measured values (the action
 times, Heart Gore's 28 % share before Season 2) are from the recordings before it.
+
+## The bundled presets load again (0.2.520)
+
+The bundled presets are the class comparison's boss builds (`results/compare/<class>`), the PvP builds
+(`results/pvp/<class>`) and the Sorcerer's example (`results/sorcerer_l45`): what the planner offers before a character
+is imported, the log review's optimum, the Advice page's and a community server's canonical-preset seeds
+([0.2.384](#bundled-presets-from-the-highest-reported-budgets-02384)). They name each specialization by its text, and
+three classes' texts changed under them:
+
+* the 25 November patch ([0.2.510](#the-25-november-2026-patch-02510)) reworded the Chanter's Incandescent Blow ("Ignores
+  Block and Evasion and lands as Multi-Hit" to "Lands as Multi-Hit") and Spinning Strike ("Ignores Block and Evasion and
+  lands as a Critical Hit" to "Lands as a Critical Hit"), and raised the Ranger's Marking Shot option from +5 % to +10 %
+  Perfect Chance;
+* Season 2 changed most of the Assassin's ([0.2.519](#the-assassin-on-season-2-02519)).
+
+So since 0.2.510 the Chanter's and the Ranger's presets, and since 0.2.519 the Assassin's, didn't load: the planner
+stopped with "Unknown specialty for <skill>", and a community server's seeding refused them ("unknown
+specialization"). The checks loaded only the Sorcerer's, the Spiritmaster's and the Gladiator's presets.
+
+`tools/export_bundled_presets.py <class> ...` searches a class's two presets again the way 0.2.384 made them, with the
+point budgets and bonus skill levels each was made with (the highest the community server's contributors had reported
+on 5 November 2026): the boss build with two optimizer iterations (`report.run_report`), the PvP build with the
+community comparison's three-candidate search (`app.community_comparison.search`). It writes the class comparison's
+index again from every class's build. A class whose data changes has its presets searched again with it (the list in
+[The Chanter on Season 2](#the-chanter-on-season-2-02518)), and `tests/test_bundled_presets_load.py` loads every
+preset as the planner and a community server read it.
+
+**The typical top build's Daevanion nodes.** Searching the presets again showed a fault in the class data too. Since the
+16 December update, metabot.gg's class build pages name the most common build's Daevanion nodes by a text row
+(`"daevanion":"$157"`, the row holding the text elsewhere in the page), and the scraper (`scrape.metabot.class_data`)
+kept the reference. On Season 2's data, which the Chanter's and the Assassin's kits read since 0.2.518 and 0.2.519,
+their typical top builds had no Daevanion nodes: on a boss the Chanter's read 8,311 DPS in place of 12,998, the
+Assassin's 7,639 in place of 11,983. The typical build is what a report and the class comparison compare with, where
+the combat logs' buff credit takes the typical damage boost from (`combat.contribution`), and where `calibrate` takes
+the typical Combat Speed from. The scraper now reads a `"$<id>"` string that points at
+a text row as that row's text (`scrape.rsc.resolve_text_refs`; a text row has no line end, and its length says where it
+stops). The Chanter's and the Assassin's bundled data are read again from the same pages: only the Daevanion nodes
+change, 283 and 288 of them. Six of the nine classes' Season 2 pages name the nodes this way. The optimizer's search
+doesn't start from them, so the best builds in 0.2.518 and 0.2.519 are unchanged.
+
+| Class | Boss DPS (0.2.384) | Boss DPS now | Typical top build now | PvP weighted (0.2.384) | PvP weighted now |
+|---|---:|---:|---:|---:|---:|
+| Chanter | 37,594 | 42,510 | 31,919 | 30,645.8 | 30,483.5 |
+| Ranger | 20,048 | 21,779 | 17,334 | 12,806.5 | 13,197.7 |
+| Assassin | 26,845 | 33,496 | 31,632 | 14,230.5 | 17,211.6 |
+
+The earlier numbers are the presets' own, on the data before the changes; those builds no longer load. The boss
+numbers rise with the changes (Season 2 for the Chanter and the Assassin), and the class comparison's index moves with
+them.
 
 ## The Gladiator on Season 2 (0.2.521)
 
