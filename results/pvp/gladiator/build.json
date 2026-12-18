@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 16214.83642158251,
-  "pvp_burst": 18758.13577990335
+  "pvp": 18082.632014379727,
+  "pvp_burst": 22858.560106653735
  },
- "score": 17486.486100742928,
+ "score": 20470.59606051673,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -174,7 +174,7 @@
   },
   "loadout": "gladiator_l45_global_median",
   "loadout_fingerprint": "887abf5970dc9128bf492e422fa5f3228625265fac8a816005db91c3c5d1cb2d",
-  "data_fingerprint": "41196e3c6896a3a29ccf46e6904e72762c00b603b4558fe38cb2355887d8097b",
+  "data_fingerprint": "76965b85cedf0e3278f575585bd9ed705cbccf8d4dfa0ff0c143c114626e0ba7",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,12 +191,13 @@
    "per_skill": 14
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "0d67c29b1b9a0cead0ac392a01d017f44e7b1d878f46c8f4a9b542af88c160ac"
+  "scope": "c38972c805526ddb931424abc69dbc2455f4de31d35ab0180af85fc43068c795"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
   "sp": {
-   "Keen Strike": 10,
+   "Rending Blow": 10,
+   "Leaping Slam": 10,
    "Mocking Blade": 10,
    "Overhead Slam": 10,
    "Ankle Slice": 10,
@@ -207,8 +208,7 @@
    "Attack Preparation": 10,
    "Impact Hit": 10,
    "Experienced Counterstrike": 10,
-   "Defiance": 5,
-   "Sword Aura Rampage": 10,
+   "Sword Aura Rampage": 5,
    "Survival Stance": 10,
    "Protection Armor": 10,
    "Blood Absorption": 10,
@@ -217,19 +217,23 @@
    "Murderous Burst": 10
   },
   "stigmas": {
-   "Fracturing Rush": 20,
+   "Lifestealing Blade": 15,
    "Zikel's Blessing": 20,
-   "Rage Burst": 20,
-   "Armor of Balance": 15
+   "Fracturing Rush": 20,
+   "Rage Burst": 20
   },
   "specs": {
-   "Keen Strike": [
-    "+50% Multi-Hit on hit",
-    "-1s [Ruinous Blow] cooldown on hit",
-    "Adds [Reckless Strike] Chain Skill"
+   "Keen Strike": [],
+   "Rending Blow": [
+    "-20% MP consumed",
+    "Deals up to 12% more damage when less targets are hit",
+    "-1s [Ruinous Blow] cooldown on hit"
    ],
-   "Rending Blow": [],
-   "Leaping Slam": [],
+   "Leaping Slam": [
+    "-20% Impact-type Resist for 5s",
+    "50% chance to trigger [Ankle Slice] on hit",
+    "Resets cooldown on defeating an enemy"
+   ],
    "Mocking Blade": [
     "Absorbs 400, 400% HP, absorbs 1500, 1500% HP of target with Incapacitated Immunity",
     "Changes to AoE damage on down strike",
@@ -237,25 +241,22 @@
    ],
    "Overhead Slam": [
     "Absorbs 70, 70% HP",
-    "Adds [Upward Strike] Chain Skill",
-    "Critical Hit on hit"
+    "Changes to AoE skill",
+    "Adds [Upward Strike] Chain Skill"
    ],
-   "Sword Aura Rampage": [
-    "Absorbs 500, 500% HP"
-   ],
+   "Sword Aura Rampage": [],
    "Ankle Slice": [
     "30% chance to inflict Knockdown for 3s on landing [Ankle Slice]",
     "Adds [Ankle Smash] Chain Skill",
     "Ignores Block and Evasion and lands as Multi-Hit"
    ],
-   "Crushing Wave": [],
    "Rush Strike": [
     "Restores 300 Stamina on hit",
     "+10m range",
-    "Changes to Charge Skill and deals AoE damage"
+    "-10s cooldown"
    ],
    "Ruinous Blow": [
-    "+12.5m Range",
+    "+1 consecutive use",
     "Extra damage on hit",
     "Ignores Block and Evasion and lands as Multi-Hit"
    ],
@@ -297,7 +298,6 @@
    110084,
    110086,
    110088,
-   110093,
    110094,
    110095,
    110096,
@@ -319,7 +319,6 @@
    110127,
    110128,
    110129,
-   110130,
    110131,
    110132,
    110133,
@@ -327,7 +326,6 @@
    110140,
    110142,
    110144,
-   110147,
    110153,
    110154,
    110155,
@@ -354,47 +352,44 @@
    110191,
    110192,
    110193,
+   120033,
    120034,
-   120035,
-   120036,
    120038,
    120039,
    120040,
    120041,
-   120042,
    120048,
-   120050,
-   120052,
    120055,
    120058,
    120063,
-   120064,
-   120065,
    120067,
    120068,
    120069,
    120070,
    120071,
-   120072,
    120073,
    120078,
-   120080,
-   120081,
    120082,
    120084,
    120086,
+   120088,
+   120093,
    120094,
    120095,
    120097,
    120102,
+   120103,
    120109,
    120112,
    120114,
    120117,
    120123,
    120124,
+   120125,
+   120126,
    120127,
    120129,
+   120131,
    120132,
    120133,
    120138,
@@ -436,7 +431,6 @@
    130084,
    130087,
    130093,
-   130097,
    130098,
    130099,
    130100,
@@ -444,19 +438,21 @@
    130102,
    130103,
    130108,
-   130118,
+   130115,
    130123,
    130124,
    130125,
    130126,
    130127,
    130128,
+   130130,
    130131,
    130132,
-   130133,
    130139,
    130142,
    130147,
+   130154,
+   130155,
    130157,
    130158,
    130159,
@@ -468,7 +464,6 @@
    130178,
    130185,
    130186,
-   130187,
    130189,
    130192,
    130193,
@@ -483,8 +478,8 @@
    140036,
    140037,
    140039,
-   140040,
    140041,
+   140042,
    140044,
    140047,
    140052,
@@ -502,15 +497,13 @@
    140074,
    140081,
    140085,
-   140088,
+   140092,
    140093,
    140094,
    140095,
    140100,
    140101,
-   140102,
-   140103,
-   140104,
+   140107,
    140109,
    140115,
    140117,
@@ -523,7 +516,9 @@
    140128,
    140129,
    140130,
+   140131,
    140132,
+   140133,
    140134,
    140138,
    140141,
@@ -534,130 +529,70 @@
    140160,
    140162,
    140163,
+   140164,
    140167,
    140172,
    140173,
    140174,
+   140179,
    140182,
    140184,
    140185,
    140186,
    140187,
-   140189,
-   140190,
-   140191,
-   140192,
+   140194,
    140197,
    140198,
    140199,
    140202,
-   140207,
-   140208,
    140209
   ],
   "sp_spent": 383,
   "stigma_spent": 260,
   "daevanion_cost": 416,
   "bonus": {
-   "Keen Strike": 6,
+   "Rending Blow": 6,
    "Ruinous Blow": 6,
-   "Overhead Slam": 10,
+   "Overhead Slam": 6,
+   "Leaping Slam": 6,
    "Ankle Slice": 6,
    "Mocking Blade": 6,
-   "Aerial Snare": 8,
+   "Aerial Snare": 6,
    "Rush Strike": 6,
-   "Identify Weakness": 6,
+   "Identify Weakness": 14,
    "Attack Preparation": 6,
    "Impact Hit": 6,
    "Experienced Counterstrike": 6
   },
   "effective_levels": {
-   "Keen Strike": 20,
-   "Rending Blow": 2,
-   "Leaping Slam": 5,
+   "Keen Strike": 3,
+   "Rending Blow": 20,
+   "Leaping Slam": 20,
    "Mocking Blade": 20,
-   "Overhead Slam": 24,
-   "Sword Aura Rampage": 11,
+   "Overhead Slam": 20,
+   "Sword Aura Rampage": 6,
    "Ankle Slice": 20,
    "Crushing Wave": 3,
    "Rush Strike": 20,
    "Aerial Snare": 20,
    "Ruinous Blow": 20,
-   "Defiance": 6,
+   "Defiance": 3,
    "Survival Stance": 12,
    "Protection Armor": 12,
    "Blood Absorption": 12,
-   "Identify Weakness": 20,
+   "Identify Weakness": 28,
    "Attack Preparation": 20,
    "Impact Hit": 20,
-   "Destructive Impulse": 11,
+   "Destructive Impulse": 10,
    "Experienced Counterstrike": 20,
-   "Survival Willpower": 12,
+   "Survival Willpower": 11,
    "Murderous Burst": 13,
-   "Fracturing Rush": 20,
+   "Lifestealing Blade": 15,
    "Zikel's Blessing": 20,
-   "Rage Burst": 20,
-   "Armor of Balance": 15
+   "Fracturing Rush": 20,
+   "Rage Burst": 20
   },
   "specialties": [
-   {
-    "id": 11170000,
-    "skill": "Overhead Slam",
-    "kind": "active",
-    "level": 24,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 11170010,
-      "number": 1,
-      "text": "Absorbs 70, 70% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170020,
-      "number": 2,
-      "text": "Changes to AoE Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11170030,
-      "number": 3,
-      "text": "Adds [Upward Strike] Chain Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170040,
-      "number": 4,
-      "text": "Critical Hit on hit",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170050,
-      "number": 5,
-      "text": "Remove cooldown",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
    {
     "id": 11300000,
     "skill": "Aerial Snare",
@@ -775,56 +710,56 @@
     "free": 0
    },
    {
-    "id": 11020000,
-    "skill": "Keen Strike",
+    "id": 11190000,
+    "skill": "Leaping Slam",
     "kind": "active",
     "level": 20,
     "slots": 3,
     "automatic": false,
     "effects": [
      {
-      "id": 11020010,
+      "id": 11190010,
       "number": 1,
-      "text": "+20% MP restored",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11020020,
-      "number": 2,
-      "text": "Absorbs 100, 100% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11020030,
-      "number": 3,
-      "text": "+50% Multi-Hit on hit",
+      "text": "-20% Impact-type Resist for 5s",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 11020040,
+      "id": 11190020,
+      "number": 2,
+      "text": "50% chance to trigger [Ankle Slice] on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11190030,
+      "number": 3,
+      "text": "Resets cooldown on defeating an enemy",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11190040,
       "number": 4,
-      "text": "-1s [Ruinous Blow] cooldown on hit",
+      "text": "+20% PvE Damage Tolerance and +10% PvP Damage Tolerance for 3s",
       "unlock": 12,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
-      "id": 11020050,
+      "id": 11190050,
       "number": 5,
-      "text": "Adds [Reckless Strike] Chain Skill",
+      "text": "Changes to AoE skill and pulls in enemies",
       "unlock": 16,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      }
     ],
@@ -891,6 +826,122 @@
     "free": 0
    },
    {
+    "id": 11170000,
+    "skill": "Overhead Slam",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 11170010,
+      "number": 1,
+      "text": "Absorbs 70, 70% HP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170020,
+      "number": 2,
+      "text": "Changes to AoE skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170030,
+      "number": 3,
+      "text": "Adds [Upward Strike] Chain Skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170040,
+      "number": 4,
+      "text": "+30% skill Critical Hit",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11170050,
+      "number": 5,
+      "text": "Extra damage on 2 stacks of Furor",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 11010000,
+    "skill": "Rending Blow",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 11010010,
+      "number": 1,
+      "text": "-20% MP consumed",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11010020,
+      "number": 2,
+      "text": "+200 Block while using skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11010030,
+      "number": 3,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11010040,
+      "number": 4,
+      "text": "Deals up to 12% more damage when less targets are hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11010050,
+      "number": 5,
+      "text": "-1s [Ruinous Blow] cooldown on hit",
+      "unlock": 16,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 11100000,
     "skill": "Ruinous Blow",
     "kind": "active",
@@ -901,7 +952,7 @@
      {
       "id": 11100010,
       "number": 1,
-      "text": "+20% Skill Speed",
+      "text": "+20% skill speed",
       "unlock": 8,
       "available": true,
       "selected": false,
@@ -913,16 +964,16 @@
       "text": "+12.5m Range",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
       "id": 11100030,
       "number": 3,
-      "text": "+30% Skill Critical Hit",
+      "text": "+1 consecutive use",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -980,7 +1031,7 @@
       "text": "Changes to Charge Skill and deals AoE damage",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -989,7 +1040,7 @@
       "text": "-10s cooldown",
       "unlock": 12,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -1010,8 +1061,8 @@
     "id": 11280000,
     "skill": "Sword Aura Rampage",
     "kind": "active",
-    "level": 11,
-    "slots": 1,
+    "level": 6,
+    "slots": 0,
     "automatic": false,
     "effects": [
      {
@@ -1019,8 +1070,8 @@
       "number": 1,
       "text": "Absorbs 500, 500% HP",
       "unlock": 8,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1028,7 +1079,7 @@
       "number": 2,
       "text": "Restores 120 MP",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -1037,7 +1088,7 @@
       "number": 3,
       "text": "Changes to mobile skill",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -1053,123 +1104,7 @@
      {
       "id": 11280050,
       "number": 5,
-      "text": "-1s all skill cooldowns on hit",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
-    "free": 0
-   },
-   {
-    "id": 11260000,
-    "skill": "Defiance",
-    "kind": "active",
-    "level": 6,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 11260010,
-      "number": 1,
-      "text": "Adds [Wrath Burst] Chain Skill",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11260020,
-      "number": 2,
-      "text": "Restores 1,000 Stamina on using [Defiance]",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11260030,
-      "number": 3,
-      "text": "Restores 20% HP on using [Defiance]",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11260040,
-      "number": 4,
-      "text": "+2s Tenacity duration",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11260050,
-      "number": 5,
-      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 11190000,
-    "skill": "Leaping Slam",
-    "kind": "active",
-    "level": 5,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 11190010,
-      "number": 1,
-      "text": "Prepare for Battle effect on the caster for 3s",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11190020,
-      "number": 2,
-      "text": "50% chance to trigger [Ankle Slice] on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11190030,
-      "number": 3,
-      "text": "Resets cooldown on defeating an enemy",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11190040,
-      "number": 4,
-      "text": "+20% PvE Damage Tolerance and +10 PvP Damage Tolerance for 3s",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11190050,
-      "number": 5,
-      "text": "Changes to AoE skill and pulls in enemies",
+      "text": "-0.5s Mastery skill cooldowns on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1239,53 +1174,111 @@
     "free": 0
    },
    {
-    "id": 11010000,
-    "skill": "Rending Blow",
+    "id": 11260000,
+    "skill": "Defiance",
     "kind": "active",
-    "level": 2,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
      {
-      "id": 11010010,
+      "id": 11260010,
       "number": 1,
-      "text": "-20% MP consumed",
+      "text": "Adds [Wrath Burst] Chain Skill",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 11010020,
+      "id": 11260020,
       "number": 2,
-      "text": "+200 Block while using skill",
+      "text": "Restores 1,000 Stamina on using [Defiance]",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 11010030,
+      "id": 11260030,
       "number": 3,
-      "text": "Changes to mobile skill",
+      "text": "Restores 20% HP on using [Defiance]",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 11010040,
+      "id": 11260040,
       "number": 4,
-      "text": "Deals up to 12% more damage when less targets are hit",
+      "text": "+2s Tenacity duration",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 11010050,
+      "id": 11260050,
       "number": 5,
-      "text": "Restores 50 MP on landing a Critical Hit",
+      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
+    "id": 11020000,
+    "skill": "Keen Strike",
+    "kind": "active",
+    "level": 3,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 11020010,
+      "number": 1,
+      "text": "+20% MP restored",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11020020,
+      "number": 2,
+      "text": "Absorbs 100, 100% HP",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11020030,
+      "number": 3,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11020040,
+      "number": 4,
+      "text": "-1s [Aerial Snare] cooldown on hit",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11020050,
+      "number": 5,
+      "text": "Adds [Reckless Strike] Chain Skill",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1307,7 +1300,7 @@
      {
       "id": 11450010,
       "number": 1,
-      "text": "+2 max targets hit",
+      "text": "Absorbs 100, 100% HP proportional to targets hit",
       "unlock": 5,
       "available": true,
       "selected": true,
@@ -1383,7 +1376,7 @@
      {
       "id": 11390040,
       "number": 4,
-      "text": "+10% PvE Damage Boost increase and +5% PvP Damage Boost increase",
+      "text": "Adds 10% PvE Damage Tolerance reduction and 5% PvP Damage Tolerance reduction to Wounded",
       "unlock": 20,
       "available": true,
       "selected": true,
@@ -1444,44 +1437,44 @@
     "free": 0
    },
    {
-    "id": 11130000,
-    "skill": "Armor of Balance",
+    "id": 11340000,
+    "skill": "Lifestealing Blade",
     "kind": "stigma",
     "level": 15,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 11130010,
+      "id": 11340010,
       "number": 1,
-      "text": "+20% Ailment-type and Mental-type Resist",
+      "text": "Up to +20% damage when more targets hit",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 11130020,
+      "id": 11340020,
       "number": 2,
-      "text": "x1.5 [Blood Absorption] effect for the duration",
+      "text": "Predation effect on party members for 30s",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 11130030,
+      "id": 11340030,
       "number": 3,
-      "text": "x1.5 [Protection Armor] effect for the duration",
+      "text": "-30s cooldown",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 11130040,
+      "id": 11340040,
       "number": 4,
-      "text": "+50% Impact-type Resist increase",
+      "text": "+5% HP absorbed",
       "unlock": 20,
       "available": false,
       "selected": false,
@@ -1495,196 +1488,205 @@
   ]
  },
  "policy": [
-  "ankle_slice",
-  "overhead_slam",
-  "fracturing_rush",
-  "mocking_blade",
-  "ruinous_blow",
   "zikel_s_blessing",
   "rage_burst",
+  "ruinous_blow",
+  "ankle_slice",
   "aerial_snare",
-  "keen_strike"
+  "rending_blow [mp_hi]",
+  "rush_strike",
+  "lifestealing_blade",
+  "fracturing_rush",
+  "leaping_slam",
+  "mocking_blade",
+  "overhead_slam"
  ],
  "shares": {
-  "Overhead Slam (chain)": 0.19567370624380986,
-  "Keen Strike (chain)": 0.13706414601409567,
-  "Ruinous Blow": 0.13674509256995218,
-  "Overhead Slam": 0.13173712873676,
-  "Keen Strike": 0.10012182366421489,
-  "Ankle Slice (chain)": 0.08101204613173675,
-  "Ankle Slice": 0.056400284913727686,
-  "Aerial Snare (chain)": 0.04282689539499654,
-  "Rage Burst": 0.03542609119966327,
-  "Mocking Blade": 0.03402382635760048,
-  "Aerial Snare": 0.02880307982395241,
-  "Fracturing Rush (chain)": 0.012052026173044374,
-  "Fracturing Rush": 0.008113852776445149
+  "Ruinous Blow": 0.28203526049826333,
+  "Overhead Slam (chain)": 0.17688094220943293,
+  "Overhead Slam": 0.12073612612785717,
+  "Ankle Slice (chain)": 0.07370312455925042,
+  "Rush Strike": 0.06256879510532322,
+  "Ankle Slice": 0.05127591812197469,
+  "Aerial Snare (chain)": 0.05102964496214794,
+  "Rending Blow": 0.04095964452537265,
+  "Rage Burst": 0.03441044141569665,
+  "Aerial Snare": 0.03431705521770154,
+  "Mocking Blade": 0.028965900119721128,
+  "Leaping Slam": 0.017589997144149414,
+  "Lifestealing Blade": 0.012274307242214611,
+  "Fracturing Rush (chain)": 0.007921796597971004,
+  "Fracturing Rush": 0.005331046152923341
  },
  "opener": [
   [
    0.0,
-   "ankle_slice"
-  ],
-  [
-   0.91,
-   "overhead_slam"
-  ],
-  [
-   1.82,
-   "fracturing_rush"
-  ],
-  [
-   2.72,
-   "mocking_blade"
-  ],
-  [
-   3.63,
-   "ruinous_blow"
-  ],
-  [
-   4.54,
    "zikel_s_blessing"
   ],
   [
-   5.13,
+   0.58,
    "rage_burst"
   ],
   [
-   6.03,
-   "overhead_slam"
-  ],
-  [
-   6.94,
-   "aerial_snare"
-  ],
-  [
-   7.85,
-   "keen_strike"
-  ],
-  [
-   8.62,
-   "keen_strike"
-  ],
-  [
-   9.39,
-   "ankle_slice"
-  ],
-  [
-   10.3,
-   "keen_strike"
-  ],
-  [
-   11.07,
-   "overhead_slam"
-  ],
-  [
-   11.98,
-   "keen_strike"
-  ],
-  [
-   12.75,
-   "keen_strike"
-  ],
-  [
-   13.52,
-   "keen_strike"
-  ],
-  [
-   14.28,
-   "keen_strike"
-  ],
-  [
-   15.05,
-   "keen_strike"
-  ],
-  [
-   15.82,
-   "overhead_slam"
-  ],
-  [
-   16.73,
-   "keen_strike"
-  ],
-  [
-   17.5,
-   "keen_strike"
-  ],
-  [
-   18.27,
-   "keen_strike"
-  ],
-  [
-   19.04,
-   "ankle_slice"
-  ],
-  [
-   19.95,
-   "keen_strike"
-  ],
-  [
-   20.72,
-   "overhead_slam"
-  ],
-  [
-   21.63,
-   "mocking_blade"
-  ],
-  [
-   22.54,
-   "keen_strike"
-  ],
-  [
-   23.3,
-   "keen_strike"
-  ],
-  [
-   24.07,
-   "keen_strike"
-  ],
-  [
-   24.84,
-   "keen_strike"
-  ],
-  [
-   25.61,
-   "overhead_slam"
-  ],
-  [
-   26.52,
-   "keen_strike"
-  ],
-  [
-   27.29,
-   "keen_strike"
-  ],
-  [
-   28.06,
+   1.49,
    "ruinous_blow"
   ],
   [
-   28.97,
+   2.4,
+   "ruinous_blow"
+  ],
+  [
+   3.31,
    "ankle_slice"
   ],
   [
-   29.88,
-   "keen_strike"
+   4.22,
+   "aerial_snare"
+  ],
+  [
+   5.13,
+   "rending_blow"
+  ],
+  [
+   5.9,
+   "rending_blow"
+  ],
+  [
+   6.67,
+   "rending_blow"
+  ],
+  [
+   7.43,
+   "rending_blow"
+  ],
+  [
+   8.2,
+   "rending_blow"
+  ],
+  [
+   8.97,
+   "rending_blow"
+  ],
+  [
+   9.74,
+   "rending_blow"
+  ],
+  [
+   10.51,
+   "rending_blow"
+  ],
+  [
+   11.28,
+   "rending_blow"
+  ],
+  [
+   12.05,
+   "rending_blow"
+  ],
+  [
+   12.82,
+   "ankle_slice"
+  ],
+  [
+   13.73,
+   "rending_blow"
+  ],
+  [
+   14.5,
+   "rending_blow"
+  ],
+  [
+   15.27,
+   "ruinous_blow"
+  ],
+  [
+   16.18,
+   "ruinous_blow"
+  ],
+  [
+   17.09,
+   "rending_blow"
+  ],
+  [
+   17.86,
+   "rending_blow"
+  ],
+  [
+   18.62,
+   "rending_blow"
+  ],
+  [
+   19.39,
+   "rending_blow"
+  ],
+  [
+   20.16,
+   "rending_blow"
+  ],
+  [
+   20.93,
+   "rending_blow"
+  ],
+  [
+   21.7,
+   "rending_blow"
+  ],
+  [
+   22.47,
+   "ankle_slice"
+  ],
+  [
+   23.38,
+   "rending_blow"
+  ],
+  [
+   24.15,
+   "rending_blow"
+  ],
+  [
+   24.92,
+   "rending_blow"
+  ],
+  [
+   25.69,
+   "rending_blow"
+  ],
+  [
+   26.46,
+   "rending_blow"
+  ],
+  [
+   27.23,
+   "rending_blow"
+  ],
+  [
+   28.0,
+   "ruinous_blow"
+  ],
+  [
+   28.91,
+   "rage_burst"
+  ],
+  [
+   29.81,
+   "ruinous_blow"
   ]
  ],
  "stats": {
   "attack_avg": 1420.2026999999998,
-  "crit_stat": 873.9620000000001,
-  "crit_chance_vs_target": 0.30165650141228634,
+  "crit_stat": 956.8020000000001,
+  "crit_chance_vs_target": 0.4182283980383542,
   "cdr": 0.0652,
   "combat_speed": 0.08170000000000001,
   "boost_bucket": 0.155,
   "double": 0.06509999999999999,
-  "perfect": 0.18860000000000002,
+  "perfect": 0.2286,
   "multihit": 0.05500000000000001,
   "weapon_amp": 0.1
  },
  "evaluation": {
   "model": "0.3.13",
-  "scope": "0d67c29b1b9a0cead0ac392a01d017f44e7b1d878f46c8f4a9b542af88c160ac",
+  "scope": "c38972c805526ddb931424abc69dbc2455f4de31d35ab0180af85fc43068c795",
   "policy_version": 2
  },
  "candidate_generation": {
@@ -1697,26 +1699,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 16149.37952985994,
+     "score": 18796.694249122047,
      "dps": {
-      "pvp": 15253.677479820135,
-      "pvp_burst": 17045.081579899743
+      "pvp": 17910.45859230196,
+      "pvp_burst": 19682.92990594214
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 14294.759645260727,
+     "score": 15774.10865961576,
      "dps": {
-      "pvp": 11050.447997445313,
-      "pvp_burst": 17539.07129307614
+      "pvp": 11755.090369356727,
+      "pvp_burst": 19793.126949874793
      }
     },
     {
      "objective": "weighted",
-     "score": 17486.486100742928,
+     "score": 20470.59606051673,
      "dps": {
-      "pvp": 16214.83642158251,
-      "pvp_burst": 18758.13577990335
+      "pvp": 18082.632014379727,
+      "pvp_burst": 22858.560106653735
      }
     }
    ]

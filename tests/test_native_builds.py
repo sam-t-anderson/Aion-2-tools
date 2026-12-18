@@ -101,7 +101,8 @@ def test_the_checks_are_the_web_pages():
                            "Ariel: cost exceeds its separate entered board budget.",
                            "Daevanion cost 6 exceeds entered budget 1."]
     assert (a["sp"], a["stigma"], a["crystal"]) == (5, 82, 6)
-    assert a["boardCosts"] == {"Nezekan": 6, "Zikel": 0, "Vaizel": 0, "Triniel": 0, "Ariel": 1, "Azphel": 0}
+    assert a["boardCosts"] == {"Nezekan": 6, "Zikel": 0, "Vaizel": 0, "Triniel": 0, "Ariel": 1, "Azphel": 0,
+                               "Marchutan": 0}                    # the Gladiator's Season 2 data has the Marchutan board
     assert a["levels"][KEEN] == 8
     clean = b.fresh(CATALOG, "gladiator", "pve", 45)
     assert b.assessment(CATALOG, clean)["errors"] == []
@@ -131,10 +132,10 @@ def test_an_optimizer_build_and_a_file_read_as_a_draft():
     s = b.from_summary(CATALOG, SUMMARY)
     assert (s["name"], s["level"], s["mode"]) == ("gladiator_45_PVP", 45, "pvp")
     assert s["budgets"] == {"skill": 383, "stigma": 260, "daevanion": 416, "boards": {}}
-    assert s["build"]["bonus"][KEEN] == 6 and s["build"]["bonus"]["11170000"] == 10
-    assert s["build"]["specs"][KEEN] == [11020030, 11020040, 11020050]
-    assert s["build"]["stigmas"] == {"11130000": 15, "11250000": 20, "11390000": 20, "11450000": 20}
-    assert len(s["build"]["daevanion_nodes"]) == 288 and list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
+    assert s["build"]["bonus"][KEEN] == 0 and s["build"]["bonus"]["11170000"] == 6
+    assert s["build"]["specs"]["11170000"] == [11170010, 11170020, 11170030]
+    assert s["build"]["stigmas"] == {"11250000": 20, "11340000": 15, "11390000": 20, "11450000": 20}
+    assert len(s["build"]["daevanion_nodes"]) == 279 and list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
     assert s["source"]["basis"].startswith("Imported optimizer allocation.")
     wrong = json.loads(json.dumps(SUMMARY))
     wrong["build"]["sp"] = {"No such skill": 1}
@@ -379,7 +380,7 @@ def test_files_presets_and_budgets(made, tmp_path):
     chosen["file"] = str(draft)
     page.import_file()
     assert asked[-1] == bp.ASK_IMPORT and page.message_label.text() == bp.IMPORTED
-    assert page.draft["class"] == "gladiator" and page.draft["build"]["stigmas"]["11130000"] == 15
+    assert page.draft["class"] == "gladiator" and page.draft["build"]["stigmas"]["11340000"] == 15
     profile = tmp_path / "profile.json"
     profile.write_text(json.dumps({"data": {"profile": {"characterName": "A"}}}), encoding="utf-8")
     chosen["file"] = str(profile)

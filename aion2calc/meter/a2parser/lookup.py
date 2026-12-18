@@ -156,6 +156,11 @@ def is_heal_skill(skill_code) -> bool:
 #: "Restores 1,000 Stamina", "restores {4} Stamina", "Restores <chat_combat>{1}</> MP and Stamina".
 _RESTORE_TIP = re.compile(r"\brestores?\s+(?:<[^>]*>)?(\{\d+\}|\d[\d,]*)(?:</>)?\s+(MP and Stamina|Stamina|MP)\b", re.I)
 
+#: Skill family -> the MP its text named before Season 2 (the 16 December 2026 update) and Season 2's text no longer
+#: does, for the recordings made before it (0.2.521): Rending Blow's level-16 option "Restores 50 MP on landing a
+#: Critical Hit" (Smashing Blow's records) and Heart Gore's tooltip's "restores 100 MP" on a Critical Hit.
+BEFORE_SEASON_2_MP = {11010000: (50,), 13350000: (100,)}
+
 
 @lru_cache(maxsize=1)
 def resource_restores() -> dict[int, tuple[frozenset[int], frozenset[int]]]:
@@ -191,6 +196,8 @@ def resource_restores() -> dict[int, tuple[frozenset[int], frozenset[int]]]:
                             stamina.update(amounts)
     except Exception:
         pass
+    for family, amounts in BEFORE_SEASON_2_MP.items():
+        found.setdefault(family, (set(), set()))[0].update(amounts)
     return {family: (frozenset(mp), frozenset(stamina)) for family, (mp, stamina) in found.items()}
 
 

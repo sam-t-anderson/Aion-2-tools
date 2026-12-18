@@ -81,17 +81,23 @@ def test_the_sync_keeps_the_class_data_a_player_has_while_the_kits_read_the_data
     from aion2calc.paths import user_data
     from aion2calc.scrape import metabot
     listed, read = pages
-    assert sync.BEFORE_SEASON_2 == set(metabot.CLASSES) - {"chanter", "assassin"}   # their kits read Season 2
-    assert _sync_classes(tmp_path, listed) == read == ["assassin", "chanter"]
+    # the classes whose kits read Season 2 (the Chanter's from 0.2.518, the Gladiator's from 0.2.521, ...)
+    released = sorted(set(metabot.CLASSES) - sync.BEFORE_SEASON_2)
+    assert {"chanter", "gladiator"} <= set(released) and sync.BEFORE_SEASON_2 < set(metabot.CLASSES)
+    assert _sync_classes(tmp_path, listed) == read == released
     folder = user_data() / "global" / "classes"
-    assert sorted(p.name for p in folder.iterdir()) == ["assassin.json", "chanter.json"]
+    assert sorted(p.name for p in folder.iterdir()) == [f"{cls}.json" for cls in released]
     assert json.loads((folder / "chanter.json").read_text(encoding="utf-8"))["season"] == 2   # what the loader reads
 
 
 def test_a_class_whose_kit_reads_season_2_takes_metabots_copy_and_the_brawler_stays_out(pages, tmp_path, monkeypatch):
     from aion2calc.db import sync
     from aion2calc.paths import user_data
+    from aion2calc.scrape import metabot
     listed, read = pages
-    monkeypatch.setattr(sync, "BEFORE_SEASON_2", sync.BEFORE_SEASON_2 - {"gladiator"})
-    assert _sync_classes(tmp_path, listed) == read == ["assassin", "chanter", "gladiator"]
-    assert sorted(p.name for p in (user_data() / "global" / "classes").iterdir()) == ["assassin.json", "chanter.json", "gladiator.json"]
+    held = sorted(sync.BEFORE_SEASON_2)[0]
+    monkeypatch.setattr(sync, "BEFORE_SEASON_2", sync.BEFORE_SEASON_2 - {held})
+    released = sorted(set(metabot.CLASSES) - sync.BEFORE_SEASON_2)
+    assert held in released
+    assert _sync_classes(tmp_path, listed) == read == released                  # the Brawler's page is listed, not read
+    assert sorted(p.name for p in (user_data() / "global" / "classes").iterdir()) == [f"{cls}.json" for cls in released]

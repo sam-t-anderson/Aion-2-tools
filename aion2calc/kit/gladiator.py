@@ -5,16 +5,17 @@ build's effective level.  What the tooltip-driven generic kit cannot see — and
 what this kit adds — is the melee structure that actually produces a
 Gladiator's damage:
 
-* **Self crowd control that gates a follow-up.**  Mocking Blade / Rush Strike
-  knock the target down; Overhead Slam and Aerial Snare are only usable while
-  that is true.  On a breakable training boss this is a real combo, not free
-  spam (see :data:`ASSUME` ``boss_breakable``).
+* **Furor gates Overhead Slam (Season 2).**  Mocking Blade, Rush Strike,
+  Ruinous Blow and Rage Burst each grant Furor (+PvE Damage Boost and +Front
+  Attack Damage Boost a stack, up to two), and Overhead Slam, its cooldown gone,
+  is usable on a boss only while Furor lasts.  Aerial Snare still needs a
+  knocked-down target (see :data:`ASSUME` ``boss_breakable``).
 * **Chain skills.**  Keen Strike -> Reckless Strike, Overhead Slam -> Upward
   Strike, Ankle Slice -> Ankle Smash, Aerial Snare -> Forced Fall.  The generic
   kit ignores every chain follow-up; they are a large slice of melee damage.
-* **Damage-amp buffs with real uptime.**  Ruinous Blow's *Prepare for Battle*
-  (+PvE Boost, +Critical Hit for 20s), Zikel's Blessing (+Attack%), Rage Burst
-  (+PvE Boost), Lunge Stance (+Combat Speed).
+* **Damage-amp buffs with real uptime.**  Furor, Zikel's Blessing (+Attack%),
+  Rage Burst (+PvE Boost, and its Wounded's PvE Damage Tolerance cut at level
+  20), Lunge Stance (+Combat Speed).
 * **The on-hit passives** Murderous Burst (5-stack burst + Critical Damage
   Boost) and Destructive Impulse (flat extra vs Stagger/Impact).
 
@@ -24,6 +25,8 @@ new content is still simulated.  Numbers the client does not expose live in
 real combat-log captures.
 """
 from __future__ import annotations
+
+import re
 
 from ..model.stats import MULTIHIT_FULL
 from ..sim.engine import Action
@@ -71,31 +74,42 @@ TIMING = {
 #: Overhead Slam, Rending Blow and Smashing Blow land each press as two equal records
 #: (together the tooltip once), so per-press ratios are the ones that hold.
 ASSUME = {
-    "boss_breakable": True,       # training boss stays knocked down, so Overhead Slam / Aerial Snare are available
+    "boss_breakable": True,       # training boss stays knocked down, so Aerial Snare is available (Overhead Slam was
+                                  # too before Season 2; since then Furor gates it on a boss)
+    "furor_refresh": 1.0,         # Rush Strike and Mocking Blade wait while Furor has more than this many seconds
+                                  # left, so they renew it rather than overlap the other grants (Season 2, 0.2.521):
+                                  # on the calibration build Furor then lasts 74-77 % of a 120-300 s fight, not
+                                  # 47-50 %, and the build deals 10 % more (0.5-2 s all within 1 % of each other)
     "chain_frac": 0.60,           # a generic chain follow-up vs the base hit (chains with no measured value)
     "upward_frac": 1.08,          # an Upward Strike press vs an Overhead Slam press, crits aside — measured
                                   # (0.2.319: 1.08 in the uploads; the 0.2.254 parse's 2.09 set it against one of
                                   # Overhead Slam's two records)
     "upward_chance": 0.90,        # Upward Strike follows ~90% of Overhead Slams once the chain is taken (0.2.319: 0.89
                                   # and 0.97 for the two uploaders with the most presses; 0.50 before)
-    "overhead_spam_cd": 1.00,     # effective Overhead Slam cycle once "Remove cooldown" is taken — recorded casts
-                                  # (0.2.307): never under ~1 s apart (10th percentile 0.97 s, median 1.18 s,
-                                  # 223 intervals); the uploaders with the spec send no cooldown and press it
-                                  # 0.95-0.98 s apart at the 10th percentile (0.2.319)
-    "basic_frac": 0.47,           # a Smashing Blow press vs an Overhead Slam press, crits aside — measured (0.2.319
-                                  # uploads: 0.47; 0.54 before)
+    "overhead_spam_cd": 1.00,     # effective Overhead Slam cycle with no cooldown (Season 2 removed its base one;
+                                  # before, the "Remove cooldown" specialization did) — recorded casts (0.2.307):
+                                  # never under ~1 s apart (10th percentile 0.97 s, median 1.18 s, 223 intervals);
+                                  # the uploaders with the spec sent no cooldown and pressed it 0.95-0.98 s apart at
+                                  # the 10th percentile (0.2.319)
+    "smashing_frac": 1.05,        # a Smashing Blow press vs Rending Blow's tooltip, crits aside: measured as 0.47 of
+                                  # an Overhead Slam press (0.2.319 uploads), which is 1.04-1.06 of Rending Blow's
+                                  # tooltip at the same skill levels on the data before Season 2. Season 2 halved
+                                  # Overhead Slam and raised Rending Blow and Smashing Blow by about 20 %, so the hit
+                                  # now follows Rending Blow (0.2.521)
     "ruinous_hits": 1,            # Ruinous Blow lands its tooltip once a press: 1.33 of it against Overhead Slam's
                                   # 1.00 at the uploaders' own levels and Attack (0.2.319), as one hit with the
                                   # extra-damage spec's +30% makes; its smaller follow-up record is part of that
                                   # (3 strikes before)
-    "skill_crit": 0.30,           # "+30% Skill Critical Hit": 30% more Critical Hit for that skill, not a certain
-                                  # crit — no uploader's Ruinous Blow crit every time (0.2.319)
+    "skill_crit": 0.30,           # "+30% skill Critical Hit": 30% more Critical Hit for that skill, not a certain
+                                  # crit — no uploader's Ruinous Blow crit every time with it (0.2.319); Overhead
+                                  # Slam's level-12 specialization since Season 2
     "murderous_icd": 3.0,         # Murderous Burst internal cooldown (parse: ~1 proc / 3s)
     "stagger_uptime": 0.0,        # share of time the boss carries Stagger/Impact (Destructive Impulse): no Destructive
                                   # Impulse hit landed on a boss in 115 minutes of the uploads' boss fights, nor in
                                   # the KR dummy logs; it lands on adds (0.2.319; 0.50 before)
     "murderous_stacks": 5,        # attacks to trigger Murderous Burst
-    "extra_damage_frac": 0.30,    # "Extra damage on hit" specs that give no number
+    "extra_damage_frac": 0.30,    # "Extra damage on hit" specs that give no number (Ruinous Blow's, and Overhead
+                                  # Slam's "Extra damage on 2 stacks of Furor" since Season 2)
     "rage_frac": 0.25,            # Rage Burst's hit against its tooltip, relative to Overhead Slam's (0.2.319 uploads:
                                   # 0.24 at the uploaders' own levels, 0.25 at the typical ones)
     "keen_frac": 0.65,            # the basic chain's steps against Keen Strike's tooltip, relative to Overhead Slam's
@@ -204,6 +218,29 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
                 sim.hit("Murderous Burst", mb_f, mb_c, tags=("proc",))
                 sim.buff("murderous_burst", 3.0, {"crit_dmg": mb_cd})
 
+    # ------------------------------------------------------------------ Furor
+    # Season 2: Mocking Blade, Rush Strike, Ruinous Blow and Rage Burst grant Furor (PvE Damage Boost and Front
+    # Attack Damage Boost a stack, up to two), and Overhead Slam is usable on a boss only while it lasts. A grant
+    # adds a stack; the client doesn't say whether a shorter grant cuts a longer one short, so it doesn't here.
+    # Rush Strike and Mocking Blade wait for Furor's last second (ASSUME "furor_refresh").
+    def furor(sim):
+        n, until = sim.kit_state.get("furor", (0, 0.0))
+        return n if until > sim.t + 1e-9 else 0
+
+    def gain_furor(sim, grant):
+        if grant is None:
+            return
+        seconds, stats, most = grant
+        n = min(most, furor(sim) + 1)
+        _, until = sim.kit_state.get("furor", (0, 0.0))
+        until = max(until if until > sim.t else 0.0, sim.t + seconds)
+        sim.kit_state["furor"] = (n, until)
+        sim.buff("furor", until - sim.t, {k: v * n for k, v in stats.items()})
+        sim.buff("furor_held", max(0.0, until - sim.t - ASSUME["furor_refresh"]))
+
+    def furor_of(key, level=None):
+        return _furor(cd, SID[key], lv(key) if level is None else level)
+
     # ----------------------------------------------------------------- actives
     # The basic-attack chain pressed on its own (the filler): Keen Strike -> Rupture Strike ->
     # Wrathful Strike, one step a press, each restoring MP. Keen Strike's specs (4 targets, Reckless
@@ -222,8 +259,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
         mods = {"multihit": 0.5} if step == 1 and has("KEEN", 3) else None
         sim.hit(name, kb_f * ratio, kb_c * ratio, mods=mods)
         sim.gain_mp(keen_mp)
-        if step == 1 and has("KEEN", 4):
-            sim.reduce_cd("ruinous_blow", 1.0)
+        if step == 1 and has("KEEN", 4):                # Season 2: Aerial Snare's cooldown (Ruinous Blow's before)
+            sim.reduce_cd("aerial_snare", 1.0)
         if step == 1 and has("KEEN", 5):        # Reckless Strike chain
             k = ASSUME["chain_frac"]
             sim.hit("Reckless Strike", ke_f * k, ke_c * k, delay=TIMING["chain_followup"])
@@ -236,59 +273,63 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
     def rend_cast(sim, a):
         sim.hit("Rending Blow", re_f, re_c, mult=1.12 if has("REND", 4) else 1.0)
         sim.buff("rending_chain", sim.cfg.chain_window)
+        if has("REND", 5):                              # Season 2: -1 s Ruinous Blow's cooldown on hit
+            sim.reduce_cd("ruinous_blow", 1.0)
     rend_mp = cd.mp(SID["REND"], lv("REND")) * (0.8 if has("REND", 1) else 1.0)
     # While its chain is open Rending Blow's key presses Smashing Blow, so Rending Blow comes back only after
     # that step or once the window lapses (as the Templar's Pummel, 0.2.323).
     A["rending_blow"] = Action("rending_blow", "Rending Blow", SID["REND"], TIMING["rending_blow"],
                                mp=rend_mp, on_cast=rend_cast, requires=("!rending_chain",))
 
-    # Leaping Slam (gap closer; Prepare for Battle on the caster at u8)
+    # Leaping Slam (gap closer; its level-8 specialization cuts Impact-type Resist since Season 2, no damage)
     ls_f, ls_c = dmg("LEAP")
 
     def leap_cast(sim, a):
         sim.hit("Leaping Slam", ls_f, ls_c)
-        if has("LEAP", 1):
-            sim.buff("prepare_for_battle", 3.0, _prepare_stats(cd, lv("RUIN")))
     A["leaping_slam"] = Action("leaping_slam", "Leaping Slam", SID["LEAP"], TIMING["leaping_slam"],
                                cooldown=cd.cd(SID["LEAP"], lv("LEAP")), on_cast=leap_cast)
 
-    # Mocking Blade (Knockdown -> opens the Overhead Slam / Aerial Snare window)
+    # Mocking Blade (Knockdown; since Season 2 it grants Furor and restores MP instead of costing it)
     mo_f, mo_c = dmg("MOCK")
     kd_dur = 3.0 + (1.0 if has("MOCK", 4) else 0.0)
+    mo_furor, mo_mp = furor_of("MOCK"), _restores_mp(cd, SID["MOCK"])
 
     def mock_cast(sim, a):
         n = 3 if has("MOCK", 3) else 1
         tags = ("multi", "noparry") if has("MOCK", 5) else ()
         sim.hit("Mocking Blade", mo_f, mo_c, n=n, spread=0.3 * (n - 1), tags=tags)
+        gain_furor(sim, mo_furor)
+        sim.gain_mp(mo_mp)
         if ASSUME["boss_breakable"]:
             sim.debuff("knockdown", kd_dur)
     A["mocking_blade"] = Action("mocking_blade", "Mocking Blade", SID["MOCK"], TIMING["mocking_blade"],
                                 cooldown=cd.cd(SID["MOCK"], lv("MOCK")), mp=cd.mp(SID["MOCK"], lv("MOCK")),
-                                on_cast=mock_cast)
+                                on_cast=mock_cast, requires=("!furor_held",) if mo_furor else ())
 
-    # Overhead Slam (the core single-target spam; its Upward Strike chain is the top
-    # damage source). "Remove cooldown" turns its 5s cooldown into a fast spam cycle,
-    # not literally 0 — recorded casts never repeat it faster than ~1 s, with Upward Strike
-    # (measured at 1.08x an Overhead Slam press, following ~90% of them) the biggest hit in the
-    # rotation. "Critical Hit on hit" makes both certain crits: the uploaders with it crit on every
-    # Overhead Slam and every Upward Strike (0.2.319). On a breakable training target the knockdown
-    # it needs is kept up, so it is available.
+    # Overhead Slam (the core single-target spam; its Upward Strike chain is the top damage source). Season 2
+    # removed its cooldown and halved its damage, and on a boss, which Knockdown doesn't land on, it is usable
+    # only while Furor lasts. With no cooldown it still doesn't repeat faster than ~1 s in the recorded casts,
+    # with Upward Strike (1.08x an Overhead Slam press, following ~90% of them) the biggest hit in the rotation.
+    # The level-12 "+30% skill Critical Hit" and the level-16 extra damage on two Furor stacks are Season 2's;
+    # both count on Upward Strike as well, as the patch notes list the two skills together.
     ov_f, ov_c = dmg("OVER")
-    ov_cd = ASSUME["overhead_spam_cd"] if has("OVER", 5) else cd.cd(SID["OVER"], lv("OVER"))
+    ov_cd = cd.cd(SID["OVER"], lv("OVER")) or ASSUME["overhead_spam_cd"]
     gated = () if ASSUME["boss_breakable"] else ("knockdown",)
+    ov_gate = ("furor",) if furor_of("RUIN") else gated
 
     def over_cast(sim, a):
-        tags = ("crit",) if has("OVER", 4) else ()
-        sim.hit("Overhead Slam", ov_f, ov_c, tags=tags)
+        mods = _skill_crit(sim, ASSUME["skill_crit"]) if has("OVER", 4) else None
+        mult = 1.0 + ASSUME["extra_damage_frac"] if has("OVER", 5) and furor(sim) >= 2 else 1.0
+        sim.hit("Overhead Slam", ov_f, ov_c, mult=mult, mods=mods)
         sim.gain_mp(ASSUME["overhead_mp"])
         if has("OVER", 3) and sim.proc("upward_strike", ASSUME["upward_chance"], 0.0, sim.t):
             k = ASSUME["upward_frac"]
-            sim.hit("Upward Strike", ov_f * k, ov_c * k, delay=TIMING["chain_followup"], tags=tags)
+            sim.hit("Upward Strike", ov_f * k, ov_c * k, delay=TIMING["chain_followup"], mult=mult, mods=mods)
             sim.gain_mp(ASSUME["overhead_mp"])
     # Upward Strike is its own press; the kit folds it into Overhead Slam, so its time is too.
     ov_t = TIMING["overhead_slam"] + (ASSUME["upward_chance"] * TIMING["upward_strike"] if has("OVER", 3) else 0.0)
     A["overhead_slam"] = Action("overhead_slam", "Overhead Slam", SID["OVER"], ov_t,
-                                cooldown=ov_cd, requires=gated, on_cast=over_cast)
+                                cooldown=ov_cd, requires=ov_gate, on_cast=over_cast)
 
     # Ankle Slice (4 targets, Root; Ankle Smash chain)
     an_f, an_c = dmg("ANKLE")
@@ -302,24 +343,28 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
     A["ankle_slice"] = Action("ankle_slice", "Ankle Slice", SID["ANKLE"], TIMING["ankle_slice"],
                               cooldown=cd.cd(SID["ANKLE"], lv("ANKLE")), on_cast=ankle_cast)
 
-    # Rush Strike (gap closer; Knockdown on NPC -> also opens the window)
+    # Rush Strike (gap closer; Knockdown on NPC; grants Furor since Season 2)
     ru_f, ru_c = dmg("RUSH")
     rush_cd = cd.cd(SID["RUSH"], lv("RUSH")) - (10 if has("RUSH", 4) else 0)
+    ru_furor = furor_of("RUSH")
 
     def rush_cast(sim, a):
         sim.hit("Rush Strike", ru_f, ru_c)
+        gain_furor(sim, ru_furor)
         if ASSUME["boss_breakable"]:
             sim.debuff("knockdown", 3.0)
     A["rush_strike"] = Action("rush_strike", "Rush Strike", SID["RUSH"], TIMING["rush_strike"],
-                              cooldown=rush_cd, on_cast=rush_cast)
+                              cooldown=rush_cd, on_cast=rush_cast, requires=("!furor_held",) if ru_furor else ())
 
-    # Aerial Snare (needs Knockdown; Airborne; Forced Fall chain)
+    # Aerial Snare (needs Knockdown; Airborne; Forced Fall chain; restores MP since Season 2, cost it before)
     ae_f, ae_c = dmg("AERIAL")
     ae_cd = cd.cd(SID["AERIAL"], lv("AERIAL")) * (0.5 if has("AERIAL", 5) else 1.0)
+    ae_mp = _restores_mp(cd, SID["AERIAL"])
 
     def aerial_cast(sim, a):
         tags = ("multi",) if has("AERIAL", 1) else ()
         sim.hit("Aerial Snare", ae_f, ae_c, tags=tags)
+        sim.gain_mp(ae_mp)
         if has("AERIAL", 4):
             k = ASSUME["chain_frac"]
             sim.hit("Forced Fall", ae_f * k, ae_c * k, delay=TIMING["chain_followup"])
@@ -329,9 +374,9 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
 
     # Smashing Blow: Rending Blow's follow-up, pressed within a few seconds of it (recorded after
     # 85-94% of Rending Blows, never more than 2.9 s later, and almost never without one). It has no
-    # client coefficient, so it is measured at ~0.47x an Overhead Slam press in the uploads; ~14% of
-    # real damage. It costs what Rending Blow costs (the recorded MP readings, 0.2.319).
-    sb_f, sb_c = ov_f * ASSUME["basic_frac"], ov_c * ASSUME["basic_frac"]
+    # client coefficient, so it is measured against Rending Blow's tooltip (see ASSUME "smashing_frac"); ~14% of
+    # real damage before Season 2. It costs what Rending Blow costs (the recorded MP readings, 0.2.319).
+    sb_f, sb_c = re_f * ASSUME["smashing_frac"], re_c * ASSUME["smashing_frac"]
 
     def smash_cast(sim, a):
         sim.buff("rending_chain", 0.0)                # spent
@@ -339,26 +384,26 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
     A["basic_combo"] = Action("basic_combo", "Smashing Blow", 11420000, TIMING["basic_combo"], mp=rend_mp,
                               requires=("rending_chain",), on_cast=smash_cast, chain_of="rending_blow")
 
-    # Ruinous Blow (biggest hit; grants Prepare for Battle for 20s)
+    # Ruinous Blow (biggest hit; grants Furor since Season 2, Prepare for Battle before). Its level-8 "+1
+    # consecutive use" (Season 2; "+30% Skill Critical Hit" before) gives two presses a cooldown: the patch notes'
+    # charge times (40 s / 20 s) don't say how the two share it, so both come in the one cooldown here.
     rb_f, rb_c = dmg("RUIN")
     rb_speed = 0.20 if has("RUIN", 1) else 0.0
+    rb_furor = furor_of("RUIN")
 
     def ruin_cast(sim, a):
         tags = ("multi", "noparry") if has("RUIN", 5) else ()
         extra = 1.0 + ASSUME["extra_damage_frac"] if has("RUIN", 4) else 1.0
-        mods = None
-        if has("RUIN", 3):                              # +30% Skill Critical Hit: more Critical Hit, not a certain crit
-            mods = {"crit": ASSUME["skill_crit"] * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))}
         # n splits one hit's damage, so mult restores each strike to the full coef (one strike since 0.2.319).
         hits = ASSUME["ruinous_hits"]
-        sim.hit("Ruinous Blow", rb_f, rb_c, n=hits, spread=0.3, mult=extra * hits, tags=tags, mods=mods)
-        sim.buff("prepare_for_battle", 20.0, _prepare_stats(cd, lv("RUIN")))
+        sim.hit("Ruinous Blow", rb_f, rb_c, n=hits, spread=0.3, mult=extra * hits, tags=tags)
+        gain_furor(sim, rb_furor)
     A["ruinous_blow"] = Action("ruinous_blow", "Ruinous Blow", SID["RUIN"], TIMING["ruinous_blow"],
                                cooldown=cd.cd(SID["RUIN"], lv("RUIN")), mp=cd.mp(SID["RUIN"], lv("RUIN")),
-                               skill_speed=rb_speed, on_cast=ruin_cast)
+                               skill_speed=rb_speed, on_cast=ruin_cast, uses=2 if has("RUIN", 3) else 1)
 
     # ------------------------------------------------------------- stigmas
-    _build_stigmas(A, build, cd, stig, st, notes)
+    _build_stigmas(A, build, cd, stig, st, notes, gain_furor)
     # Sword Aura Rampage: only on a staggered boss, one train of presses a stagger
     add_stagger_skill(A, build, cd, L, SID["SAR"], "sword_aura_rampage", hits=ASSUME["sword_aura_rampage_hits"],
                       hit=ASSUME["sword_aura_rampage_hit"], cast=TIMING["sword_aura_rampage"])
@@ -374,12 +419,54 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
                filler=filler, notes=notes, levels=L)
 
 
-def _prepare_stats(cd: ClassData, ruin_lv: int) -> dict:
-    """Prepare for Battle: +PvE Damage Boost and +Critical Hit (from Ruinous Blow)."""
-    v = cd.vals(SID["RUIN"], max(1, ruin_lv))
-    amp = float(v[4]) / 100.0 if len(v) > 4 and isinstance(v[4], (int, float)) else 0.20
-    crit = float(v[6]) if len(v) > 6 and isinstance(v[6], (int, float)) else 100.0
-    return {"amp": amp, "crit": crit}
+_FUROR_GRANT = re.compile(r"[Ff]uror for \{(\d+)\}")
+_FUROR_STATS = re.compile(r"Furor: Increases PvE Damage Boost by \{(\d+)\}%, PvP Damage Boost by \{(\d+)\}%, "
+                          r"and Front Attack Damage Boost by \{(\d+)\}%\. Up to (\d+) stacks")
+
+
+def _furor(cd: ClassData, sid: int, level: int):
+    """(seconds, stats a stack, most stacks) of the Furor a skill grants, read from its tooltip (Season 2); None
+    when the skill grants none."""
+    tip = cd.skills[sid].get("tip") or ""
+    grant, stats = _FUROR_GRANT.search(tip), _FUROR_STATS.search(tip)
+    v = cd.vals(sid, max(1, level)) or []
+    if not grant or not stats:
+        return None
+    try:
+        return (ms(v[int(grant.group(1))]),
+                {"amp": float(v[int(stats.group(1))]) / 100.0, "front_amp": float(v[int(stats.group(3))]) / 100.0},
+                int(stats.group(4)))
+    except (IndexError, KeyError, TypeError, ValueError):
+        return None
+
+
+def _restores_mp(cd: ClassData, sid: int) -> float:
+    """The MP a skill's tooltip says it restores ("Restores 100 MP."; Mocking Blade and Aerial Snare since Season 2)."""
+    m = re.search(r"Restores (\d+) MP", cd.skills[sid].get("tip") or "")
+    return float(m.group(1)) if m else 0.0
+
+
+def _skill_crit(sim, share: float) -> dict:
+    """An option's "+N% skill Critical Hit": N % more of the Critical Hit stat on the skill's hits."""
+    return {"crit": share * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))}
+
+
+def _rage_burst(cd: ClassData, level: int) -> dict:
+    """Rage Burst's buff and Wounded, read by the tooltip's placeholders: its PvE Damage Boost (share) for its time,
+    and Wounded's time (Season 2 moved the values; 10 % for 10 s before and after)."""
+    tip = cd.skills[SID["RAGE"]].get("tip") or ""
+    v = cd.vals(SID["RAGE"], max(1, level)) or []
+    out = {"amp": 0.10, "seconds": 10.0, "wounded": 10.0}
+    m = re.search(r"PvE Damage Boost by \{(\d+)\}% and PvP Damage Boost by \{\d+\}% for \{(\d+)\}", tip)
+    w = re.search(r"Wounded for \{(\d+)\}", tip)
+    try:
+        if m:
+            out["amp"], out["seconds"] = float(v[int(m.group(1))]) / 100.0, ms(v[int(m.group(2))])
+        if w:
+            out["wounded"] = ms(v[int(w.group(1))])
+    except (IndexError, KeyError, TypeError, ValueError):
+        pass
+    return out
 
 
 #: Equipped damage/buff stigmas modeled by hand: (flat/coef idx, extra on_cast).
@@ -389,7 +476,7 @@ _STIGMA_BUFF = {
 }
 
 
-def _build_stigmas(A, build, cd, stig, st, notes):
+def _build_stigmas(A, build, cd, stig, st, notes, gain_furor=None):
     def sdmg(key):
         v = cd.vals(SID[key], build.stigmas[SID[key]])
         f, c = v[0]
@@ -425,35 +512,46 @@ def _build_stigmas(A, build, cd, stig, st, notes):
             continue
         akey = key.lower()
         f, c = sdmg(key)
+        rage = furor = None
         if key == "RAGE":                               # its hit lands a quarter of the tooltip (0.2.319)
             f, c = f * ASSUME["rage_frac"], c * ASSUME["rage_frac"]
+            rage, furor = _rage_burst(cd, build.stigmas[SID[key]]), _furor(cd, SID[key], build.stigmas[SID[key]])
 
-        def nuke(sim, a, key=key, f=f, c=c):
+        def nuke(sim, a, key=key, f=f, c=c, rage=rage, furor=furor):
             sim.hit(a.name, f, c)
             if key == "RAGE":
-                amp = 0.10 + (0.10 if st("RAGE", 20) else 0.0)
-                sim.buff("rage_burst", 10.0, {"amp": amp})
+                # Season 2: its level-20 option cuts the target's PvE Damage Tolerance by 10 % for Wounded's time
+                # (it added 10 % PvE Damage Boost to the caster's buff before), and it grants Furor
+                sim.buff("rage_burst", rage["seconds"], {"amp": rage["amp"]})
+                if st("RAGE", 20):
+                    sim.debuff("wounded", rage["wounded"], {"tol_red": 0.10})
+                if gain_furor is not None:
+                    gain_furor(sim, furor)
             elif key == "ASSAULT" and st("ASSAULT", 5):
                 sim.buff("assault_strike", 5.0, {"attack_pct": 0.20})
+        # Assault Strike: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "ASSAULT"
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
                          cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
-                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke)
+                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke,
+                         affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0)
 
 
 def _policy(actions: dict, filler: str) -> list:
     # Sword Aura Rampage first: it is there only in a stagger window, once (0.2.379).
-    # Buffs, then the Ruinous Blow nuke, the Overhead Slam + Upward Strike core and Rending Blow
-    # with the Smashing Blow that follows it (the highest-frequency damage skills in a real parse;
-    # Smashing Blow first, as it is only there in Rending Blow's chain window and costs the same MP),
-    # then the damage stigmas. The basic chain comes next: it is the Gladiator's MP engine (every
-    # step restores MP), so it must out-prioritise the low-damage crowd-control / gap-closers —
-    # otherwise, when Rending Blow has drained MP, the engine would cast a non-restoring CC skill
-    # instead and the rotation would starve. A real dummy parse skips the CC skills entirely, so
-    # leaving them below the always-available filler matches it (they stay for completeness /
-    # other kits' callers, but a DPS rotation on a dummy never needs them).
-    damage = ["sword_aura_rampage", "zikel", "lunge", "ruinous_blow", "overhead_slam", "basic_combo", "rending_blow",
-              "rage", "lifesteal", "assault", "forcedrest", "wrathwave", "fracrush", "bladetoss"]
-    cc = ["aerial_snare", "leaping_slam", "mocking_blade", "rush_strike", "ankle_slice", "crushing_wave"]
+    # Buffs, then the Ruinous Blow nuke and Rage Burst, then Rush Strike and Mocking Blade: since Season 2 these
+    # four grant the Furor that Overhead Slam needs, and the two gap-closers restore or cost no MP and hit hard, so
+    # they come back on cooldown. Then the Overhead Slam + Upward Strike core and Rending Blow with the Smashing
+    # Blow that follows it (the highest-frequency damage skills in a real parse; Smashing Blow first, as it is only
+    # there in Rending Blow's chain window and costs the same MP), then the damage stigmas. The basic chain comes
+    # next: it is the Gladiator's MP engine (every step restores MP), so it must out-prioritise the low-damage
+    # crowd-control skills left — otherwise, when Rending Blow has drained MP, the engine would cast a
+    # non-restoring CC skill instead and the rotation would starve. A real dummy parse skipped those skills
+    # before Season 2, so they stay below the always-available filler.
+    damage = ["sword_aura_rampage", "zikel", "lunge", "ruinous_blow", "rage", "rush_strike", "mocking_blade",
+              "overhead_slam", "basic_combo", "rending_blow",
+              "lifesteal", "assault", "forcedrest", "wrathwave", "fracrush", "bladetoss"]
+    cc = ["aerial_snare", "leaping_slam", "ankle_slice", "crushing_wave"]
     pol = [k for k in damage if k in actions]
     if filler in actions:
         pol.append(filler)                       # the MP-restoring basic chain, above the CC skills
