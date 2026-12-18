@@ -49,3 +49,23 @@ def test_crafting_ui_surfaces_a_success_line():
     assert "crafting-success.json" in JS and "function successLine" in JS
     # It distinguishes measured, projected and missing data.
     assert "not available" in JS and "estimated" in JS and "community-measured" in JS
+
+
+def test_the_download_names_the_app_not_a_browser(monkeypatch):
+    """metabot.gg has refused a page request calling itself Chrome since 12 November 2026 (HTTP 403): the daily refresh
+    skipped the success rates from then on. It names the app now, as the app's own page requests do (0.2.516)."""
+    from aion2calc.scrape.http import APP_UA
+    sent = []
+
+    class Page:
+        def read(self, limit):
+            return b"<html></html>"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+    monkeypatch.setattr(ex, "urlopen", lambda request, timeout=40: sent.append(request) or Page())
+    assert ex.download(ex.SOURCE) == b"<html></html>"
+    assert sent[0].get_header("User-agent") == APP_UA and "Chrome" not in APP_UA

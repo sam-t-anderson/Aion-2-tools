@@ -21,10 +21,13 @@ import re
 import time
 from urllib.request import Request, urlopen
 
+from aion2calc.scrape.http import APP_UA as UA
+
 SOURCE = "https://metabot.gg/en/aion-2/crafting"
 MAX = 8 * 1024 * 1024
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/125.0 Safari/537.36")
+# The app's own name, as its page requests send since 0.2.516: since 12 November 2026 metabot.gg has answered a page
+# request that calls itself Chrome with HTTP 403, so the daily refresh kept the snapshot of 22 November ("Crafting
+# success refresh skipped").
 # Product row: Name [\tFaction?] \t<mastery> \t<combo '—' or 'NN%'> \t<base '—' or 'NN.N%'>
 _ROW = re.compile(
     r"\t([A-Z][A-Za-z'`()&.\- ]{2,48}?)\t(?:(?:Elyos|Asmodian)\t)?(\d{1,3})\t(—|\d{1,3}%)\t(—|\d{1,3}(?:\.\d)?%)\t")
