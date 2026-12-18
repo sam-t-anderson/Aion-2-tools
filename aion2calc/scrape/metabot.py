@@ -15,8 +15,9 @@ from .rsc import find_object, flight, text_lines
 BASE = "https://metabot.gg/en/aion-2"
 CLASSES = ["gladiator", "templar", "assassin", "ranger",
            "sorcerer", "spiritmaster", "cleric", "chanter"]
-#: classes the global client has without their names and values, so metabot shows no page for them yet: the
-#: Brawler (the client's Fighter). ``python -m aion2calc refresh --only brawler`` reads it once metabot does.
+#: classes a refresh skips while metabot shows no page for them: the Brawler (the client's Fighter), whose page
+#: metabot has shown since December 2026 (read 18 December). ``python -m aion2calc refresh --only brawler`` reads it;
+#: the launch sync leaves it out while the calculator does not model it (``a2log.UNMODELLED_CLASSES``).
 UPCOMING = ["brawler"]
 
 

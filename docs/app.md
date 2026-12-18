@@ -954,6 +954,17 @@ When the app starts, a background sync checks for new and changed data. The sync
   patch's changes to the class data whichever copy it reads, where that copy
   still holds the value from before the patch, and leaves a copy that has caught
   up as it is ([method](methodology.md#the-25-november-patch-on-the-class-data-the-launch-sync-writes-02515)).
+* **metabot.gg refusing the sync (0.2.516).** From 12 November 2026 metabot.gg
+  answered the sync's page requests with "403 Forbidden": the app called itself
+  a Chrome browser, which the site refuses from a program. The item catalog,
+  titles and class data stopped updating, and the sync listed the refusals as
+  errors. The app now names itself, and the sync reads metabot.gg again: items
+  and titles catch up over a launch or two. Class data waits: metabot.gg now
+  shows Season 2 (the 16 December update), which the app's classes are not
+  ready for yet, so the sync keeps the class data you have until each class is
+  brought up to Season 2. The Brawler, which metabot.gg now lists, stays out of
+  the class picker until the calculator models it
+  ([method](methodology.md#metabotgg-refusing-the-launch-sync-and-season-2s-class-data-02516)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit.
 
