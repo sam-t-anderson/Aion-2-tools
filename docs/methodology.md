@@ -3101,3 +3101,46 @@ Season 2, 23,283 on Season 2's values with the kit before this version, 24,427 n
 leaves Tempest's Call out; in the typical build (the top players' picks, Tempest's Call at 12) Tempest's Call adds
 1.4 %. Undefeated Mantra's lower value also moves the combat logs' buff credit: a Chanter's Mantra at level 22 counts
 16 % (21 % before), from the class data, for a fight recorded before Season 2 too.
+
+## The Assassin on Season 2 (0.2.519)
+
+The second class to leave `kit.game_patches.BEFORE_SEASON_2`, the same way as the Chanter (above). On Season 2's values
+its kit before this version stopped with an error: Apply Poison's tooltip has three more values ahead of the Poison's
+duration (Incoming Heal, HP Potion Recovery and HP absorption cuts). The kit now reads that tooltip's values by kind
+(the first time is the duration, the first pair the damage, the last time the cooldown), and follows the 16 December
+patch notes and the Season 2 tooltips:
+
+* *The Insignias are the Assassin's own*, up to five, each gain renewing them for 15 s (Exploit Weakness's tooltip;
+  10 s before). Savage Back Kick, the step of Savage Roar's chain, gains one a press ("100% chance to grant 1
+  Insignia on hit": the kit takes one a press, though the step lands about four hits); Savage Fang gains five on use;
+  Shadowstep's level-10 option one on use; each Exploit Weakness clone proc one. Savage Roar, Ambush's, Heart Gore's
+  and Shadow Fall's options engrave none any more. Insignia Explosion (5 s, 100 MP) spends them and hits for the
+  count it spends, its tooltip's damage for one to five (110, 130, 176, 200 and 250 % of its base, as the notes say),
+  is pressed whenever one is up, and keeps two with its level-8 option; spending five at once resets Heart Gore's
+  cooldown. Before, the kit took every explosion at five.
+* *Bloodlust*, the notes' Killing Intent: Ambush (15 s) gives it on use for 7 s, as does Savage Fang's level-5
+  option; up to three stacks, each +2 % Double Chance (Ambush's tooltip), the duration renewed by each.
+* *Heart Gore*: three casts a cooldown (the tooltip's "up to 3 consecutive times"), two more with its level-16
+  option (it reset the cooldown on a crit); 80 % more damage while Bloodlust lasts; its level-8 option +30 % on a
+  Back Attack (it engraved an Insignia). Illusive Clone no longer removes its cooldown. **The cooldown is the kit's
+  reading:** Season 2's class data (metabot.gg's and DBAion2's alike) gives no cooldown for the two skills whose base
+  casts several times in a row, Heart Gore and the Templar's Judgment, while the notes give Judgment's (5 s to 7 s)
+  and change only Heart Gore's casts; the kit keeps Heart Gore's 5 s (`ASSUME["heart_gore_cooldown"]`). Its level-8
+  option "Critical Hit on targets inflicted with Impact-type status" is left out: the kit tracks no Impact on a boss.
+* *The options*: Quick Slice's level 12 "+30% skill Critical Hit" (it took 1 s off Insignia Explosion) and level 16
+  "Ignores Block and Evasion" (a certain Critical Hit too before), on the combo's three hits; Savage Roar's level 16
+  "+300 skill Accuracy and +30% skill Critical Hit" (the Accuracy left out, as for the Chanter); Ambush's level 8 and
+  Triniel's Dagger's level 10 "+20% additional Back Attack damage increase" (Ambush engraved two Insignias,
+  Triniel's Dagger took a tenth off every cooldown); Triniel's Dagger's level 15 "-15s cooldown"; Swift Contract's
+  level 5 "+10% Weapon Damage Boost for the duration" (an MP cost cut). Assault Ambush takes no cooldown reduction
+  and casts 50 % faster, as every class's Assault skill; Storm Rampage's level-16 option takes 0.5 s off the active
+  skills' cooldowns, not Illusive Clone's.
+* *Savage Smash*, the second step of Savage Roar's chain, is gone; the chain's time is taken as half of the two
+  steps' (0.75 s, an estimate). The defensive model: Shadowstep's +200 Evasion lasts 3 s (10 s before), and Evasion
+  Contract's option adds +100 Critical Hit Resist.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 12,334 DPS on the data from
+before Season 2; on Season 2's values the kit before this version stopped with an error; 16,730 now. Heart Gore is
+41 % of it (114 casts in the 180 s fight: three a cooldown, and Savage Fang's five Insignias reset it), Insignia
+Explosion 15 %. No Season 2 Assassin fight has been uploaded to compare it with; the measured values (the action
+times, Heart Gore's 28 % share before Season 2) are from the recordings before it.

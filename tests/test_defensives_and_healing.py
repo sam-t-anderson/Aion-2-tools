@@ -215,7 +215,7 @@ def test_the_generic_kits_read_consecutive_uses():
     b = typical_build("assassin")
     _, _, kit, _ = prepare(b, pvp("assassin_l45_global_median"))
     assert kit.actions["flash_slice"].uses == 1
-    b.sp[13050000] = 10
+    b.sp[13050000], b.bonus[13050000] = 10, 2               # level 12, its option's (whatever the typical build's nodes)
     b.specs[13050000] = (13050040,)
     _, _, kit, _ = prepare(b, pvp("assassin_l45_global_median"))
     assert kit.actions["flash_slice"].uses == 2

@@ -94,7 +94,11 @@ EFFECTS: dict[str, tuple] = {
                label="Heightened Sixth Sense: heal on Evasion"),
         Effect(13370000, "evasion", 0, pct=False, duration=1, label="Evasion Contract: Evasion"),
         Effect(13370000, "evasion", 100.0, pct=False, duration=1, option=13370040, label="Evasion Contract: +100 Evasion"),
-        Effect(13140000, "evasion", 200.0, pct=False, duration=10.0, option=13140030, label="Shadowstep: +200 Evasion"),
+        # Season 2 (0.2.519): Evasion Contract's option adds +100 Critical Hit Resist to its Evasion; Shadowstep's
+        # +200 Evasion lasts 3 s (10 s before)
+        Effect(13370000, "crit_resist", 100.0, pct=False, duration=1, option=13370040,
+               label="Evasion Contract: +100 Critical Hit Resist"),
+        Effect(13140000, "evasion", 200.0, pct=False, duration=3.0, option=13140030, label="Shadowstep: +200 Evasion"),
         *_contract(13790000), *_defiance(13260000)),
     "chanter": (
         Effect(18710000, "hp", 0, pct=False, on="always", label="Blessing of Life: HP"),

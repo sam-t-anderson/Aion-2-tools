@@ -81,10 +81,10 @@ def test_the_sync_keeps_the_class_data_a_player_has_while_the_kits_read_the_data
     from aion2calc.paths import user_data
     from aion2calc.scrape import metabot
     listed, read = pages
-    assert sync.BEFORE_SEASON_2 == set(metabot.CLASSES) - {"chanter"}      # the Chanter's kit reads Season 2 (0.2.518)
-    assert _sync_classes(tmp_path, listed) == read == ["chanter"]
+    assert sync.BEFORE_SEASON_2 == set(metabot.CLASSES) - {"chanter", "assassin"}   # their kits read Season 2
+    assert _sync_classes(tmp_path, listed) == read == ["assassin", "chanter"]
     folder = user_data() / "global" / "classes"
-    assert sorted(p.name for p in folder.iterdir()) == ["chanter.json"]
+    assert sorted(p.name for p in folder.iterdir()) == ["assassin.json", "chanter.json"]
     assert json.loads((folder / "chanter.json").read_text(encoding="utf-8"))["season"] == 2   # what the loader reads
 
 
@@ -93,5 +93,5 @@ def test_a_class_whose_kit_reads_season_2_takes_metabots_copy_and_the_brawler_st
     from aion2calc.paths import user_data
     listed, read = pages
     monkeypatch.setattr(sync, "BEFORE_SEASON_2", sync.BEFORE_SEASON_2 - {"gladiator"})
-    assert _sync_classes(tmp_path, listed) == read == ["chanter", "gladiator"]
-    assert sorted(p.name for p in (user_data() / "global" / "classes").iterdir()) == ["chanter.json", "gladiator.json"]
+    assert _sync_classes(tmp_path, listed) == read == ["assassin", "chanter", "gladiator"]
+    assert sorted(p.name for p in (user_data() / "global" / "classes").iterdir()) == ["assassin.json", "chanter.json", "gladiator.json"]
