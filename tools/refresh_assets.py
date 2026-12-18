@@ -174,9 +174,10 @@ def main():
     try:
         refs = class_skill_refs(class_files)
     except SourceUnavailable as exc:
-        # metabot.gg has refused this runner (HTTP 403 since 12 November 2026). The skill list comes from the
-        # snapshot and DBAion2's table, and an icon metabot.gg will not serve is taken from DBAion2. A class
-        # page that answers with a changed layout still fails the run.
+        # metabot.gg refused this runner from 12 November 2026 (HTTP 403 while the scraper called itself Chrome; it
+        # names the app since 0.2.516). If it refuses again, the skill list comes from the snapshot and DBAion2's
+        # table, and an icon metabot.gg will not serve is taken from DBAion2. A class page that answers with a
+        # changed layout still fails the run.
         refs = previous_skill_refs(STATIC / "game-assets.json")
         refs.update({key: {"id": key, "url": f"https://metabot.gg/web/aion2/skills/{key}.webp"}
                      for key in backup if key not in refs})

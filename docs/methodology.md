@@ -2846,7 +2846,7 @@ A piece keeps its index, marked `continued_in` with the kind of piece, and the l
 - *The colours.* Every class palette and the overlay have a Brawler colour, and Settings keeps one.
 - *Importing a Brawler.* Once the class is out globally, importing a Brawler says the calculator does not model it yet; it raised an error before.
 - *The Korean reference.* The bundled `data/kr/a2dil/brawler.json` holds the top 10 Brawler training-dummy minutes on A2DIL (8 November 2026). They spend 80–100 % of the minute in Rampage, 98 % in the median run. Ascending Blow [Rampage] deals 16 % of the damage, Phantom 15 %, Chain Fist [Rampage] 14 % and Exploding Fist [Rampage] 10 %. Eight of the ten struck the dummy from the front (95–99 % of their hits), one from behind and one from the side, so they say nothing of a boss fight's positions. A Brawler's log is compared with it by the meter's skill names (`analyze.vs_top`), and a log that names no class is a Brawler's by its skills' ids.
-- *Not modelled.* There is no class data, kit or bundled build: the class picker does not list the Brawler and the optimizer does not take it. When metabot.gg shows the class (once the global client names its skills), `python -m aion2calc refresh --only brawler` writes its class data, and the data-driven kit (`kit/generic.py`) can simulate its tooltips. Rage and Rampage need a kit of their own, as the other classes' bespoke mechanics have. Until then a refresh skips the class (`metabot.UPCOMING`).
+- *Not modelled.* There is no class data, kit or bundled build: the class picker does not list the Brawler and the optimizer does not take it. metabot.gg shows the class since December 2026 (read 18 December), so `python -m aion2calc refresh --only brawler` writes its class data, and the data-driven kit (`kit/generic.py`) can simulate its tooltips. Rage and Rampage need a kit of their own, as the other classes' bespoke mechanics have. Until the calculator models it, the launch sync leaves the class out (0.2.516, `a2log.UNMODELLED_CLASSES`), and a refresh skips it while metabot.gg shows no page for it (`metabot.UPCOMING`).
 
 ## The 25 November 2026 patch (0.2.510)
 
@@ -2956,3 +2956,53 @@ another way (a fifth slot at another level, another cooldown), is left as it is:
 source holds the patch. With metabot.gg's copy as it stood on 28 November in the overlay, the loader now reads the
 bundled data exactly, for all eight classes (`tests/test_synced_class_data_patch.py`), and the two typical builds above
 read 12,345 and 10,499 again.
+
+## metabot.gg refusing the launch sync, and Season 2's class data (0.2.516)
+
+**What went wrong.** From 12 November 2026 metabot.gg answered every page request of the scraper (`scrape.http.fetch`)
+with HTTP 403. The requests called themselves Chrome (`Mozilla/5.0 … Chrome/124.0 Safari/537.36`), and the site
+refuses a page request that does from a program; its pictures and sitemaps still answered. So from then on the launch
+sync read no class, build, Daevanion, category, item or title page (each an error in the sync's state), and the daily
+asset refresh took the skill icons from its snapshot (`tools/refresh_assets.py`). A player's class data stayed the copy
+their last sync before 12 November wrote, which the 25 November patch layer mends (above).
+
+**Since 0.2.516** each page request names the app: `aion2calc/<version> (+https://github.com/sam-t-anderson/Aion-2-tools)`.
+Read on 18 December 2026 with a name of that form, metabot.gg's class, build, Daevanion, category, item and title pages
+answered where Chrome's name drew 403, and gamers4.life, A2DIL and DBAion2, which the scrapers also read, answered it
+too. Python's own name is no way out: gamers4.life refuses `Python-urllib`. The official site's JSON and the pictures
+still go with a browser's name (`fetch_json`, `fetch_bytes`), which they answer. metabot.gg's `robots.txt` allows the
+pages the app reads.
+
+**What the sync reads again.** Read the same day through the sync's own parsers: every class page passes the sync's
+checks; equipment pages read their stats (no equipment page has changed since 12 November: the 1,935 item pages that
+have are skins, chests and the like); the title listing reads 629 titles and passes its check.
+
+**Season 2 waits for the kits.** metabot.gg shows the 16 December update (Season 2). Each class still has its 35
+skills under the same ids, but 20 to 29 of them have new values: Bow of Blessing's cooldown is 1 min, as the patch
+notes say; the Chanter's Sprint Mantra is Tempest's Call, under the same id; Spirit's Descent raises Element Damage
+Boost for 10 s when a spirit is summoned, where it was a 50 % chance of extra damage; Apply Poison has three values
+more, ahead of its duration. The Daevanion boards changed too, and the stigma slot levels are still 22, 27, 32 and 37,
+to which the patch layer adds the fifth at 45. The kits play each class as it was before Season 2: on Season 2's
+values two of them stop with an error, and the other six read 4 to 41 % higher, on mechanics they do not play (Frenzy,
+the new Judgment chain, Heat and Chill, Tempest's Call and the rest). The optimizer's best boss build with the class's median
+level-45 loadout, on the bundled data and on metabot.gg's copy of 18 December in the data folder:
+
+| Class | Bundled data | Season 2's values |
+|---|---|---|
+| Gladiator | 13,949 | 17,879 (+28 %) |
+| Templar | 20,263 | 28,636 (+41 %) |
+| Assassin | 12,334 | stops: Apply Poison's values moved by three, and the kit reads a damage pair as the proc's cooldown |
+| Ranger | 13,099 | 15,714 (+20 %) |
+| Sorcerer | 20,544 | 27,875 (+36 %) |
+| Spiritmaster | 16,550 | stops: the kit reads Spirit's Descent as the old damage proc |
+| Cleric | 17,078 | 22,360 (+31 %) |
+| Chanter | 22,465 | 23,283 (+4 %) |
+
+A value that moved without changing its kind would not stop a kit but be read as another: the Assassin's kit would
+take Apply Poison's new 25 % (HP Potion Recovery) for the poison's duration in seconds. So the sync leaves the class pages of every class in `db.sync.BEFORE_SEASON_2` alone, all
+eight for now, and a player keeps the class data they have. A class leaves the set with the update that brings its kit
+to Season 2, and the sync then writes metabot.gg's copy for it.
+
+**The Brawler.** metabot.gg lists the Brawler's class page too (read 18 December). The sync leaves it out
+(`a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
+without the Rage and Rampage it plays by ([The Brawler](#the-brawler-02390)).
