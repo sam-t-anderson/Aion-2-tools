@@ -37,8 +37,13 @@ def _dump(path: Path, obj) -> None:
 
 def refresh(only: str | None = None, skip_kr: bool = False, items_only: bool = False) -> None:
     classes = [] if items_only else ([only] if only else metabot.CLASSES)
+    from ..kit.game_patches import BEFORE_SEASON_2, SEASON
     for cls in classes:
         print(f"[metabot] {cls}")
+        if cls in BEFORE_SEASON_2:
+            # metabot.gg shows Season 2's values, and this class's kit reads the data from before them (0.2.518)
+            print(f"  skip {cls}: its kit reads the class data from before Season 2 (kit.game_patches.BEFORE_SEASON_2)")
+            continue
         try:
             data = metabot.class_data(cls)
         except NotFound:
@@ -48,6 +53,7 @@ def refresh(only: str | None = None, skip_kr: bool = False, items_only: bool = F
                   "their names or values (docs/methodology.md, \"The Brawler\")")
             data = None
         if data is not None:
+            data["season"] = SEASON
             _dump(DATA / "global" / "classes" / f"{cls}.json", data)
         if not skip_kr:
             kr_cls = "elementalist" if cls == "spiritmaster" else cls

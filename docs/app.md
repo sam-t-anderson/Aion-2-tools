@@ -962,7 +962,8 @@ When the app starts, a background sync checks for new and changed data. The sync
   and titles catch up over a launch or two. Class data waits: metabot.gg now
   shows Season 2 (the 16 December update), which the app's classes are not
   ready for yet, so the sync keeps the class data you have until each class is
-  brought up to Season 2. The Brawler, which metabot.gg now lists, stays out of
+  brought up to Season 2: the Chanter since 0.2.518
+  ([method](methodology.md#the-chanter-on-season-2-02518)). The Brawler, which metabot.gg now lists, stays out of
   the class picker until the calculator models it
   ([method](methodology.md#metabotgg-refusing-the-launch-sync-and-season-2s-class-data-02516)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip

@@ -78,6 +78,11 @@ def _load_class(cls: str, bundled: bool) -> dict:
     bundled_classes = PKG_DATA / "global" / "classes"
     raw = (json.loads(within(bundled_classes, name).read_text(encoding="utf-8"))
            if bundled else read_json("global", "classes", name))
+    from .game_patches import BEFORE_SEASON_2, SEASON, season_of
+    if not bundled and cls not in BEFORE_SEASON_2 and season_of(raw) < SEASON:
+        # A kit that reads Season 2's values gets the bundled copy, not a copy the launch sync wrote before the class's
+        # kit was brought to Season 2: its values are laid out as the kit no longer reads them (0.2.518).
+        raw = json.loads(within(bundled_classes, name).read_text(encoding="utf-8"))
     if not valid_base_stats(raw.get("base_stats"), raw.get("level_cap", 45)):
         # Recover already-synced empty tables without deleting the user's data.
         fallback = json.loads(within(bundled_classes, name).read_text(encoding="utf-8"))

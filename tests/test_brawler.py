@@ -75,7 +75,7 @@ def test_a_refresh_skips_the_brawler_until_metabot_has_it(monkeypatch, tmp_path)
     assert not (tmp_path / "global" / "classes" / "brawler.json").exists()
     assert json.loads((tmp_path / "kr" / "a2dil" / "brawler.json").read_text(encoding="utf-8"))["class"] == "brawler"
     with pytest.raises(NotFound):                    # a released class missing from metabot is still an error
-        refresh.refresh(only="gladiator", skip_kr=True)
+        refresh.refresh(only="chanter", skip_kr=True)   # (one whose kit reads Season 2's data: a refresh skips the rest)
 
 
 def test_the_brawler_has_a_class_colour_the_settings_keep(tmp_path, monkeypatch):

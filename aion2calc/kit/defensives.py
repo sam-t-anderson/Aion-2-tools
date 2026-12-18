@@ -11,11 +11,11 @@ build's levels (``data/global/classes/<class>.json``):
 * **Shields** count as the HP they absorb, once a cooldown, or on each press that carries them (Doom Shield,
   Poach's specialization, Siphon's and Grapple's stigma options: ``shield_on_press``, counted by the simulation).
   **Immunity** counts as the damage it keeps off, and damage it blocks as a share as that share.
-* **Heals** count as the HP they restore: the healers' heals from ``kit.healing``, and every class's own
-  (Warding Strike, Blood Absorption, Sprint Mantra, Spirit Communion, Defiance's specialization, the heals at 10 %
-  HP) at their tooltip's values; the lifesteal options ("Absorbs N, N% HP") restore N hundredths of a percent of
-  maximum HP a press (``lifesteal_share``). The recorded self-heals bear these out (docs/methodology.md "Every
-  class's defensives in World PvP").
+* **Heals** count as the HP they restore: the healers' heals from ``kit.healing``, and every class's own (Warding
+  Strike, Blood Absorption, Sprint Mantra until Season 2, Spirit Communion, Defiance's specialization, the heals at
+  10 % HP) at their tooltip's values; the lifesteal options ("Absorbs N, N% HP") restore N hundredths of a percent of
+  maximum HP a press (``lifesteal_share``). The recorded self-heals bear these out (docs/methodology.md "Every class's
+  defensives in World PvP").
 * **Crowd control.** Status Effect Resist lowers the share of the crowd control aimed at you that lands; Defiance
   breaks it and its Tenacity keeps it off, as the immunity stigmas do.
 
@@ -109,8 +109,8 @@ EFFECTS: dict[str, tuple] = {
         Effect(18730000, "shield", 1, on="use", cooldown=60 / 3.5, label="Protection Circle: Divine Barrier"),
         Effect(18190000, "pvp_tol", 1, on="always", label="Undefeated Mantra: PvP Damage Tolerance"),
         Effect(18240000, "shield", 0, label="Impeding Authority: shield"),
-        Effect(18160000, "heal_hp", (2, 3), pct=False, on="hit", cooldown=4, chance=0.15,
-               label="Sprint Mantra: heal on landing an attack"),
+        # Sprint Mantra's heal on landing an attack went with the skill: Season 2 put Tempest's Call, an Attack buff that
+        # sets Heal Boost to 0 %, in its place (0.2.518)
         *_willpower(18790000), *_defiance(18200000)),
     "cleric": (
         Effect(17710000, "hp_pct", 0, on="always", label="Warm Benediction: Max HP"),

@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 
 from ..combat.a2log import UNMODELLED_CLASSES
 from ..kit.base import valid_base_stats
+from ..kit.game_patches import BEFORE_SEASON_2, SEASON
 from ..paths import read_json, write_user_json
 from ..scrape import metabot
 from ..scrape.http import NotFound
@@ -40,13 +41,6 @@ UNREAD_ITEMS_STOP = 5          # item pages in a row that read as nothing: the l
 SITEMAPS = ("aion-2-en",)      # one English sitemap since late October 2026, every page with its last change
 #: the sitemaps before that; their names now return the site's sitemap index, which lists no pages
 LEGACY_SITEMAPS = ("aion-2", "aion-2-items-1", "aion-2-collections")
-#: Classes whose kits read the class data as it was before Season 2 (the 16 December 2026 update). metabot.gg shows
-#: Season 2's values (read 18 December), which these kits misread: the Assassin's and the Spiritmaster's stop with an
-#: error, and the others' best boss builds read 4 to 41 % higher, on mechanics the kits do not play (docs/methodology.md,
-#: "metabot.gg refusing the launch sync"). So the sync keeps the class data a player has for them (0.2.516); a class
-#: leaves this set with the update that brings its kit to Season 2.
-BEFORE_SEASON_2 = frozenset({"gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric",
-                             "chanter"})
 
 
 def no_stats(entry: dict) -> bool:
@@ -236,6 +230,7 @@ class Sync:
                     raise ValueError("page layout changed (too few skills or boards); keeping old data")
                 if not valid_base_stats(data.get("base_stats"), data.get("level_cap", 45)):
                     raise ValueError("incomplete base-stat table; keeping previous class data")
+                data["season"] = SEASON      # what the class loader reads for a kit on Season 2
                 write_user_json(data, "global", "classes", f"{cls}.json")
                 self._mark(conn, url, lastmod)
                 changed.append(cls)

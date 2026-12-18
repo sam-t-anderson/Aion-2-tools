@@ -25,10 +25,13 @@ client does not expose live in :data:`TIMING` / :data:`ASSUME`.
 """
 from __future__ import annotations
 
+import re
+
 from ..model.stats import crit_chance
 from ..sim.engine import Action
 from .base import Build, ClassData
 from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
+from .common import stigma_spec_stats
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -39,14 +42,31 @@ SID = dict(
     BLESSLIFE=18710000, CROSS=18720000, PROTCIRC=18730000, INSPIRE=18740000, ATKPREP=18750000,
     IMPACT=18760000, RAGING=18770000, EPROMISE=18780000, SURVWILL=18790000, WINDPROM=18800000,
     MARCHUTAN=None, OBLITERATE=None, UNDEFEATED=None, ASSAULTSHOCK=None, ENSNARE=None,
-    STORMPOWER=None, FRACBLOW=None,
+    STORMPOWER=None, FRACBLOW=None, TEMPEST=None,
 )
 
 _STIG_NAMES = {
     "MARCHUTAN": "Marchutan's Wrath", "OBLITERATE": "Obliterate", "UNDEFEATED": "Undefeated Mantra",
     "ASSAULTSHOCK": "Assault Shock", "ENSNARE": "Ensnaring Mark", "STORMPOWER": "Power of the Storm",
-    "FRACBLOW": "Fracturing Blow",
+    "FRACBLOW": "Fracturing Blow", "TEMPEST": "Tempest's Call",
 }
+
+#: "[Dark Crush] becomes available for 2s": Season 2 writes the window in the tooltip, where it was a value (0.2.518)
+_DARK_CRUSH_WINDOW = re.compile(r"\[Dark Crush\] becomes available for (\d+(?:\.\d+)?)s")
+
+
+def _dark_crush_window(cd: ClassData, sid: int, level: int, idx: int) -> float | None:
+    """Seconds [Dark Crush] stays usable after the skill: its tooltip's value ``idx``, else the number its tooltip
+    gives (Season 2: 2 s after Impactful Crush and Spinning Strike, 3 s after Marchutan's Wrath), else None."""
+    v = cd.vals(sid, max(1, level))
+    if len(v) > idx and isinstance(v[idx], dict):
+        return ms(v[idx])
+    m = _DARK_CRUSH_WINDOW.search(cd.skills[sid].get("tip") or "")
+    return float(m.group(1)) if m else None
+
+
+def _spec_text(cd: ClassData, sid: int, idx: int) -> str:
+    return next((x.get("text") or "" for x in cd.skills[sid].get("specs") or [] if x["id"] == sid + 10 * idx), "")
 
 #: Action time in seconds at 0% Combat Speed.  Measured (0.2.307) from the recorded casts of five
 #: global Chanters (docs/methodology.md "Measured action times"); ``onslaught`` is a step of the
@@ -229,8 +249,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
 
     def window(key, idx):
         """How long a skill's "[Dark Crush] becomes available for {n}" lasts (its tooltip, else the assumption)."""
-        v = cd.vals(SID[key], max(1, lv(key) or (build.stigmas.get(SID[key]) or 1)))
-        return ms(v[idx]) if len(v) > idx and isinstance(v[idx], dict) else ASSUME["dark_crush_window"]
+        found = _dark_crush_window(cd, SID[key], lv(key) or (build.stigmas.get(SID[key]) or 1), idx)
+        return ASSUME["dark_crush_window"] if found is None else found
 
     # Impactful Crush (Stun -> gates Wave Blow; opens the Dark Crush window)
     ip_f, ip_c = dmg("ICRUSH")
@@ -247,17 +267,21 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
 
     # Dark Crush (usable in the window; low cooldown).  Its spec adds the Piercing
     # Strike chain (1.52x a Dark Crush press in the uploads) — previously dropped because the
-    # hand-written cast bypassed the generic chain reader. "Critical Hit on hit" makes both certain
-    # crits (the uploaders with it crit on every Dark Crush and Piercing Strike, 0.2.319), and
-    # "Removes [Dark Crush] cooldown" lets it be pressed back to back in a window (0.6 s apart).
+    # hand-written cast bypassed the generic chain reader. Its Lv 8 option "Critical Hit on hit" made both certain
+    # crits (the uploaders with it crit on every Dark Crush and Piercing Strike, 0.2.319); since Season 2 it is
+    # "+200 skill Critical Hit", on both (0.2.518). "Removes [Dark Crush] cooldown" lets it be pressed back to back
+    # in a window (0.6 s apart).
     dc_f, dc_c = dmg("DCRUSH")
-    dc_tags = ("crit",) if has("DCRUSH", 3) else ()
+    dc_tags, dc_mods = (), None
+    if has("DCRUSH", 3):
+        found = re.fullmatch(r"\+(\d+) skill Critical Hit", _spec_text(cd, SID["DCRUSH"], 3).strip())
+        dc_tags, dc_mods = ((), {"crit": float(found.group(1))}) if found else (("crit",), None)
 
     def dark_crush_cast(sim, a):
-        sim.hit("Dark Crush", dc_f, dc_c, tags=dc_tags)
+        sim.hit("Dark Crush", dc_f, dc_c, tags=dc_tags, mods=dc_mods)
         if has("DCRUSH", 4) and sim.proc("piercing_strike", ASSUME["piercing_chance"], 0.0, sim.t):
             k = ASSUME["piercing_frac"]
-            sim.hit("Piercing Strike", dc_f * k, dc_c * k, delay=TIMING["chain_followup"], tags=dc_tags)
+            sim.hit("Piercing Strike", dc_f * k, dc_c * k, delay=TIMING["chain_followup"], tags=dc_tags, mods=dc_mods)
     dc_t = TIMING["dark_crush"] + (ASSUME["piercing_chance"] * TIMING["piercing_strike"] if has("DCRUSH", 4) else 0.0)
     A["dark_crush"] = Action("dark_crush", "Dark Crush", SID["DCRUSH"], dc_t,
                              cooldown=0.0 if has("DCRUSH", 5) else cd.cd(SID["DCRUSH"], lv("DCRUSH")),
@@ -335,12 +359,32 @@ def _build_stigmas(A, build, cd, SID, stig, st, notes):
 
     # Undefeated Mantra: a toggled aura (+PvE Damage Boost; its tooltip gives no duration), so it is pressed
     # once and stays up. The recorded Chanters press it 0.1 times a minute (0.2.319); as a 10 s buff on its
-    # 5 s toggle cooldown the kit re-pressed it every few seconds, a tenth of the fight.
+    # 5 s toggle cooldown the kit re-pressed it every few seconds, a tenth of the fight. Its specializations, on by
+    # themselves at stigma levels 5, 10 and 20, count while it lasts: +100 Critical Hit, and since Season 2 +5 %
+    # Critical Damage Boost and +10 % Perfect Chance (0.2.518; none of them counted before).
     if stig("UNDEFEATED"):
-        uv = cd.vals(SID["UNDEFEATED"], build.stigmas[SID["UNDEFEATED"]])
+        level = build.stigmas[SID["UNDEFEATED"]]
+        uv = cd.vals(SID["UNDEFEATED"], level)
+        aura = {"amp": uv[0] / 100.0}
+        for stat, value in stigma_spec_stats(cd, SID["UNDEFEATED"], level).items():
+            aura[stat] = aura.get(stat, 0.0) + value
         A["undefeated"] = Action("undefeated", cd.skills[SID["UNDEFEATED"]]["name"], SID["UNDEFEATED"], 0.6,
                                 cooldown=AURA_UP, affected_by_cdr=False,
-                                on_cast=lambda sim, a, s=uv[0] / 100.0: sim.buff("undefeated", AURA_UP, {"amp": s}))
+                                on_cast=lambda sim, a, s=aura: sim.buff("undefeated", AURA_UP, s))
+    # Tempest's Call (Season 2, in Sprint Mantra's place): +Attack for its tooltip's duration (10 s at stigma level 1,
+    # 22.5 s at 25), with Heal Boost 0 % meanwhile, every 45 s. Its specializations count while it lasts: +10 % Perfect Chance,
+    # +10 % Weapon Damage Boost and +10 % more Attack at stigma levels 10, 15 and 20; the +100 Accuracy of level 5 is
+    # left out, as the model takes a hit's Accuracy only from the character's stats (0.2.518).
+    if stig("TEMPEST"):
+        level = build.stigmas[SID["TEMPEST"]]
+        tv = cd.vals(SID["TEMPEST"], level)
+        buff = {"attack_pct": float(tv[0]) / 100.0}
+        for stat, value in stigma_spec_stats(cd, SID["TEMPEST"], level).items():
+            buff[stat] = buff.get(stat, 0.0) + value
+        lasts = ms(tv[1]) if len(tv) > 1 and isinstance(tv[1], dict) else 10.0
+        A["tempest_call"] = Action("tempest_call", cd.skills[SID["TEMPEST"]]["name"], SID["TEMPEST"], TIMING["stigma"],
+                                   cooldown=cd.cd(SID["TEMPEST"], level),
+                                   on_cast=lambda sim, a, s=buff, d=lasts: sim.buff("tempest_call", d, s))
     # Power of the Storm: +Combat Speed and cooldown reduction
     if stig("STORMPOWER"):
         pv = cd.vals(SID["STORMPOWER"], build.stigmas[SID["STORMPOWER"]])
@@ -354,9 +398,8 @@ def _build_stigmas(A, build, cd, SID, stig, st, notes):
         akey = key.lower()
         f, c = sdmg(key)
         opens = None
-        if key == "MARCHUTAN":                       # "[Dark Crush] becomes available for {2} on skill use"
-            mv = cd.vals(SID[key], build.stigmas[SID[key]])
-            opens = ms(mv[2]) if len(mv) > 2 and isinstance(mv[2], dict) else None
+        if key == "MARCHUTAN":                       # "[Dark Crush] becomes available for {2}" (3s since Season 2)
+            opens = _dark_crush_window(cd, SID[key], build.stigmas[SID[key]], 2)
 
         def nuke(sim, a, key=key, f=f, c=c, opens=opens):
             sim.hit(a.name, f, c)
@@ -364,13 +407,18 @@ def _build_stigmas(A, build, cd, SID, stig, st, notes):
                 sim.buff("dark_crush", opens)
             if key == "ASSAULTSHOCK" and st("ASSAULTSHOCK", 5):
                 sim.buff("assault_shock", 5.0, {"attack_pct": 0.20})
+        # Assault Shock since Season 2: "Unaffected by cooldown reduction effects from skills", and cast 50 % faster
+        # (the patch notes; 0.2.518)
+        assault = key == "ASSAULTSHOCK" and "Unaffected by cooldown reduction" in (cd.skills[SID[key]].get("tip") or "")
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
                          cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
-                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke)
+                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke,
+                         affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0)
 
 
 def _policy(actions: dict, filler: str) -> list:
-    order = ["gust_rampage", "undefeated", "stormpower", "spinning_strike", "marchutan", "obliterate", "fracblow",
+    order = ["gust_rampage", "undefeated", "stormpower", "tempest_call", "spinning_strike", "marchutan", "obliterate",
+             "fracblow",
              "ensnare", "assaultshock", "impactful_crush", "dark_crush", "wave_blow", "heat_wave_blow",
              "tremor_crush", "rushing_smash", "incandescent_blow"]
     pol = [k for k in order if k in actions]

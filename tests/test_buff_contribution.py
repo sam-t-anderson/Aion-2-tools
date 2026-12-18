@@ -45,7 +45,7 @@ def test_an_aura_moves_its_share_of_each_hit_to_the_caster_and_keeps_the_total()
     result = C.summarize(_doc(effects, hits), 0)
     rows = {r["player"]: r for r in result["players"]}
     value = C.value_pct(MANTRA, 22) / 100                      # band 4 -> level 20-24, taken at 22
-    assert value == pytest.approx(0.21)
+    assert value == pytest.approx(0.16)                         # Season 2: 5.5 % at level 1 (10.5 % before), +0.5 % a level
     expected = 5000 * _share("sorcerer", value)
     assert rows["sor"]["received"] == round(expected) and rows["sor"]["adjusted_damage"] == round(5000 - expected)
     assert rows["cha"]["received"] == 0                       # the caster's own Mantra is its own damage
@@ -54,21 +54,21 @@ def test_an_aura_moves_its_share_of_each_hit_to_the_caster_and_keeps_the_total()
     assert result["given"][0] == {"source": "cha", "recipient": "sor", "skill_id": MANTRA,
                                   "skill": "Undefeated Mantra", "damage": round(expected)}
     [buff] = [b for b in result["buffs"] if b["source"] == "cha"]
-    assert (buff["level"], buff["basis"], buff["value_pct"]) == (22, "effect", 21.0)
+    assert (buff["level"], buff["basis"], buff["value_pct"]) == (22, "effect", 16.0)
     assert result["assumptions"]["ranked"] is False
 
 
 def test_auras_that_do_not_stack_credit_only_the_strongest_and_ties_share():
-    effects = [_effect(MANTRA, "cha", "sor", effect_id=181900411),          # 21 %
+    effects = [_effect(MANTRA, "cha", "sor", effect_id=181900411),          # 16 % on Season 2 (21 % before)
                _effect(LOP, "cle", "sor", effect_id=174100311)]             # 18.5 %: does not stack
     result = C.summarize(_doc(effects, _hits("sor")), 0)
     given = {r["player"]: r["given"] for r in result["players"]}
-    assert given.get("cle", 0) == 0 and given["cha"] > 0
+    assert given.get("cha", 0) == 0 and given["cle"] > 0                   # the Cleric's is the stronger now
     # Two Chanters' Mantras at the same level apply once; the credit is shared.
     effects = [_effect(MANTRA, "cha", "sor", effect_id=181900411), _effect(MANTRA, "cha2", "sor", effect_id=181900411)]
     rows = {r["player"]: r for r in C.summarize(_doc(effects, _hits("sor")), 0)["players"]}
     assert rows["cha"]["given"] == rows["cha2"]["given"] == pytest.approx(rows["sor"]["received"] / 2, abs=1)
-    assert rows["sor"]["received"] == round(5000 * _share("sorcerer", 0.21))
+    assert rows["sor"]["received"] == round(5000 * _share("sorcerer", 0.16))
 
 
 def test_a_tolerance_cut_on_the_boss_credits_its_caster_for_every_hit_on_that_boss():
@@ -95,7 +95,7 @@ def test_the_casters_level_comes_from_the_profile_then_the_effect_record_then_th
     players = [dict(p, profile_snapshot=profile) if p["id"] == "cha" else p for p in PLAYERS]
     effects = [_effect(MANTRA, "cha", "sor", effect_id=181900211)]
     [buff] = C.summarize(_doc(effects, _hits("sor"), players=players), 0)["buffs"]
-    assert (buff["level"], buff["basis"], buff["value_pct"]) == (25, "profile", 22.5)
+    assert (buff["level"], buff["basis"], buff["value_pct"]) == (25, "profile", 17.5)     # 22.5 % before Season 2
     [buff] = C.summarize(_doc(effects, _hits("sor")), 0)["buffs"]
     assert (buff["level"], buff["basis"]) == (12, "effect")    # band 2 -> 10-14
     [buff] = C.summarize(_doc([_effect(MANTRA, "cha", "sor")], _hits("sor")), 0)["buffs"]
@@ -123,7 +123,7 @@ def test_the_check_compares_plain_hits_with_and_without_the_buff_and_pools_acros
     [check] = C.summarize(_doc(effects, hits), 0)["checks"]
     assert check["group"] == "aura" and (check["hits_on"], check["hits_off"]) == (6, 6)
     assert check["measured_pct"] == 20.0
-    expected = 100 * (1 + C.typical_boost("sorcerer") + 0.21 - 0.3) / (1 + C.typical_boost("sorcerer") - 0.3) - 100
+    expected = 100 * (1 + C.typical_boost("sorcerer") + 0.16 - 0.3) / (1 + C.typical_boost("sorcerer") - 0.3) - 100
     assert check["estimated_pct"] == round(expected, 1)
     pooled = C.pool_checks([{"checks": [check]}, {"checks": [check]}, None])
     assert pooled == [{"group": "aura", "fights": 2, "pairs": 2, "hits_on": 12, "hits_off": 12,

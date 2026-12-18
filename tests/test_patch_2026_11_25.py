@@ -88,9 +88,10 @@ def test_the_rangers_marking_shot_and_bow_of_blessing():
 
 
 def test_the_chanters_blows_and_spinning_strike_no_longer_ignore_block_and_evasion():
+    """Season 2 words the options "Multi-Hit on hit" and "Critical Hit on hit" (0.2.518), as the kit plays them."""
     cd = ClassData("chanter")
-    assert _skill(cd, "Incandescent Blow")["specs"][4]["text"] == "Lands as Multi-Hit"
-    assert _skill(cd, "Spinning Strike")["specs"][4]["text"] == "Lands as a Critical Hit"
+    assert _skill(cd, "Incandescent Blow")["specs"][4]["text"] == "Multi-Hit on hit"
+    assert _skill(cd, "Spinning Strike")["specs"][4]["text"] == "Critical Hit on hit"
     _cd, kit = _kit("chanter", {"Incandescent Blow": (1, 3, 5), "Spinning Strike": (1, 3, 5)})
     sim = _Sim()
     kit.actions["incandescent_blow"].on_cast(sim, kit.actions["incandescent_blow"])
@@ -98,7 +99,7 @@ def test_the_chanters_blows_and_spinning_strike_no_longer_ignore_block_and_evasi
     assert sim.hits == [("Incandescent Blow", ("multi",)), ("Bursting Blow", ("multi",)),
                         ("Spinning Strike", ("crit",))]
     texts = {(row["name"], spec["text"]) for row in CATALOG["classes"]["chanter"]["skills"] for spec in row["specs"]}
-    assert ("Incandescent Blow", "Lands as Multi-Hit") in texts and ("Spinning Strike", "Lands as a Critical Hit") in texts
+    assert ("Incandescent Blow", "Multi-Hit on hit") in texts and ("Spinning Strike", "Critical Hit on hit") in texts
 
 
 def test_the_spiritmasters_element_unification_is_one_stack_of_five_times_the_value():
@@ -150,9 +151,11 @@ def test_the_stigma_search_also_leaves_the_fifth_slot_empty(monkeypatch):
 
 def test_the_typical_build_wears_as_many_stigmas_as_the_top_players(monkeypatch):
     """Four, as the top players' picks (from before the patch) add up to: a fifth most-picked stigma would stand in
-    for what they will wear in the fifth slot. Once their picks add up to five, five."""
+    for what they will wear in the fifth slot. Once their picks add up to five, five: Season 2's data has them
+    (0.2.518)."""
+    from aion2calc.kit.game_patches import BEFORE_SEASON_2
     for cls in CLASSES:
-        assert len(typical_build(cls).stigmas) == 4, cls
+        assert len(typical_build(cls).stigmas) == (4 if cls in BEFORE_SEASON_2 else 5), cls
     cd = ClassData("ranger")
     picks = {name: dict(row) for name, row in cd.raw["top_players"]["stigmas"].items()}
     for row in picks.values():

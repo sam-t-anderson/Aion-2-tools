@@ -1,3 +1,17 @@
+## The Chanter on Season 2 (0.2.518)
+
+**The Chanter's calculations now use Season 2's values**, the first class to. The app ships the class's data as metabot.gg shows it since the 16 December update, and the database sync keeps it up to date again (since 0.2.516 it had kept the data from before Season 2). The model follows the patch notes:
+
+- **Tempest's Call**, in Sprint Mantra's place: +10 % Attack for 10 s (22.5 s at stigma level 25) every 45 s, and with stigma levels 10, 15 and 20 its options: +10 % Perfect Chance, +10 % Weapon Damage Boost and another +10 % Attack.
+- **Dark Crush's Lv 8 option** gives Dark Crush and Piercing Strike +200 Critical Hit, where they were certain Critical Hits.
+- **Undefeated Mantra** gives 5.5 % PvE Damage Boost at level 1 (10.5 % before), and its options now count: +100 Critical Hit, +5 % Critical Damage Boost and +10 % Perfect Chance at stigma levels 5, 10 and 20.
+- **Marchutan's Wrath** opens Dark Crush for 3 s again: Season 2 moved the window into the tooltip's text, where the app didn't read it.
+- **Assault Shock** takes no cooldown reduction and casts 50 % faster.
+- **Gust Rampage's Lv 16 option** takes 0.5 s off the Chanter's active skills' cooldowns with each hit, where it took 1 s off every cooldown.
+- **The damage values** come with the data: Incandescent Blow about 10 % more, Dark Crush, Spinning Strike and Wind's Promise about 20 % more.
+
+The optimizer's best boss build for the median level-45 loadout reads 24,427 DPS, 8.7 % above the same search before Season 2 (22,465). The Chanter's new Marchutan Daevanion board shows in the planner; the optimizer keeps its nodes as they are, as it does Azphel's.
+
 ## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
 
 **A Cradle of Nihility run now ends at Afflicted Bakarma's death**, where it ended at Solemn Valkan's, the second of its three bosses. The meter took Valkan for the last boss, so the run was timed to it and the Afflicted Bakarma fight started a run of its own. **Submerged Life Temple** likewise now ends at Submerged Emon, its last boss in the game's data, where it ended at Singing Ellyde.
