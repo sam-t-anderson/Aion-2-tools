@@ -89,7 +89,9 @@ def test_every_class_has_defensive_passives_that_read_at_its_levels():
     for cls in CLASSES:
         d = D.defensives(cls, typical_build(cls), 180.0)
         assert d.stats, cls
-        assert d.status_resist > 0.1 and d.breaks == 3 and d.tenacity_s == pytest.approx(15.0), cls
+        # Defiance: 60 s at level 1, a second less a level, so three or four breaks in 180 s (the typical builds on
+        # Season 2's data carry more Daevanion nodes, and Defiance levels with them; 0.2.520), 5 s of Tenacity each
+        assert d.status_resist > 0.1 and d.breaks in (3, 4) and d.tenacity_s == pytest.approx(5.0 * d.breaks), cls
     tmp = D.defensives("templar", typical_build("templar"), 180.0)
     cd = ClassData("templar")
     lv = typical_build("templar").effective_levels(cd)
