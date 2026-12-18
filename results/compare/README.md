@@ -8,7 +8,7 @@ Each class is optimized on its own median global loadout with the highest skill,
 | chanter | 42,510 | 31,919 | +33.2% | 41% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
 | templar | 35,686 | 31,666 | +12.7% | 66% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
 | assassin | 33,496 | 31,632 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
-| gladiator | 31,875 | 30,562 | +4.3% | 43% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
+| gladiator | 32,824 | 32,032 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
 | cleric | 29,700 | 19,286 | +54.0% | 78% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
 | ranger | 21,779 | 17,334 | +25.6% | 61% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
 | spiritmaster | 17,205 | 15,859 | +8.5% | 47% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |

@@ -95,8 +95,9 @@ def test_gladiator_models_upward_strike_and_the_basic_combo():
     # server's uploads, 0.2.319; the 0.2.254 parse's 2.1x set it against one of Overhead Slam's two
     # records).
     assert dmg["Upward Strike"] / hits["Upward Strike"] > dmg["Overhead Slam"] / hits["Overhead Slam"]
-    # Overhead Slam + Upward Strike dominate the single-target rotation.
-    assert (dmg["Upward Strike"] + dmg.get("Overhead Slam", 0)) / res.total > 0.4
+    # Overhead Slam + Upward Strike stay a leading share of the single-target rotation: Season 2 halved their
+    # damage and lets Overhead Slam be pressed on a boss only while Furor lasts (0.2.521; over 40 % before).
+    assert (dmg["Upward Strike"] + dmg.get("Overhead Slam", 0)) / res.total > 0.25
     # Ruinous Blow lands its tooltip once a press (with the extra-damage spec's +30%), still a
     # meaningful share as the main cooldown-bound nuke.
     assert dmg.get("Ruinous Blow", 0) / res.total > 0.03
@@ -117,8 +118,9 @@ def test_gladiator_basic_string_sustains_mp_and_skips_crowd_control_on_a_dummy()
     # The basic-attack steps restore MP, woven between skills and pressed on their own (0.2.309;
     # until then a flat restore on Smashing Blow stood in for them), so the MP-costly Rending Blow
     # weaves at a real share instead of starving at 0 MP; and because the basic chain is always
-    # available and out-prioritises the low-DPS gap-closers, a dummy rotation skips the
-    # crowd-control skills entirely, as a real parse does.
+    # available and out-prioritises the low-DPS crowd-control skills, a dummy rotation skips them,
+    # as a real parse did. Rush Strike and Mocking Blade grant Furor since Season 2, so they are
+    # pressed (0.2.521).
     from aion2calc.kit.gladiator import WEAVE
     assert WEAVE["after"]["rending_blow"] > 0
     b = _gladiator_build()
@@ -126,9 +128,9 @@ def test_gladiator_basic_string_sustains_mp_and_skips_crowd_control_on_a_dummy()
                                target=Target(hp_model="dummy"), config=SimConfig(duration=120.0)))
     dmg, total = res.damage_by, res.total
     assert dmg.get("Rending Blow", 0) / total > 0.06    # was ~3.9% when MP-starved
-    cc = sum(dmg.get(k, 0) for k in ("Ankle Slice", "Rush Strike", "Mocking Blade",
-                                     "Leaping Slam", "Crushing Wave", "Aerial Snare"))
+    cc = sum(dmg.get(k, 0) for k in ("Ankle Slice", "Leaping Slam", "Crushing Wave", "Aerial Snare"))
     assert cc / total < 0.03                             # the dummy DPS rotation never needs these
+    assert dmg.get("Rush Strike", 0) > 0 and dmg.get("Mocking Blade", 0) > 0
 
 
 def _dummy(cls, duration=120.0):
