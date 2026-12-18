@@ -2956,3 +2956,46 @@ another way (a fifth slot at another level, another cooldown), is left as it is:
 source holds the patch. With metabot.gg's copy as it stood on 28 November in the overlay, the loader now reads the
 bundled data exactly, for all eight classes (`tests/test_synced_class_data_patch.py`), and the two typical builds above
 read 12,345 and 10,499 again.
+
+## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
+
+**Final bosses.** The final-boss table (`meter/a2parser/data/dungeon_final_bosses.json`) takes a dungeon's highest boss
+code for its last boss unless a correction says otherwise, and for both of Season 2's new dungeons (16 December 2026)
+that code is a boss the party fights before the last:
+
+* *Cradle of Nihility* (600121–600123: Exploration, Normal and Hard). The highest code is Solemn Valkan's. The one
+  public run since the update (Hard, 17 December) kills Multiverse Veltiras, then Solemn Valkan, then pulls Afflicted
+  Bakarma twice without a kill and kills it on the third pull, all in the same tier. metabot.gg's page for the dungeon,
+  read from the game client, gives the same order and calls Afflicted Bakarma the final boss ("defeat it to complete
+  the run"). The patch notes limit revives on Hard "during the final boss fight", and the dungeon's weapons and
+  accessories are the Afflicted Bakarma Set.
+* *Submerged Life Temple* (610010–610013). The highest code is Singing Ellyde's. No run has been uploaded yet;
+  metabot.gg's page gives Deep Sea Pydeon, then Singing Ellyde, then Submerged Emon, the final boss.
+
+Wherever metabot.gg's dungeon pages and the uploads have both shown a dungeon's last boss, they agree: Vakron and
+Terminator Bargott, both corrections of the highest-code rule. Its boss index, one boss a dungeon, agrees with the table
+for 13 dungeons and differs for three: these two and Azure Breath Island, where it names Awakened Alturadon and the
+table Expanding Xyrepe. That dungeon isn't in the global game yet (no upload, no notice), so it is left as it is.
+
+Until 0.2.517 a run of either new dungeon ended at its second boss's death and was timed to it, and the last boss's
+pulls made a run of their own. The log server tells final bosses from mini-bosses by the same table, in the app release
+it pins (0.2.397), so its Community Combat Logs take Afflicted Bakarma for a mini-boss and hide its fights by default
+until the pin moves to a release with this table.
+
+**Frenzy timers** (`data/global/boss_enrage.json`, the live overlay's time to enrage). The patch notes give Cradle of
+Nihility 5 min on Normal and 4 min on Hard; the table had 5 min for both, from metabot.gg's read of the client before
+the dungeon came to the global game, and Hard is now 240 s. Submerged Life Temple's 5 min on every stage, which the table
+had, is now the patch notes' as well. Exploration tiers and the bosses before the last have no timer, as elsewhere.
+Ludra on Easy has no Frenzy timer since the update, but Easy, Normal and Hard share its instance (600082) and Eternal
+Ludra's code, and its logs name no difficulty, so the overlay still shows the 10-minute timer on Easy; the entry says so.
+
+The table's other entries were read again from the metabot.gg boss pages they came from (18 December). All match
+but two, left as they are: Terminator Bargott, whose page now says 10:00 where the table has 480 s (its raid,
+Corroded Decontamination Facility, left the game with the update), and Decaying Durvati (Dying Dramata's Nest, 4:00 on
+the page, 5:00 in the table), not in the global game yet.
+
+**Stages and time limits.** Global's Submerged Life Temple has three stages (the patch notes) and the catalog four
+tiers (610010–610013), all mapped: a tier that doesn't occur never matters. Deus Research Base and Shattered Arkanis
+went from four Transcendence stages to two. No run since the update shows which of their catalog tiers and boss codes
+the two stages use, so their labels stay as they were, and every tier keeps its final boss. Transcendence's longer time
+limit (30 min to 1 h) changes nothing in the app, which keeps no time limit.

@@ -1,3 +1,9 @@
+## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
+
+**A Cradle of Nihility run now ends at Afflicted Bakarma's death**, where it ended at Solemn Valkan's, the second of its three bosses. The meter took Valkan for the last boss, so the run was timed to it and the Afflicted Bakarma fight started a run of its own. **Submerged Life Temple** likewise now ends at Submerged Emon, its last boss in the game's data, where it ended at Singing Ellyde.
+
+**Frenzy timers from the patch notes.** The overlay's time to enrage now counts 4 minutes for Afflicted Bakarma on Cradle of Nihility Hard and 5 minutes on Normal, and 5 minutes for Submerged Emon on every stage. Ludra on Easy has no Frenzy timer since the update, but the meter can't tell Easy from Normal or Hard there, so the overlay still shows the 10-minute timer on Easy.
+
 ## The fifth stigma on My Character, and the 25 November patch kept (0.2.515)
 
 **My Character now keeps a looked-up character's fifth stigma, and its optimizer fills five stigma slots**, where both stopped at four. The patch's fifth slot (0.2.510) was in the app's own copy of the class data, but the database sync at launch writes metabot.gg's copy into your data folder, the app reads that copy first, and metabot.gg still shows the game from before the patch. So on every computer the sync had run on, the patch was undone:
