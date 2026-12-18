@@ -1,3 +1,9 @@
+## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
+
+**A Cradle of Nihility run now ends at Afflicted Bakarma's death**, where it ended at Solemn Valkan's, the second of its three bosses. The meter took Valkan for the last boss, so the run was timed to it and the Afflicted Bakarma fight started a run of its own. **Submerged Life Temple** likewise now ends at Submerged Emon, its last boss in the game's data, where it ended at Singing Ellyde.
+
+**Frenzy timers from the patch notes.** The overlay's time to enrage now counts 4 minutes for Afflicted Bakarma on Cradle of Nihility Hard and 5 minutes on Normal, and 5 minutes for Submerged Emon on every stage. Ludra on Easy has no Frenzy timer since the update, but the meter can't tell Easy from Normal or Hard there, so the overlay still shows the 10-minute timer on Easy.
+
 ## The database sync reads metabot.gg again (0.2.516)
 
 **The app's database sync at launch reads metabot.gg again.** Since 12 November metabot.gg has refused its requests ("403 Forbidden"), because the app called itself a Chrome browser, which the site refuses from a program. So the item catalog, the titles and the class data stopped updating. The app now names itself, and the sync catches up with the items and titles over a launch or two.
