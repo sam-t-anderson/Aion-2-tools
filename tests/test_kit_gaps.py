@@ -205,11 +205,14 @@ def test_heart_gore_casts_three_times_a_cooldown_and_hits_harder_in_bloodlust():
     pol = ["heart_gore", "quick_slice"]
     _, base, _ = _sim("assassin", pol, build=plain, derived=crit)
     _, with_five, _ = _sim("assassin", pol, build=five, derived=crit)
-    assert base.casts["heart_gore"] >= 50 and with_five.casts["heart_gore"] > 1.8 * base.casts["heart_gore"]
+    # five presses a cooldown in place of three: up to 5/3 as many
+    assert base.casts["heart_gore"] >= 50
+    assert 1.4 * base.casts["heart_gore"] < with_five.casts["heart_gore"] <= 5 / 3 * base.casts["heart_gore"] + 3
     assert "Illusive Clone" not in with_five.damage_by
     _, lust, _ = _sim("assassin", ["ambush", "heart_gore", "quick_slice"], build=plain, derived=crit)
     per = lust.damage_by["Heart Gore"] / lust.casts["heart_gore"] / (base.damage_by["Heart Gore"] / base.casts["heart_gore"])
-    assert 1.3 < per < 1.5                                  # +80 % in Bloodlust, up 7 s of Ambush's 15 s cooldown
+    # +80 % in Bloodlust, up 7 s of Ambush's 15 s cooldown, with most of Heart Gore's casts in it
+    assert 1.3 < per < 1.8
     clone = _assassin(stigmas={13310000: 20})
     traced = replace(scen, config=replace(scen.config, record_damage=True))
     _, res, kit = _sim("assassin", ["illusive_clone", "heart_gore", "quick_slice"], build=clone, derived=crit,
@@ -352,7 +355,7 @@ def test_a_staggered_boss_takes_critical_hits():
     assert len({round(d, 6) for t, d in sim.damage_events}) == 1
 
 
-def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in():
+def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(monkeypatch):
     """Storm Rampage, usable only on a staggered boss, lands the recorded Assassins' 19 hits a stagger (0.2.380), with
     its Lv 12 Multi-Hit too: the option lands four extra hits inside each hit's record, 20 % more (the damage model's
     certain Multi-Hit since 0.2.382), where the kit doubled the hits (the hits of a fifth that follow each one in an
@@ -370,7 +373,11 @@ def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(
     pol = ["storm_rampage", "illusive_clone", "ambush", "heart_gore", "quick_slice"]
     sim, a, _ = _sim("assassin", pol, build=plain, duration=180.0, scen=scen)
     _, m, _ = _sim("assassin", pol, build=multi, duration=180.0, scen=scen)
+    from aion2calc.sim.engine import Sim
+    cuts, cut = [], Sim.reduce_cd
+    monkeypatch.setattr(Sim, "reduce_cd", lambda self, group, seconds: cuts.append((group, seconds)) or cut(self, group, seconds))
     _, b, _ = _sim("assassin", pol, build=full, duration=180.0, scen=scen)
+    monkeypatch.undo()
     assert a.casts["storm_rampage"] == b.casts["storm_rampage"] == len(scen.target.stagger_windows) == 3
     assert a.hits_by["Storm Rampage"] == m.hits_by["Storm Rampage"] == b.hits_by["Storm Rampage"] == 3 * 19
     # Multi-Hit's four extra hits, against the Multi-Hit chance a hit without the option has
@@ -379,9 +386,9 @@ def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(
     first_a = [t for t, key in a.timeline if key == "illusive_clone"]
     first_b = [t for t, key in b.timeline if key == "illusive_clone"]
     # the clone (a stigma) keeps its own time, within the press that is going on (19 s sooner before Season 2), and
-    # Ambush (an active skill) comes back sooner
+    # each hit takes half a second off Ambush's cooldown (an active skill), none off the clone's
     assert all(abs(x - y) < 2.0 for x, y in zip(first_a, first_b))
-    assert b.casts["ambush"] > a.casts["ambush"]
+    assert cuts.count(("ambush", 0.5)) == 3 * 19 and not any(group == "illusive_clone" for group, _ in cuts)
     assert "Storm Rampage" not in _sim("assassin", pol, build=full)[1].damage_by      # a dummy never staggers
 
 
