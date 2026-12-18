@@ -3235,5 +3235,8 @@ no Block against a boss.
 **What it gives.** The optimizer's best boss build with the median level-45 loadout: 20,263 DPS on the data from before
 Season 2, 28,636 on Season 2's values with the kit before this version (Judgment 68 % of it, pressed with no
 cooldown), 21,053 now. Judgment is 37 % of it, 93 presses in the 180 s fight: three in each of the 31 windows its
-26 Shield Smites and 5 Doom Shields open. No Season 2 Templar fight has been uploaded to compare it with; the measured
-values (the action times, Punishing Strike's share, the basic chain) are from the recordings before it.
+26 Shield Smites and 5 Doom Shields open. At the reported budgets of the bundled presets, searched again
+([0.2.520](#the-bundled-presets-load-again-02520)), Judgment reaches its level-16 option, five presses a window, and is
+57 % of 44,018 boss DPS (35,686 before); 16,504.8 weighted PvP (15,427.2). The level-8 option's reading carries much of
+that: its five presses average 1.5 times a plain one. No Season 2 Templar fight has been uploaded to compare it with;
+the measured values (the action times, Punishing Strike's share, the basic chain) are from the recordings before it.

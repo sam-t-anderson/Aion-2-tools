@@ -10,6 +10,8 @@
 
 The optimizer's best boss build for the median level-45 loadout reads 21,053 DPS, 4 % above the same search before Season 2 (20,263). Judgment makes up 37 % of it. No Season 2 Templar fight has been uploaded yet to check it against.
 
+The Templar's bundled builds in the planner are searched again on Season 2's data: 44,018 boss DPS (35,686 before), with Judgment's level-16 option, and 16,504.8 PvP (15,427.2).
+
 ## The bundled builds load again, and the typical builds keep their Daevanion nodes (0.2.520)
 
 **The planner's bundled builds for the Chanter, Ranger and Assassin load again.** These are the builds offered before you import a character, and they name each skill option by its wording. The 25 November patch reworded some of the Chanter's and the Ranger's options, and Season 2 the Assassin's, so loading one stopped with "Unknown specialty" (since 0.2.510, and 0.2.519 for the Assassin). Each class's boss and PvP builds are searched again on the current data, with the same point budgets as before:
