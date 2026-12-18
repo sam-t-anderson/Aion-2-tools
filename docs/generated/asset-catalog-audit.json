@@ -5,69 +5,69 @@
     "format": "a2catalog-source",
     "version": 1,
     "repository": "taengu/A2Tools-DPS-Meter",
-    "revision": "68f425f8f6ac561c9ba08d710817523989596bf2",
-    "checked_at": "2026-12-17T15:54:28.812748+00:00",
+    "revision": "475d60d6987774838b87b9a07ea4daf555f79506",
+    "checked_at": "2026-12-18T09:48:35.606363+00:00",
     "game_build": null,
     "files": [
       {
         "file": "npcs/de.json",
         "records": 15521,
-        "sha256": "d82fa2ead5d8c549c6070b2f60060042e7c836e8aac850338189c4c769740335",
-        "source_sha256": "ae0c636d95259982a16887c3cd3eed71e8ce2878a3f244eeac0217b3b383e520"
+        "sha256": "c9438c88919b05ae2257928a4ea80eefdfda20b37fab00727a6d4b3d7d68d165",
+        "source_sha256": "fdee009263b03fc4404fda6d2ed92b920c83f0b005ef08d27723c1b95c711eaf"
       },
       {
         "file": "npcs/en.json",
         "records": 15521,
-        "sha256": "647551ac4c4bf62d18a563245f35fbd16100c04960d76daa99a6a4ae97ba6549",
-        "source_sha256": "6a49669372022731ed68717477812440b27b8114bd9ceefd047fd1bfae9954e0"
+        "sha256": "715daf27bdcbeffd9015f861b57450c4dcfbd7ca3e5ace42d4a6e3c6515ddc8e",
+        "source_sha256": "b27631683b179534996590ff351c924280cbf9ee335b34591a73ecf27ecda1bc"
       },
       {
         "file": "npcs/es.json",
         "records": 15521,
-        "sha256": "6941a3245c73ba9512d8a1a778af4366954608acdcee34430a44ef9a863a2c32",
-        "source_sha256": "75b22aeaa0bcc5386e07c75a3358c6b3c96bb020b117ac472662c3cfbff7b1bd"
+        "sha256": "15d2295d0e282d235f1a9a52fcf0d24b6b7939646109213d1d2fe49053c23711",
+        "source_sha256": "788031d33680b56502b7f33b1562ce932c8a8a6ec56f10bde764cb5a6cc72bde"
       },
       {
         "file": "npcs/fr.json",
         "records": 15521,
-        "sha256": "69581295e43b53289a85008a71861eb810b7045dfc58e919ffc7b5ca4ec857fd",
-        "source_sha256": "999774d8917f98bf79beb9067b72a3bc913ac0d1c6a525e1775d91ba4ffb6822"
+        "sha256": "57923e3dfbea361a2ba9fd4a01950e7624048381033e37c638c1fe5ed972d035",
+        "source_sha256": "87d778b247ed171cd72509a2068a183d9f1230098dfee13a1a315503e8da61c0"
       },
       {
         "file": "npcs/ja.json",
         "records": 15521,
-        "sha256": "52dcaf2bc233aca891c0f807b15fa60ccaee6419a6cb5f626ce7fec74c50b1c5",
-        "source_sha256": "3b616a2731b597d2e9d598f17bd9048dde6beba111db9336188b1d3b79b3909f"
+        "sha256": "1a95a11eaa9c8cbc5c8b498c40c3a1246cc2679d176a07876c7099ab212b7ee7",
+        "source_sha256": "7e4a450469cc0cf93e2a80b7a36f70072828f61aa9d134770dc6b67f196170f9"
       },
       {
         "file": "npcs/ko.json",
         "records": 15521,
-        "sha256": "0c88e26bed520c905001013ea831cc0a6076b40434adec84477ea6b653ccd193",
-        "source_sha256": "17c246e497f5f114ef5a7b79f75c469c912503882d2a8793555808ee06a8eeb0"
+        "sha256": "74187fb009daae30c5e89995589a875692ca502d6350f5d1d4049bb662d94d9b",
+        "source_sha256": "f27e54b7f041fdadf036f170c1087fc7238348e09dfcb4544dfb0d96b809146a"
       },
       {
         "file": "npcs/pt.json",
         "records": 15521,
-        "sha256": "3828945636b820ab3b2880b6efc430f530b2165efc8042d340c43ccfe98bfe76",
-        "source_sha256": "826373e7242aa9bda60ab031dc87673d7953eba83e4e6770fcdb98d3681e882c"
+        "sha256": "c909b7925320de3158b4fd4037eb799bf23e1ba9f1bd4098a9d387a356e1f85e",
+        "source_sha256": "b089d134d0e851de828b0826edda181a0b062757df7cca5921c481a6f0e8fa27"
       },
       {
         "file": "npcs/ru.json",
         "records": 15521,
-        "sha256": "33d5716ce8268f0843dcfc049b14be36bf3e70acd1b5b3b2fd2d336d30ad88a4",
-        "source_sha256": "f1e4169ffe9de54346ff6cd4d0ab4ba4be05caee7d415714b7fe53813ac5849e"
+        "sha256": "cc8bccd478532c0644c6523337d07a2cb24eb86d7da44babe70f3575c1fa52e7",
+        "source_sha256": "b886e7c975c8fbb322af33e3383ab457faab317d54cf71086e1b19164a35c387"
       },
       {
         "file": "npcs/zh-Hans.json",
         "records": 15521,
-        "sha256": "5a7fc8c86563fa16b2cc88476fd1527d7c231d4454efe9f38d411ec23bcbdb6b",
-        "source_sha256": "8febe15cab9a9c7cf816eedbb76e6d6c0b2cfa6f2c00f0a5c48284f1624aa625"
+        "sha256": "160019f12883fd8a6e9d0710819ed6ca925c72178260867b202e989700b0cd06",
+        "source_sha256": "ebdcd01fdaee5d608177578bc22432cb2586894ee81033f77ba4311d47a66043"
       },
       {
         "file": "npcs/zh-Hant.json",
         "records": 15521,
-        "sha256": "c58892e49cbd1e7f60a328d2803d12f79995e9f1179d207628a4d7458ccacd73",
-        "source_sha256": "70846c81afdf9641df8e5ad45595eeba2dea09d49ed63fdd5b68328efb255780"
+        "sha256": "faa796d674bb963cd803cedd89c0ae129cc8e55e286e2778f27f203b71cfc47f",
+        "source_sha256": "c64fe9022f37125e2cf3d4b831157b23ca505343efabe3b1d64aa70d367bf214"
       },
       {
         "file": "dungeons/en.json",
