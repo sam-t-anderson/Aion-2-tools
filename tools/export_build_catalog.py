@@ -8,9 +8,12 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
 from aion2calc.kit.base import CRYSTAL_BOARDS, SP_COST, STIGMA_COST, SPEC_SLOT_LEVELS
+from aion2calc.kit.game_patches import apply as apply_game_patches
 classes={}
 for p in sorted((root/'aion2calc/data/global/classes').glob('*.json')):
- raw=json.loads(p.read_text(encoding='utf-8'))
+ # the class loader's reading: Season 2's data keeps the four stigma slot levels from before the 25 November patch,
+ # whose fifth the patch layer adds (0.2.518)
+ raw=apply_game_patches(json.loads(p.read_text(encoding='utf-8')))
  def icon(value):
   from urllib.parse import parse_qs,urlparse
   if value and value.startswith('/api/image?'):

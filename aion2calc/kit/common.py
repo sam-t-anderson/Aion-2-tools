@@ -150,8 +150,10 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     press's four hits would be 0.25), of ``element``, at most once a stagger window. Its options come from their
     texts: "Multi-Hit on hit" lands four extra hits with every hit (the "multi" tag: the damage model's certain
     Multi-Hit, :data:`aion2calc.model.stats.MULTI_HIT_ON_HIT`), "-1s all skill cooldowns on hit" takes that off
-    every other cooldown at each hit (one record a hit: the extra hits are inside it), and "Restores N MP" restores
-    it a press (a hit, with "on hit"); the shield and the mobile option change nothing the simulation models.
+    every other cooldown at each hit (one record a hit: the extra hits are inside it), Season 2's "-0.5s (all) Mastery
+    skill cooldowns on hit" takes it off the class's active skills', not its stigmas' (0.2.518; the game names no
+    Mastery skill, and these are the skills its wording can narrow "all skill cooldowns" to), and "Restores N MP"
+    restores it a press (a hit, with "on hit"); the shield and the mobile option change nothing the simulation models.
     Mutates ``A``; returns the action, or None when the skill is not learned.
     """
     s = cd.skills.get(sid)
@@ -163,8 +165,13 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     picked = set(build.specs.get(sid, ()))
     texts = [x.get("text") or "" for x in s.get("specs", []) if x["id"] in picked and x["unlock"] <= level]
     multi = any(t.strip() == "Multi-Hit on hit" for t in texts)
-    cdr = sum(float(m.group(1)) for t in texts
-              if (m := re.search(r"-(\d+(?:\.\d+)?)s (?:to )?all (?:skill )?cooldowns on hit", t)))
+    cdr = mastery = 0.0
+    for t in texts:
+        if m := re.search(r"-(\d+(?:\.\d+)?)s (?:to )?all (?:skill )?cooldowns on hit", t):
+            cdr += float(m.group(1))
+        elif m := re.search(r"-(\d+(?:\.\d+)?)s (?:all )?Mastery skill cooldowns on hit", t):
+            mastery += float(m.group(1))
+    active = {other for other, row in cd.skills.items() if row.get("kind") == "active" and other != sid}
     mp_press = mp_hit = 0.0
     for t in texts:
         if m := re.search(r"Restores (\d+) MP( on hit)?", t):
@@ -178,6 +185,10 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     def each(sim, t, i):
         if cdr:
             sim.reduce_cd("all", cdr)          # its own cooldown is the stagger window's and stays
+        if mastery:
+            for group in {a.group() for a in sim.actions.values() if a.skill_id in active}:
+                if sim._cdr_ok(group):
+                    sim.reduce_cd(group, mastery)
         gain = mp_hit + (mp_press if i % PRESS_HITS == 0 else 0.0)
         if gain:
             sim.gain_mp(gain)
@@ -186,7 +197,7 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
         cs = sim.base.combat_speed + sim.stat_mods(sim.t).get("combat_speed", 0.0) + a.skill_speed
         pressing = a.cast / max(0.2, 1.0 + cs)
         sim.hit(a.name, flat * hit * n, coef * hit * n, n=n, spread=pressing * (n - 1) / n, tags=tags,
-                element=element, on_each=each if (cdr or mp_press or mp_hit) else None)
+                element=element, on_each=each if (cdr or mastery or mp_press or mp_hit) else None)
     A[key] = Action(key, s["name"], sid, cast, cooldown=STAGGER_WINDOW, affected_by_cdr=False,
                     requires=("stagger",), on_cast=on_cast, element=element)
     return A[key]
@@ -204,4 +215,32 @@ def spec_options(cd: ClassData, build) -> dict[int, list[tuple]]:
         avail = [x["id"] for x in s["specs"] if x["unlock"] <= lvl]
         k = min(spec_slots(lvl), len(avail))
         out[sid] = [tuple(c) for c in combinations(avail, k)] if k > 0 else [()]
+    return out
+
+
+#: A stigma specialization that is a stat for as long as its stigma's effect lasts: (its whole text, the stat, the scale)
+#: (0.2.518). Texts the damage model has no stat for (Accuracy, Move Speed, healing, crowd control) give none.
+STIGMA_SPEC_STATS = (
+    (re.compile(r"\+(\d+(?:\.\d+)?) Critical Hit"), "crit", 1.0),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% Critical Damage Boost"), "crit_dmg", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% Perfect Chance"), "perfect", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% Double Chance"), "double", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% Weapon Damage Boost"), "weapon_amp", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% (?:additional )?Attack"), "attack_pct", 0.01),
+)
+
+
+def stigma_spec_stats(cd: ClassData, sid: int, level: int) -> dict[str, float]:
+    """The stats a stigma's specializations give at stigma ``level``: each switches on by itself at its unlock level
+    (``base.STIGMA_SPEC_LEVELS``)."""
+    out: dict[str, float] = {}
+    for spec in (cd.skills.get(sid) or {}).get("specs") or []:
+        if not isinstance(spec, dict) or (spec.get("unlock") or 99) > level:
+            continue
+        text = (spec.get("text") or "").strip()
+        for pattern, stat, scale in STIGMA_SPEC_STATS:
+            m = pattern.fullmatch(text)
+            if m:
+                out[stat] = out.get(stat, 0.0) + float(m.group(1)) * scale
+                break
     return out

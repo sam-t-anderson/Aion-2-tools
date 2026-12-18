@@ -2999,9 +2999,10 @@ level-45 loadout, on the bundled data and on metabot.gg's copy of 18 December in
 | Chanter | 22,465 | 23,283 (+4 %) |
 
 A value that moved without changing its kind would not stop a kit but be read as another: the Assassin's kit would
-take Apply Poison's new 25 % (HP Potion Recovery) for the poison's duration in seconds. So the sync leaves the class pages of every class in `db.sync.BEFORE_SEASON_2` alone, all
-eight for now, and a player keeps the class data they have. A class leaves the set with the update that brings its kit
-to Season 2, and the sync then writes metabot.gg's copy for it.
+take Apply Poison's new 25 % (HP Potion Recovery) for the poison's duration in seconds. So the sync leaves the class
+pages of every class in `BEFORE_SEASON_2` alone (in `kit.game_patches` since 0.2.518), all eight then, and a player
+keeps the class data they have. A class leaves the set with the update that brings its kit to Season 2, and the sync
+then writes metabot.gg's copy for it.
 
 **The Brawler.** metabot.gg lists the Brawler's class page too (read 18 December). The sync leaves it out
 (`a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
@@ -3049,3 +3050,54 @@ tiers (610010–610013), all mapped: a tier that doesn't occur never matters. De
 went from four Transcendence stages to two. No run since the update shows which of their catalog tiers and boss codes
 the two stages use, so their labels stay as they were, and every tier keeps its final boss. Transcendence's longer time
 limit (30 min to 1 h) changes nothing in the app, which keeps no time limit.
+
+## The Chanter on Season 2 (0.2.518)
+
+**How a class moves to Season 2.** Season 2's class data changed most skills' values and how a tooltip's values are
+laid out, so a kit reads either the data from before it or Season 2's. The classes whose kits read the data from before
+it are `kit.game_patches.BEFORE_SEASON_2`; the Chanter is the first to leave it. For a class that has left it:
+
+* the bundled data (`data/global/classes/<class>.json`) is metabot.gg's copy, stamped `"season": 2`
+  (`python -m aion2calc refresh --only <class>`, which skips a class still held back and stamps the rest);
+* the launch sync reads the class page again and stamps the copy it writes;
+* the class loader (`kit.base._load_class`) reads the bundled copy in place of a copy in the user's data folder
+  without the stamp: the sync wrote those before 12 November, with Sprint Mantra and the old layout, and a player
+  whose sync can't run keeps one;
+* the build catalog (`tools/export_build_catalog.py`) applies the 25 November patch layer as the loader does, since
+  Season 2's data still has the four stigma slot levels from before that patch.
+
+**The Chanter's changes**, from the 16 December patch notes and the class's tooltips:
+
+* *Tempest's Call* (stigma), in Sprint Mantra's place and under its id: +10 % Attack for its tooltip's duration (10 s
+  at stigma level 1 to 22.5 s at 25), every 45 s. Its options switch on with the stigma's level and count while it
+  lasts: +10 % Perfect Chance (10), +10 % Weapon Damage Boost (15) and +10 % more Attack (20). Sprint Mantra's heal
+  on landing an attack left the defensive model with it.
+* *Dark Crush*'s Lv 8 option reads "+200 skill Critical Hit" (it was "Critical Hit on hit", a certain Critical Hit on
+  Dark Crush and Piercing Strike); the kit adds 200 Critical Hit to both hits.
+* *Undefeated Mantra*: 5.5 % PvE Damage Boost at level 1 (10.5 % before; the data). Its options, on by themselves at
+  stigma levels 5, 10 and 20, now count while it is up: +100 Critical Hit, +5 % Critical Damage Boost, +10 % Perfect
+  Chance. None of its options counted before.
+* *The Dark Crush windows*: Season 2 writes them in the tooltips (2 s after Impactful Crush and Spinning Strike, 3 s
+  after Marchutan's Wrath), where they were values. The kit fell back on its 2 s for the first two, and Marchutan's
+  Wrath opened no window: it reads the tooltips' numbers now.
+* *Assault Shock*, as every class's Assault skill: "Unaffected by cooldown reduction effects from skills", and 50 %
+  faster (the patch notes).
+* *Gust Rampage*'s Lv 16 option: "-0.5s Mastery skill cooldowns on hit", where it was "-1s all skill cooldowns on
+  hit". The game names no Mastery skill; the kit takes the class's active skills, not its stigmas, the only part of
+  "all skills" the wording can narrow to (`kit.common.add_stagger_skill`). The optimizer's linked-effect search reads
+  the new wording too.
+* The damage values come with the data: Incandescent Blow and Bursting Blow about 10 % more, Dark Crush and Piercing
+  Strike 20 %, Spinning Strike (2,347 to 2,840 at level 1) and Wind's Promise about 20 %.
+
+**Not modelled.** Accuracy a skill or a buff adds (Incandescent Blow's Lv 8 option "+200 Accuracy while using skill",
+Tempest's Call's level-5 option): the damage model takes the Accuracy against a boss's parry from the character's
+stats only. Heat Wave Blow's tooltip now reads "Triggers on Block"; the patch notes don't list it, and its old tooltip
+already tied it to Block, so the kit plays it as before. Power of the Storm, which the patch notes change only for the
+party (Combat Speed 20 % to 10 %), keeps the kit's 20 s of Combat Speed against its tooltip's 10 s and its cooldown
+reduction, which the simulation has no timed form of: both are as before Season 2.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 22,465 DPS on the data from before
+Season 2, 23,283 on Season 2's values with the kit before this version, 24,427 now. It takes Undefeated Mantra at 12 and
+leaves Tempest's Call out; in the typical build (the top players' picks, Tempest's Call at 12) Tempest's Call adds
+1.4 %. Undefeated Mantra's lower value also moves the combat logs' buff credit: a Chanter's Mantra at level 22 counts
+16 % (21 % before), from the class data, for a fight recorded before Season 2 too.

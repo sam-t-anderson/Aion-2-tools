@@ -80,3 +80,22 @@ def apply(raw: dict) -> dict:
             for field, before, after in changes:
                 _change(skill, field, before, after)
     return raw
+
+
+#: Season 2 (the 16 December 2026 update) changed most skills' values and how a tooltip's values are laid out (Apply
+#: Poison has three more ahead of its duration, Spirit's Descent became another effect, Tempest's Call took Sprint
+#: Mantra's place), so a kit reads either the class data from before it or Season 2's (0.2.518). The class data the
+#: app ships and the launch sync writes for a class whose kit reads Season 2's carries ``"season": 2``.
+SEASON = 2
+#: Classes whose kits read the class data from before Season 2. metabot.gg shows Season 2's values since the update;
+#: on them the Assassin's and the Spiritmaster's kits stop with an error, and the others' best boss builds read 4 to 41 %
+#: higher, on mechanics the kits do not play (0.2.516). The launch sync leaves their class pages alone. A class leaves
+#: this set with the update that brings its kit to Season 2; its bundled data is Season 2's from then on, and the class
+#: loader reads it in place of a copy in the user's data folder from before Season 2 (no ``season``).
+BEFORE_SEASON_2 = frozenset({"gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric"})
+
+
+def season_of(raw: dict) -> int:
+    """The season a class's data is from: its ``season`` stamp, 1 without one."""
+    season = raw.get("season") if isinstance(raw, dict) else None
+    return season if type(season) is int and season > 0 else 1

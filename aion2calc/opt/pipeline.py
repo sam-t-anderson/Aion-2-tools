@@ -365,7 +365,8 @@ class Optimizer:
     def _spec_links(self) -> tuple[list, dict]:
         """The supporting effects that act on another skill's cooldown, read from their text (0.2.376): one that
         shortens or resets a named skill's cooldown ("-3s [Wish of Concentration] cooldown on hit", "Reset [Blaze]
-        cooldown on landing [Pyroclasm]") or every skill's ("-10s all skill cooldowns"). Returns the groups of
+        cooldown on landing [Pyroclasm]") or every skill's ("-10s all skill cooldowns", since Season 2 "-0.5s all Mastery
+        skill cooldowns on hit"). Returns the groups of
         skills such effects tie together (a skill, the skills it names, and so on) and each skill's linking
         effects. Every class has some: a Sorcerer's Flame Arrow resets Blaze, Blaze shortens Wish of
         Concentration's cooldown, and Wish's own effect shortens every cooldown."""
@@ -381,7 +382,8 @@ class Optimizer:
                     if "cooldown" not in text.lower():
                         continue
                     named = [byname[r] for r in re.findall(r"\[([^\]]+)\]", text) if byname.get(r, sid) != sid]
-                    if named or re.search(r"\ball (?:skill )?cooldowns?\b", text, re.I):
+                    # every skill's, or since Season 2 every Mastery skill's ("-0.5s all Mastery skill cooldowns")
+                    if named or re.search(r"\b(?:all (?:Mastery )?(?:skill )?|Mastery skill )cooldowns?\b", text, re.I):
                         links.setdefault(sid, set()).add(x["id"])
                         edges += [(sid, other) for other in named]
             parent = {sid: sid for sid in links}

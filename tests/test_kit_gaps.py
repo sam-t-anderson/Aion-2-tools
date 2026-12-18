@@ -2,6 +2,7 @@
 Dimensional Control and Elemental Fusion as presses, Smashing Blow only after Rending Blow, the
 Cleric's Thunder and Lightning step and Condemnation / Chain of Torment specializations, and the
 basic-attack steps woven between skills."""
+import re
 from dataclasses import replace
 
 import pytest
@@ -524,20 +525,31 @@ def test_a_stagger_hit_is_the_measured_share_of_the_tooltip(cls):
 
 @pytest.mark.parametrize("cls", sorted(STAGGER))
 def test_the_stagger_skills_options_act_as_their_texts_say(cls):
-    """Lv 16 "-1s all skill cooldowns on hit" takes a second off every other cooldown at each hit of the train; Lv 12
-    "Multi-Hit on hit" lands four extra hits inside every hit's record, 20 % more (0.2.380: measured; since 0.2.382
-    the damage model's value for every certain Multi-Hit, so the helper needs no factor of its own); the Lv 8 MP
-    option restores its MP a press, or a hit where its text says "on hit" (the Templar's, the Assassin's and the
-    Ranger's)."""
+    """Lv 16 "-1s all skill cooldowns on hit" takes a second off every other cooldown at each hit of the train, and
+    Season 2's "-0.5s (all) Mastery skill cooldowns on hit" half a second off the class's active skills' and none
+    off its stigmas' (0.2.518); Lv 12 "Multi-Hit on hit" lands four extra hits inside every hit's record, 20 % more
+    (0.2.380: measured; since 0.2.382 the damage model's value for every certain Multi-Hit, so the helper needs no
+    factor of its own); the Lv 8 MP option restores its MP a press, or a hit where its text says "on hit" (the
+    Templar's, the Assassin's and the Ranger's)."""
     from aion2calc.model.stats import MULTI_HIT_ON_HIT, MULTIHIT_BONUS
     from aion2calc.run import kit_module
     sid, key = STAGGER[cls]
     n = round(kit_module(cls).ASSUME[f"{key}_hits"])
-    probe = Action("probe", "Probe", 1, 0.5, cooldown=100.0)
-    for specs, off in (((), 0), ((sid + 50,), n), ((sid + 40, sid + 50), n)):
+    skills = ClassData(cls).skills
+    lv16 = next(x["text"] for x in skills[sid]["specs"] if x["id"] == sid + 50)
+    each = float(re.search(r"-(\d+(?:\.\d+)?)s", lv16).group(1))
+    mastery = "Mastery" in lv16
+    active = next(other for other, row in skills.items() if row["kind"] == "active" and other != sid)
+    stigma = next(other for other, row in skills.items() if row["kind"] == "stigma")
+    probe = Action("probe", "Probe", active if mastery else 1, 0.5, cooldown=100.0)
+    for specs, off in (((), 0), ((sid + 50,), n * each), ((sid + 40, sid + 50), n * each)):
         sim, res, _ = _alone(cls, specs, [probe])
         assert res.casts["probe"] == 1 and res.casts[key] == 1
         assert sim.ready["probe"] == pytest.approx(100.0 * (1.0 - sim.base.cdr) - off)
+    if mastery:
+        held = Action("held", "Stigma", stigma, 0.5, cooldown=100.0)
+        sim, res, _ = _alone(cls, (sid + 50,), [held])
+        assert res.casts["held"] == 1 and sim.ready["held"] == pytest.approx(100.0 * (1.0 - sim.base.cdr))
     sim, plain, kit = _alone(cls, ())
     _, multi, _ = _alone(cls, (sid + 40,))
     name = kit.actions[key].name

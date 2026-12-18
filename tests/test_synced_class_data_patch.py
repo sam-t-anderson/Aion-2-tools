@@ -56,8 +56,9 @@ def _as_metabot_showed(raw: dict) -> dict:
     return raw
 
 
-@pytest.mark.parametrize("cls", CLASSES)
+@pytest.mark.parametrize("cls", sorted(game_patches.BEFORE_SEASON_2))
 def test_metabots_copy_takes_the_patch_the_shipped_copy_holds(cls):
+    """Each class whose shipped copy is from before Season 2; a class on Season 2's data keeps only the fifth slot."""
     shipped = _shipped(cls)
     before = _as_metabot_showed(shipped)
     assert before != shipped
@@ -122,3 +123,14 @@ def test_a_looked_up_character_keeps_its_fifth_stigma_and_the_optimizer_searches
 def test_the_synced_copy_keeps_the_patchs_skills(synced):
     assert set(ClassData("ranger").skills[14220000]["cd"]) == {90}
     assert ClassData("spiritmaster").vals(16780000, 1)[0] == 5.5                # one stack, five times a stack's before
+
+
+@pytest.mark.parametrize("cls", sorted(set(CLASSES) - game_patches.BEFORE_SEASON_2))
+def test_a_class_on_season_2s_data_still_takes_the_fifth_stigma_slot(cls):
+    """Season 2's data keeps the four slot levels from before the 25 November patch; the patch layer adds the fifth,
+    and none of its skill changes, which Season 2 replaced, applies (0.2.518)."""
+    shipped = _shipped(cls)
+    assert shipped["season"] == 2 and shipped["stigma_slot_levels"] == [22, 27, 32, 37]
+    patched = game_patches.apply(copy.deepcopy(shipped))
+    assert patched["stigma_slot_levels"] == [22, 27, 32, 37, 45]
+    assert patched["skills"] == shipped["skills"]

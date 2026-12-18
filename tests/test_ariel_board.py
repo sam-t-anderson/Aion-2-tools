@@ -44,7 +44,9 @@ def test_every_class_has_the_ariel_board(cls):
     """Board x5 between Triniel and Azphel, opening at level 45: 152 stat nodes, no skill node, 232 points."""
     cd = ClassData(cls)
     names = [b["name"] for b in cd.boards]
-    assert names == ["Nezekan", "Zikel", "Vaizel", "Triniel", ARIEL, "Azphel"]
+    # Season 2 adds the Marchutan board after Azphel (0.2.518: the classes whose kits read Season 2's data)
+    season_2 = ["Marchutan"] if cd.raw.get("season") == 2 else []
+    assert names == ["Nezekan", "Zikel", "Vaizel", "Triniel", ARIEL, "Azphel"] + season_2
     b = board(cd, ARIEL)
     assert b["id"] % 10 == 5 and b["needLevel"] == 45
     nodes = [n for n in b["nodes"] if n["type"] != "Start"]
