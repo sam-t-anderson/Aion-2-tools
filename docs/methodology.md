@@ -3144,3 +3144,45 @@ before Season 2; on Season 2's values the kit before this version stopped with a
 41 % of it (114 casts in the 180 s fight: three a cooldown, and Savage Fang's five Insignias reset it), Insignia
 Explosion 15 %. No Season 2 Assassin fight has been uploaded to compare it with; the measured values (the action
 times, Heart Gore's 28 % share before Season 2) are from the recordings before it.
+
+## The Templar on Season 2 (0.2.522)
+
+The fourth class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit before this version ran on Season 2's values but
+pressed Judgment with no cooldown at all (Season 2's data gives none for a skill its base presses several times in a
+row) and read Punishment's first damage value as an uncharged press. The kit now follows the 16 December patch notes and
+the Season 2 tooltips:
+
+* *Judgment*: up to three presses a cooldown (the tooltip's "Can be used up to 3 consecutive times"), five with its
+  level-16 option, on a 7 s cooldown (the notes: 5 s before; `ASSUME["judgment_cooldown"]`), and 30 % more damage
+  (the data). It still needs a window: Shield Smite and Doom Shield open one for 5 s (2 s and 3 s before) and reset its
+  cooldown, a fresh set of presses; Warding Strike and Shield Rush open it no more. Shield Smite's cooldown is 7 s (10
+  s), its level-12 option a Stun chance (it took 2 s off the cooldown).
+* *Judgment's options*: level 8, "Deals extra damage on consecutive use", where the notes give "25-100 % based on the
+  number of consecutive uses" within 3 s: the kit takes 25 % a press after the first, so +25 % and +50 % for the
+  second and third and +100 % for a fifth (`ASSUME["judgment_chain_bonus"]`, a reading). Level 12, "+30% skill
+  Critical Hit" (a certain Critical Hit before). Level 16, two more presses and Power of Judgment for 10 s after three
+  consecutive presses: +20 % Attack and +10 % Front Attack Damage Boost, the notes' numbers (it removed the cooldown
+  before). The level-8 option on an Impact-type status is left out: the kit tracks no Impact on a boss.
+* *Doom Shield* (45 s, 30 s before) waits while a Judgment window still has presses left: its reset then gives a fresh
+  set rather than throwing the rest away. Pressed on cooldown it lost 5 of 89 Judgments in a 180 s boss fight of the
+  typical build with it; waiting, the build deals 2.4 % more (2.6 % over 300 s).
+* *Punishment* is an instant press (it was charged, three levels): the tooltip's one damage value, and its press is the
+  recorded charged press less its 0.95 s charge (0.61 s; no Season 2 Templar has been recorded). Its level-8 option is
+  "+50% Multi-Hit Chance on hit" (+30 % skill speed before).
+* *Punishing Strike*, which has no coefficient of its own: 1.05 of a Pummel press, the 1.17 measured (0.2.315) less
+  the notes' "PvE damage reduced by approximately 10%" (`ASSUME["punishing_frac"]`).
+* *The rest*: Vicious Strike's level-12 option takes 1 s off Warding Strike's cooldown (2 s); Warding Strike's
+  cooldown is 45 s (30 s); Assault Fury takes no cooldown reduction and casts 50 % faster, as every class's Assault
+  skill; Flash Rampage's level-16 option takes 0.5 s off the active skills' cooldowns (`kit.common.add_stagger_skill`).
+  Fury's PvE Damage Boost on Block is 0.5 % at level 1 (5.5 %), from the data.
+* *The defensive model*: Warding Strike's tooltip lost the Judgment trigger's time, so Warding's PvP Damage Tolerance
+  is its seventh value, where the model read the eighth and would have found nothing.
+
+**Not modelled.** Shield of Protection's level-15 option resets Judgment and opens it for 5 s on a Block: the kit plays
+no Block against a boss.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 20,263 DPS on the data from before
+Season 2, 28,636 on Season 2's values with the kit before this version (Judgment 68 % of it, pressed with no
+cooldown), 21,053 now. Judgment is 37 % of it, 93 presses in the 180 s fight: three in each of the 31 windows its
+26 Shield Smites and 5 Doom Shields open. No Season 2 Templar fight has been uploaded to compare it with; the measured
+values (the action times, Punishing Strike's share, the basic chain) are from the recordings before it.

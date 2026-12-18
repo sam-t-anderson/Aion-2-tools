@@ -56,7 +56,7 @@ def test_the_rotation_fires_judgment_and_punishing_strike():
 
 def test_doom_shield_opens_judgment_and_knocks_down():
     build = typical_build("templar")
-    assert templar.SID["DOOM"] in build.stigmas
+    build.stigmas[templar.SID["DOOM"]] = 6                      # the top players' Season 2 picks leave it out
     res, _ = _sim(["judgment", "doom", "vicious_strike"], build=build, duration=60.0)
     assert res.casts.get("judgment", 0) > 0                     # the only trigger in the list
     res, _ = _sim(["annihilate", "doom", "vicious_strike"], build=build, duration=60.0)
@@ -64,12 +64,13 @@ def test_doom_shield_opens_judgment_and_knocks_down():
 
 
 def test_trigger_windows_come_from_the_tooltips():
+    # Season 2 (0.2.521): Shield Smite and Doom Shield open Judgment for 5 s (2 s and 3 s before) and reset its
+    # cooldown; Warding Strike and Shield Rush trigger it no more
     cd = ClassData("templar")
-    assert templar._judgment_window(cd, templar.SID["SMITE"], 10) == pytest.approx(2.0)
-    assert templar._judgment_window(cd, templar.SID["WARD"], 10) == pytest.approx(2.0)
-    assert templar._judgment_window(cd, templar.SID["SRUSH"], 10) == pytest.approx(2.0)
-    assert templar._judgment_window(cd, templar.SID["DOOM"], 6) == pytest.approx(3.0)
-    assert templar._judgment_window(cd, templar.SID["PUM"], 10) == templar.ASSUME["judgment_window"]
+    assert templar._judgment_trigger(cd, templar.SID["SMITE"], 10) == (pytest.approx(5.0), True)
+    assert templar._judgment_trigger(cd, templar.SID["DOOM"], 6) == (pytest.approx(5.0), True)
+    for key in ("WARD", "SRUSH", "PUM"):
+        assert templar._judgment_trigger(cd, templar.SID[key], 10) == (None, False)
 
 
 def test_pummel_costs_mp_and_vicious_strikes_fourth_spec_cuts_warding_strike():

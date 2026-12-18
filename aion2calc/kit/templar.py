@@ -2,18 +2,19 @@
 
 What the tooltip-driven generic kit misses for a Templar, and this kit adds:
 
-* **Judgment windows.**  Shield Smite, Warding Strike, Shield Rush and Doom
-  Shield each *Trigger Judgment* for the time their tooltips give (2-3 s);
-  Judgment (its own cooldown removed by the u16 spec) is the Templar's primary
-  nuke, fired in those windows rather than freely or never.
+* **Judgment windows (Season 2).**  Shield Smite and Doom Shield reset Judgment's
+  cooldown and *trigger* it for the time their tooltips give (5 s); Judgment,
+  three presses a 7 s cooldown (five with its level-16 option), is the
+  Templar's primary nuke, fired in those windows rather than freely or never.
+  Its options add damage on consecutive presses and Power of Judgment.
 * **Pummel and Punishing Strike.**  Pummel lands three strikes and opens its
   chain press, Punishing Strike, which the client data does not list: per press
   it is measured from recorded fights.
 * **The basic-attack chain** (Vicious Strike -> Decisive Strike -> Desperate
   Strike) one step a press when pressed on its own, and woven between skills
   the way the recorded Templars play it.
-* **Executor.**  Punishment grants +PvE Damage Boost for 20s — a high-uptime
-  amp buff the generic kit cannot see.
+* **Executor.**  Punishment (an instant press since Season 2) grants +PvE Damage
+  Boost for 20s — a high-uptime amp buff the generic kit cannot see.
 * **Self crowd control gating Annihilate.**  Shield Smite / Shield Rush stun
   the target (Doom Shield knocks it down); Annihilate is only usable then.
 * **The on-hit passives** Punishing Benediction (bonus-damage proc) and
@@ -61,7 +62,9 @@ PUNISHING_STRIKE = 12060000     # Pummel's chain press; the client data names it
 #: the basic-attack chain pressed on its own: the recorded Templars weave the
 #: chain between skills, and pressed it on its own for 26 steps by six Templars
 #: (0.2.317; 0.45 s a step, 0.54 s from the first 14), ``punishing_strike`` the
-#: Pummel chain press, ``punishment`` its full charge (0.95 s) and release,
+#: Pummel chain press, ``punishment`` its release: Season 2 made it an instant
+#: press, and the recorded full charge and release took 1.56 s, 0.95 s of it the
+#: charge (0.2.521),
 #: ``doom`` and ``taunt`` those stigmas and ``stigma`` the other stigma presses
 #: pooled.  ``chain_followup`` is the chain hit's delay, not an action time.  Measured again
 #: (0.2.355) from 72 Templars in 970 boss fights: the fastest quarter of the players' own times
@@ -69,7 +72,7 @@ PUNISHING_STRIKE = 12060000     # Pummel's chain press; the client data names it
 TIMING = {
     "vicious_strike": 0.46, "pummel": 0.63, "punishing_strike": 0.57, "shield_smite": 0.34,
     "judgment": 0.56, "debilitating_smash": 0.53, "warding_strike": 0.35, "shield_rush": 0.32,
-    "annihilate": 0.35, "punishment": 1.56, "chain_followup": 0.55, "stigma": 0.41,
+    "annihilate": 0.35, "punishment": 0.61, "chain_followup": 0.55, "stigma": 0.41,
     "doom": 0.35, "taunt": 0.62, "poach": 0.43,
     "flash_rampage": 3.25,        # the presses of a stagger, 21.2 hits at 0.143 s each (0.2.379; docs/methodology.md
                                   #   "The stagger skills from the recordings")
@@ -78,12 +81,22 @@ TIMING = {
 ASSUME = {
     "boss_breakable": True,       # training boss can be stunned/knocked down (gates Annihilate)
     "boss_incap_immune": True,    # a dungeon boss has Incapacitated Immunity (Annihilate's third spec; 0.2.320)
-    "judgment_window": 2.0,       # seconds Judgment stays usable after a trigger whose tooltip gives none
+    "judgment_window": 2.0,       # seconds Judgment stays usable after a trigger whose tooltip gives no number
+    # Judgment since Season 2 (0.2.521): the patch notes give its cooldown, 7 s (5 s before), which the data leaves
+    # out for a skill its base presses several times in a row, as the Assassin's Heart Gore; consecutive presses
+    # count within 3 s ("The consecutive cast window is 3s"); the level-8 option's "additional damage of 25-100 %
+    # based on the number of consecutive uses" is taken as 25 % a press after the first, at most 100 % (the fifth);
+    # Power of Judgment (level 16, after three consecutive presses): +20 % Attack and +10 % Front Attack Damage
+    # Boost for 10 s, the notes' numbers.
+    "judgment_cooldown": 7.0,
+    "judgment_chain_window": 3.0,
+    "judgment_chain_bonus": 0.25,
+    "power_of_judgment": (10.0, {"attack_pct": 0.20, "front_amp": 0.10}),
     "chain_frac": 1.5,            # Threatening Blow (Vicious Strike chain); community parses put
                                   #   detected chains at ~1.4-1.9x, so 1.5 (was 0.85) class-wide
-    "punishment_charge": 3,       # cast at full charge: recorded Punishments hit 16-18x a plain Vicious Strike
-    "punishing_frac": 1.17,       # Punishing Strike per press vs Pummel's (three strikes) — measured (0.2.315):
-                                  #   3.52x one strike in plain boss hits, 3.50-3.58 across five Templars
+    "punishing_frac": 1.05,       # Punishing Strike per press vs Pummel's (three strikes): 1.17 measured (0.2.315;
+                                  #   3.52x one strike in plain boss hits, 3.50-3.58 across five Templars), less the
+                                  #   patch notes' "PvE damage reduced by approximately 10%" for Season 2 (0.2.521)
     "extra_damage_frac": 0.30,    # "Extra damage on hit" specs that give no number
     # Fury's "+PvE Damage Boost ... for the caster and party members on Block" (20 s): up 29% of a boss fight on the
     # party members recording beside a Templar (31 fights, 9 Templars) and 33% on the Templars (29 fights; 0.2.320).
@@ -201,6 +214,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
     # rotation pressed nothing else and never fired Judgment.
     vi_f, vi_c = dmg("VIC")
     vic_mp = ASSUME["step_mp"] * (1.2 if has("VIC", 1) else 1.0)
+    vic_ward = _spec_seconds(cd, SID["VIC"], 4, r"-(\d+(?:\.\d+)?)s \[Warding Strike\] cooldown", 1.0)
 
     def vic_cast(sim, a):
         step, last = sim.chain.get("vicious", (0, -99.0))
@@ -213,7 +227,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
         sim.hit(name, vi_f * ratio, vi_c * ratio, mods=mods)
         sim.gain_mp(vic_mp)
         if step == 1 and has("VIC", 4):
-            sim.reduce_cd("warding_strike", 2.0)
+            sim.reduce_cd("warding_strike", vic_ward)
         if step == 1 and has("VIC", 5):
             k = ASSUME["chain_frac"]
             sim.hit("Threatening Blow", vi_f * k, vi_c * k, delay=TIMING["chain_followup"])
@@ -253,29 +267,55 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
                                    TIMING["punishing_strike"], mp=pum_mp, requires=("pummel_chain",),
                                    on_cast=punishing_cast, chain_of="pummel")
 
-    # Judgment (primary nuke; usable in the window the trigger skills open)
+    # Judgment (primary nuke; usable in the window the trigger skills open). Season 2 (0.2.521): up to three presses
+    # a cooldown, the tooltip's "up to 3 consecutive times" (five with the level-16 option's "+2 consecutive use"), on
+    # the notes' 7 s cooldown; the level-8 option adds damage on each consecutive press (it added 30 % to every
+    # press), the level-12 one +30 % skill Critical Hit (a certain Critical Hit before), and the level-16 one Power of
+    # Judgment after three consecutive presses (it removed the cooldown before). The level-8 option on an Impact-type
+    # status is left out: the kit tracks no Impact on a boss.
     ju_f, ju_c = dmg("JUDG")
-    ju_cd = 0.0 if has("JUDG", 5) else cd.cd(SID["JUDG"], lv("JUDG"))
+    ju_cd = cd.cd(SID["JUDG"], lv("JUDG")) or ASSUME["judgment_cooldown"]
+    ju_uses = _consecutive_uses(cd, SID["JUDG"]) + (_spec_count(cd, SID["JUDG"], 5) if has("JUDG", 5) else 0)
+    pj_time, pj_stats = ASSUME["power_of_judgment"]
 
     def judg_cast(sim, a):
-        tags = ("crit",) if has("JUDG", 4) else ()
-        mult = 1.3 if has("JUDG", 3) else 1.0            # "Extra damage on hit"
-        sim.hit("Judgment", ju_f, ju_c, mult=mult, tags=tags)
+        n, last = sim.kit_state.get("judgment_chain", (0, -99.0))
+        n = n + 1 if sim.t - last <= ASSUME["judgment_chain_window"] else 1
+        sim.kit_state["judgment_chain"] = (n, sim.t)
+        pressed = sim.kit_state.get("judgment_presses", 0) + 1
+        sim.kit_state["judgment_presses"] = pressed
+        if pressed >= ju_uses:                          # the window's presses are spent: Doom Shield may reset it
+            sim.buff("judgment_open", 0.0)
+        mods = _skill_crit(sim, 0.30) if has("JUDG", 4) else None
+        mult = 1.0 + min(1.0, ASSUME["judgment_chain_bonus"] * (n - 1)) if has("JUDG", 3) else 1.0
+        sim.hit("Judgment", ju_f, ju_c, mult=mult, mods=mods)
+        if has("JUDG", 5) and n == 3:
+            sim.buff("power_of_judgment", pj_time, dict(pj_stats))
     A["judgment"] = Action("judgment", "Judgment", SID["JUDG"], TIMING["judgment"],
-                           cooldown=ju_cd, requires=("judgment",), on_cast=judg_cast)
+                           cooldown=ju_cd, requires=("judgment",), on_cast=judg_cast, uses=ju_uses)
 
-    def trigger_judgment(sim, key):
-        sim.buff("judgment", _judgment_window(cd, SID[key], lv(key)))
+    def trigger_judgment(sim, sid, level):
+        """A trigger skill opens Judgment's window for its tooltip's time and, since Season 2, resets its cooldown
+        (Shield Smite and Doom Shield); Warding Strike and Shield Rush trigger it no more."""
+        window, resets = _judgment_trigger(cd, sid, level)
+        if window is None:
+            return
+        if resets:
+            sim.reset_cd("judgment")
+            sim.kit_state["judgment_chain"] = (0, -99.0)
+            sim.kit_state["judgment_presses"] = 0
+            sim.buff("judgment_open", window)
+        sim.buff("judgment", window)
 
     # Shield Smite (Stun -> gates Annihilate; triggers Judgment; Debilitating Smash)
     ss_f, ss_c = dmg("SMITE")
-    ss_cd = cd.cd(SID["SMITE"], lv("SMITE")) - (2 if has("SMITE", 4) else 0)
+    ss_cd = cd.cd(SID["SMITE"], lv("SMITE"))       # 7 s since Season 2; its level-12 option no longer cuts it
 
     def smite_cast(sim, a):
         sim.hit("Shield Smite", ss_f, ss_c)
         if ASSUME["boss_breakable"]:
             sim.debuff("incap", 3.0 + (1.0 if has("SMITE", 1) else 0.0))
-        trigger_judgment(sim, "SMITE")
+        trigger_judgment(sim, SID["SMITE"], lv("SMITE"))
     A["shield_smite"] = Action("shield_smite", "Shield Smite", SID["SMITE"], TIMING["shield_smite"],
                                cooldown=ss_cd, mp=cd.mp(SID["SMITE"], lv("SMITE")), on_cast=smite_cast)
 
@@ -295,7 +335,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
 
     def ward_cast(sim, a):
         sim.hit("Warding Strike", wa_f, wa_c)
-        trigger_judgment(sim, "WARD")
+        trigger_judgment(sim, SID["WARD"], lv("WARD"))
     A["warding_strike"] = Action("warding_strike", "Warding Strike", SID["WARD"], TIMING["warding_strike"],
                                  cooldown=wa_cd, mp=cd.mp(SID["WARD"], lv("WARD")), on_cast=ward_cast)
 
@@ -308,7 +348,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
         sim.hit("Shield Rush", sr_f, sr_c)
         if ASSUME["boss_breakable"]:
             sim.debuff("incap", 3.0)
-        trigger_judgment(sim, "SRUSH")
+        trigger_judgment(sim, SID["SRUSH"], lv("SRUSH"))
     A["shield_rush"] = Action("shield_rush", "Shield Rush", SID["SRUSH"], TIMING["shield_rush"],
                               cooldown=max(sr_cd, sr_dodge), affected_by_cdr=sr_cd >= sr_dodge, on_cast=srush_cast)
 
@@ -329,24 +369,23 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
                              cooldown=an_cd, mp=cd.mp(SID["ANNI"], lv("ANNI")),
                              requires=("incap",), on_cast=anni_cast)
 
-    # Punishment (charge nuke + Executor amp buff)
+    # Punishment (nuke + Executor amp buff): an instant press since Season 2, where it was charged (three levels),
+    # with one damage value; its level-8 option is "+50% Multi-Hit Chance on hit" (+30 % skill speed before)
     pv = cd.vals(SID["PUNISH"], max(1, lv("PUNISH")))
-    charge_idx = 1 if ASSUME["punishment_charge"] >= 3 else 0
-    pn_f, pn_c = float(pv[charge_idx][0]), float(pv[charge_idx][1]) / 100.0
+    pn_f, pn_c = float(pv[0][0]), float(pv[0][1]) / 100.0
     ex_amp = float(pv[4]) / 100.0 if len(pv) > 4 and isinstance(pv[4], (int, float)) else 0.20
-    pn_speed = 0.30 if has("PUNISH", 3) else 0.0
 
     pn_dot = ASSUME["punish_dot_tick"] if has("PUNISH", 2) else 0.0
 
     def punish_cast(sim, a):
         tags = ("crit",) if has("PUNISH", 5) else ()
-        sim.hit("Punishment", pn_f, pn_c, tags=tags)
+        sim.hit("Punishment", pn_f, pn_c, tags=tags, mods={"multihit": 0.5} if has("PUNISH", 3) else None)
         if pn_dot:
             sim.dot("punishment_dot", "Punishment (DoT)", pn_f * pn_dot, pn_c * pn_dot, 0.5, 3.0)
         sim.buff("executor", ms(pv[2]) if isinstance(pv[2], dict) else 20.0, {"amp": ex_amp})
     A["punishment"] = Action("punishment", "Punishment", SID["PUNISH"], TIMING["punishment"],
                              cooldown=cd.cd(SID["PUNISH"], lv("PUNISH")), mp=cd.mp(SID["PUNISH"], lv("PUNISH")),
-                             skill_speed=pn_speed, on_cast=punish_cast, requires_charge=True, charge_level=3)
+                             on_cast=punish_cast)
 
     # ------------------------------------------------------------- stigmas
     _build_stigmas(A, build, cd, stig, st, notes, roar_atk=roar_atk, fury_front=fury_front)
@@ -363,25 +402,56 @@ def build_kit(build: Build, cd: ClassData, filler: str = "vicious_strike") -> Ki
     for action in A.values():
         if action.skill_id == SID["POACH"] and has("POACH", 4):
             action.absorb = 0.10
-    # A woven Vicious Strike is a Vicious Strike: its "+50% Multi-Hit on hit" and "-2s [Warding Strike]
-    # cooldown on hit" ride along (the kit used to apply them only to the chain pressed on its own).
+    # A woven Vicious Strike is a Vicious Strike: its "+50% Multi-Hit Chance on hit" and "-1s [Warding Strike]
+    # cooldown on hit" (-2 s before Season 2) ride along (the kit used to apply them only to the chain pressed on its
+    # own).
     add_weave(A, WEAVE, vi_f, vi_c, mp=vic_mp, skip=("vicious_strike",),
               step_mods={0: {"multihit": 0.5}} if has("VIC", 3) else None,
-              on_step=(lambda sim, i: sim.reduce_cd("warding_strike", 2.0) if i == 0 else None) if has("VIC", 4) else None)
+              on_step=(lambda sim, i: sim.reduce_cd("warding_strike", vic_ward) if i == 0 else None) if has("VIC", 4) else None)
     # A saved priority list from before Punishing Strike existed would never press it.
     return Kit(actions=A, hooks=[hook], cond_mods=[fury_block], static=static, policy=policy,
                filler=filler, notes=notes, levels=L, essential=("punishing_strike",))
 
 
-def _judgment_window(cd: ClassData, sid: int, level: int) -> float:
-    """How long a trigger skill opens Judgment, from its tooltip ("Triggers [Judgment] for {n}"):
-    the duration value that placeholder names (2 s on Shield Smite, Warding Strike and Shield Rush,
-    3 s on Doom Shield)."""
+def _judgment_trigger(cd: ClassData, sid: int, level: int) -> tuple[float | None, bool]:
+    """How long a trigger skill opens Judgment, from its tooltip ("triggers [Judgment] for {n}": the duration that
+    placeholder names, 5 s on Shield Smite and Doom Shield since Season 2, 2-3 s before), None when it triggers
+    Judgment no more (Warding Strike and Shield Rush since Season 2); and whether it "Resets [Judgment] cooldown"."""
     tip = cd.skills[sid].get("tip") or ""
-    m = re.search(r"Triggers \[Judgment\] for \{(\d+)\}", tip)
-    v = cd.vals(sid, max(1, level)) if m else []
-    i = int(m.group(1)) if m else -1
-    return ms(v[i]) if 0 <= i < len(v) and isinstance(v[i], dict) else ASSUME["judgment_window"]
+    m = re.search(r"[Tt]riggers \[Judgment\] for \{(\d+)\}", tip)
+    if not m:
+        return None, False
+    v = cd.vals(sid, max(1, level)) or []
+    i = int(m.group(1))
+    window = ms(v[i]) if 0 <= i < len(v) and isinstance(v[i], dict) else ASSUME["judgment_window"]
+    return window, "Resets [Judgment] cooldown" in tip
+
+
+def _consecutive_uses(cd: ClassData, sid: int) -> int:
+    """The presses a cooldown allows, from the tooltip's "Can be used up to N consecutive times" (1 without it)."""
+    m = re.search(r"up to (\d+) consecutive times", cd.skills[sid].get("tip") or "")
+    return int(m.group(1)) if m else 1
+
+
+def _spec_text(cd: ClassData, sid: int, idx: int) -> str:
+    spec = next((s for s in cd.skills[sid].get("specs") or [] if s["id"] == sid + 10 * idx), None)
+    return (spec or {}).get("text") or ""
+
+
+def _spec_count(cd: ClassData, sid: int, idx: int) -> int:
+    """The presses an option adds ("+2 consecutive use")."""
+    m = re.search(r"\+(\d+) consecutive use", _spec_text(cd, sid, idx))
+    return int(m.group(1)) if m else 0
+
+
+def _spec_seconds(cd: ClassData, sid: int, idx: int, pattern: str, default: float) -> float:
+    m = re.search(pattern, _spec_text(cd, sid, idx))
+    return float(m.group(1)) if m else default
+
+
+def _skill_crit(sim, share: float) -> dict:
+    """An option's "+N% skill Critical Hit": N % more of the Critical Hit stat on the skill's hits."""
+    return {"crit": share * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))}
 
 
 def _build_stigmas(A, build, cd, stig, st, notes, *, roar_atk=0.0, fury_front=0.0):
@@ -394,7 +464,7 @@ def _build_stigmas(A, build, cd, stig, st, notes, *, roar_atk=0.0, fury_front=0.
     if stig("DOOM"):
         dv = cd.vals(SID["DOOM"], build.stigmas[SID["DOOM"]])
         doom_down = ms(dv[3]) if len(dv) > 3 and isinstance(dv[3], dict) else 3.0
-        doom_window = _judgment_window(cd, SID["DOOM"], build.stigmas[SID["DOOM"]])
+        doom_window, doom_resets = _judgment_trigger(cd, SID["DOOM"], build.stigmas[SID["DOOM"]])
     if stig("TAUNT"):
         tv = cd.vals(SID["TAUNT"], build.stigmas[SID["TAUNT"]])
         shrink = (ms(tv[2]) if len(tv) > 2 and isinstance(tv[2], dict) else 15.0) + (5.0 if st("TAUNT", 20) else 0.0)
@@ -414,10 +484,17 @@ def _build_stigmas(A, build, cd, stig, st, notes, *, roar_atk=0.0, fury_front=0.
                 sim.buff("assault_fury", 5.0, {"attack_pct": 0.20})
             elif key == "DOOM":
                 # Doom Shield knocks the target down (gating Annihilate) and triggers Judgment, as
-                # its tooltip says; the kit described both but never applied them.
+                # its tooltip says; the kit described both but never applied them. Since Season 2 it
+                # also resets Judgment's cooldown, and the window is 5 s (3 s).
                 if ASSUME["boss_breakable"]:
                     sim.debuff("incap", doom_down)
-                sim.buff("judgment", doom_window)
+                if doom_resets:
+                    sim.reset_cd("judgment")
+                    sim.kit_state["judgment_chain"] = (0, -99.0)
+                    sim.kit_state["judgment_presses"] = 0
+                    sim.buff("judgment_open", doom_window or 0.0)
+                if doom_window is not None:
+                    sim.buff("judgment", doom_window)
                 if st("DOOM", 5):
                     sim.reset_cd("annihilate")
             elif key == "TAUNT" and st("TAUNT", 5):
@@ -429,8 +506,14 @@ def _build_stigmas(A, build, cd, stig, st, notes, *, roar_atk=0.0, fury_front=0.
         if key == "DOOM":
             doom_vals = cd.vals(SID["DOOM"], build.stigmas[SID["DOOM"]])
             absorb = float(doom_vals[4]) / 100 if len(doom_vals) > 4 and isinstance(doom_vals[4], (int, float)) else 0.05
+        # Assault Fury: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "AFURY"
+        # Doom Shield waits while a Judgment window still has presses left: its reset then gives a fresh set of
+        # presses rather than throwing the rest away (Season 2, 0.2.522)
+        hold = ("!judgment_open",) if key == "DOOM" and doom_resets else ()
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING.get(akey, TIMING["stigma"]),
-                         cooldown=cooldown, mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke, absorb=absorb)
+                         cooldown=cooldown, mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke, absorb=absorb,
+                         affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0, requires=hold)
 
     if stig("NOBLE"):
         # Noble Armor: x1.5 Insulting Roar for its 120 s from stigma level 10, x1.5 Fury from 15 (Fury's block

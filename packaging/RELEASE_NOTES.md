@@ -1,3 +1,15 @@
+## The Templar on Season 2 (0.2.522)
+
+**The Templar's calculations now use Season 2's values.** The model follows the 16 December patch notes:
+
+- **Judgment** can be pressed three times per cooldown, on a 7-second cooldown, and does about 30 % more damage. Shield Smite and Doom Shield open it for 5 seconds and reset its cooldown. Warding Strike and Shield Rush no longer open it.
+- **Judgment's options:** the level-8 option adds damage to each consecutive press. The notes give 25–100 %, which the app takes as 25 % more per press after the first. The level-12 option is +30 % skill Critical Hit (no longer a certain Critical Hit). The level-16 option adds two presses, and Power of Judgment after three in a row: +20 % Attack and +10 % Front Attack Damage Boost for 10 seconds.
+- **Doom Shield** waits until a Judgment window's presses are spent, so its reset gives a fresh set instead of wasting the rest. That is about 2.4 % more damage.
+- **Punishment** is an instant press now, no longer charged. Its level-8 option gives +50 % Multi-Hit Chance.
+- **Smaller changes:** Shield Smite has a 7-second cooldown and Warding Strike a 45-second one. Punishing Strike does about 10 % less. Vicious Strike's option takes 1 second off Warding Strike's cooldown. Assault Fury takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 21,053 DPS, 4 % above the same search before Season 2 (20,263). Judgment makes up 37 % of it. No Season 2 Templar fight has been uploaded yet to check it against.
+
 ## The Assassin on Season 2 (0.2.519)
 
 **The Assassin's calculations now use Season 2's values**, the second class after the Chanter. They had stopped with an error on them, so the app had kept the data from before Season 2. The model follows the 16 December patch notes:
