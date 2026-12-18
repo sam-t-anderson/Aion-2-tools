@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-12-04T18:11:48.650928+00:00",
+  "retrieved_at": "2026-12-17T15:54:28.910738+00:00",
   "sources": [
     "https://metabot.gg/",
     "https://gamers4.life/aion-2/database/en/crafting-calculator/"
@@ -29947,6 +29947,27 @@
       "url": "https://dbaion2.ru/icons/UT_256_MOB_Alturadon_01.webp",
       "matched_name": "Awakened Alturadon"
     },
+    "parser:npc:2921400": {
+      "namespace": "parser",
+      "kind": "npc",
+      "id": "2921400",
+      "url": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
+      "matched_name": "Snipe Test Subject"
+    },
+    "parser:npc:2921401": {
+      "namespace": "parser",
+      "kind": "npc",
+      "id": "2921401",
+      "url": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
+      "matched_name": "Snipe Test Subject"
+    },
+    "parser:npc:2921402": {
+      "namespace": "parser",
+      "kind": "npc",
+      "id": "2921402",
+      "url": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
+      "matched_name": "Firebomb Rain"
+    },
     "parser:npc:2921425": {
       "namespace": "parser",
       "kind": "npc",
@@ -34368,9 +34389,9 @@
   "missing": [],
   "npc_portrait_source": {
     "url": "https://dbaion2.ru/data-en/npcs.json",
-    "sha256": "af466762b6408318d77e13c1633cb97393c7724d4db2386aac8b840b087cfcb9",
-    "retrieved_at": "2026-12-04T18:11:44.403629+00:00",
-    "matched_npcs": 1321,
+    "sha256": "03b9270f04bcf49d8a4a20c95c8108d24268ac46830972e309dd9d1069c40d1b",
+    "retrieved_at": "2026-12-17T15:54:24.011259+00:00",
+    "matched_npcs": 1324,
     "rule": "Only existing boss-category NPC IDs with exact case-insensitive English name agreement. Portraits do not alter NPC roles, zone, difficulty or game build."
   },
   "npc_portraits": {
@@ -35389,6 +35410,9 @@
     "2920935": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
     "2920973": "https://dbaion2.ru/icons/UT_256_MOB_Neuth_03_V01.webp",
     "2921031": "https://dbaion2.ru/icons/UT_256_MOB_Alturadon_01.webp",
+    "2921400": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
+    "2921401": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
+    "2921402": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
     "2921425": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
     "2921426": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
     "2921427": "https://dbaion2.ru/icons/UT_Marker_Monster_Boss.webp",
