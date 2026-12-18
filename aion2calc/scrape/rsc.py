@@ -58,6 +58,36 @@ def find_object(data: str, marker: str) -> dict:
     return json.loads(extract_object(data, i))
 
 
+_REF = re.compile(r"\$[0-9a-f]+")
+
+
+def text_row(data: str, ref: str) -> str | None:
+    """The text of row ``ref`` (``<id>:T<length>,<text>``), or None when it is no text row. A text row ends where
+    its length (hexadecimal, in UTF-8 bytes) says, with no line end: the next row follows right after it."""
+    m = re.search(rf"(?:^|\n){re.escape(ref)}:T([0-9a-f]+),", data) or re.search(rf"{re.escape(ref)}:T([0-9a-f]+),", data)
+    if not m:
+        return None
+    size = int(m.group(1), 16)
+    raw = data[m.end():m.end() + size].encode("utf-8")[:size]
+    return raw.decode("utf-8", errors="ignore")
+
+
+def resolve_text_refs(value, data: str):
+    """``value`` (a JSON object read from a payload) with every ``"$<id>"`` string that points at a text row replaced
+    by the row's text. A page names a long string by such a row: metabot.gg's class build pages give the most common
+    build's Daevanion nodes that way since the 16 December 2026 update, and the class data kept the reference
+    ("$157") in their place, so the typical top build had no Daevanion nodes (0.2.520). A string of the page's own
+    that starts with "$" comes escaped as "$$", so it never reads as a reference."""
+    if isinstance(value, dict):
+        return {key: resolve_text_refs(item, data) for key, item in value.items()}
+    if isinstance(value, list):
+        return [resolve_text_refs(item, data) for item in value]
+    if isinstance(value, str) and _REF.fullmatch(value):
+        text = text_row(data, value[1:])
+        return value if text is None else text
+    return value
+
+
 def _parse_row(v: str):
     if v.startswith("T"):
         m = re.match(r"T[0-9a-f]+,(.*)", v, re.S)

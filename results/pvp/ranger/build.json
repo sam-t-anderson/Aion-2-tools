@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 415,
  "dps": {
-  "pvp": 11854.128617399432,
-  "pvp_burst": 13758.826581284005
+  "pvp": 12388.50579641542,
+  "pvp_burst": 14006.803798054687
  },
- "score": 12806.477599341719,
+ "score": 13197.654797235053,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -174,7 +174,7 @@
   },
   "loadout": "ranger_l45_global_median",
   "loadout_fingerprint": "a869750b3d222ec68f7597f221202f77b3efa00936ead3faaea9a1dfaa37b469",
-  "data_fingerprint": "5ff2328f7fae125b2ff69ad8782f6e6ebba5fa448dea652a93b6563578c7207a",
+  "data_fingerprint": "50f6d8dddc525b389c3ca715d248a78423ff456594e8bedbe240860ddd6086e5",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,7 +191,7 @@
    "per_skill": 7
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "467476cfbe72a3f0e63acae527184acee8e586d94f179b797cb3567a2580c1a6"
+  "scope": "b48a9ffa86cbe9cb721eedff2136600fb5725e9d34613cd431552b85bc2e8dc2"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -199,7 +199,7 @@
    "Snipe": 10,
    "Marking Shot": 10,
    "Drill Dart": 10,
-   "Gale Arrow": 10,
+   "Gale Arrow": 6,
    "Burst Arrow": 10,
    "Suppressing Arrow": 10,
    "Deadshot": 10,
@@ -210,11 +210,13 @@
    "Melee Fire": 10,
    "Hunter's Soul": 10,
    "Arrow Scattershot": 5,
-   "Tempest Shot": 10,
+   "Tempest Shot": 8,
    "Vigilant Eye": 10,
    "Wind Vigor": 10,
    "Unyielding Resolve": 10,
-   "Revitalization Contract": 10
+   "Revitalization Contract": 10,
+   "Explosion Trap": 10,
+   "Defiance": 2
   },
   "stigmas": {
    "Explosive Arrow": 20,
@@ -233,8 +235,8 @@
    ],
    "Snare Shot": [],
    "Marking Shot": [
-    "+5% Perfect Chance for the duration",
-    "30% chance to inflict Knock Back on hit",
+    "+10% Perfect Chance for the duration",
+    "+1 consecutive use",
     "Ignores Block and Evasion and lands as a Critical Hit"
    ],
    "Drill Dart": [
@@ -244,8 +246,7 @@
    ],
    "Arrow Scattershot": [],
    "Gale Arrow": [
-    "+5s duration",
-    "-10s cooldown"
+    "+5s duration"
    ],
    "Burst Arrow": [
     "Absorbs 1000, 1000% HP",
@@ -254,13 +255,15 @@
    ],
    "Suppressing Arrow": [
     "+50% Multi-Hit on hit",
-    "+1s Stun duration",
     "+20% Skill Speed"
    ],
    "Deadshot": [
     "+30% Skill Speed",
     "Ignores Block and Evasion and lands as Multi-Hit",
     "[Deadshot] grants extra damage on hit"
+   ],
+   "Explosion Trap": [
+    "Pulls enemies on explosion"
    ]
   },
   "daevanion_nodes": [
@@ -293,7 +296,6 @@
    310088,
    310093,
    310094,
-   310096,
    310097,
    310098,
    310099,
@@ -302,7 +304,6 @@
    310102,
    310103,
    310108,
-   310111,
    310115,
    310123,
    310124,
@@ -404,6 +405,10 @@
    320190,
    320191,
    330033,
+   330034,
+   330035,
+   330037,
+   330038,
    330039,
    330048,
    330050,
@@ -411,9 +416,6 @@
    330052,
    330054,
    330058,
-   330063,
-   330064,
-   330065,
    330067,
    330068,
    330069,
@@ -446,7 +448,7 @@
    330132,
    330133,
    330139,
-   330142,
+   330144,
    330147,
    330153,
    330154,
@@ -460,6 +462,7 @@
    330172,
    330174,
    330176,
+   330178,
    330184,
    330185,
    330186,
@@ -565,34 +568,35 @@
    "Deadshot": 7,
    "Snipe": 7,
    "Drill Dart": 7,
-   "Suppressing Arrow": 6,
+   "Suppressing Arrow": 1,
    "Burst Arrow": 7,
    "Marking Shot": 7,
-   "Gale Arrow": 2,
+   "Explosion Trap": 1,
    "Concentrated Fire": 2,
    "Focused Eye": 7,
-   "Hunter's Resolve": 7
+   "Hunter's Resolve": 7,
+   "Rooting Eye": 6
   },
   "effective_levels": {
    "Snipe": 21,
-   "Tempest Shot": 10,
-   "Snare Shot": 3,
+   "Tempest Shot": 8,
+   "Snare Shot": 2,
    "Marking Shot": 21,
    "Drill Dart": 21,
-   "Arrow Scattershot": 5,
-   "Gale Arrow": 16,
-   "Explosion Trap": 1,
+   "Arrow Scattershot": 6,
+   "Gale Arrow": 10,
+   "Explosion Trap": 11,
    "Burst Arrow": 21,
-   "Suppressing Arrow": 20,
+   "Suppressing Arrow": 15,
    "Deadshot": 21,
-   "Defiance": 2,
-   "Vigilant Eye": 10,
+   "Defiance": 3,
+   "Vigilant Eye": 11,
    "Concentrated Fire": 16,
    "Wind Vigor": 10,
    "Focused Eye": 21,
    "Hunter's Resolve": 21,
-   "Unyielding Resolve": 13,
-   "Rooting Eye": 14,
+   "Unyielding Resolve": 12,
+   "Rooting Eye": 20,
    "Melee Fire": 14,
    "Revitalization Contract": 13,
    "Hunter's Soul": 14,
@@ -787,7 +791,7 @@
      {
       "id": 14090010,
       "number": 1,
-      "text": "+5% Perfect Chance for the duration",
+      "text": "+10% Perfect Chance for the duration",
       "unlock": 8,
       "available": true,
       "selected": true,
@@ -799,7 +803,7 @@
       "text": "30% chance to inflict Knock Back on hit",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -817,7 +821,7 @@
       "text": "+1 consecutive use",
       "unlock": 12,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -896,8 +900,8 @@
     "id": 14070000,
     "skill": "Suppressing Arrow",
     "kind": "active",
-    "level": 20,
-    "slots": 3,
+    "level": 15,
+    "slots": 2,
     "automatic": false,
     "effects": [
      {
@@ -915,7 +919,7 @@
       "text": "+1s Stun duration",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -941,21 +945,79 @@
       "number": 5,
       "text": "25% chance to reset cooldown on hit",
       "unlock": 16,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": null,
-    "next_slot_level": null,
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 14170000,
+    "skill": "Explosion Trap",
+    "kind": "active",
+    "level": 11,
+    "slots": 1,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 14170010,
+      "number": 1,
+      "text": "Pulls enemies on explosion",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14170020,
+      "number": 2,
+      "text": "+1s Stun duration",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14170030,
+      "number": 3,
+      "text": "Extra damage after 3s on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14170040,
+      "number": 4,
+      "text": "+20% Stun Chance",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14170050,
+      "number": 5,
+      "text": "+1 consecutive use",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 12,
+    "next_slot_level": 12,
     "free": 0
    },
    {
     "id": 14110000,
     "skill": "Gale Arrow",
     "kind": "active",
-    "level": 16,
-    "slots": 2,
+    "level": 10,
+    "slots": 1,
     "automatic": false,
     "effects": [
      {
@@ -990,7 +1052,7 @@
       "number": 4,
       "text": "Increases Combat Speed, PvE Damage Boost, and PvP Damage Boost when less targets hit",
       "unlock": 12,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -999,20 +1061,20 @@
       "number": 5,
       "text": "-10s cooldown",
       "unlock": 16,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": null,
-    "next_slot_level": 20,
+    "next_effect_level": 12,
+    "next_slot_level": 12,
     "free": 0
    },
    {
     "id": 14340000,
     "skill": "Tempest Shot",
     "kind": "active",
-    "level": 10,
+    "level": 8,
     "slots": 1,
     "automatic": false,
     "effects": [
@@ -1070,7 +1132,7 @@
     "id": 14330000,
     "skill": "Arrow Scattershot",
     "kind": "active",
-    "level": 5,
+    "level": 6,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1125,68 +1187,10 @@
     "free": 0
    },
    {
-    "id": 14130000,
-    "skill": "Snare Shot",
-    "kind": "active",
-    "level": 3,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 14130010,
-      "number": 1,
-      "text": "+20% Move Speed reduction",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14130020,
-      "number": 2,
-      "text": "+20% Skill Speed",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14130030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14130040,
-      "number": 4,
-      "text": "Adds [Shackling Arrow] Chain Skill",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14130050,
-      "number": 5,
-      "text": "+2s Slow and Root duration",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
     "id": 14260000,
     "skill": "Defiance",
     "kind": "active",
-    "level": 2,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1241,53 +1245,53 @@
     "free": 0
    },
    {
-    "id": 14170000,
-    "skill": "Explosion Trap",
+    "id": 14130000,
+    "skill": "Snare Shot",
     "kind": "active",
-    "level": 1,
+    "level": 2,
     "slots": 0,
     "automatic": false,
     "effects": [
      {
-      "id": 14170010,
+      "id": 14130010,
       "number": 1,
-      "text": "Pulls enemies on explosion",
+      "text": "+20% Move Speed reduction",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14170020,
+      "id": 14130020,
       "number": 2,
-      "text": "+1s Stun duration",
+      "text": "+20% Skill Speed",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14170030,
+      "id": 14130030,
       "number": 3,
-      "text": "Extra damage after 3s on hit",
+      "text": "Changes to mobile skill",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14170040,
+      "id": 14130040,
       "number": 4,
-      "text": "+20% Stun Chance",
+      "text": "Adds [Shackling Arrow] Chain Skill",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14170050,
+      "id": 14130050,
       "number": 5,
-      "text": "+1 consecutive use",
+      "text": "+2s Slow and Root duration",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1497,88 +1501,88 @@
   ]
  },
  "policy": [
-  "marking_shot",
-  "deadshot",
-  "explosive_arrow",
-  "gale_arrow",
-  "vaizel_s_authority",
-  "suppressing_arrow",
-  "assault_smite",
-  "ensnaring_trap",
   "burst_arrow",
+  "vaizel_s_authority",
+  "explosive_arrow",
+  "assault_smite",
+  "deadshot",
   "drill_dart",
+  "ensnaring_trap",
+  "marking_shot",
+  "suppressing_arrow",
+  "explosion_trap",
   "snipe"
  ],
  "shares": {
-  "Snipe (chain)": 0.15552847370837622,
-  "Snipe": 0.11400049797240422,
-  "Marking Shot": 0.10436225121636278,
-  "Drill Dart": 0.09778335231437806,
-  "Deadshot": 0.07368585397545967,
-  "Explosive Arrow": 0.06920337929479811,
-  "Burst Arrow": 0.06570446301349449,
-  "Gale Arrow": 0.05907754344137222,
-  "Rooting Eye": 0.050825244886312314,
-  "Concentrated Fire": 0.04548188890024258,
-  "Melee Fire": 0.040999019441390984,
-  "Suppressing Arrow": 0.03632770148341943,
-  "Ensnaring Trap (chain)": 0.033206508982685505,
-  "Hunter's Soul": 0.02383342494473835,
-  "Ensnaring Trap": 0.02228792784790714,
-  "Assault Smite": 0.007692468576658639
+  "Marking Shot": 0.19245816776247204,
+  "Snipe (chain)": 0.12448256161731304,
+  "Drill Dart": 0.10281419351564733,
+  "Snipe": 0.09222339013256323,
+  "Deadshot": 0.08461637641398558,
+  "Explosive Arrow": 0.06960804003986575,
+  "Burst Arrow": 0.06231561337929945,
+  "Rooting Eye": 0.049164670697028026,
+  "Concentrated Fire": 0.040826310134306536,
+  "Melee Fire": 0.03679346437158728,
+  "Ensnaring Trap (chain)": 0.031774148947767415,
+  "Suppressing Arrow": 0.028452180497523107,
+  "Hunter's Soul": 0.028123830104017956,
+  "Explosion Trap": 0.02765985789701441,
+  "Ensnaring Trap": 0.021326539912574154,
+  "Assault Smite": 0.007360654577035424
  },
  "opener": [
   [
    0.0,
-   "marking_shot"
-  ],
-  [
-   0.91,
-   "deadshot"
-  ],
-  [
-   1.63,
-   "explosive_arrow"
-  ],
-  [
-   2.53,
-   "gale_arrow"
-  ],
-  [
-   3.44,
-   "vaizel_s_authority"
-  ],
-  [
-   4.03,
-   "suppressing_arrow"
-  ],
-  [
-   4.8,
-   "assault_smite"
-  ],
-  [
-   5.7,
-   "ensnaring_trap"
-  ],
-  [
-   6.61,
    "burst_arrow"
   ],
   [
-   7.52,
+   0.91,
+   "vaizel_s_authority"
+  ],
+  [
+   1.49,
+   "explosive_arrow"
+  ],
+  [
+   2.4,
+   "assault_smite"
+  ],
+  [
+   3.31,
+   "deadshot"
+  ],
+  [
+   4.03,
    "drill_dart"
   ],
   [
-   8.29,
-   "snipe"
+   4.8,
+   "ensnaring_trap"
   ],
   [
-   9.06,
-   "snipe"
-  ],
-  [
-   9.83,
+   5.7,
    "marking_shot"
+  ],
+  [
+   6.61,
+   "marking_shot"
+  ],
+  [
+   7.52,
+   "suppressing_arrow"
+  ],
+  [
+   8.29,
+   "explosion_trap"
+  ],
+  [
+   9.2,
+   "drill_dart"
+  ],
+  [
+   9.97,
+   "snipe"
   ],
   [
    10.74,
@@ -1590,94 +1594,94 @@
   ],
   [
    12.28,
-   "gale_arrow"
+   "snipe"
   ],
   [
-   13.18,
+   13.05,
+   "snipe"
+  ],
+  [
+   13.82,
+   "snipe"
+  ],
+  [
+   14.59,
    "drill_dart"
   ],
   [
-   13.96,
-   "snipe"
+   15.36,
+   "marking_shot"
   ],
   [
-   14.72,
+   16.26,
    "deadshot"
-  ],
-  [
-   15.44,
-   "snipe"
-  ],
-  [
-   16.21,
-   "snipe"
   ],
   [
    16.98,
-   "snipe"
-  ],
-  [
-   17.75,
-   "snipe"
-  ],
-  [
-   18.52,
-   "drill_dart"
-  ],
-  [
-   19.29,
    "marking_shot"
   ],
   [
-   20.2,
+   17.89,
    "snipe"
   ],
   [
-   20.97,
+   18.66,
    "snipe"
   ],
   [
-   21.74,
-   "gale_arrow"
-  ],
-  [
-   22.64,
-   "snipe"
-  ],
-  [
-   23.41,
-   "suppressing_arrow"
-  ],
-  [
-   24.18,
-   "drill_dart"
-  ],
-  [
-   24.96,
-   "snipe"
-  ],
-  [
-   25.73,
-   "deadshot"
-  ],
-  [
-   26.44,
+   19.43,
    "burst_arrow"
   ],
   [
-   27.35,
+   20.34,
+   "drill_dart"
+  ],
+  [
+   21.11,
    "snipe"
   ],
   [
-   28.12,
+   21.88,
    "snipe"
   ],
   [
-   28.89,
+   22.65,
+   "snipe"
+  ],
+  [
+   23.42,
+   "snipe"
+  ],
+  [
+   24.18,
+   "snipe"
+  ],
+  [
+   24.95,
    "marking_shot"
   ],
   [
-   29.8,
+   25.86,
+   "drill_dart"
+  ],
+  [
+   26.63,
+   "marking_shot"
+  ],
+  [
+   27.54,
+   "suppressing_arrow"
+  ],
+  [
+   28.31,
+   "deadshot"
+  ],
+  [
+   29.03,
+   "explosion_trap"
+  ],
+  [
+   29.94,
    "explosive_arrow"
   ]
  ],
@@ -1695,7 +1699,7 @@
  },
  "evaluation": {
   "model": "0.3.13",
-  "scope": "467476cfbe72a3f0e63acae527184acee8e586d94f179b797cb3567a2580c1a6",
+  "scope": "b48a9ffa86cbe9cb721eedff2136600fb5725e9d34613cd431552b85bc2e8dc2",
   "policy_version": 2
  },
  "candidate_generation": {
@@ -1708,26 +1712,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 12334.46352205331,
+     "score": 12748.088854791109,
      "dps": {
-      "pvp": 12009.421699681232,
-      "pvp_burst": 12659.505344425388
+      "pvp": 12451.796479332696,
+      "pvp_burst": 13044.381230249524
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 10301.557934027598,
+     "score": 10609.796591962833,
      "dps": {
-      "pvp": 7168.028011658302,
-      "pvp_burst": 13435.087856396894
+      "pvp": 7265.312875493904,
+      "pvp_burst": 13954.280308431764
      }
     },
     {
      "objective": "weighted",
-     "score": 12806.477599341719,
+     "score": 13197.654797235053,
      "dps": {
-      "pvp": 11854.128617399432,
-      "pvp_burst": 13758.826581284005
+      "pvp": 12388.50579641542,
+      "pvp_burst": 14006.803798054687
      }
     }
    ]

@@ -205,3 +205,38 @@ def test_saved_advice_with_shifted_titles_is_calculated_again():
     assert not shifted_titles({"titles": {"slots": {"Attack": {"equipped": right}},
                                           "collect": [{"name": "Unbound by Genus", "owned_bonus": "PvE Damage Boost +1%"}]}})
     assert not shifted_titles({"character": {}})
+
+
+def test_a_class_build_reads_the_daevanion_nodes_a_page_names_by_a_text_row():
+    """Since the 16 December 2026 update metabot.gg's class build pages name the most common build's Daevanion nodes
+    by a text row ("daevanion":"$157", and the row 157:T<length>,<text> elsewhere, with no line end after the text).
+    The class data kept "$157", so the typical top build of a class on Season 2's data had no Daevanion nodes
+    (0.2.520)."""
+    from aion2calc.scrape.rsc import resolve_text_refs, text_row
+    nodes = "81-0.1.2.6_82-0.3"
+    first = '{"skills":[{"id":1}],"preset":{"level":45,"daevanion":"$1a","skills":[]},"note":"$$1a"}'
+    data = f'0:{first}\n1a:T{len(nodes.encode()):x},{nodes}1b:["$","div",null,{{}}]'
+    build = resolve_text_refs(json.loads(first), data)
+    assert build["preset"]["daevanion"] == nodes                  # the row's own length, not what follows it
+    assert build["note"] == "$$1a" and build["skills"] == [{"id": 1}]   # an escaped "$" is no reference
+    assert text_row(data, "ff") is None and resolve_text_refs("$ff", data) == "$ff"
+
+
+def test_the_bundled_class_data_holds_no_unresolved_reference_and_every_typical_build_its_nodes():
+    import re
+    from aion2calc.paths import PKG_DATA
+    from aion2calc.scenarios import typical_build
+
+    def strings(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from strings(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from strings(item)
+        elif isinstance(value, str):
+            yield value
+    for path in sorted((PKG_DATA / "global" / "classes").glob("*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        assert not [s for s in strings(raw) if re.fullmatch(r"\$[0-9a-f]+", s)], path.name
+        assert len(typical_build(path.stem).daevanion) > 150, path.name

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from .http import fetch
-from .rsc import find_object, flight, text_lines
+from .rsc import find_object, flight, resolve_text_refs, text_lines
 
 BASE = "https://metabot.gg/en/aion-2"
 CLASSES = ["gladiator", "templar", "assassin", "ranger",
@@ -25,8 +25,9 @@ def class_data(cls: str, fresh: bool = False) -> dict:
     """Skills, budgets, Daevanion boards and base stats for one class (``fresh`` skips the page cache)."""
     age = 0 if fresh else 7 * 86400
     build_data = flight(fetch(f"{BASE}/classes/{cls}/build", max_age=age))
-    build = find_object(build_data, '{"skills":[{"id":')
-    daev = find_object(flight(fetch(f"{BASE}/daevanion/{cls}", max_age=age)), '{"boards":[')
+    build = resolve_text_refs(find_object(build_data, '{"skills":[{"id":'), build_data)
+    daev_data = flight(fetch(f"{BASE}/daevanion/{cls}", max_age=age))
+    daev = resolve_text_refs(find_object(daev_data, '{"boards":['), daev_data)
     class_page = flight(fetch(f"{BASE}/classes/{cls}", max_age=age))
     base_stats = _base_stats(class_page)
     return {

@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 30259.386112125067,
-  "pvp_burst": 31032.23348128493
+  "pvp": 29204.850432335803,
+  "pvp_burst": 31762.08453317783
  },
- "score": 30645.809796704998,
+ "score": 30483.467482756816,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -174,7 +174,7 @@
   },
   "loadout": "chanter_l45_global_median",
   "loadout_fingerprint": "566d30d938ac33f1d212bda64e636a4ccbde13172b1ed2a0a122ef32f846e22d",
-  "data_fingerprint": "aba6fc733368bcd04a67a9ae90848b57daf9d7565b926a47a0a5deb78b076c35",
+  "data_fingerprint": "0861a7335508d0c41bcfa437ce31d5052a02b113491ee454af745c83befbf691",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,7 +191,7 @@
    "per_skill": 13
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "8900f16f571c1fd8f30adaaf81155c877fddcd8b38ccc987bc93b1dae1270319"
+  "scope": "7f48f08f6ab3f09390e604eef379515d0e20908c5576459fc28ae9a3e513397b"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -202,14 +202,14 @@
    "Impactful Crush": 10,
    "Dark Crush": 10,
    "Heat Wave Blow": 10,
+   "Tremor Crush": 10,
    "Wave Blow": 10,
    "Spinning Strike": 10,
    "Inspiring Spell": 10,
    "Attack Preparation": 10,
    "Impact Hit": 10,
    "Wind's Promise": 10,
-   "Gust Rampage": 5,
-   "Blessing of Life": 10,
+   "Blessing of Life": 5,
    "Crossguard": 10,
    "Protection Circle": 10,
    "Raging Spell": 10,
@@ -218,19 +218,21 @@
   },
   "stigmas": {
    "Marchutan's Wrath": 20,
-   "Obliterate": 20,
    "Assault Shock": 20,
-   "Fracturing Blow": 20
+   "Barrier Spell": 15,
+   "Tempest's Call": 20,
+   "Power of the Storm": 15
   },
   "specs": {
    "Onslaught": [
-    "+50% Multi-Hit on hit",
+    "+20% MP restored",
     "-1s [Spinning Strike] cooldown on hit",
     "Adds [Storm Chain] Chain Skill"
    ],
    "Incandescent Blow": [
     "-20% MP consumed",
-    "Deals up to 12% more damage when less targets are hit"
+    "Deals up to 12% more damage when less targets are hit",
+    "Multi-Hit on hit"
    ],
    "Rushing Smash": [
     "-20% target's Impact-type Resist for 5s",
@@ -239,31 +241,32 @@
    ],
    "Impactful Crush": [
     "Changes to AoE damage",
-    "+1s [Impactful Crush] Stun duration",
     "+30% Skill Speed"
    ],
    "Dark Crush": [
     "Absorbs 70, 70% HP",
-    "Critical Hit on hit",
+    "Deals extra damage on attacking a target afflicted with Impact-type status",
     "Adds [Piercing Strike] Chain Skill"
    ],
-   "Gust Rampage": [],
    "Heat Wave Blow": [
     "40% chance to inflict Stun for 3s",
-    "Up to +20% damage when more targets hit",
-    "Ignores Block and Evasion and lands as Multi-Hit"
+    "+20% Seal Chance"
    ],
    "Recuperation": [],
-   "Tremor Crush": [],
+   "Tremor Crush": [
+    "Restores 300 Stamina on hit",
+    "+10m [Tremor Crush] range",
+    "Adds [Surging Strike] Chain Skill"
+   ],
    "Spinning Strike": [
     "-5s cooldown",
     "Up to +20% damage when less targets hit",
-    "Ignores Block and Evasion and lands as a Critical Hit"
+    "Critical Hit on hit"
    ],
    "Wave Blow": [
     "Multi-Hit on hit",
     "+6m Range",
-    "+1s Knockdown duration"
+    "-5s cooldown"
    ]
   },
   "daevanion_nodes": [
@@ -297,19 +300,15 @@
    810093,
    810094,
    810095,
-   810096,
    810097,
    810098,
-   810099,
    810100,
    810101,
    810102,
    810103,
-   810111,
+   810108,
    810115,
    810123,
-   810124,
-   810125,
    810126,
    810127,
    810128,
@@ -317,16 +316,16 @@
    810130,
    810131,
    810132,
-   810133,
    810138,
-   810140,
    810142,
    810144,
    810147,
    810153,
    810154,
+   810155,
    810157,
    810158,
+   810159,
    810161,
    810162,
    810163,
@@ -335,15 +334,13 @@
    810171,
    810172,
    810174,
-   810175,
    810176,
    810178,
    810183,
-   810184,
-   810185,
    810187,
    810188,
    810191,
+   810192,
    810193,
    820034,
    820035,
@@ -370,8 +367,6 @@
    820084,
    820086,
    820088,
-   820093,
-   820094,
    820095,
    820097,
    820099,
@@ -380,6 +375,7 @@
    820103,
    820109,
    820114,
+   820117,
    820123,
    820124,
    820125,
@@ -388,10 +384,11 @@
    820132,
    820133,
    820138,
+   820140,
    820144,
    820145,
    820146,
-   820148,
+   820155,
    820156,
    820157,
    820158,
@@ -431,7 +428,6 @@
    830094,
    830097,
    830098,
-   830099,
    830100,
    830101,
    830102,
@@ -452,8 +448,8 @@
    830139,
    830142,
    830147,
+   830154,
    830155,
-   830156,
    830157,
    830158,
    830159,
@@ -463,13 +459,16 @@
    830170,
    830172,
    830174,
-   830178,
+   830175,
+   830176,
    830184,
    830185,
    830186,
    830189,
+   830191,
    830192,
    830193,
+   840017,
    840018,
    840019,
    840022,
@@ -491,36 +490,31 @@
    840054,
    840057,
    840059,
-   840062,
-   840063,
    840064,
    840066,
    840067,
-   840069,
    840070,
    840071,
    840072,
    840073,
    840074,
    840081,
-   840085,
    840092,
    840093,
    840094,
    840095,
+   840096,
    840097,
    840098,
    840100,
    840101,
    840104,
    840107,
-   840109,
    840115,
    840117,
    840119,
    840123,
    840124,
-   840125,
    840126,
    840127,
    840128,
@@ -534,6 +528,8 @@
    840141,
    840145,
    840147,
+   840152,
+   840153,
    840154,
    840155,
    840156,
@@ -547,7 +543,6 @@
    840173,
    840174,
    840177,
-   840182,
    840184,
    840187,
    840190,
@@ -562,16 +557,16 @@
    840209
   ],
   "sp_spent": 383,
-  "stigma_spent": 300,
+  "stigma_spent": 295,
   "daevanion_cost": 416,
   "bonus": {
    "Onslaught": 6,
-   "Incandescent Blow": 2,
-   "Impactful Crush": 6,
+   "Incandescent Blow": 6,
    "Wave Blow": 6,
    "Rushing Smash": 6,
    "Dark Crush": 6,
-   "Heat Wave Blow": 6,
+   "Heat Wave Blow": 2,
+   "Tremor Crush": 6,
    "Spinning Strike": 6,
    "Inspiring Spell": 7,
    "Attack Preparation": 6,
@@ -580,19 +575,19 @@
   },
   "effective_levels": {
    "Onslaught": 20,
-   "Incandescent Blow": 16,
+   "Incandescent Blow": 20,
    "Rushing Smash": 20,
-   "Impactful Crush": 20,
+   "Impactful Crush": 14,
    "Dark Crush": 20,
-   "Gust Rampage": 6,
-   "Heat Wave Blow": 20,
-   "Recuperation": 2,
-   "Tremor Crush": 4,
+   "Gust Rampage": 1,
+   "Heat Wave Blow": 16,
+   "Recuperation": 3,
+   "Tremor Crush": 20,
    "Wave Blow": 20,
    "Spinning Strike": 20,
-   "Defiance": 2,
-   "Blessing of Life": 10,
-   "Crossguard": 11,
+   "Defiance": 3,
+   "Blessing of Life": 5,
+   "Crossguard": 12,
    "Protection Circle": 11,
    "Inspiring Spell": 21,
    "Attack Preparation": 20,
@@ -602,9 +597,10 @@
    "Survival Willpower": 10,
    "Wind's Promise": 27,
    "Marchutan's Wrath": 20,
-   "Obliterate": 20,
    "Assault Shock": 20,
-   "Fracturing Blow": 20
+   "Barrier Spell": 15,
+   "Tempest's Call": 20,
+   "Power of the Storm": 15
   },
   "specialties": [
    {
@@ -630,16 +626,16 @@
       "text": "Deals extra damage on attacking a target afflicted with Impact-type status",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
       "id": 18100030,
       "number": 3,
-      "text": "Critical Hit on hit",
+      "text": "+200 skill Critical Hit",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -666,114 +662,56 @@
     "free": 0
    },
    {
-    "id": 18150000,
-    "skill": "Heat Wave Blow",
+    "id": 18040000,
+    "skill": "Incandescent Blow",
     "kind": "active",
     "level": 20,
     "slots": 3,
     "automatic": false,
     "effects": [
      {
-      "id": 18150010,
+      "id": 18040010,
       "number": 1,
-      "text": "40% chance to inflict Stun for 3s",
+      "text": "-20% MP consumed",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18150020,
+      "id": 18040020,
       "number": 2,
-      "text": "+20% Seal Chance",
+      "text": "+200 Accuracy while using skill",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18150030,
+      "id": 18040030,
       "number": 3,
-      "text": "Up to +20% damage when more targets hit",
+      "text": "Deals up to 12% more damage when less targets are hit",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18150040,
+      "id": 18040040,
       "number": 4,
-      "text": "Ignores Block and Evasion and lands as Multi-Hit",
+      "text": "-200 enemy Accuracy for 3s on landing Bursting Blow",
       "unlock": 12,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
-      "id": 18150050,
+      "id": 18040050,
       "number": 5,
-      "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
+      "text": "Multi-Hit on hit",
       "unlock": 16,
       "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 18060000,
-    "skill": "Impactful Crush",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 18060010,
-      "number": 1,
-      "text": "Changes to AoE damage",
-      "unlock": 8,
-      "available": true,
       "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060020,
-      "number": 2,
-      "text": "+1s [Impactful Crush] Stun duration",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18060040,
-      "number": 4,
-      "text": "+30% Skill Speed",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060050,
-      "number": 5,
-      "text": "+20% [Impactful Crush] Stun Chance",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
       "free": false
      }
     ],
@@ -795,7 +733,7 @@
       "text": "+20% MP restored",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -810,10 +748,10 @@
      {
       "id": 18010030,
       "number": 3,
-      "text": "+50% Multi-Hit on hit",
+      "text": "+50% Multi-Hit Chance",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -944,10 +882,68 @@
      {
       "id": 18290050,
       "number": 5,
-      "text": "Ignores Block and Evasion and lands as a Critical Hit",
+      "text": "Critical Hit on hit",
       "unlock": 16,
       "available": true,
       "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 18210000,
+    "skill": "Tremor Crush",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 18210010,
+      "number": 1,
+      "text": "Restores 300 Stamina on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18210020,
+      "number": 2,
+      "text": "+10m [Tremor Crush] range",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18210030,
+      "number": 3,
+      "text": "+50% Multi-Hit Chance",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18210040,
+      "number": 4,
+      "text": "Adds [Surging Strike] Chain Skill",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18210050,
+      "number": 5,
+      "text": "+25% [Tremor Crush] Stun Chance",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
       "free": false
      }
     ],
@@ -987,7 +983,7 @@
       "text": "+1s Knockdown duration",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -1005,7 +1001,7 @@
       "text": "-5s cooldown",
       "unlock": 16,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      }
     ],
@@ -1014,53 +1010,53 @@
     "free": 0
    },
    {
-    "id": 18040000,
-    "skill": "Incandescent Blow",
+    "id": 18150000,
+    "skill": "Heat Wave Blow",
     "kind": "active",
     "level": 16,
     "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 18040010,
+      "id": 18150010,
       "number": 1,
-      "text": "-20% MP consumed",
+      "text": "40% chance to inflict Stun for 3s",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18040020,
+      "id": 18150020,
       "number": 2,
-      "text": "+200 Block while using skill",
+      "text": "+20% Seal Chance",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18150030,
+      "number": 3,
+      "text": "Up to +20% damage when more targets hit",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18040030,
-      "number": 3,
-      "text": "Deals up to 12% more damage when less targets are hit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18040040,
+      "id": 18150040,
       "number": 4,
-      "text": "-200 enemy Accuracy for 3s on landing Bursting Blow",
+      "text": "Ignores Block and Evasion and lands as a Multi-Hit",
       "unlock": 12,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18040050,
+      "id": 18150050,
       "number": 5,
-      "text": "Ignores Block and Evasion and lands as Multi-Hit",
+      "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -1072,126 +1068,68 @@
     "free": 0
    },
    {
-    "id": 18300000,
-    "skill": "Gust Rampage",
+    "id": 18060000,
+    "skill": "Impactful Crush",
     "kind": "active",
-    "level": 6,
-    "slots": 0,
+    "level": 14,
+    "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 18300010,
+      "id": 18060010,
       "number": 1,
-      "text": "Absorbs 500, 500% HP",
+      "text": "Changes to AoE damage",
       "unlock": 8,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      },
      {
-      "id": 18300020,
+      "id": 18060020,
       "number": 2,
-      "text": "Restores 120 MP",
+      "text": "+1s [Impactful Crush] Stun duration",
       "unlock": 8,
-      "available": false,
+      "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18300030,
+      "id": 18060030,
       "number": 3,
       "text": "Changes to mobile skill",
       "unlock": 8,
-      "available": false,
+      "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18300040,
+      "id": 18060040,
       "number": 4,
-      "text": "Multi-Hit on hit",
+      "text": "+30% Skill Speed",
       "unlock": 12,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      },
      {
-      "id": 18300050,
+      "id": 18060050,
       "number": 5,
-      "text": "-1s all skill cooldowns on hit",
+      "text": "+20% [Impactful Crush] Stun Chance",
       "unlock": 16,
       "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 18210000,
-    "skill": "Tremor Crush",
-    "kind": "active",
-    "level": 4,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 18210010,
-      "number": 1,
-      "text": "Restores 300 Stamina on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18210020,
-      "number": 2,
-      "text": "+10m [Tremor Crush] range",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18210030,
-      "number": 3,
-      "text": "+50% Multi-Hit on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18210040,
-      "number": 4,
-      "text": "Adds [Surging Strike] Chain Skill",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18210050,
-      "number": 5,
-      "text": "+25% [Tremor Crush] Stun Chance",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
+    "next_effect_level": 16,
+    "next_slot_level": 20,
     "free": 0
    },
    {
     "id": 18200000,
     "skill": "Defiance",
     "kind": "active",
-    "level": 2,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1249,7 +1187,7 @@
     "id": 18120000,
     "skill": "Recuperation",
     "kind": "active",
-    "level": 2,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1292,7 +1230,65 @@
      {
       "id": 18120050,
       "number": 5,
-      "text": "-3s cooldown",
+      "text": "-4s cooldown",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
+    "id": 18300000,
+    "skill": "Gust Rampage",
+    "kind": "active",
+    "level": 1,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 18300010,
+      "number": 1,
+      "text": "Absorbs 500, 500% HP",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18300020,
+      "number": 2,
+      "text": "Restores 120 MP",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18300030,
+      "number": 3,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18300040,
+      "number": 4,
+      "text": "Multi-Hit on hit",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18300050,
+      "number": 5,
+      "text": "-0.5s Mastery skill cooldowns on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1353,55 +1349,6 @@
     "free": 0
    },
    {
-    "id": 18130000,
-    "skill": "Fracturing Blow",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 18130010,
-      "number": 1,
-      "text": "-15s cooldown",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18130020,
-      "number": 2,
-      "text": "Inflict Exposed for 5s on hit",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18130030,
-      "number": 3,
-      "text": "Critical Hit on hit",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18130040,
-      "number": 4,
-      "text": "+30% additional Impact-type Status target damage",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
     "id": 18330000,
     "skill": "Marchutan's Wrath",
     "kind": "stigma",
@@ -1430,7 +1377,7 @@
      {
       "id": 18330030,
       "number": 3,
-      "text": "-70% Incoming Heal and Potion Recovery",
+      "text": "-100% Incoming Heal and HP Potion Recovery, -50% HP absorption",
       "unlock": 15,
       "available": true,
       "selected": true,
@@ -1451,44 +1398,44 @@
     "free": 0
    },
    {
-    "id": 18220000,
-    "skill": "Obliterate",
+    "id": 18160000,
+    "skill": "Tempest's Call",
     "kind": "stigma",
     "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 18220010,
+      "id": 18160010,
       "number": 1,
-      "text": "Up to +20% damage when more targets hit",
+      "text": "+100 Accuracy",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18220020,
+      "id": 18160020,
       "number": 2,
-      "text": "+20% Skill Speed",
+      "text": "+10% Perfect Chance",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18220030,
+      "id": 18160030,
       "number": 3,
-      "text": "Critical Hit on hit",
+      "text": "+10% Weapon Damage Boost",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18220040,
+      "id": 18160040,
       "number": 4,
-      "text": "+25% Knockdown Chance",
+      "text": "+10% additional Attack",
       "unlock": 20,
       "available": true,
       "selected": true,
@@ -1498,33 +1445,133 @@
     "next_effect_level": null,
     "next_slot_level": null,
     "free": 0
+   },
+   {
+    "id": 18440000,
+    "skill": "Barrier Spell",
+    "kind": "stigma",
+    "level": 15,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 18440010,
+      "number": 1,
+      "text": "Restores 10% HP when effect expires naturally",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18440020,
+      "number": 2,
+      "text": "+10% PvE Damage Tolerance and +5% PvP Damage Tolerance for 10s when effect expires naturally",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18440030,
+      "number": 3,
+      "text": "+10% HP limit",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18440040,
+      "number": 4,
+      "text": "+1s effect duration",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 20,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 18250000,
+    "skill": "Power of the Storm",
+    "kind": "stigma",
+    "level": 15,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 18250010,
+      "number": 1,
+      "text": "-30s cooldown",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18250020,
+      "number": 2,
+      "text": "+200 Accuracy",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18250030,
+      "number": 3,
+      "text": "+200 Critical Hit",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18250040,
+      "number": 4,
+      "text": "+20% Caster Attack and +10% party member Attack",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 20,
+    "next_slot_level": null,
+    "free": 0
    }
   ]
  },
  "policy": [
   "dark_crush",
+  "marchutan_s_wrath",
+  "tempest_s_call",
   "assault_shock",
   "spinning_strike",
-  "marchutan_s_wrath",
-  "obliterate",
   "rushing_smash",
+  "incandescent_blow [mp_hi]",
+  "tremor_crush",
   "wave_blow",
-  "fracturing_blow",
   "onslaught"
  ],
  "shares": {
-  "Spinning Strike": 0.22529158862052168,
-  "Dark Crush (chain)": 0.16798886084857015,
-  "Onslaught (chain)": 0.14564495925597215,
-  "Dark Crush": 0.11290051133764852,
-  "Onslaught": 0.1109275450480382,
-  "Rushing Smash": 0.08163854625063971,
-  "Wind's Promise": 0.07574948806559269,
-  "Wave Blow": 0.02266128789688522,
-  "Marchutan's Wrath": 0.020800359504601924,
-  "Fracturing Blow": 0.020012979434071054,
-  "Obliterate": 0.012911672887001416,
-  "Assault Shock": 0.0034722008504571578
+  "Spinning Strike": 0.2543950171203101,
+  "Dark Crush (chain)": 0.13485060194472281,
+  "Onslaught (chain)": 0.12614470050287427,
+  "Onslaught": 0.09097911672582233,
+  "Dark Crush": 0.09053521778706813,
+  "Rushing Smash": 0.08807924366946702,
+  "Wind's Promise": 0.07021655434353044,
+  "Incandescent Blow": 0.06865508516122977,
+  "Wave Blow": 0.029288610162057062,
+  "Marchutan's Wrath": 0.021815439039740727,
+  "Tremor Crush (chain)": 0.012707568997962857,
+  "Tremor Crush": 0.00865686036799195,
+  "Assault Shock": 0.0036759841772218286
  },
  "opener": [
   [
@@ -1533,146 +1580,146 @@
   ],
   [
    0.91,
-   "assault_shock"
-  ],
-  [
-   1.82,
-   "spinning_strike"
-  ],
-  [
-   2.72,
    "marchutan_s_wrath"
   ],
   [
-   3.63,
-   "obliterate"
+   1.82,
+   "tempest_s_call"
   ],
   [
-   4.4,
-   "rushing_smash"
+   2.4,
+   "assault_shock"
   ],
   [
-   5.31,
-   "dark_crush"
-  ],
-  [
-   6.22,
-   "wave_blow"
-  ],
-  [
-   7.12,
-   "fracturing_blow"
-  ],
-  [
-   8.03,
-   "onslaught"
-  ],
-  [
-   8.8,
-   "onslaught"
-  ],
-  [
-   9.57,
-   "onslaught"
-  ],
-  [
-   10.34,
-   "dark_crush"
-  ],
-  [
-   11.25,
-   "onslaught"
-  ],
-  [
-   12.02,
-   "onslaught"
-  ],
-  [
-   12.79,
-   "onslaught"
-  ],
-  [
-   13.55,
+   3.31,
    "spinning_strike"
   ],
   [
-   14.46,
-   "onslaught"
-  ],
-  [
-   15.23,
-   "dark_crush"
-  ],
-  [
-   16.14,
-   "onslaught"
-  ],
-  [
-   16.91,
-   "onslaught"
-  ],
-  [
-   17.68,
-   "onslaught"
-  ],
-  [
-   18.45,
+   4.22,
    "rushing_smash"
   ],
   [
-   19.35,
-   "onslaught"
-  ],
-  [
-   20.12,
+   5.12,
    "dark_crush"
   ],
   [
-   21.03,
-   "onslaught"
+   6.03,
+   "incandescent_blow"
   ],
   [
-   21.8,
-   "onslaught"
+   6.8,
+   "incandescent_blow"
   ],
   [
-   22.57,
-   "onslaught"
+   7.57,
+   "incandescent_blow"
   ],
   [
-   23.34,
+   8.34,
+   "incandescent_blow"
+  ],
+  [
+   9.11,
+   "incandescent_blow"
+  ],
+  [
+   9.88,
+   "dark_crush"
+  ],
+  [
+   10.78,
+   "incandescent_blow"
+  ],
+  [
+   11.55,
+   "incandescent_blow"
+  ],
+  [
+   12.32,
+   "incandescent_blow"
+  ],
+  [
+   13.09,
+   "incandescent_blow"
+  ],
+  [
+   13.86,
+   "incandescent_blow"
+  ],
+  [
+   14.63,
+   "dark_crush"
+  ],
+  [
+   15.54,
+   "incandescent_blow"
+  ],
+  [
+   16.31,
+   "incandescent_blow"
+  ],
+  [
+   17.07,
+   "incandescent_blow"
+  ],
+  [
+   17.84,
+   "incandescent_blow"
+  ],
+  [
+   18.61,
+   "rushing_smash"
+  ],
+  [
+   19.52,
+   "dark_crush"
+  ],
+  [
+   20.43,
+   "incandescent_blow"
+  ],
+  [
+   21.2,
+   "incandescent_blow"
+  ],
+  [
+   21.97,
+   "incandescent_blow"
+  ],
+  [
+   22.74,
+   "incandescent_blow"
+  ],
+  [
+   23.5,
+   "incandescent_blow"
+  ],
+  [
+   24.27,
+   "dark_crush"
+  ],
+  [
+   25.18,
+   "incandescent_blow"
+  ],
+  [
+   25.95,
+   "tremor_crush"
+  ],
+  [
+   26.86,
    "spinning_strike"
   ],
   [
-   24.25,
-   "onslaught"
-  ],
-  [
-   25.01,
-   "dark_crush"
-  ],
-  [
-   25.92,
+   27.77,
    "wave_blow"
   ],
   [
-   26.83,
+   28.67,
    "onslaught"
   ],
   [
-   27.6,
-   "onslaught"
-  ],
-  [
-   28.37,
-   "onslaught"
-  ],
-  [
-   29.14,
-   "onslaught"
-  ],
-  [
-   29.91,
+   29.44,
    "dark_crush"
   ]
  ],
@@ -1690,7 +1737,7 @@
  },
  "evaluation": {
   "model": "0.3.13",
-  "scope": "8900f16f571c1fd8f30adaaf81155c877fddcd8b38ccc987bc93b1dae1270319",
+  "scope": "7f48f08f6ab3f09390e604eef379515d0e20908c5576459fc28ae9a3e513397b",
   "policy_version": 2
  },
  "candidate_generation": {
@@ -1703,26 +1750,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 29600.286698433934,
+     "score": 28986.02169249163,
      "dps": {
-      "pvp": 29395.098654084457,
-      "pvp_burst": 29805.47474278341
+      "pvp": 28731.97952112644,
+      "pvp_burst": 29240.06386385682
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 24415.85233436564,
+     "score": 22886.199841287675,
      "dps": {
-      "pvp": 17559.046836876278,
-      "pvp_burst": 31272.657831855002
+      "pvp": 14374.645662743334,
+      "pvp_burst": 31397.754019832013
      }
     },
     {
      "objective": "weighted",
-     "score": 30645.809796704998,
+     "score": 30483.467482756816,
      "dps": {
-      "pvp": 30259.386112125067,
-      "pvp_burst": 31032.23348128493
+      "pvp": 29204.850432335803,
+      "pvp_burst": 31762.08453317783
      }
     }
    ]

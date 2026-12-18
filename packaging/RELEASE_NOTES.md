@@ -10,6 +10,16 @@
 
 The optimizer's best boss build for the median level-45 loadout reads 21,053 DPS, 4 % above the same search before Season 2 (20,263). Judgment makes up 37 % of it. No Season 2 Templar fight has been uploaded yet to check it against.
 
+## The bundled builds load again, and the typical builds keep their Daevanion nodes (0.2.520)
+
+**The planner's bundled builds for the Chanter, Ranger and Assassin load again.** These are the builds offered before you import a character, and they name each skill option by its wording. The 25 November patch reworded some of the Chanter's and the Ranger's options, and Season 2 the Assassin's, so loading one stopped with "Unknown specialty" (since 0.2.510, and 0.2.519 for the Assassin). Each class's boss and PvP builds are searched again on the current data, with the same point budgets as before:
+
+- **Chanter:** 42,510 boss DPS (37,594 before) and 30,483.5 PvP.
+- **Ranger:** 21,779 boss DPS (20,048 before) and 13,197.7 PvP.
+- **Assassin:** 33,496 boss DPS (26,845 before) and 17,211.6 PvP.
+
+**The typical top build of a Season 2 class had no Daevanion nodes.** metabot.gg's pages now give the most common build's Daevanion nodes by reference, and the app stored the reference instead of the nodes. The Chanter's and the Assassin's typical builds therefore read about a third low on a boss (8,311 DPS for the Chanter where 12,998 is right). That is the build reports and the class comparison compare yours with, and the combat logs' buff credit uses it too. The app now reads the nodes for every class, and the Chanter's and the Assassin's data are read again.
+
 ## The Assassin on Season 2 (0.2.519)
 
 **The Assassin's calculations now use Season 2's values**, the second class after the Chanter. They had stopped with an error on them, so the app had kept the data from before Season 2. The model follows the 16 December patch notes:
