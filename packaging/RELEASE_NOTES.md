@@ -1,3 +1,11 @@
+## The database sync reads metabot.gg again (0.2.516)
+
+**The app's database sync at launch reads metabot.gg again.** Since 12 November metabot.gg has refused its requests ("403 Forbidden"), because the app called itself a Chrome browser, which the site refuses from a program. So the item catalog, the titles and the class data stopped updating. The app now names itself, and the sync catches up with the items and titles over a launch or two.
+
+**Class data waits for Season 2.** metabot.gg now shows the 16 December update, and the app still plays every class the way it played before Season 2. With Season 2's values, the Assassin's and the Spiritmaster's calculations stop with an error, and the other classes read 4–41 % higher on mechanics the app doesn't play yet. So the sync keeps the class data you have, and each class takes Season 2's values with the update that brings that class up to Season 2.
+
+**The Brawler stays out of the class picker.** metabot.gg now lists it, but the app doesn't model its Rage and Rampage yet.
+
 ## The fifth stigma on My Character, and the 25 November patch kept (0.2.515)
 
 **My Character now keeps a looked-up character's fifth stigma, and its optimizer fills five stigma slots**, where both stopped at four. The patch's fifth slot (0.2.510) was in the app's own copy of the class data, but the database sync at launch writes metabot.gg's copy into your data folder, the app reads that copy first, and metabot.gg still shows the game from before the patch. So on every computer the sync had run on, the patch was undone:

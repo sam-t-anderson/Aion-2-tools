@@ -17,6 +17,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from .. import __version__
+
+#: The app's own name, sent with every page :func:`fetch` reads (0.2.516). Since 12 November 2026 metabot.gg has
+#: answered a page request that calls itself Chrome with HTTP 403 (its pictures and sitemaps still answer), which
+#: stopped the launch sync's class data, items and titles and the asset refresh's class pages. It answers a client
+#: that names itself, and so do gamers4.life, A2DIL and DBAion2; Python's own name is no way out, as gamers4.life
+#: refuses ``Python-urllib``.
+APP_UA = f"aion2calc/{__version__} (+https://github.com/sam-t-anderson/Aion-2-tools)"
+#: A browser's name, still sent with the official site's JSON (:func:`fetch_json`) and pictures (:func:`fetch_bytes`).
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
@@ -73,7 +82,7 @@ def fetch(url: str, *, max_age: float = 7 * 86400, delay: float = 0.4,
     if cache and path.exists() and time.time() - path.stat().st_mtime < max_age:
         return path.read_text(encoding="utf-8", errors="replace")
     _throttle(delay)
-    headers = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}
+    headers = {"User-Agent": APP_UA, "Accept-Language": "en-US,en;q=0.9"}
     if referer:
         headers["Referer"] = referer
     body = _get(url, headers).decode("utf-8", errors="replace")

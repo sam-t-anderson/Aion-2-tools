@@ -6,7 +6,9 @@ How it finds things
     * the equipment universe is whatever metabot's category pages list
       (weapons, armor, accessories, arcana, theostones), so new items appear
       automatically.
-    * classes are discovered from the sitemap, so a new class shows up too.
+    * classes are discovered from the sitemap, so a new class shows up too, once
+      the calculator models it (``a2log.UNMODELLED_CLASSES``); a class whose kit
+      reads the data from before Season 2 keeps its copy (``BEFORE_SEASON_2``).
 
 What it writes
     * items into the SQLite catalog (``db/store.py``)
@@ -25,6 +27,7 @@ import time
 import traceback
 from dataclasses import dataclass, field
 
+from ..combat.a2log import UNMODELLED_CLASSES
 from ..kit.base import valid_base_stats
 from ..paths import read_json, write_user_json
 from ..scrape import metabot
@@ -37,6 +40,13 @@ UNREAD_ITEMS_STOP = 5          # item pages in a row that read as nothing: the l
 SITEMAPS = ("aion-2-en",)      # one English sitemap since late October 2026, every page with its last change
 #: the sitemaps before that; their names now return the site's sitemap index, which lists no pages
 LEGACY_SITEMAPS = ("aion-2", "aion-2-items-1", "aion-2-collections")
+#: Classes whose kits read the class data as it was before Season 2 (the 16 December 2026 update). metabot.gg shows
+#: Season 2's values (read 18 December), which these kits misread: the Assassin's and the Spiritmaster's stop with an
+#: error, and the others' best boss builds read 4 to 41 % higher, on mechanics the kits do not play (docs/methodology.md,
+#: "metabot.gg refusing the launch sync"). So the sync keeps the class data a player has for them (0.2.516); a class
+#: leaves this set with the update that brings its kit to Season 2.
+BEFORE_SEASON_2 = frozenset({"gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric",
+                             "chanter"})
 
 
 def no_stats(entry: dict) -> bool:
@@ -203,7 +213,11 @@ class Sync:
 
     def _classes(self, conn, pages: dict[str, str]) -> list[str]:
         urls = {u: m for u, m in pages.items() if re.fullmatch(r".*/en/aion-2/classes/[a-z]+", u)}
-        found = sorted(u.rsplit("/", 1)[-1] for u in urls) or list(metabot.CLASSES)
+        listed = sorted(u.rsplit("/", 1)[-1] for u in urls) or list(metabot.CLASSES)
+        # Left out (0.2.516): a class the calculator does not model yet (the Brawler, whose page metabot.gg has listed
+        # since December 2026, would join the class picker on the data-driven kit, without the Rage and Rampage it
+        # plays by), and a class whose kit reads the data from before Season 2, which keeps the copy it has.
+        found = [c for c in listed if c not in UNMODELLED_CLASSES and c not in BEFORE_SEASON_2]
         changed = []
         self._say("classes", f"{len(found)} classes", 0, len(found))
         for i, cls in enumerate(found):
