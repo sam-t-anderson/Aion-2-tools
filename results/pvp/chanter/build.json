@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 29204.850432335803,
-  "pvp_burst": 31762.08453317783
+  "pvp": 26447.154656307626,
+  "pvp_burst": 28440.997026909507
  },
- "score": 30483.467482756816,
+ "score": 27444.075841608566,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -230,7 +230,7 @@
     "Adds [Storm Chain] Chain Skill"
    ],
    "Incandescent Blow": [
-    "-20% MP consumed",
+    "+200 Accuracy while using skill",
     "Deals up to 12% more damage when less targets are hit",
     "Multi-Hit on hit"
    ],
@@ -250,7 +250,8 @@
    ],
    "Heat Wave Blow": [
     "40% chance to inflict Stun for 3s",
-    "+20% Seal Chance"
+    "+20% Seal Chance",
+    "Up to +20% damage when more targets hit"
    ],
    "Recuperation": [],
    "Tremor Crush": [
@@ -265,7 +266,6 @@
    ],
    "Wave Blow": [
     "Multi-Hit on hit",
-    "+6m Range",
     "-5s cooldown"
    ]
   },
@@ -300,6 +300,7 @@
    810093,
    810094,
    810095,
+   810096,
    810097,
    810098,
    810100,
@@ -459,7 +460,6 @@
    830170,
    830172,
    830174,
-   830175,
    830176,
    830184,
    830185,
@@ -562,10 +562,10 @@
   "bonus": {
    "Onslaught": 6,
    "Incandescent Blow": 6,
-   "Wave Blow": 6,
+   "Wave Blow": 2,
    "Rushing Smash": 6,
    "Dark Crush": 6,
-   "Heat Wave Blow": 2,
+   "Heat Wave Blow": 6,
    "Tremor Crush": 6,
    "Spinning Strike": 6,
    "Inspiring Spell": 7,
@@ -580,10 +580,10 @@
    "Impactful Crush": 14,
    "Dark Crush": 20,
    "Gust Rampage": 1,
-   "Heat Wave Blow": 16,
+   "Heat Wave Blow": 20,
    "Recuperation": 3,
    "Tremor Crush": 20,
-   "Wave Blow": 20,
+   "Wave Blow": 16,
    "Spinning Strike": 20,
    "Defiance": 3,
    "Blessing of Life": 5,
@@ -662,6 +662,64 @@
     "free": 0
    },
    {
+    "id": 18150000,
+    "skill": "Heat Wave Blow",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 18150010,
+      "number": 1,
+      "text": "40% chance to inflict Stun for 3s",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18150020,
+      "number": 2,
+      "text": "+20% Seal Chance",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18150030,
+      "number": 3,
+      "text": "Up to +20% damage when more targets hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18150040,
+      "number": 4,
+      "text": "Ignores Block and Evasion and lands as a Multi-Hit",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18150050,
+      "number": 5,
+      "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 18040000,
     "skill": "Incandescent Blow",
     "kind": "active",
@@ -675,7 +733,7 @@
       "text": "-20% MP consumed",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -684,7 +742,7 @@
       "text": "+200 Accuracy while using skill",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -955,8 +1013,8 @@
     "id": 18080000,
     "skill": "Wave Blow",
     "kind": "active",
-    "level": 20,
-    "slots": 3,
+    "level": 16,
+    "slots": 2,
     "automatic": false,
     "effects": [
      {
@@ -974,7 +1032,7 @@
       "text": "+6m Range",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -1002,64 +1060,6 @@
       "unlock": 16,
       "available": true,
       "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 18150000,
-    "skill": "Heat Wave Blow",
-    "kind": "active",
-    "level": 16,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 18150010,
-      "number": 1,
-      "text": "40% chance to inflict Stun for 3s",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18150020,
-      "number": 2,
-      "text": "+20% Seal Chance",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18150030,
-      "number": 3,
-      "text": "Up to +20% damage when more targets hit",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18150040,
-      "number": 4,
-      "text": "Ignores Block and Evasion and lands as a Multi-Hit",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18150050,
-      "number": 5,
-      "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
       "free": false
      }
     ],
@@ -1547,180 +1547,180 @@
   ]
  },
  "policy": [
+  "rushing_smash",
   "dark_crush",
   "marchutan_s_wrath",
-  "tempest_s_call",
-  "assault_shock",
-  "spinning_strike",
-  "rushing_smash",
-  "incandescent_blow [mp_hi]",
   "tremor_crush",
+  "tempest_s_call",
   "wave_blow",
+  "spinning_strike",
+  "incandescent_blow [mp_hi]",
+  "assault_shock",
   "onslaught"
  ],
  "shares": {
-  "Spinning Strike": 0.2543950171203101,
-  "Dark Crush (chain)": 0.13485060194472281,
-  "Onslaught (chain)": 0.12614470050287427,
-  "Onslaught": 0.09097911672582233,
-  "Dark Crush": 0.09053521778706813,
-  "Rushing Smash": 0.08807924366946702,
-  "Wind's Promise": 0.07021655434353044,
-  "Incandescent Blow": 0.06865508516122977,
-  "Wave Blow": 0.029288610162057062,
-  "Marchutan's Wrath": 0.021815439039740727,
-  "Tremor Crush (chain)": 0.012707568997962857,
-  "Tremor Crush": 0.00865686036799195,
-  "Assault Shock": 0.0036759841772218286
+  "Spinning Strike": 0.23316652969398713,
+  "Onslaught (chain)": 0.14261710281923454,
+  "Dark Crush (chain)": 0.12910532100744776,
+  "Onslaught": 0.10287361529412041,
+  "Rushing Smash": 0.09480892937802385,
+  "Dark Crush": 0.08920952777084057,
+  "Wind's Promise": 0.06517314217030079,
+  "Incandescent Blow": 0.05507807811458482,
+  "Wave Blow": 0.03357266787961781,
+  "Marchutan's Wrath": 0.02350708773209669,
+  "Tremor Crush (chain)": 0.015994917633711022,
+  "Tremor Crush": 0.01083379437553806,
+  "Assault Shock": 0.004059286130494648
  },
  "opener": [
   [
    0.0,
-   "dark_crush"
+   "rushing_smash"
   ],
   [
    0.91,
-   "marchutan_s_wrath"
+   "dark_crush"
   ],
   [
    1.82,
-   "tempest_s_call"
+   "marchutan_s_wrath"
   ],
   [
-   2.4,
-   "assault_shock"
-  ],
-  [
-   3.31,
-   "spinning_strike"
-  ],
-  [
-   4.22,
-   "rushing_smash"
-  ],
-  [
-   5.12,
-   "dark_crush"
-  ],
-  [
-   6.03,
-   "incandescent_blow"
-  ],
-  [
-   6.8,
-   "incandescent_blow"
-  ],
-  [
-   7.57,
-   "incandescent_blow"
-  ],
-  [
-   8.34,
-   "incandescent_blow"
-  ],
-  [
-   9.11,
-   "incandescent_blow"
-  ],
-  [
-   9.88,
-   "dark_crush"
-  ],
-  [
-   10.78,
-   "incandescent_blow"
-  ],
-  [
-   11.55,
-   "incandescent_blow"
-  ],
-  [
-   12.32,
-   "incandescent_blow"
-  ],
-  [
-   13.09,
-   "incandescent_blow"
-  ],
-  [
-   13.86,
-   "incandescent_blow"
-  ],
-  [
-   14.63,
-   "dark_crush"
-  ],
-  [
-   15.54,
-   "incandescent_blow"
-  ],
-  [
-   16.31,
-   "incandescent_blow"
-  ],
-  [
-   17.07,
-   "incandescent_blow"
-  ],
-  [
-   17.84,
-   "incandescent_blow"
-  ],
-  [
-   18.61,
-   "rushing_smash"
-  ],
-  [
-   19.52,
-   "dark_crush"
-  ],
-  [
-   20.43,
-   "incandescent_blow"
-  ],
-  [
-   21.2,
-   "incandescent_blow"
-  ],
-  [
-   21.97,
-   "incandescent_blow"
-  ],
-  [
-   22.74,
-   "incandescent_blow"
-  ],
-  [
-   23.5,
-   "incandescent_blow"
-  ],
-  [
-   24.27,
-   "dark_crush"
-  ],
-  [
-   25.18,
-   "incandescent_blow"
-  ],
-  [
-   25.95,
+   2.72,
    "tremor_crush"
   ],
   [
-   26.86,
-   "spinning_strike"
+   3.63,
+   "tempest_s_call"
   ],
   [
-   27.77,
+   4.22,
    "wave_blow"
   ],
   [
-   28.67,
+   5.12,
+   "spinning_strike"
+  ],
+  [
+   6.03,
+   "dark_crush"
+  ],
+  [
+   6.94,
+   "incandescent_blow"
+  ],
+  [
+   7.71,
+   "incandescent_blow"
+  ],
+  [
+   8.48,
+   "incandescent_blow"
+  ],
+  [
+   9.25,
+   "incandescent_blow"
+  ],
+  [
+   10.01,
+   "incandescent_blow"
+  ],
+  [
+   10.78,
+   "dark_crush"
+  ],
+  [
+   11.69,
+   "incandescent_blow"
+  ],
+  [
+   12.46,
+   "incandescent_blow"
+  ],
+  [
+   13.23,
+   "incandescent_blow"
+  ],
+  [
+   14.0,
+   "incandescent_blow"
+  ],
+  [
+   14.77,
+   "rushing_smash"
+  ],
+  [
+   15.68,
+   "dark_crush"
+  ],
+  [
+   16.58,
+   "incandescent_blow"
+  ],
+  [
+   17.35,
+   "incandescent_blow"
+  ],
+  [
+   18.12,
+   "incandescent_blow"
+  ],
+  [
+   18.89,
+   "wave_blow"
+  ],
+  [
+   19.8,
+   "incandescent_blow"
+  ],
+  [
+   20.57,
+   "dark_crush"
+  ],
+  [
+   21.47,
+   "tremor_crush"
+  ],
+  [
+   22.38,
+   "incandescent_blow"
+  ],
+  [
+   23.15,
+   "incandescent_blow"
+  ],
+  [
+   23.92,
+   "incandescent_blow"
+  ],
+  [
+   24.69,
+   "assault_shock"
+  ],
+  [
+   25.6,
+   "dark_crush"
+  ],
+  [
+   26.51,
    "onslaught"
   ],
   [
-   29.44,
-   "dark_crush"
+   27.27,
+   "spinning_strike"
+  ],
+  [
+   28.18,
+   "onslaught"
+  ],
+  [
+   28.95,
+   "rushing_smash"
+  ],
+  [
+   29.86,
+   "marchutan_s_wrath"
   ]
  ],
  "stats": {
@@ -1750,26 +1750,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 28986.02169249163,
+     "score": 26488.458713562624,
      "dps": {
-      "pvp": 28731.97952112644,
-      "pvp_burst": 29240.06386385682
+      "pvp": 26270.849048472588,
+      "pvp_burst": 26706.06837865266
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 22886.199841287675,
+     "score": 20979.257322700974,
      "dps": {
-      "pvp": 14374.645662743334,
-      "pvp_burst": 31397.754019832013
+      "pvp": 13828.67735610276,
+      "pvp_burst": 28129.837289299187
      }
     },
     {
      "objective": "weighted",
-     "score": 30483.467482756816,
+     "score": 27444.075841608566,
      "dps": {
-      "pvp": 29204.850432335803,
-      "pvp_burst": 31762.08453317783
+      "pvp": 26447.154656307626,
+      "pvp_burst": 28440.997026909507
      }
     }
    ]

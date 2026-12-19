@@ -2242,7 +2242,18 @@ delayed damage), and Empyrean Lord's Grace's hit, whose tooltip ("deals {2}-{3} 
 the generic kit has never read as a proc, in either mode. A future balance patch that changes these skills again in
 one mode would need the table measured again.
 
-PRESETS
+The bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Spiritmaster's comes back to its level before Season 2 (48,410.1) and the Cleric's to about its own (8,062.8), the two classes whose PvE-only changes were largest:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,470.6 | 18,315.6 |
+| Templar | 16,504.8 | 14,563.3 |
+| Assassin | 17,211.6 | 17,187.7 |
+| Ranger | 15,905.1 | 13,412.8 |
+| Sorcerer | 14,256.9 | 12,283.6 |
+| Spiritmaster | 30,902.8 | 48,473.8 |
+| Cleric | 11,416.7 | 8,047.0 |
+| Chanter | 30,483.5 | 27,444.1 |
 
 ### Personal multi-scenario optimization
 
