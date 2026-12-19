@@ -69,6 +69,9 @@ def test_the_other_passives_worded_that_way_hit_too(cls, name, sid, tags, times,
 
 def test_a_hit_on_every_fifth_attack_is_not_a_proc():
     """Murderous Burst deals its damage when Menace reaches 5 stacks ("Removes Menace at 5 stacks and deals {1}-{2}
-    damage to up to 4 enemies"), not on each hit: the generic kit leaves it out rather than land it once a second."""
-    hits, _kit = _hits("gladiator", [float(i) for i in range(6)], ("crit",))
+    damage to up to 4 enemies"), not on each hit: the generic kit doesn't read it as a proc, and the PvP kit lands it
+    on the fifth attack (0.2.535, tests/test_pvp_passives.py)."""
+    hits, _kit = _hits("gladiator", [float(i) for i in range(4)], ("crit",))
     assert "Murderous Burst" not in {h[0] for h in hits}
+    hits, _kit = _hits("gladiator", [float(i) for i in range(5)], ("crit",))
+    assert [h[0] for h in hits].count("Murderous Burst") == 1

@@ -56,7 +56,9 @@ def _damage_pairs(vals):
 
 PASSIVE_STATS = [
     (r"PvE Damage Boost by \{(\d+)\}%", "amp_pve", 0.01),
-    (r"(?<!PvE )(?<!PvP )Damage Boost by \{(\d+)\}%", "amp_all", 0.01),
+    # (not a "Critical Damage Boost": until 0.2.535 Assault Stance, Hunter's Resolve, Earth's Grace and Wind's Promise
+    # also counted as a Damage Boost of the same size in PvP)
+    (r"(?<!PvE )(?<!PvP )(?<!Critical )Damage Boost by \{(\d+)\}%", "amp_all", 0.01),
     (r"Critical Damage Boost by \{(\d+)\}%", "crit_dmg", 0.01),
     (r"Critical Hit by \{(\d+)\}", "crit", 1),
     (r"Double Chance by \{(\d+)\}%", "double", 0.01),
@@ -141,12 +143,16 @@ def _target_bonus(more: float, less: float, k: int) -> float:
     return ((1 + more * (0.25 + 0.75 * frac)) / (1 + more * 0.25)) * ((1 + less * (1 - frac)) / (1 + less))
 
 
-def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bool = False) -> Kit:
+def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bool = False,
+              proc_scale: dict | None = None) -> Kit:
+    """``proc_scale`` maps a passive's name to ``(sim, t) -> factor`` for its proc's damage at the time: the PvP kit's
+    Prayer of Amplification raises Empyrean Lord's Grace's hit by half while it lasts (``kit.pvp``, 0.2.535)."""
     boost_kind = "PvP" if pvp else "PvE"
+    proc_scale = proc_scale or {}
 
     def boost_match(text):
         return (re.search(rf"{boost_kind} Damage Boost by \{{(\d+)\}}%", text)
-                or re.search(r"(?<!PvE )(?<!PvP )Damage Boost by \{(\d+)\}%", text))
+                or re.search(r"(?<!PvE )(?<!PvP )(?<!Critical )Damage Boost by \{(\d+)\}%", text))
 
     L = build.effective_levels(cd)
     specs = {sid: set(v) for sid, v in build.specs.items()}
@@ -167,15 +173,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             continue
         v = cd.vals(sid, max(1, L.get(sid, 1))) or []
         tip = re.sub(r"<[^>]+>", "", s.get("tip", ""))
-        first_sentence = tip.split(".")[0]
-        if not CONDITIONAL_PASSIVE.search(first_sentence):
-            for pat, field, sc in PASSIVE_STATS:
-                if pvp and field == "amp_pve":
-                    pat, field = pat.replace("PvE", "PvP"), "amp_pvp"
-                for m in re.finditer(pat, first_sentence):
-                    idx = int(m.group(1))
-                    if idx < len(v) and isinstance(v[idx], (int, float)):
-                        static[field] = static.get(field, 0.0) + v[idx] * sc
+        for field, value in passive_stats(cd, sid, L.get(sid, 1), pvp=pvp):
+            static[field] = static.get(field, 0.0) + value
         cond = _proc_condition(tip, v)
         k = pvp_damage(cd, sid) if pvp else 1.0       # Season 2's one-mode changes (kit.game_patches, 0.2.532)
         m = _PROC_CHANCE.search(tip)
@@ -356,7 +355,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         for name, chance, (f, c), icd, cond, el in procs:
             p = chance * _cond_factor(sim, t, info, cond)
             if p > 0 and sim.proc(name, p, icd, t):
-                sim.hit(name, f, c / 100.0, tags=("proc",), element=el)
+                m = proc_scale[name](sim, t) if name in proc_scale else 1.0
+                sim.hit(name, f * m, c / 100.0 * m, tags=("proc",), element=el)
 
     order = sorted((k for k, a in A.items() if not a.is_filler and k not in utility),
                    key=lambda k: (A[k].cooldown == 0, -A[k].cooldown))
@@ -365,6 +365,23 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     notes.append("generic kit: tooltip/spec text parsed automatically; verify class-specific interactions")
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler_key, notes=notes, levels=L)
+
+
+def passive_stats(cd: ClassData, sid: int, level: int, *, pvp: bool = False) -> list[tuple[str, float]]:
+    """The stats a passive gives the caster at all times, (field, value) in the tooltip's order: the first sentence's,
+    unless a condition starts it ("when ...", "for {n}"). A passive counts from level 1 (``level`` below that)."""
+    v = cd.vals(sid, max(1, level)) or []
+    first_sentence = re.sub(r"<[^>]+>", "", cd.skills[sid].get("tip", "")).split(".")[0]
+    out = []
+    if not CONDITIONAL_PASSIVE.search(first_sentence):
+        for pat, field, sc in PASSIVE_STATS:
+            if pvp and field == "amp_pve":
+                pat, field = pat.replace("PvE", "PvP"), "amp_pvp"
+            for m in re.finditer(pat, first_sentence):
+                idx = int(m.group(1))
+                if idx < len(v) and isinstance(v[idx], (int, float)):
+                    out.append((field, v[idx] * sc))
+    return out
 
 
 def _proc_cooldown(index, seconds, v) -> float:
