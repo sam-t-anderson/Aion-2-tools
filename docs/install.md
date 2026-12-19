@@ -30,11 +30,14 @@ installer, checks it against the release its publisher signed, runs it, and turn
 It is skipped during silent updates, and greyed out when Pet Tracker is installed already. **Settings → Pet
 Tracker** installs it later instead. See [Pet Tracker](app.md#pet-tracker).
 
-**Signed builds.** The Windows installer and the app are code-signed ([code signing](code-signing.md)),
-so Windows names their publisher. To check a download before you run it, compare its SHA-256 with the
-values in the README ([verify your download](../README.md#verify-your-download)). The macOS build is not signed: if macOS says it "cannot be opened"
-or "Apple could not verify" it, open **System Settings → Privacy & Security**, scroll down to the
-message about aion2calc and choose **Open Anyway**.
+**Unsigned builds.** Since 0.2.531 the Windows installer and the app are not code-signed
+([code signing](code-signing.md)). When the installer runs, Windows SmartScreen may say "Windows protected
+your PC": choose **More info**, then **Run anyway**. Windows 11's Smart App Control, when it is on, blocks an
+unsigned app outright, so the app can't be installed while it is on. To check a download before you run it,
+compare its SHA-256 with the values in the README ([verify your download](../README.md#verify-your-download)).
+The macOS build is not signed either: if macOS says it "cannot be opened" or "Apple could not verify" it,
+open **System Settings → Privacy & Security**, scroll down to the message about aion2calc and choose
+**Open Anyway**.
 
 ### "Failed to load Python DLL"
 
