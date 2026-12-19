@@ -2,12 +2,17 @@
 
 What the generic tooltip model misses for a Ranger, and this kit adds:
 
-* **Precision.**  Marking Shot grants Precision (+Critical Hit for 10s) and
-  Deadshot hits 35% harder while it is up — the Ranger keeps Precision rolling.
+* **Precision.**  Marking Shot grants Precision (+Critical Hit and, since
+  Season 2, +5% All Element Damage Boost for 10s); Deadshot hits 35% harder while
+  it is up, and Burst Arrow can be used only then.
+* **Inspiration and Barrage (Season 2).**  Burst Arrow grants Inspiration (+20%
+  All Element Damage Boost for 5s), in which Explosive Arrow hits 50% harder and
+  opens a 3s window for Arrow Scattershot; each Arrow Scattershot hit adds a
+  Barrage stack (+1% All Element Damage Boost, up to 10, for 5s). The Ranger's
+  arrows are Wind, Fire and Earth damage, as their tooltips name.
 * **Gale.**  Gale Arrow grants +Combat Speed and +PvE Damage Boost (its
   cooldown roughly equal to its duration, so near-permanent).
-* **Charged Deadshot** at full charge, and **Burst Arrow** gated behind the
-  Slow that Snare Shot applies.
+* **Charged Deadshot** at full charge.
 * **Bleed** (Drill Dart) damage-over-time and the on-hit / on-crit proc passives
   Concentrated Fire, Rooting Eye, Melee Fire and Hunter's Soul, which a Ranger
   keeps feeding by holding a damage-over-time and a Slow on the target.
@@ -16,6 +21,9 @@ Every damage number comes from ``data/global/classes/ranger.json``; only the
 things the client does not expose live in :data:`TIMING` / :data:`ASSUME`.
 """
 from __future__ import annotations
+
+import re
+from dataclasses import replace
 
 from ..model.stats import MULTIHIT_FULL
 from ..sim.engine import Action
@@ -50,6 +58,8 @@ TIMING = {
 
 ASSUME = {
     "precision_uptime": True,     # Marking Shot keeps Precision up for Deadshot's +35%
+    "extra_damage_frac": 0.30,    # "Extra damage on hit" options that give no number (Burst Arrow's since Season 2), as
+                                  # the other kits take them
     "deadshot_charge": 3,         # assume full charge
     "crit_rate": 0.60,            # for on-crit proc passives (expected-value gate)
     "chain_frac": 1.5,            # Tempest Arrow (Snipe chain); community L45 parses put detected
@@ -99,6 +109,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
         f, c = v[idx]
         return float(f), float(c) / 100.0
 
+    def el(key):
+        """The element of a skill's hits, its tooltip's (Season 2's data; 0.2.524)."""
+        return cd.damage_element(SID[key])
+
     A: dict[str, Action] = {}
     notes: list[str] = []
     static: dict[str, float] = {}
@@ -125,50 +139,62 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     melee = proc_def("MELEEFIRE", 0, 1, 4)     # on any hit
     hsoul = proc_def("HSOUL", 0, 1, 3)         # on a Critical Hit
 
+    # Barrage (Season 2): each Arrow Scattershot hit adds a stack of All Element Damage Boost for 5s, up to 10
+    scatter = cd.skills.get(SID["SCATTER"]) or {}
+    barrage = _barrage(cd, lv("SCATTER")) if lv("SCATTER") > 0 else None
+
     def hook(sim, t, info):
+        if barrage and info["source"] == scatter.get("name") and "dot" not in info["tags"]:
+            n, until = sim.kit_state.get("barrage", (0, 0.0))
+            n = min(barrage[2], (n if until > t else 0) + 1)
+            sim.kit_state["barrage"] = (n, t + barrage[0])
+            sim.buff("barrage", barrage[0], {"elem_amp": barrage[1] * n}, t=t)
         if "proc" in info["tags"] or "dot" in info["tags"]:
             return
         if melee and sim.proc("melee_fire", melee[0], melee[3], t):
-            sim.hit("Melee Fire", melee[1], melee[2], tags=("proc",))
+            sim.hit("Melee Fire", melee[1], melee[2], tags=("proc",), element=el("MELEEFIRE"))
         if conc and sim.has_debuff("bleed", t) and sim.proc("concentrated_fire", conc[0], conc[3], t):
-            sim.hit("Concentrated Fire", conc[1], conc[2], tags=("proc",))
+            sim.hit("Concentrated Fire", conc[1], conc[2], tags=("proc",), element=el("CONCFIRE"))
         if root and sim.has_debuff("slow", t) and sim.proc("rooting_eye", root[0], root[3], t):
-            sim.hit("Rooting Eye", root[1], root[2], tags=("proc",))
+            sim.hit("Rooting Eye", root[1], root[2], tags=("proc",), element=el("ROOTEYE"))
         if hsoul and sim.proc("hunters_soul", hsoul[0] * ASSUME["crit_rate"], hsoul[3], t):
-            sim.hit("Hunter's Soul", hsoul[1], hsoul[2], tags=("proc",))
+            sim.hit("Hunter's Soul", hsoul[1], hsoul[2], tags=("proc",), element=el("HSOUL"))
 
     # ----------------------------------------------------------------- actives
     sn_f, sn_c = dmg("SNIPE")
 
     def snipe_cast(sim, a):
         mods = {"multihit": 0.5} if has("SNIPE", 3) else None
-        sim.hit("Snipe", sn_f, sn_c, mods=mods)
+        sim.hit("Snipe", sn_f, sn_c, mods=mods, element=el("SNIPE"))
         sim.gain_mp(120 * (1.2 if has("SNIPE", 1) else 1.0))
         if has("SNIPE", 4):
             sim.reduce_cd("deadshot", 1.0)
         if has("SNIPE", 5):
             k = ASSUME["chain_frac"]
-            sim.hit("Tempest Arrow", sn_f * k, sn_c * k, delay=TIMING["chain_followup"])
+            sim.hit("Tempest Arrow", sn_f * k, sn_c * k, delay=TIMING["chain_followup"], element=el("SNIPE"))
     sn_t = TIMING["snipe"] + (TIMING["tempest_arrow"] if has("SNIPE", 5) else 0.0)   # the chain is its own press
     A["snipe"] = Action("snipe", "Snipe", SID["SNIPE"], sn_t, on_cast=snipe_cast, is_filler=True)
 
     te_f, te_c = dmg("TEMPEST")
 
     def tempest_cast(sim, a):
-        sim.hit("Tempest Shot", te_f, te_c, mult=1.12 if has("TEMPEST", 3) else 1.0)
+        sim.hit("Tempest Shot", te_f, te_c, mult=1.12 if has("TEMPEST", 3) else 1.0, element=el("TEMPEST"))
     A["tempest_shot"] = Action("tempest_shot", "Tempest Shot", SID["TEMPEST"], TIMING["tempest_shot"],
                                skill_speed=0.2 if has("TEMPEST", 5) else 0.0, on_cast=tempest_cast, is_filler=True)
 
-    # Marking Shot (grants Precision: +Critical Hit)
+    # Marking Shot (grants Precision: +Critical Hit, and since Season 2 +All Element Damage Boost)
     mk_f, mk_c = dmg("MARK")
     mkv = cd.vals(SID["MARK"], max(1, lv("MARK")))
     prec_crit = float(mkv[3]) if len(mkv) > 3 and isinstance(mkv[3], (int, float)) else 300.0
+    prec_elem = _tooltip_share(cd, SID["MARK"], mkv, r"all Element Damage Boost by \{(\d+)\}%")
     prec_dur = (ms(mkv[2]) if isinstance(mkv[2], dict) else 10.0) + (5.0 if has("MARK", 3) else 0.0)
 
     def mark_cast(sim, a):
         tags = ("crit", "noparry") if has("MARK", 5) else ()
-        sim.hit("Marking Shot", mk_f, mk_c, tags=tags)
+        sim.hit("Marking Shot", mk_f, mk_c, tags=tags, element=el("MARK"))
         stats = {"crit": prec_crit}
+        if prec_elem:
+            stats["elem_amp"] = prec_elem
         if has("MARK", 1):
             stats["perfect"] = 0.10       # +10% Perfect Chance while it lasts (+5% before the 25 November 2026 patch)
         sim.buff("precision", prec_dur, stats)
@@ -185,7 +211,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     gale_cd = cd.cd(SID["GALE"], lv("GALE")) - (10 if has("GALE", 5) else 0)
 
     def gale_cast(sim, a):
-        sim.hit("Gale Arrow", ga_f, ga_c)
+        sim.hit("Gale Arrow", ga_f, ga_c, element=el("GALE"))
         sim.buff("gale", gale_dur, {"combat_speed": gale_spd, "amp": gale_amp})
     A["gale_arrow"] = Action("gale_arrow", "Gale Arrow", SID["GALE"], TIMING["gale_arrow"],
                              cooldown=gale_cd, mp=cd.mp(SID["GALE"], lv("GALE")), on_cast=gale_cast)
@@ -193,7 +219,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     # Drill Dart (Bleed DoT)
     dr_f, dr_c = dmg("DRILL")
     drv = cd.vals(SID["DRILL"], max(1, lv("DRILL")))
-    bleed_dur = (ms(drv[4]) if len(drv) > 4 and isinstance(drv[4], dict) else 6.0) + (2.0 if has("DRILL", 2) else 0.0)
+    # the Bleed's time: the tooltip's only time value (Season 2 put its Incoming Heal and HP absorption cuts ahead of it)
+    bleed_dur = (next((ms(x) for x in drv if isinstance(x, dict)), 6.0)) + (2.0 if has("DRILL", 2) else 0.0)
     bl_f = float(drv[2][0]) / max(1.0, bleed_dur)      # client value is the total; spread per tick
     bl_c = float(drv[2][1]) / 100.0 / max(1.0, bleed_dur)
 
@@ -202,39 +229,49 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
         # Lv 12 "Multi-Hit on hit": a certain Multi-Hit, four extra hits (190 of 193 recorded hits with it; 0.2.382),
         # not +50 % Multi-Hit chance
         tags = ("multi",) if has("DRILL", 4) else ()
-        sim.hit("Drill Dart", dr_f, dr_c, n=n, spread=0.2 * (n - 1), tags=tags)
-        sim.dot("bleed", "Drill Dart (Bleed)", bl_f, bl_c, 1.0, bleed_dur)
+        sim.hit("Drill Dart", dr_f, dr_c, n=n, spread=0.2 * (n - 1), tags=tags, element=el("DRILL"))
+        sim.dot("bleed", "Drill Dart (Bleed)", bl_f, bl_c, 1.0, bleed_dur, element=el("DRILL"))
     A["drill_dart"] = Action("drill_dart", "Drill Dart", SID["DRILL"], TIMING["drill_dart"],
                              cooldown=cd.cd(SID["DRILL"], lv("DRILL")),
                              skill_speed=0.2 if has("DRILL", 3) else 0.0, on_cast=drill_cast)
 
-    # Snare Shot (Slow -> gates Burst Arrow)
+    # Snare Shot (Slow, which Rooting Eye's proc needs: 3 s since Season 2, 5 s before; it no longer gates Burst Arrow)
     sr_f, sr_c = dmg("SNARE")
+    srv = cd.vals(SID["SNARE"], max(1, lv("SNARE"))) or []
+    slow_dur = next((ms(x) for x in srv if isinstance(x, dict)), 3.0) + (2.0 if has("SNARE", 5) else 0.0)
 
     def snare_cast(sim, a):
-        sim.hit("Snare Shot", sr_f, sr_c)
-        sim.debuff("slow", (5.0 if isinstance(cd.vals(SID["SNARE"], lv("SNARE"))[3], dict) else 5.0)
-                   + (2.0 if has("SNARE", 5) else 0.0))
+        sim.hit("Snare Shot", sr_f, sr_c, element=el("SNARE"))
+        sim.debuff("slow", slow_dur)
     A["snare_shot"] = Action("snare_shot", "Snare Shot", SID["SNARE"], TIMING["snare_shot"],
                              cooldown=cd.cd(SID["SNARE"], lv("SNARE")),
                              skill_speed=0.2 if has("SNARE", 2) else 0.0,
                              mp=cd.mp(SID["SNARE"], lv("SNARE")), on_cast=snare_cast)
 
-    # Burst Arrow (needs a Slowed/Rooted target)
+    # Burst Arrow: since Season 2 usable while Precision is up (on a Slowed or Rooted target before), and it grants
+    # Inspiration (the patch notes' Resonance: +20% All Element Damage Boost for 5s, 7s with its level-16 option, which
+    # reset its cooldown on a 25% chance before); its level-12 option is "Extra damage on hit" (up to 20% on fewer
+    # targets before)
     bu_f, bu_c = dmg("BURST")
+    buv = cd.vals(SID["BURST"], max(1, lv("BURST"))) or []
+    insp_elem = _tooltip_share(cd, SID["BURST"], buv, r"Inspiration: Increases all Element Damage Boost by \{(\d+)\}%")
+    insp_dur = next((ms(x) for x in buv if isinstance(x, dict)), 5.0) + (2.0 if has("BURST", 5) else 0.0)
 
     def burst_cast(sim, a):
         mods = {"multihit": 0.5} if has("BURST", 2) else None
-        sim.hit("Burst Arrow", bu_f, bu_c, mult=1.12 if has("BURST", 4) else 1.0, mods=mods)
+        sim.hit("Burst Arrow", bu_f, bu_c, mult=1.0 + ASSUME["extra_damage_frac"] if has("BURST", 4) else 1.0,
+                mods=mods, element=el("BURST"))
+        if insp_elem:
+            sim.buff("inspiration", insp_dur, {"elem_amp": insp_elem})
     A["burst_arrow"] = Action("burst_arrow", "Burst Arrow", SID["BURST"], TIMING["burst_arrow"],
-                              cooldown=cd.cd(SID["BURST"], lv("BURST")), requires=("slow",), on_cast=burst_cast)
+                              cooldown=cd.cd(SID["BURST"], lv("BURST")), requires=("precision",), on_cast=burst_cast)
 
     # Suppressing Arrow
     su_f, su_c = dmg("SUPPRESS")
 
     def suppress_cast(sim, a):
         mods = {"multihit": 0.5} if has("SUPPRESS", 1) else None
-        sim.hit("Suppressing Arrow", su_f, su_c, mods=mods)
+        sim.hit("Suppressing Arrow", su_f, su_c, mods=mods, element=el("SUPPRESS"))
     A["suppressing_arrow"] = Action("suppressing_arrow", "Suppressing Arrow", SID["SUPPRESS"],
                                    TIMING["suppressing_arrow"], cooldown=cd.cd(SID["SUPPRESS"], lv("SUPPRESS")),
                                    skill_speed=0.2 if has("SUPPRESS", 3) else 0.0, on_cast=suppress_cast)
@@ -243,7 +280,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     tr_f, tr_c = dmg("TRAP")
     A["explosion_trap"] = Action("explosion_trap", "Explosion Trap", SID["TRAP"], TIMING["explosion_trap"],
                                  cooldown=cd.cd(SID["TRAP"], lv("TRAP")), mp=cd.mp(SID["TRAP"], lv("TRAP")),
-                                 on_cast=lambda sim, a: sim.hit("Explosion Trap", tr_f, tr_c))
+                                 on_cast=lambda sim, a: sim.hit("Explosion Trap", tr_f, tr_c, element=el("TRAP")))
 
     # Deadshot (charge nuke; +35% with Precision)
     dv = cd.vals(SID["DEADSHOT"], max(1, lv("DEADSHOT")))
@@ -253,7 +290,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     def deadshot_cast(sim, a):
         mult = 1.35 if sim.has_buff("precision") else 1.0
         tags = ("multi",) if has("DEADSHOT", 4) else ()
-        sim.hit("Deadshot", ds_f, ds_c, mult=mult, tags=tags)
+        sim.hit("Deadshot", ds_f, ds_c, mult=mult, tags=tags, element=el("DEADSHOT"))
     A["deadshot"] = Action("deadshot", "Deadshot", SID["DEADSHOT"], TIMING["deadshot"],
                            cooldown=cd.cd(SID["DEADSHOT"], lv("DEADSHOT")),
                            mp=0.0 if has("DEADSHOT", 1) else cd.mp(SID["DEADSHOT"], lv("DEADSHOT")),
@@ -261,30 +298,45 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
                            on_cast=deadshot_cast, requires_charge=True, charge_level=3)
 
     # ------------------------------------------------------------- stigmas
-    _build_stigmas(A, build, cd, stig, st, notes)
+    hres = cd.vals(SID["HRESOLVE"], lv("HRESOLVE")) if lv("HRESOLVE") > 0 else None
+    hres_cd = float(hres[0]) / 100.0 if hres and isinstance(hres[0], (int, float)) else 0.0
+    _build_stigmas(A, build, cd, stig, st, notes, el=el, hres_crit_dmg=hres_cd)
     # Arrow Scattershot: only on a staggered boss, one train of presses a stagger
-    add_stagger_skill(A, build, cd, L, SID["SCATTER"], "arrow_scattershot", hits=ASSUME["arrow_scattershot_hits"],
-                      hit=ASSUME["arrow_scattershot_hit"], cast=TIMING["arrow_scattershot"])
+    scattershot = add_stagger_skill(A, build, cd, L, SID["SCATTER"], "arrow_scattershot",
+                                    hits=ASSUME["arrow_scattershot_hits"], hit=ASSUME["arrow_scattershot_hit"],
+                                    cast=TIMING["arrow_scattershot"])
+    if scattershot is not None and "explosive" in A:
+        # Season 2: Explosive Arrow pressed in Inspiration opens Arrow Scattershot for 3 s outside a stagger too; the
+        # train of presses fits in it, and the press spends the window
+        def window_cast(sim, a, press=scattershot.on_cast):
+            sim.buff("scattershot_window", 0.0)
+            press(sim, a)
+        A["arrow_scattershot_window"] = replace(scattershot, key="arrow_scattershot_window", cooldown=0.0,
+                                                requires=("scattershot_window",), on_cast=window_cast)
 
     policy = _policy(A, filler)
     fallback_to_generic(A, policy, build, cd, notes)
-    add_weave(A, WEAVE, sn_f, sn_c, mp=120 * (1.2 if has("SNIPE", 1) else 1.0), skip=("snipe",))
+    add_weave(A, WEAVE, sn_f, sn_c, mp=120 * (1.2 if has("SNIPE", 1) else 1.0), skip=("snipe",), element=el("SNIPE"))
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler, notes=notes, levels=L)
 
 
-def _build_stigmas(A, build, cd, stig, st, notes):
+def _build_stigmas(A, build, cd, stig, st, notes, *, el=lambda key: None, hres_crit_dmg=0.0):
     def sdmg(key):
         v = cd.vals(SID[key], build.stigmas[SID[key]])
         f, c = v[0]
         return float(f), float(c) / 100.0
 
-    # Vaizel's Authority: +Attack%; Bow of Blessing: +Critical Hit
+    # Vaizel's Authority: +Attack%; from stigma level 15 x1.5 Hunter's Resolve (its Critical Damage Boost) while it
+    # lasts, since Season 2 (x1.5 Hunter's Soul before, which the kit left out). Bow of Blessing: +Critical Hit
     if stig("VAIZEL"):
         vv = cd.vals(SID["VAIZEL"], build.stigmas[SID["VAIZEL"]])
+        vstats = {"attack_pct": vv[0] / 100.0}
+        if st("VAIZEL", 15) and hres_crit_dmg:
+            vstats["crit_dmg"] = 0.5 * hres_crit_dmg
         A["vaizel"] = Action("vaizel", cd.skills[SID["VAIZEL"]]["name"], SID["VAIZEL"], TIMING["stigma"],
                             cooldown=cd.cd(SID["VAIZEL"], build.stigmas[SID["VAIZEL"]]),
-                            on_cast=lambda sim, a, s=vv[0] / 100.0: sim.buff("vaizel", 20.0, {"attack_pct": s}))
+                            on_cast=lambda sim, a, s=vstats: sim.buff("vaizel", 20.0, dict(s)))
     if stig("BOWBLESS"):
         bv = cd.vals(SID["BOWBLESS"], build.stigmas[SID["BOWBLESS"]])
         stats = {"crit": float(bv[0])}
@@ -303,27 +355,68 @@ def _build_stigmas(A, build, cd, stig, st, notes):
                               cooldown=cd.cd(SID["BOWBLESS"], build.stigmas[SID["BOWBLESS"]]),
                               on_cast=bowbless)
 
+    # Explosive Arrow since Season 2: 50% more in Inspiration (50% more again at stigma level 10), where it opens Arrow
+    # Scattershot for its tooltip's 3 s; level 5 takes 20 s off its cooldown, level 20 halves it on a hit in
+    # Inspiration (it hit 20% harder on a Slowed or Rooted target before). It waits for Inspiration.
+    ex_window = 0.0
+    if stig("EXPLOSIVE"):
+        ev = cd.vals(SID["EXPLOSIVE"], build.stigmas[SID["EXPLOSIVE"]]) or []
+        ex_window = next((ms(x) for x in ev if isinstance(x, dict)), 3.0)
     for key in ("EXPLOSIVE", "ASTORM", "ILLUSORY", "SEALING", "ASMITE"):
         if not stig(key):
             continue
         akey = key.lower()
         f, c = sdmg(key)
+        cooldown = cd.cd(SID[key], build.stigmas[SID[key]]) - (20.0 if key == "EXPLOSIVE" and st("EXPLOSIVE", 5) else 0.0)
 
-        def nuke(sim, a, key=key, f=f, c=c):
+        def nuke(sim, a, key=key, f=f, c=c, cooldown=cooldown):
             tags = ("crit",) if (key == "EXPLOSIVE" and st("EXPLOSIVE", 15)) else ()
-            mult = 1.20 if key == "EXPLOSIVE" else 1.0        # +dmg vs Slow/Root
-            sim.hit(a.name, f, c, mult=mult, tags=tags)
+            mult = 1.0
+            if key == "EXPLOSIVE" and sim.has_buff("inspiration"):
+                mult += 0.50 + (0.50 if st("EXPLOSIVE", 10) else 0.0)
+                sim.buff("scattershot_window", ex_window)
+                if st("EXPLOSIVE", 20):
+                    sim.reduce_cd(a.key, 0.5 * sim.remaining_cd(a.key))
+            sim.hit(a.name, f, c, mult=mult, tags=tags, element=el(key))
             if key == "ASMITE" and st("ASMITE", 5):
                 sim.buff("assault_smite", 5.0, {"attack_pct": 0.20})
-        A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
-                         cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
-                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke)
+        # Assault Smite: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "ASMITE"
+        A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"], cooldown=cooldown,
+                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke,
+                         requires=("inspiration",) if key == "EXPLOSIVE" else (),
+                         affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0)
+
+
+def _barrage(cd: ClassData, level: int):
+    """(seconds, All Element Damage Boost a stack, most stacks) of the Barrage Arrow Scattershot grants on hit, from its
+    tooltip (Season 2); None when it names none."""
+    tip = cd.skills[SID["SCATTER"]].get("tip") or ""
+    grant = re.search(r"grants Barrage for \{(\d+)\}", tip)
+    share = re.search(r"Barrage: Increases all Element Damage Boost by \{(\d+)\}% \(Up to (\d+) stacks\)", tip)
+    v = cd.vals(SID["SCATTER"], max(1, level)) or []
+    try:
+        return ms(v[int(grant.group(1))]), float(v[int(share.group(1))]) / 100.0, int(share.group(2))
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        return None
+
+
+def _tooltip_share(cd: ClassData, sid: int, vals: list, pattern: str) -> float:
+    """A percentage a tooltip names by a placeholder (``pattern`` captures its index), as a share; 0 when it names
+    none."""
+    m = re.search(pattern, cd.skills[sid].get("tip") or "")
+    try:
+        return float(vals[int(m.group(1))]) / 100.0 if m else 0.0
+    except (IndexError, TypeError, ValueError):
+        return 0.0
 
 
 def _policy(actions: dict, filler: str) -> list:
-    order = ["arrow_scattershot", "vaizel", "bowbless", "marking_shot", "gale_arrow", "explosive", "astorm", "illusory",
-             "sealing", "asmite", "deadshot", "drill_dart", "snare_shot", "burst_arrow",
-             "suppressing_arrow", "explosion_trap", "tempest_shot"]
+    # Season 2: Burst Arrow right after Marking Shot (it needs Precision and grants Inspiration), then Explosive Arrow
+    # (it waits for Inspiration and opens Arrow Scattershot's window, whose press comes next)
+    order = ["arrow_scattershot", "vaizel", "bowbless", "marking_shot", "burst_arrow", "explosive",
+             "arrow_scattershot_window", "gale_arrow", "astorm", "illusory", "sealing", "asmite", "deadshot",
+             "drill_dart", "snare_shot", "suppressing_arrow", "explosion_trap", "tempest_shot"]
     pol = [k for k in order if k in actions]
     pol.append(filler)
     return pol
