@@ -1,7 +1,8 @@
-"""The Brawler, the client's Fighter (0.2.390): out in Korea and Taiwan, and in the global client without its skills'
-names or values. The meter, the logs, the character import and the class colours know it; the Korean training-dummy
-reference is bundled; the calculator does not model it until its skills have values (docs/methodology.md,
-"The Brawler")."""
+"""The Brawler, the client's Fighter (0.2.390): out in Korea and Taiwan, and globally since Season 2 (16 December
+2026). The meter, the logs, the character import and the class colours know it; the Korean training-dummy reference is
+bundled; since 0.2.530 the calculator scores imported Brawlers on a kit of its own, without a class picker entry, as
+metabot.gg tracks no Brawler players yet (docs/methodology.md, "The Brawler on Season 2"). The kit's tests are in
+``test_brawler_kit``."""
 import json
 from pathlib import Path
 
@@ -39,10 +40,18 @@ def test_a_recorded_brawler_keeps_its_class_through_the_log():
     assert a2log.validate(doc)["players"][0]["class"] == "brawler"
 
 
-def test_importing_a_brawler_says_the_class_is_not_modelled():
+def test_an_imported_brawler_is_scored_with_a_note_and_stays_out_of_the_class_picker():
+    from aion2calc.app.server import Handler
     from aion2calc.sources.character import from_profile
-    with pytest.raises(ValueError, match="is a Brawler"):
-        from_profile({"profile": {"className": "Fighter", "characterName": "Tester"}})
+    imp = from_profile({"profile": {"className": "Fighter", "characterName": "Tester", "characterLevel": 45}})
+    assert imp.cls == "brawler" and any("No global Brawler fight" in w for w in imp.warnings)
+    sent = []
+    handler = Handler.__new__(Handler)                # the class picker's list, without a server
+    handler._json = sent.append
+    handler.route_get("/api/classes", {})
+    assert "cleric" in sent[0] and "brawler" not in sent[0]
+    catalog = json.loads((ROOT / "aion2calc" / "app" / "static" / "build-catalog.json").read_text(encoding="utf-8"))
+    assert "brawler" not in catalog["classes"]                    # no planner drafts without a typical build
 
 
 def test_the_korean_reference_is_bundled_and_a_brawler_log_compares_with_it():
@@ -62,25 +71,24 @@ def test_the_korean_reference_is_bundled_and_a_brawler_log_compares_with_it():
     assert top["share"] == pytest.approx(0.5) and top["top_share"] == pytest.approx(shares[ASCENDING_RAMPAGE])
 
 
-def test_a_refresh_skips_the_brawler_until_metabot_has_it(monkeypatch, tmp_path):
+def test_a_refresh_reads_the_brawler_with_the_eight_and_skips_an_upcoming_class(monkeypatch, tmp_path):
     from aion2calc.scrape import a2dil, metabot, refresh
     from aion2calc.scrape.http import NotFound
+    read = []
+    monkeypatch.setattr(metabot, "class_data", lambda cls, fresh=False: read.append(cls) or {"class": cls, "skills": []})
+    monkeypatch.setattr(refresh, "DATA", tmp_path)
+    refresh.refresh(skip_kr=True)
+    assert read == metabot.CLASSES + ["brawler"] and metabot.UPCOMING == []
+    assert json.loads((tmp_path / "global" / "classes" / "brawler.json").read_text(encoding="utf-8"))["season"] == 2
 
     def missing(cls, fresh=False):
         raise NotFound(f"404 for {cls}")
     monkeypatch.setattr(metabot, "class_data", missing)
+    monkeypatch.setattr(metabot, "UPCOMING", ["brawler"])       # a class metabot.gg has no page for yet is skipped
     monkeypatch.setattr(a2dil, "class_summary", lambda cls: {"class": cls, "records": 0, "skills": {}, "raw": []})
-    monkeypatch.setattr(refresh, "DATA", tmp_path)
+    (tmp_path / "global" / "classes" / "brawler.json").unlink()
     refresh.refresh(only="brawler")
     assert not (tmp_path / "global" / "classes" / "brawler.json").exists()
     assert json.loads((tmp_path / "kr" / "a2dil" / "brawler.json").read_text(encoding="utf-8"))["class"] == "brawler"
     with pytest.raises(NotFound):                    # a released class missing from metabot is still an error
-        refresh.refresh(only="chanter", skip_kr=True)   # (one whose kit reads Season 2's data: a refresh skips the rest)
-
-
-def test_the_brawler_has_a_class_colour_the_settings_keep(tmp_path, monkeypatch):
-    from aion2calc.app.settings_backup import clean_class_colors
-    assert clean_class_colors({"colors": {"brawler": "#7F9A3A"}}) == {"colors": {"brawler": "#7f9a3a"}}
-    static = ROOT / "aion2calc" / "app" / "static"
-    assert 'brawler:"#7f9a3a"' in (static / "overlay.js").read_text(encoding="utf-8")
-    assert 'brawler:"#00c98d"' in (static / "featured.js").read_text(encoding="utf-8")
+        refresh.refresh(only="chanter", skip_kr=True)

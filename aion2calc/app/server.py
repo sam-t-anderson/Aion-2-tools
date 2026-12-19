@@ -744,7 +744,10 @@ class Handler(BaseHTTPRequestHandler):
             data["desktop_image_proxy"] = image_report()
             return self._json(data)
         if path == "/api/classes":
-            return self._json(list_names("global", "classes"))
+            # the class picker: not a class scored only for imported characters (the Brawler, 0.2.530), which has no
+            # median gear or typical build to plan with
+            from ..combat.a2log import IMPORT_ONLY_CLASSES
+            return self._json([c for c in list_names("global", "classes") if c not in IMPORT_ONLY_CLASSES])
         if path == "/api/history":
             from .history import discover_legacy, recent, path as history_path
             if q.get("id"):
