@@ -392,14 +392,14 @@ def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(
     assert "Storm Rampage" not in _sim("assassin", pol, build=full)[1].damage_by      # a dummy never staggers
 
 
-@pytest.mark.parametrize("cls, key, sid, unlock", [("gladiator", "zikel", 11250000, 15),
-                                                    ("ranger", "bowbless", 14220000, 5)])
-def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock):
+@pytest.mark.parametrize("cls, key, sid, unlock, others", [("gladiator", "zikel", 11250000, 15, 20.0),
+                                                            ("ranger", "bowbless", 14220000, 5, None)])
+def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock, others):
     """0.2.382: while Zikel's Blessing (its Lv 15 option) or Bow of Blessing (Lv 5) lasts, the recorded Gladiators' and
     Rangers' Multi-Hits came about 0.46 more often and 915 of 916 landed all four extra hits, where outside them they
     land one to four: "+50% Multi-Hit chance" adds 0.5 to the chance and values every Multi-Hit at the four, for the
-    buff's own duration (10 s and 0.5 s a level), not the 20 s the kit gives its other stats. Below the option's level
-    there is none."""
+    buff's own duration (10 s and 0.5 s a level). The Gladiator's kit gives Zikel's Blessing's other stats 20 s; Bow of
+    Blessing's last the buff's own duration too since 0.2.525 (20 s before). Below the option's level there is none."""
     from aion2calc.kit.common import ms
     from aion2calc.model.stats import MULTIHIT_FULL
     for level in (unlock - 1, unlock, 20):
@@ -414,7 +414,7 @@ def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock):
         assert multi.stats == {"multihit": 0.5, MULTIHIT_FULL: 1.0}
         dur = ms(ClassData(cls).vals(sid, level)[-1])
         assert dur == 10.0 + 0.5 * (level - 1) or (level == 20 and dur == 20.0)
-        assert multi.until - sim.buffs[key].until == pytest.approx(dur - 20.0)
+        assert multi.until - sim.buffs[key].until == pytest.approx(dur - (others or dur))
 
 
 #: Options the kits read as no Multi-Hit, or as +50 % Multi-Hit chance, until 0.2.382; the recorded hits dealt with each
@@ -505,7 +505,9 @@ def _alone(cls, specs, policy_extra=None, *, derived_mods=None, duration=12.0, m
 def test_each_class_presses_its_stagger_skill_once_a_stagger_at_the_recorded_hits(cls):
     """0.2.379: the recorded players press their class's stagger-only skill back to back once their opening skills are
     out, one train of presses a stagger, four hits a press. The kit lands that train once in each of the boss's three
-    stagger windows, with the recorded hits a stagger, inside the window, and never on a training dummy."""
+    stagger windows, with the recorded hits a stagger, inside the window, and never on a training dummy. Since Season 2
+    (0.2.525) the Ranger also presses Arrow Scattershot in the 3 s Explosive Arrow opens in Inspiration, stagger or not:
+    its own action, which trains of hits the same."""
     from aion2calc.run import kit_module
     sid, key = STAGGER[cls]
     mod = kit_module(cls)
@@ -518,10 +520,12 @@ def test_each_class_presses_its_stagger_skill_once_a_stagger_at_the_recorded_hit
     starts = [t for t, k in res.timeline if k == key]
     assert len(starts) == res.casts[key] == len(windows) == 3
     assert sorted(next(i for i, (s, e) in enumerate(windows) if s <= t < e) for t in starts) == [0, 1, 2]
-    assert res.hits_by[a.name] == 3 * round(mod.ASSUME[f"{key}_hits"])
-    assert sum(1 for x in kit.actions.values() if x.skill_id == sid) == 1      # the generic reading adds no second one
+    window = f"{key}_window"                                                    # the Ranger's (Season 2)
+    assert res.hits_by[a.name] == (3 + res.casts.get(window, 0)) * round(mod.ASSUME[f"{key}_hits"])
+    assert [k for k, x in kit.actions.items() if x.skill_id == sid] in ([key], [key, window])   # no generic second one
     _, res, _ = _sim(cls, build=_staggered(cls))
-    assert a.name not in res.damage_by                                          # a dummy never staggers
+    assert res.casts.get(key, 0) == 0                                           # a dummy never staggers
+    assert res.hits_by.get(a.name, 0) == res.casts.get(window, 0) * round(mod.ASSUME[f"{key}_hits"])
 
 
 @pytest.mark.parametrize("cls", sorted(STAGGER))
