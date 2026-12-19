@@ -3066,7 +3066,9 @@ it are `kit.game_patches.BEFORE_SEASON_2`; the Chanter is the first to leave it.
 * the build catalog (`tools/export_build_catalog.py`) applies the 25 November patch layer as the loader does, since
   Season 2's data still has the four stigma slot levels from before that patch;
 * its bundled presets are searched again (`tools/export_bundled_presets.py <class>`), as they name their
-  specializations by their text ([0.2.520](#the-bundled-presets-load-again-02520)).
+  specializations by their text ([0.2.520](#the-bundled-presets-load-again-02520));
+* an elemental class's kit tags its hits with their skills' elements (`ClassData.element`) and its element buffs set
+  `elem_amp` or `<element>_amp` ([0.2.524](#season-2s-elements-02524)).
 
 **The Chanter's changes**, from the 16 December patch notes and the class's tooltips:
 
@@ -3298,3 +3300,29 @@ cooldown), 21,053 now. Judgment is 37 % of it, 93 presses in the 180 s fight: th
 57 % of 44,018 boss DPS (35,686 before); 16,504.8 weighted PvP (15,427.2). The level-8 option's reading carries much of
 that: its five presses average 1.5 times a plain one. No Season 2 Templar fight has been uploaded to compare it with;
 the measured values (the action times, Punishing Strike's share, the basic chain) are from the recordings before it.
+
+## Season 2's elements (0.2.524)
+
+Season 2 makes elements count for four classes. The notes give more of the Sorcerer's, the Spiritmaster's and the
+Cleric's skills an element ("Elemental damage will be applied to the ... attack skills": the Spiritmaster gains 16, the
+Sorcerer and the Cleric a few each; the Ranger's arrows had theirs already), and the Ranger (Precision, Barrage,
+Resonance), the Spiritmaster (Spirit's Descent, Elemental Fusion's option) and the Cleric (Radiant Benediction) buffs
+that raise **All Element Damage Boost**. The damage model knew two elements, Fire and Water, from the Sorcerer's Element
+Enhancement.
+
+* *A skill's element is its tooltip's*: "deals X Wind damage", "X Water extra damage", "extra Fire damage", "X Fire
+  Damage over Time" (`kit.base.tooltip_element`, `ClassData.element`). The parser agrees with every skill in the
+  notes' lists that the global client has; two names in them (the Sorcerer's "The Depths", the Spiritmaster's "Curse of
+  Despair") are no skill of the global client, and Spirit's Descent's tooltip describes its buff, no damage.
+* *The element multiplier*: an elemental hit takes its own element's Boost (`fire_amp` ... `earth_amp`: Element
+  Enhancement's Fire and Water Boost, Winter's Fragment's Water Element Boost) and All Element Damage Boost
+  (`elem_amp`) in the one element multiplier, as the model took Element Enhancement's Boost before; a hit of no element
+  (the melee classes', every Assault skill's) takes neither. One element's Damage Boost (`amp_fire`, Pyroclasm's) and
+  the damage it takes from the caster (`vuln_fire`) work for all four. The game doesn't say how All Element Damage Boost
+  stacks with an element's own Boost; the model adds them, a reading.
+* *Which hits carry it*: a kit tags its own hits, as the Sorcerer's (Fire, Water) and the Cleric's (Earth) do. The
+  shared parts, the generic kit (a skill a kit doesn't model, and its proc passives) and the stagger skills, give a
+  skill's hits its tooltip's element on Season 2's class data (`ClassData.damage_element`), and none on the data from
+  before it: the Ranger, the Sorcerer, the Spiritmaster and the Cleric, which read that data until their own updates,
+  keep the numbers they have, and each gets its skills' elements with its Season 2 update. No class's numbers change
+  with this version: the four classes on Season 2's data have no elemental skill.

@@ -1,3 +1,12 @@
+## Season 2's elements in the damage model (0.2.524)
+
+**The damage model now handles all four elements, ready for the elemental classes' Season 2 updates.** Season 2 gives more of the Sorcerer's, Spiritmaster's and Cleric's skills an element, and gives the Ranger, Spiritmaster and Cleric buffs that raise All Element Damage Boost:
+
+- **Skill elements** are now read from the tooltips: Fire, Water, Wind or Earth.
+- **The damage multiplier:** an elemental hit gets its own element's boost plus All Element Damage Boost. A hit with no element, such as the melee classes', gets neither.
+
+No class's numbers change yet. The Ranger, Sorcerer, Spiritmaster and Cleric switch this on with their own Season 2 updates.
+
 ## The Templar on Season 2 (0.2.522)
 
 **The Templar's calculations now use Season 2's values.** The model follows the 16 December patch notes:

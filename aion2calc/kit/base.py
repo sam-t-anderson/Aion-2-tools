@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -123,6 +124,17 @@ def clear_caches() -> None:
     load_hit_profiles.cache_clear()
 
 
+#: The element a tooltip names for its skill's damage: "deals X Wind damage", "X Water extra damage", "extra Fire damage",
+#: "X Fire Damage over Time" (Season 2 has four: Fire, Water, Wind and Earth).
+_ELEMENT = re.compile(r"\b(?:extra )?(Fire|Water|Wind|Earth)(?: extra)? (?:AoE )?(?:damage|Damage over Time)\b")
+
+
+def tooltip_element(tip: str) -> str | None:
+    """The element a tooltip names for its damage (the first it names), in lower case; None when it names none."""
+    m = _ELEMENT.search(tip or "")
+    return m.group(1).lower() if m else None
+
+
 class ClassData:
     """Convenience wrapper around one class's global client data."""
 
@@ -137,6 +149,24 @@ class ClassData:
             for n in b["nodes"]:
                 self.node_index[n["id"]] = (b, n)
         self.hit_profiles = load_hit_profiles(cls)
+
+    @property
+    def season(self) -> int:
+        """The season the class data is from: its ``"season"`` stamp, 1 without one (``kit.game_patches``)."""
+        season = self.raw.get("season")
+        return season if isinstance(season, int) and not isinstance(season, bool) else 1
+
+    def element(self, sid: int) -> str | None:
+        """The element a skill's damage is of, as its tooltip names it: "fire", "water", "wind" or "earth"; None when
+        it names none (the melee classes' damage)."""
+        skill = self.skills.get(sid)
+        return tooltip_element(skill.get("tip") or "") if skill else None
+
+    def damage_element(self, sid: int) -> str | None:
+        """The element the shared kit parts (the generic kit, the stagger skills) give a skill's hits: its tooltip's on
+        Season 2's class data (0.2.524), none on the data from before it, where a kit tags its own hits as it always
+        has; a class that moves to Season 2 gets its skills' elements with it."""
+        return self.element(sid) if self.season >= 2 else None
 
     def budget(self, level: int) -> dict:
         best = {"skill": 0, "stigma": 0, "slots": 0}

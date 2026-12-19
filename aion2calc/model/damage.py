@@ -6,7 +6,7 @@ Formula (community-verified pieces, see docs/methodology.md)::
     base        = Attack x coefficient + skill flat + PvE/Boss Attack + Pen/10 - Defense/10
     boost       = 1 + (Damage Boost + PvE Boost + Boss Boost + buffs) - target Damage Tolerance
                   (less Damage Tolerance reductions on the target, never below 0)
-    element     = 1 + Fire/Water Attack%           (multiplicative)
+    element     = 1 + the hit's element's Boost + All Element Damage Boost   (multiplicative; elemental hits only)
     vulnerable  = 1 + "damage taken from caster" debuffs (multiplicative)
     weapon      = 1 + 0.66 x max(Weapon Damage Boost - target tolerance, 0)
     crit        = 1 + P(crit) x (0.5 + Crit Damage Boost)   [+ Critical Attack flat on crit]
@@ -95,19 +95,22 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     base_avg = a_avg * ctx.coef + ctx.flat + add
     base_max = a_max * ctx.coef + ctx.flat + add
 
+    el = ctx.element
     boost_add = d.amp + g("amp", 0.0)
-    if ctx.element == "fire":
-        boost_add += g("amp_fire", 0.0)
+    if el:
+        boost_add += g(f"amp_{el}", 0.0)           # one element's Damage Boost (Pyroclasm's "+5% Fire Damage Boost")
     tolerance = max(0.0, target.tolerance - g("tol_red", 0.0))
     boost = max(0.1, 1.0 + boost_add - tolerance)
+    # An elemental hit (Fire, Water, Wind or Earth) takes its own element's Boost (Element Enhancement's Fire and
+    # Water Boost, Winter's Fragment's Water Element Boost) and, since Season 2, the All Element Damage Boost the
+    # Ranger's, the Spiritmaster's and the Cleric's buffs give, in the one element multiplier; a hit of no element
+    # takes neither (0.2.524).
     elem = 1.0
-    if ctx.element == "fire":
-        elem += d.fire_amp + g("fire_amp", 0.0)
-    elif ctx.element == "water":
-        elem += d.water_amp + g("water_amp", 0.0)
+    if el:
+        elem += getattr(d, f"{el}_amp", 0.0) + g(f"{el}_amp", 0.0) + getattr(d, "elem_amp", 0.0) + g("elem_amp", 0.0)
     vuln = 1.0 + g("vuln", 0.0)
-    if ctx.element == "fire":
-        vuln += g("vuln_fire", 0.0)
+    if el:
+        vuln += g(f"vuln_{el}", 0.0)
     if dot:
         return base_avg * boost * elem * vuln * ctx.mult
 
