@@ -198,14 +198,12 @@ def test_the_planner_shows_a_build(qapp, view, tmp_path):
     page.presets.activated.emit(1)
     settle(lambda: page.cls.currentText() == "gladiator")
     assert page.state["path"] == "community/gladiator_pvp.json" and page.mode.currentData() == "pvp"
-    # the links: Saved results, the welcome card's steps and the Discord
+    # the links: Saved results and the welcome card's steps (no Discord server to join)
     _button(page, "Saved results").click()
     for words in ("My Character", "Gear && Advice", "Live Meter"):
         _button(page, words).click()
     assert shown == ["history", "character", "gear", "meter"]
-    join = next(label for label in page.findChildren(QLabel) if "Join the Discord" in label.text())
-    join.linkActivated.emit(p.DISCORD)
-    assert links == [p.DISCORD]
+    assert not any("Discord" in label.text() for label in page.findChildren(QLabel)) and links == []
     # Hide: gone now, and the next time the page is made
     assert page.welcome is not None and p.HERO_TEXT in _texts(page)
     _button(page, "Hide").click()

@@ -5,7 +5,6 @@
 "use strict";
 
 // ------------------------------------------------------------------ helpers
-const DISCORD = "https://discord.gg/9y6zkUyvBv";
 // Every version's release notes (Settings → Patch notes).
 const PATCH_NOTES = "https://github.com/sam-t-anderson/Aion-2-tools/releases";
 const $ = (s, el = document) => el.querySelector(s);

@@ -152,12 +152,11 @@ def test_the_header_shows_the_status_the_account_and_the_theme(qapp):
     assert said["theme"] == ["light", "system"]
     header.show_theme("dark")
     assert header.theme_button.text() == "☾" and header.theme_button.toolTip() == "Theme: dark (click to change)"
-    # the Discord, Application screenshot and Quit
-    discord = next(b for b in header.findChildren(type(header.shot)) if b.toolTip() == hd.DISCORD_TIP)
-    discord.click()
+    # Application screenshot and Quit; no Discord server to join
+    assert not any("Discord" in b.toolTip() for b in header.findChildren(type(header.shot)))
     header.shot.click()
     header.quit_button.click()
-    assert opened == [hd.DISCORD_URL] and said["shot"] == [True] and said["quit"] == [True]
+    assert opened == [] and said["shot"] == [True] and said["quit"] == [True]
     header.close()
 
 

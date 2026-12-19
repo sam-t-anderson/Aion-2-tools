@@ -155,5 +155,4 @@ your contributions will be licensed under the same license. See
 
 ## Questions
 
-Ask in the [Discord server](https://discord.gg/9y6zkUyvBv) or open a
-discussion/issue. Thanks for contributing!
+Open a discussion or an issue on GitHub. Thanks for contributing!

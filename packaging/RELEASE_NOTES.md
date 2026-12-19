@@ -1,3 +1,9 @@
+## No more links to a Discord server (0.2.526)
+
+**The app and the website no longer link to the Discord server.** Gone from the app, in both the native window and the web interface: the Discord button in the header, the welcome card's "Join the Discord" link and Settings → Community. The website's pages no longer have a Discord link in their menu or the home page's footer, and the README, the contributing guide, the code of conduct and the accessibility page point to GitHub instead. The security policy keeps GitHub's private vulnerability reports as the way to reach the maintainers.
+
+Signing in with Discord, the Fera Discord bot and streaming the overlay to Discord work as before.
+
 ## The Ranger on Season 2 (0.2.525)
 
 **The Ranger's calculations now use Season 2's values**, the fifth class and the first whose damage has an element. The model follows the 16 December patch notes:

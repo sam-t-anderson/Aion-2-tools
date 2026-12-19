@@ -98,13 +98,9 @@ adjustable to individual needs.
 
 ## Feedback
 
-If you encounter an accessibility barrier, please tell us — your reports
-directly shape what we prioritize:
-
-- Open an issue on
-  [GitHub](https://github.com/sam-t-anderson/Aion-2-tools/issues) (please
-  mention "accessibility"), or
-- Reach us on the [Discord server](https://discord.gg/9y6zkUyvBv).
+If you encounter an accessibility barrier, please tell us by opening an issue
+on [GitHub](https://github.com/sam-t-anderson/Aion-2-tools/issues) (please
+mention "accessibility"): your reports directly shape what we prioritize.
 
 Describe the page or screen, what you were trying to do, the barrier you hit,
 and the assistive technology, browser or operating system you were using if
