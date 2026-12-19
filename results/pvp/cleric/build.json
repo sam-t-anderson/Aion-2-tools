@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 412,
  "dps": {
-  "pvp": 6289.017004341329,
-  "pvp_burst": 9836.551838305179
+  "pvp": 10657.960927474642,
+  "pvp_burst": 12175.371610761478
  },
- "score": 8062.784421323254,
+ "score": 11416.66626911806,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -174,7 +174,7 @@
   },
   "loadout": "cleric_l45_global_median",
   "loadout_fingerprint": "9cee09a5470c855513b416919aac57b1090e38bc9129a4ba03fdb0220100655e",
-  "data_fingerprint": "24a37fa99a1608d592edd1826f97549ffafeefa261f0c58676b1203f8398c6c0",
+  "data_fingerprint": "d6c6263bdf79f83795a429fbeb66a18583aa6d9ab81dfdf83f3dafe84f4b91f2",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,19 +191,19 @@
    "per_skill": 5
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "715d8b0e731e936b3853a83be684a96090dce1b02a0cd89c8de33e5aa2d0ba1f"
+  "scope": "83656e34b791903b72283ec60a3535d8feee4cce5bac12cfe79f2d2d85dc6590"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
   "sp": {
    "Earth's Retribution": 10,
    "Divine Aura": 10,
-   "Chain of Torment": 10,
    "Condemnation": 10,
    "Bolt": 10,
    "Empyrean Lord's Grace": 10,
    "Earth's Grace": 10,
-   "Healing Light": 5,
+   "Light of Regeneration": 5,
+   "Healing Light": 10,
    "Radiant Recovery": 10,
    "Defiance": 10,
    "Lightning Strike Scattershot": 10,
@@ -217,14 +217,14 @@
    "Radiant Benediction": 10
   },
   "stigmas": {
-   "Earth Punishment": 20,
-   "Assault Mark": 10,
-   "Noble Aura": 3,
-   "Prayer of Amplification": 12
+   "Assault Mark": 5,
+   "Noble Aura": 15,
+   "Prayer of Amplification": 20,
+   "Yustiel's Power": 1
   },
   "specs": {
    "Earth's Retribution": [
-    "+50% Multi-Hit on hit",
+    "+20% MP restored",
     "-7s [Bolt] cooldown on landing [Discharge]"
    ],
    "Judgment Thunder": [],
@@ -233,26 +233,24 @@
     "-40% Move Speed for 3s to up to 4 enemies within 4m of the Aura",
     "-10s cooldown"
    ],
-   "Chain of Torment": [
-    "Slows target for 5s",
-    "+3s Damage over Time"
+   "Chain of Torment": [],
+   "Light of Regeneration": [],
+   "Condemnation": [
+    "Restores 100 MP on hit",
+    "Up to +12% damage when less targets hit"
+   ],
+   "Healing Light": [
+    "+2 consecutive uses"
+   ],
+   "Radiant Recovery": [
+    "Removes up to 2 debuffs"
+   ],
+   "Bolt": [
+    "+30% Skill Speed",
+    "Up to +20% damage when less targets hit"
    ],
    "Lightning Strike Scattershot": [
     "Absorbs 500, 500% HP"
-   ],
-   "Light of Regeneration": [],
-   "Condemnation": [
-    "Up to +12% damage when less targets hit",
-    "Multi-Hit on hit"
-   ],
-   "Healing Light": [],
-   "Radiant Recovery": [
-    "Removes up to 2 debuffs",
-    "+1 consecutive use"
-   ],
-   "Bolt": [
-    "Up to +20% damage when less targets hit",
-    "Critical Hit on hit"
    ],
    "Defiance": [
     "Adds [Blessing of Regeneration] Chain Skill"
@@ -264,7 +262,6 @@
    710035,
    710037,
    710038,
-   710039,
    710041,
    710042,
    710043,
@@ -280,7 +277,6 @@
    710064,
    710065,
    710067,
-   710068,
    710069,
    710071,
    710072,
@@ -301,7 +297,6 @@
    710101,
    710102,
    710103,
-   710108,
    710111,
    710115,
    710123,
@@ -344,36 +339,36 @@
    710191,
    710192,
    710193,
+   720033,
    720034,
    720035,
+   720036,
    720040,
    720041,
    720048,
-   720050,
    720055,
    720058,
    720063,
-   720064,
-   720065,
    720067,
    720068,
+   720069,
    720070,
    720071,
    720072,
    720073,
    720078,
    720080,
-   720081,
    720082,
    720084,
    720086,
+   720093,
    720094,
    720095,
    720097,
    720099,
-   720100,
    720101,
    720102,
+   720103,
    720109,
    720112,
    720114,
@@ -381,8 +376,9 @@
    720123,
    720124,
    720125,
+   720126,
+   720127,
    720129,
-   720131,
    720132,
    720133,
    720138,
@@ -390,26 +386,23 @@
    720144,
    720145,
    720146,
+   720153,
    720155,
    720156,
    720159,
    720161,
    720162,
+   720168,
    720171,
    720174,
    720176,
+   720183,
    720184,
    720185,
-   720186,
-   720187,
    720188,
+   720189,
    720190,
-   720191,
    730033,
-   730034,
-   730035,
-   730037,
-   730038,
    730039,
    730040,
    730048,
@@ -418,8 +411,13 @@
    730052,
    730054,
    730058,
+   730063,
+   730064,
+   730065,
+   730067,
    730068,
    730069,
+   730070,
    730071,
    730072,
    730073,
@@ -428,17 +426,15 @@
    730087,
    730093,
    730094,
-   730095,
-   730096,
-   730097,
    730098,
    730099,
-   730100,
    730101,
    730102,
    730103,
+   730108,
    730111,
    730118,
+   730123,
    730124,
    730125,
    730126,
@@ -447,9 +443,12 @@
    730129,
    730130,
    730131,
+   730132,
    730139,
-   730142,
+   730144,
    730147,
+   730155,
+   730156,
    730157,
    730158,
    730159,
@@ -459,17 +458,13 @@
    730170,
    730172,
    730174,
-   730175,
    730176,
-   730178,
    730184,
    730185,
-   730186,
-   730187,
    730189,
+   730191,
    730192,
    730193,
-   740017,
    740018,
    740019,
    740022,
@@ -477,7 +472,6 @@
    740032,
    740034,
    740035,
-   740036,
    740037,
    740040,
    740041,
@@ -485,16 +479,19 @@
    740044,
    740047,
    740049,
+   740052,
    740057,
    740059,
+   740062,
+   740063,
    740064,
+   740065,
    740066,
    740067,
    740071,
    740072,
    740073,
    740074,
-   740079,
    740081,
    740088,
    740093,
@@ -505,20 +502,19 @@
    740098,
    740100,
    740101,
-   740102,
    740103,
    740104,
    740115,
    740117,
    740119,
    740123,
-   740126,
    740127,
    740128,
    740129,
    740130,
    740131,
    740132,
+   740133,
    740134,
    740138,
    740141,
@@ -527,21 +523,20 @@
    740152,
    740153,
    740154,
+   740155,
+   740156,
    740157,
+   740159,
    740160,
    740162,
    740163,
    740167,
-   740169,
    740172,
    740173,
    740174,
    740177,
-   740184,
-   740185,
-   740186,
+   740182,
    740187,
-   740189,
    740190,
    740191,
    740192,
@@ -559,7 +554,6 @@
   "bonus": {
    "Earth's Retribution": 5,
    "Bolt": 5,
-   "Chain of Torment": 5,
    "Divine Aura": 5,
    "Condemnation": 5,
    "Empyrean Lord's Grace": 5,
@@ -567,31 +561,31 @@
   },
   "effective_levels": {
    "Earth's Retribution": 19,
-   "Judgment Thunder": 3,
+   "Judgment Thunder": 5,
    "Debilitating Mark": 3,
    "Divine Aura": 19,
-   "Chain of Torment": 19,
+   "Chain of Torment": 5,
    "Lightning Strike Scattershot": 11,
-   "Light of Regeneration": 1,
+   "Light of Regeneration": 7,
    "Condemnation": 19,
-   "Healing Light": 6,
-   "Radiant Recovery": 12,
+   "Healing Light": 11,
+   "Radiant Recovery": 11,
    "Bolt": 19,
    "Defiance": 11,
-   "Warm Benediction": 13,
-   "Empyrean Lords' Benediction": 12,
+   "Warm Benediction": 12,
+   "Empyrean Lords' Benediction": 14,
    "Empyrean Lord's Grace": 19,
-   "Healing Enhancement": 14,
+   "Healing Enhancement": 13,
    "Immortal Veil": 13,
-   "Heal Block": 12,
-   "Prayer of Concentration": 12,
+   "Heal Block": 10,
+   "Prayer of Concentration": 10,
    "Earth's Grace": 19,
-   "Survival Willpower": 13,
-   "Radiant Benediction": 14,
-   "Earth Punishment": 20,
-   "Assault Mark": 10,
-   "Noble Aura": 3,
-   "Prayer of Amplification": 12
+   "Survival Willpower": 12,
+   "Radiant Benediction": 13,
+   "Assault Mark": 5,
+   "Noble Aura": 15,
+   "Prayer of Amplification": 20,
+   "Yustiel's Power": 1
   },
   "specialties": [
    {
@@ -626,7 +620,7 @@
       "text": "+30% Skill Speed",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -641,65 +635,7 @@
      {
       "id": 17060050,
       "number": 5,
-      "text": "Critical Hit on hit",
-      "unlock": 16,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": 20,
-    "free": 0
-   },
-   {
-    "id": 17070000,
-    "skill": "Chain of Torment",
-    "kind": "active",
-    "level": 19,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 17070010,
-      "number": 1,
-      "text": "Slows target for 5s",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17070020,
-      "number": 2,
-      "text": "+3s Damage over Time",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17070030,
-      "number": 3,
-      "text": "Has a 20% chance to inflict Knockdown on the target for 3s",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17070040,
-      "number": 4,
-      "text": "+10% PvE Damage Tolerance reduction and +5% PvP Damage Tolerance reduction",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17070050,
-      "number": 5,
-      "text": "Ignores Block and Evasion and reduces Damage over Time interval by 50%",
+      "text": "Lands as a Critical Hit",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -724,7 +660,7 @@
       "text": "Restores 100 MP on hit",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -748,7 +684,7 @@
      {
       "id": 17350040,
       "number": 4,
-      "text": "Resets cooldown on landing a Critical Hit with [Condemnation]",
+      "text": "+300 skill Critical Hit",
       "unlock": 12,
       "available": true,
       "selected": false,
@@ -757,10 +693,10 @@
      {
       "id": 17350050,
       "number": 5,
-      "text": "Multi-Hit on hit",
+      "text": "Remove cooldown",
       "unlock": 16,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      }
     ],
@@ -788,7 +724,7 @@
      {
       "id": 17150020,
       "number": 2,
-      "text": "Changes to AoE Skill",
+      "text": "Changes to AoE skill",
       "unlock": 8,
       "available": true,
       "selected": false,
@@ -840,7 +776,7 @@
       "text": "+20% MP restored",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -855,10 +791,10 @@
      {
       "id": 17010030,
       "number": 3,
-      "text": "+50% Multi-Hit on hit",
+      "text": "+50% Multi-Hit Chance",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -881,64 +817,6 @@
      }
     ],
     "next_effect_level": null,
-    "next_slot_level": 20,
-    "free": 0
-   },
-   {
-    "id": 17120000,
-    "skill": "Radiant Recovery",
-    "kind": "active",
-    "level": 12,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 17120010,
-      "number": 1,
-      "text": "Removes up to 2 debuffs",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17120020,
-      "number": 2,
-      "text": "+1 consecutive use",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17120030,
-      "number": 3,
-      "text": "-3s cooldown",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17120040,
-      "number": 4,
-      "text": "+10% Incoming Heal for 10s",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17120050,
-      "number": 5,
-      "text": "+5% HP restored",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 16,
     "next_slot_level": 20,
     "free": 0
    },
@@ -1001,6 +879,64 @@
     "free": 0
    },
    {
+    "id": 17100000,
+    "skill": "Healing Light",
+    "kind": "active",
+    "level": 11,
+    "slots": 1,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 17100010,
+      "number": 1,
+      "text": "+2 consecutive uses",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 17100020,
+      "number": 2,
+      "text": "+20% amount healed when HP is 50% or less",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17100030,
+      "number": 3,
+      "text": "50% chance to remove 1 debuff",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17100040,
+      "number": 4,
+      "text": "+2% HP restored",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17100050,
+      "number": 5,
+      "text": "-2s cooldown",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 12,
+    "next_slot_level": 12,
+    "free": 0
+   },
+   {
     "id": 17370000,
     "skill": "Lightning Strike Scattershot",
     "kind": "active",
@@ -1038,7 +974,7 @@
      {
       "id": 17370040,
       "number": 4,
-      "text": "Multi-Hit on hit",
+      "text": "Lands as a Multi-Hit",
       "unlock": 12,
       "available": false,
       "selected": false,
@@ -1047,7 +983,7 @@
      {
       "id": 17370050,
       "number": 5,
-      "text": "-1s all skill cooldowns on hit",
+      "text": "-0.5s all Mastery skill cooldowns on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1059,24 +995,82 @@
     "free": 0
    },
    {
-    "id": 17100000,
-    "skill": "Healing Light",
+    "id": 17120000,
+    "skill": "Radiant Recovery",
     "kind": "active",
-    "level": 6,
+    "level": 11,
+    "slots": 1,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 17120010,
+      "number": 1,
+      "text": "Removes up to 2 debuffs",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 17120020,
+      "number": 2,
+      "text": "+1 consecutive use",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17120030,
+      "number": 3,
+      "text": "-4s cooldown",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17120040,
+      "number": 4,
+      "text": "+10% Incoming Heal for 10s",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17120050,
+      "number": 5,
+      "text": "+5% HP restored",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 12,
+    "next_slot_level": 12,
+    "free": 0
+   },
+   {
+    "id": 17090000,
+    "skill": "Light of Regeneration",
+    "kind": "active",
+    "level": 7,
     "slots": 0,
     "automatic": false,
     "effects": [
      {
-      "id": 17100010,
+      "id": 17090010,
       "number": 1,
-      "text": "+2 consecutive uses",
+      "text": "+5% Defense while healing",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17100020,
+      "id": 17090020,
       "number": 2,
       "text": "+20% amount healed when HP is 50% or less",
       "unlock": 8,
@@ -1085,27 +1079,143 @@
       "free": false
      },
      {
-      "id": 17100030,
+      "id": 17090030,
       "number": 3,
-      "text": "50% chance to remove 1 debuff",
+      "text": "+5% Incoming Heal during healing",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17100040,
+      "id": 17090040,
       "number": 4,
-      "text": "+2% HP restored",
+      "text": "+5% Move Speed during healing",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17100050,
+      "id": 17090050,
       "number": 5,
-      "text": "-2s cooldown",
+      "text": "+5% PvE Damage Tolerance and +2.5% PvP Damage Tolerance during healing",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
+    "id": 17070000,
+    "skill": "Chain of Torment",
+    "kind": "active",
+    "level": 5,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 17070010,
+      "number": 1,
+      "text": "Slows target for 5s",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17070020,
+      "number": 2,
+      "text": "+3s Damage over Time",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17070030,
+      "number": 3,
+      "text": "Has a 20% chance to inflict Knockdown on the target for 3s",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17070040,
+      "number": 4,
+      "text": "+10% PvE Damage Tolerance reduction and +5% PvP Damage Tolerance reduction",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17070050,
+      "number": 5,
+      "text": "Ignores Block and Evasion and reduces Damage over Time interval by 50%",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
+    "id": 17040000,
+    "skill": "Judgment Thunder",
+    "kind": "active",
+    "level": 5,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 17040010,
+      "number": 1,
+      "text": "-20% MP consumed",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17040020,
+      "number": 2,
+      "text": "Deals up to 12% more damage when less targets are hit",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17040030,
+      "number": 3,
+      "text": "-10% enemy Combat Speed for 5s on landing [Divine Punishment]",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17040040,
+      "number": 4,
+      "text": "10% chance to inflict Root for 2s on landing [Divine Punishment]",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 17040050,
+      "number": 5,
+      "text": "Activates [Divine Punishment] 1 extra time",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1175,175 +1285,10 @@
     "free": 0
    },
    {
-    "id": 17040000,
-    "skill": "Judgment Thunder",
-    "kind": "active",
-    "level": 3,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 17040010,
-      "number": 1,
-      "text": "-20% MP consumed",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17040020,
-      "number": 2,
-      "text": "Deals up to 12% more damage when less targets are hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17040030,
-      "number": 3,
-      "text": "-10% enemy Combat Speed for 5s on landing [Divine Punishment]",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17040040,
-      "number": 4,
-      "text": "10% chance to inflict Root for 2s on landing [Divine Punishment]",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17040050,
-      "number": 5,
-      "text": "Activates [Divine Punishment] 1 extra time",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 17090000,
-    "skill": "Light of Regeneration",
-    "kind": "active",
-    "level": 1,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 17090010,
-      "number": 1,
-      "text": "+5% Defense while healing",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17090020,
-      "number": 2,
-      "text": "+20% amount healed when HP is 50% or less",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17090030,
-      "number": 3,
-      "text": "+5% Incoming Heal during healing",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17090040,
-      "number": 4,
-      "text": "+5% Move Speed during healing",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 17090050,
-      "number": 5,
-      "text": "+5% PvE Damage Tolerance and +2.5% PvP Damage Tolerance during healing",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 17400000,
-    "skill": "Earth Punishment",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 17400010,
-      "number": 1,
-      "text": "[Condemnation] lands as a Critical Hit on targets afflicted with [Earth Punishment]",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17400020,
-      "number": 2,
-      "text": "+10% Double Chance to caster and +5% to party members from [Earth's Blessing]",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17400030,
-      "number": 3,
-      "text": "+10% Attack and Defense to caster and +5% to party members from [Earth's Blessing]",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 17400040,
-      "number": 4,
-      "text": "+10s [Earth Punishment] and [Earth's Blessing] duration",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
     "id": 17430000,
     "skill": "Prayer of Amplification",
     "kind": "stigma",
-    "level": 12,
+    "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1370,8 +1315,8 @@
       "number": 3,
       "text": "x1.5 [Earth's Grace] effect for the duration",
       "unlock": 15,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      },
      {
@@ -1379,12 +1324,61 @@
       "number": 4,
       "text": "+15% additional Attack",
       "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 17440000,
+    "skill": "Noble Aura",
+    "kind": "stigma",
+    "level": 15,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 17440010,
+      "number": 1,
+      "text": "+200 Aura Critical Hit",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 17440020,
+      "number": 2,
+      "text": "+20% damage to targets afflicted with Debilitating Mark",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 17440030,
+      "number": 3,
+      "text": "+30% damage to targets with Incapacitated Immunity",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 17440040,
+      "number": 4,
+      "text": "-1s Aura attack cooldown",
+      "unlock": 20,
       "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": 15,
+    "next_effect_level": 20,
     "next_slot_level": null,
     "free": 0
    },
@@ -1392,7 +1386,7 @@
     "id": 17700000,
     "skill": "Assault Mark",
     "kind": "stigma",
-    "level": 10,
+    "level": 5,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1410,8 +1404,8 @@
       "number": 2,
       "text": "500 MP damage on hit",
       "unlock": 10,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1433,49 +1427,49 @@
       "free": false
      }
     ],
-    "next_effect_level": 15,
+    "next_effect_level": 10,
     "next_slot_level": null,
     "free": 0
    },
    {
-    "id": 17440000,
-    "skill": "Noble Aura",
+    "id": 17420000,
+    "skill": "Yustiel's Power",
     "kind": "stigma",
-    "level": 3,
+    "level": 1,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 17440010,
+      "id": 17420010,
       "number": 1,
-      "text": "+200 Aura Critical Hit",
+      "text": "10% Max HP Protective Shield",
       "unlock": 5,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17440020,
+      "id": 17420020,
       "number": 2,
-      "text": "+20 damage to targets afflicted with Debilitating Mark",
+      "text": "+100 Block, Evasion",
       "unlock": 10,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17440030,
+      "id": 17420030,
       "number": 3,
-      "text": "+30% damage to targets with Incapacitated Immunity",
+      "text": "+20% Status Effect Resist",
       "unlock": 15,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 17440040,
+      "id": 17420040,
       "number": 4,
-      "text": "-1s Aura attack cooldown",
+      "text": "+10% PvE Damage Tolerance increase and +5% PvP Damage Tolerance increase",
       "unlock": 20,
       "available": false,
       "selected": false,
@@ -1490,22 +1484,20 @@
  },
  "policy": [
   "prayer_of_amplification",
-  "earth_punishment",
-  "assault_mark",
   "condemnation",
-  "bolt",
+  "noble_aura",
+  "assault_mark",
   "divine_aura",
-  "chain_of_torment",
+  "bolt",
   "earth_s_retribution"
  ],
  "shares": {
-  "Earth's Retribution": 0.34058919152266,
-  "Bolt": 0.30127859130258666,
-  "Divine Aura": 0.15840602267082154,
-  "Condemnation": 0.08369658360836088,
-  "Earth Punishment": 0.05550958687390459,
-  "Chain of Torment": 0.04852767689587812,
-  "Assault Mark": 0.011992347125789544
+  "Condemnation": 0.39598597122837065,
+  "Bolt": 0.22867011939795606,
+  "Earth's Retribution": 0.20619559922123692,
+  "Divine Aura": 0.14829773929882276,
+  "Noble Aura": 0.014329577832557725,
+  "Assault Mark": 0.00652099302105414
  },
  "opener": [
   [
@@ -1514,15 +1506,15 @@
   ],
   [
    0.58,
-   "earth_punishment"
+   "condemnation"
   ],
   [
    1.49,
-   "assault_mark"
+   "noble_aura"
   ],
   [
    2.4,
-   "bolt"
+   "assault_mark"
   ],
   [
    3.31,
@@ -1530,131 +1522,135 @@
   ],
   [
    4.22,
-   "chain_of_torment"
+   "condemnation"
   ],
   [
    5.12,
+   "bolt"
+  ],
+  [
+   5.84,
+   "earth_s_retribution"
+  ],
+  [
+   6.61,
+   "earth_s_retribution"
+  ],
+  [
+   7.38,
    "condemnation"
   ],
   [
-   6.03,
+   8.29,
    "earth_s_retribution"
   ],
   [
-   6.8,
+   9.06,
    "earth_s_retribution"
   ],
   [
-   7.57,
+   9.83,
    "earth_s_retribution"
   ],
   [
-   8.34,
+   10.6,
+   "condemnation"
+  ],
+  [
+   11.5,
    "earth_s_retribution"
   ],
   [
-   9.11,
-   "earth_s_retribution"
-  ],
-  [
-   9.88,
+   12.27,
    "bolt"
   ],
   [
-   10.79,
+   12.99,
    "earth_s_retribution"
   ],
   [
-   11.56,
+   13.76,
+   "condemnation"
+  ],
+  [
+   14.67,
    "earth_s_retribution"
   ],
   [
-   12.33,
+   15.44,
    "earth_s_retribution"
   ],
   [
-   13.1,
+   16.21,
    "earth_s_retribution"
   ],
   [
-   13.86,
+   16.98,
+   "condemnation"
+  ],
+  [
+   17.89,
    "earth_s_retribution"
   ],
   [
-   14.63,
+   18.65,
    "earth_s_retribution"
   ],
   [
-   15.4,
+   19.42,
    "bolt"
   ],
   [
-   16.31,
+   20.14,
+   "condemnation"
+  ],
+  [
+   21.05,
    "earth_s_retribution"
   ],
   [
-   17.08,
+   21.82,
    "earth_s_retribution"
   ],
   [
-   17.85,
-   "earth_s_retribution"
-  ],
-  [
-   18.62,
-   "earth_s_retribution"
-  ],
-  [
-   19.39,
-   "earth_s_retribution"
-  ],
-  [
-   20.16,
-   "earth_s_retribution"
-  ],
-  [
-   20.93,
-   "bolt"
-  ],
-  [
-   21.84,
-   "earth_s_retribution"
-  ],
-  [
-   22.61,
+   22.59,
    "divine_aura"
   ],
   [
-   23.51,
-   "chain_of_torment"
-  ],
-  [
-   24.42,
+   23.5,
    "condemnation"
   ],
   [
-   25.33,
+   24.4,
    "earth_s_retribution"
   ],
   [
-   26.1,
+   25.17,
    "earth_s_retribution"
   ],
   [
-   26.87,
+   25.94,
    "earth_s_retribution"
   ],
   [
-   27.64,
-   "earth_s_retribution"
+   26.71,
+   "condemnation"
   ],
   [
-   28.41,
+   27.62,
    "bolt"
   ],
   [
-   29.31,
-   "earth_punishment"
+   28.34,
+   "earth_s_retribution"
+  ],
+  [
+   29.11,
+   "earth_s_retribution"
+  ],
+  [
+   29.88,
+   "condemnation"
   ]
  ],
  "stats": {
@@ -1663,7 +1659,7 @@
   "crit_chance_vs_target": 0.10949973995340453,
   "cdr": 0.0652,
   "combat_speed": 0.082,
-  "boost_bucket": 0.195,
+  "boost_bucket": 0.21000000000000002,
   "double": 0.043,
   "perfect": 0.0889,
   "multihit": 0.05500000000000001,
@@ -1671,7 +1667,7 @@
  },
  "evaluation": {
   "model": "0.3.13",
-  "scope": "715d8b0e731e936b3853a83be684a96090dce1b02a0cd89c8de33e5aa2d0ba1f",
+  "scope": "83656e34b791903b72283ec60a3535d8feee4cce5bac12cfe79f2d2d85dc6590",
   "policy_version": 2
  },
  "candidate_generation": {
@@ -1684,26 +1680,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 7333.290791001649,
+     "score": 11262.947367151815,
      "dps": {
-      "pvp": 6408.530341859178,
-      "pvp_burst": 8258.051240144121
+      "pvp": 10684.464953411338,
+      "pvp_burst": 11841.429780892293
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 6634.75027490976,
+     "score": 9930.023060088226,
      "dps": {
-      "pvp": 3456.2671562692713,
-      "pvp_burst": 9813.233393550248
+      "pvp": 7509.677762525071,
+      "pvp_burst": 12350.368357651381
      }
     },
     {
      "objective": "weighted",
-     "score": 8062.784421323254,
+     "score": 11416.66626911806,
      "dps": {
-      "pvp": 6289.017004341329,
-      "pvp_burst": 9836.551838305179
+      "pvp": 10657.960927474642,
+      "pvp_burst": 12175.371610761478
      }
     }
    ]

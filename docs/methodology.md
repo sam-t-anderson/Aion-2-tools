@@ -3479,3 +3479,60 @@ because the PvP mode, the generic player-target kit of every class (`kit/pvp.py`
 Season 2 carry the PvE value where the notes change PvE damage only: Elemental Fusion's 35 % cut, which a player
 shouldn't take, is most of it; giving the PvP mode the PvP values is a change of its own, for every class. No Season 2
 Spiritmaster fight has been uploaded to compare it with; the pet cadence is the one measured before it.
+
+## The Cleric on Season 2 (0.2.529)
+
+The eighth and last class to leave `kit.game_patches.BEFORE_SEASON_2`, which is now empty. On Season 2's data the kit
+from before ran, but on rules the game no longer has: Condemnation usable while Chain of Torment's damage over time is
+on the target, a certain crit on Earth Punishment's targets and its cooldown reset on a crit, the Condemnation build of
+*The Cleric's Condemnation build (0.2.310)*. The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Condemnation* is usable for 3 s after Chain of Torment and 2 s after Debilitating Mark, the times their tooltips
+  give ("[Condemnation] becomes available for 3s on skill use"); a window already open longer stays. Its level-12
+  option is +300 skill Critical Hit (its cooldown reset on a Critical Hit before) and its level-16 option removes its
+  cooldown (a certain Multi-Hit before), so with it Condemnation is pressed back to back through each window. Without
+  it, on its 3 s cooldown, a window holds one: the kit holds Debilitating Mark while Condemnation's cooldown would
+  outlast the 2 s it opens. Pressed as soon as it was ready, right after the Condemnation Chain of Torment opened,
+  half of Debilitating Mark's windows went unused: 18 Condemnations in the typical build's three minutes, 26 held.
+  That is a player's choice rather than a rule, and a macro, which presses a skill as soon as it is ready, doesn't
+  make it.
+* *Earth Punishment*'s level-5 option halves its damage over time's interval, the same ticks twice as often
+  (Condemnation's certain crit on its targets before).
+* *Radiant Benediction*, on landing an attack, gives All Element Damage Boost for 10 s on a 10 s cooldown: 0.3 % a
+  level, from the data, up the whole fight.
+* *Damage*: Earth's Retribution and its chain, Condemnation and Empyrean Lord's Grace about 50 % more PvE damage,
+  Divine Aura 60 %, Bolt 30 %, Judgment Thunder and Divine Punishment 20 % and Noble Aura 10 %, all in the data (the
+  kit's chain steps are shares of Earth's Retribution and Judgment Thunder, so they follow). Light of Protection's PvE
+  Damage Boost is 5.5 % at level 1 and 0.5 % a level, 11 % at the typical build's level 12 (16 % before).
+* *Elements*, as the tooltips say: Earth (Earth's Retribution, Chain of Torment, Condemnation, Divine Aura, Earth
+  Punishment, Noble Aura, Empyrean Lord's Grace, Root, Power Burst, Voice of Doom) and Wind (Judgment Thunder, Bolt,
+  Debilitating Mark, Lightning Strike Scattershot). Thunder and Lightning, Discharge and Divine Punishment, which have
+  no tooltip of their own, take their chain's element; Assault Mark's tooltip names none. The damage over time of
+  Chain of Torment, Debilitating Mark and Earth Punishment is their skill's.
+* *The rest*: Debilitating Mark's animation is 30 % faster; Assault Mark takes no cooldown reduction and casts 50 %
+  faster, as every class's Assault skill; Lightning Strike Scattershot's level-12 option now reads "Lands as a
+  Multi-Hit" ("Multi-Hit on hit" before; `kit.common.add_stagger_skill` reads both), and its level-16 option takes
+  0.5 s off the active skills' cooldowns a hit.
+
+**Not modelled**: the heals' changes (Healing Light and Radiant Recovery used at once, Radiant Recovery's cooldown
+option, Healing Enhancement's Heal Boost, Salvation's Incoming Heal), Heal Block's and Voice of Doom's heal and HP
+absorption cuts, and Assault Mark's Defense and All Element Tolerance, none of which a boss's damage uses; the heals
+keep the measured rate of *The Cleric's heals and basic chain (0.2.317)*. Those two sections describe the game before
+Season 2.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 17,078 DPS on the data and kit
+from before Season 2, 17,328 now, with the same stigmas and option picks (Earth Punishment 10, Prayer of Amplification
+5, Light of Protection 7, Power Burst; Condemnation's second and fourth options, now +12 % and +300 skill Critical
+Hit). Condemnation is 12 % of it, 27
+presses (46 % and 110 before), and the rest's higher damage makes up for it: Bolt 19 %, Divine Aura 14 %, Empyrean
+Lord's Grace 11 %, Judgment Thunder with Divine Punishment 17 %; Radiant Benediction is up 97 % of the fight. That
+loadout's Condemnation reaches level 14 (10 trained, 4 from the Daevanion board), short of its no-cooldown option: at
+16 the typical build with it reads 12,886 against 9,860 with the Critical Hit option alone, Condemnation 94 presses and
+42 % of the damage. The typical build reads 9,623 (7,934 before); its stigmas follow the top players' picks that
+metabot.gg lists, which since Season 2 are Light of Protection, Noble Aura, Prayer of Amplification, Yustiel's Power
+and Salvation, with Earth Punishment no longer among them. At the reported budgets of the bundled presets, searched
+again: 29,050 boss DPS (29,700 before) and 11,416.7 weighted PvP (8,062.8). With the reported bonus skill levels
+Condemnation reaches its no-cooldown option, which the boss build takes with the +300 Critical Hit one: 96 presses, 30 %
+of its damage. The PvP build rises because the PvP mode reads the tooltips, which carry the PvE values where the notes
+change PvE damage only (*The Spiritmaster on Season 2 (0.2.528)*), and the notes raise only the Cleric's PvE damage.
+None of the archived recordings is from Season 2, so none checks these readings yet.

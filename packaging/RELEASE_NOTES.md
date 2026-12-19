@@ -1,3 +1,20 @@
+## The Cleric on Season 2 (0.2.529)
+
+**The Cleric's calculations now use Season 2's values**, the eighth and last class the calculator models. The model follows the 16 December patch notes:
+
+- **Condemnation** is usable for 3 seconds after Chain of Torment and 2 seconds after Debilitating Mark, no longer while Chain of Torment's damage lasts. Its level-12 option is +300 skill Critical Hit, and its level-16 option removes its cooldown, so with it Condemnation is pressed back to back while a window lasts.
+- **Without the level-16 option**, Condemnation's 3-second cooldown allows one press a window. The app then holds Debilitating Mark until Condemnation will be back before that skill's window closes. That's what a player does by hand; a macro, which presses each skill as soon as it's ready, doesn't.
+- **Earth Punishment** no longer makes Condemnation crit. Its level-5 option makes its damage over time tick twice as often.
+- **Radiant Benediction** adds All Element Damage Boost (0.3 % a level) for 10 seconds on landing an attack, so it's up almost all the time.
+- **Damage:** Earth's Retribution and its chain, Condemnation and Empyrean Lord's Grace deal about 50 % more, Divine Aura 60 %, Bolt 30 %, Judgment Thunder and Divine Punishment 20 % and Noble Aura 10 %, all from the data. Light of Protection gives 5 points less PvE Damage Boost.
+- **Elements and smaller changes:** the attacks deal the Earth or Wind damage their tooltips name. Debilitating Mark's animation is 30 % faster, and Assault Mark takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 17,328 DPS, about the same as before Season 2 (17,078). Condemnation falls from 46 % of it to 12 %, and the other skills' higher damage makes up for it. That loadout's Condemnation is level 14, short of the no-cooldown option at 16; at 16 with that option, the typical build reads about 30 % higher. No recorded Season 2 Cleric fight is available yet to check these numbers against.
+
+The Cleric's bundled builds in the planner are searched again on Season 2's data: 29,050 boss DPS (29,700 before) and 11,416.7 PvP (8,062.8). With the bonus skill levels players have reported, the boss build reaches Condemnation's no-cooldown option. The PvP number rises because the app's PvP model reads the skills' PvE values, and Season 2 raised only the Cleric's PvE damage; a fix to the PvP model for every class is still to come.
+
+Every class the calculator models now reads Season 2's data, so the launch sync keeps all of their class data up to date from metabot.gg again.
+
 ## The Spiritmaster on Season 2 (0.2.528)
 
 **The Spiritmaster's calculations now use Season 2's values**, the seventh class. The model follows the 16 December patch notes:

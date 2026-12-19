@@ -164,7 +164,7 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     flat, coef = float(pairs[0][0]), float(pairs[0][1]) / 100.0
     picked = set(build.specs.get(sid, ()))
     texts = [x.get("text") or "" for x in s.get("specs", []) if x["id"] in picked and x["unlock"] <= level]
-    multi = any(t.strip() == "Multi-Hit on hit" for t in texts)
+    multi = any(t.strip() in ("Multi-Hit on hit", "Lands as a Multi-Hit") for t in texts)   # Season 2's wording too
     cdr = mastery = 0.0
     for t in texts:
         if m := re.search(r"-(\d+(?:\.\d+)?)s (?:to )?all (?:skill )?cooldowns on hit", t):

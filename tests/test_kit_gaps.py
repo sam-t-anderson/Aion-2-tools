@@ -123,23 +123,27 @@ def test_thunder_and_lightning_follows_earths_retribution():
     assert res.casts.get("thunder_and_lightning", 0) == 0
 
 
-def test_condemnation_resets_on_crits_and_chain_of_torment_specs():
+def test_condemnation_opens_after_its_two_skills_and_chain_of_torment_specs():
+    """Season 2 (0.2.529): Condemnation is usable for 3 s after Chain of Torment and 2 s after Debilitating Mark, and
+    its level-16 option removes its cooldown, so it is pressed back to back in each window (a cooldown reset on a
+    Critical Hit, its level-12 option, before)."""
     base = typical_build("cleric")
-    reset = typical_build("cleric")
-    reset.specs = {17350000: (17350020, 17350040)}
-    scen = dummy("cleric_l45_global_median")
-    _, _, _, stats = prepare(base, scen)
-    crit = replace(stats.derived(), crit_stat=2000.0)           # a high-crit Cleric
-    pol = ["chain_of_torment", "condemnation", "earths_retribution"]
-    _, plain, _ = _sim("cleric", pol, build=base, derived=crit)
-    _, with_reset, _ = _sim("cleric", pol, build=reset, derived=crit)
-    assert with_reset.casts["condemnation"] > 1.5 * plain.casts["condemnation"]
+    free = typical_build("cleric")
+    free.specs = {17350000: (17350020, 17350050)}
+    free.bonus = {17350000: 6}                                   # past its level-16 option
+    pol = ["chain_of_torment", "debilitating_mark", "condemnation", "earths_retribution"]
+    _, plain, _ = _sim("cleric", pol, build=base)
+    _, uncapped, _ = _sim("cleric", pol, build=free)
+    assert uncapped.casts["condemnation"] > 2 * plain.casts["condemnation"] > 0
+    _, none, _ = _sim("cleric", ["condemnation", "earths_retribution"], build=base)
+    assert none.casts.get("condemnation", 0) == 0                # neither skill pressed: never usable
     # +3 s Damage over Time and the halved interval each add Chain of Torment ticks
     longer = typical_build("cleric")
     longer.specs = {17070000: (17070020,)}
+    longer.bonus = {17070000: 3}                                 # level 8 (untrained on Season 2's typical build)
     faster = typical_build("cleric")
     faster.specs = {17070000: (17070050,)}
-    faster.bonus = {17070000: 3}                                 # the spec unlocks at skill level 16
+    faster.bonus = {17070000: 11}                                # the spec unlocks at skill level 16
     pol = ["chain_of_torment", "earths_retribution"]
     ticks = {name: _sim("cleric", pol, build=b)[1].hits_by["Chain of Torment (DoT)"]
              for name, b in (("base", base), ("longer", longer), ("faster", faster))}
