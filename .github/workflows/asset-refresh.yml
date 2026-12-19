@@ -1,24 +1,12 @@
 name: Refresh game asset references
 
 on:
+  # Weekly, the day after the global servers' Wednesday maintenance, and by hand (Actions -> Refresh game asset
+  # references -> Run workflow) after a change that needs assets at once. It ran daily and on every push to main that
+  # touched class or item data, each run with the CI run it starts: in December 2026 more Actions minutes than any
+  # check but the builds.
   schedule:
-    - cron: "23 9 * * *"
-  push:
-    branches: [main]
-    paths:
-      - "aion2calc/data/global/classes/*.json"
-      - "aion2calc/data/seed/items.json.gz"
-      - "aion2calc/data/global/arcana_skill_pools.json"
-      - "aion2calc/plan/items.py"
-      - "aion2calc/plan/pantheon.py"
-      - "tools/export_build_catalog.py"
-      - "tools/export_crafting_catalog.py"
-      - "tools/export_crafting_success.py"
-      - "tools/export_item_details.py"
-      - "tools/export_game_assets.py"
-      - "tools/export_npc_portraits.py"
-      - "tools/refresh_assets.py"
-      - "aion2calc/meter/a2parser/data/i18n/npcs/en.json"
+    - cron: "23 9 * * 4"
   workflow_dispatch:
     inputs:
       observed_build:
@@ -47,7 +35,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       OBSERVED_BUILD: ${{ inputs.observed_build || '' }}
-      REFRESH_EXISTING: ${{ inputs.refresh_existing || github.event_name == 'push' }}
+      REFRESH_EXISTING: ${{ inputs.refresh_existing }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -63,7 +51,12 @@ jobs:
           if git ls-remote --exit-code --heads origin automation/asset-refresh >/dev/null; then
             git fetch origin automation/asset-refresh
             git checkout -b automation/asset-refresh origin/automation/asset-refresh
-            git merge --no-edit origin/main
+            if ! git merge --no-edit origin/main; then
+              # Main changed what an unmerged collection changed (another refresh's catalog audit): this run
+              # collects everything again, so it starts from main. The merge used to stop every run from then on.
+              git merge --abort
+              git checkout -B automation/asset-refresh origin/main
+            fi
           else
             git checkout -b automation/asset-refresh
           fi
@@ -86,7 +79,7 @@ jobs:
           fi
           # A collection an earlier run left unmerged (its CI did not pass) is published again with this one,
           # so a refresh never waits on a person.
-          git push origin automation/asset-refresh
+          git push --force-with-lease origin automation/asset-refresh
           if [ -z "$pr" ]; then
             pr=$(gh pr create --base main --head automation/asset-refresh \
               --title 'Refresh game assets from published source IDs' \

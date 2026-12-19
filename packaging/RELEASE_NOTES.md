@@ -1,3 +1,11 @@
+## Fewer GitHub Actions minutes (0.2.523)
+
+**The repository's automated checks use far fewer GitHub Actions minutes.** Nothing in the app changes.
+
+- **Branch pushes** build the app on Linux only. They build on Windows and macOS too only when they change the packaging (a macOS minute counts ten times, a Windows one twice). The Windows desktop check and the site check run only when a push changes what they look at.
+- **Pushes to main** build on all three systems for the release, and no longer repeat the desktop and site checks their branch ran.
+- **The asset refresh** runs weekly, on Thursdays, instead of daily and after every data change. It no longer stops on a conflict between its own collections.
+
 ## The Templar on Season 2 (0.2.522)
 
 **The Templar's calculations now use Season 2's values.** The model follows the 16 December patch notes:

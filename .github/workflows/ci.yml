@@ -1,5 +1,6 @@
-# Tests on every push (any branch) and on pull requests from forks; builds the desktop app on Windows, macOS
-# and Linux and checks each build starts (smoke test). A push to main with a new version
+# Tests on every push (any branch) and on pull requests from forks; builds the desktop app on Linux, and on
+# Windows and macOS where a push can change the build (main, tags, packaging changes, a run by hand), and checks
+# each build starts (smoke test). A push to main with a new version
 # (aion2calc/__init__.py) or a v* tag also publishes a GitHub release with the installer and portable builds.
 name: CI
 
@@ -39,6 +40,42 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  changes:
+    name: What the push changes
+    # A push to a branch runs the slow checks only where it can change their outcome: the Windows and macOS builds
+    # when it changes the packaging, the Windows desktop check when it changes the app, its overlay or the native
+    # interface, the site check when it changes the site or the app's pages. Main, a tag, a run by hand and a pull
+    # request from a fork run every check; main skips the desktop and site checks its branch ran. The builds and
+    # those checks took most of December 2026's Actions minutes (a macOS minute counts ten, a Windows one two).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packaging: ${{ steps.diff.outputs.packaging }}
+      overlay: ${{ steps.diff.outputs.overlay }}
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          every() { for k in packaging overlay site; do echo "$k=true" >> "$GITHUB_OUTPUT"; done; }
+          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$GITHUB_REF" = refs/heads/main ] || [ "$GITHUB_REF_TYPE" = tag ]; then
+            every; echo "Every check: $GITHUB_EVENT_NAME on $GITHUB_REF"; exit 0
+          fi
+          # The branch's changes against main (the API lists at most 300 files: more, or no answer, runs everything).
+          # The catalogs the asset refresh writes are data the builds and the desktop check never read.
+          if ! gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq '.files[].filename' > all.txt \
+             || [ "$(wc -l < all.txt)" -ge 300 ]; then
+            every; echo "Every check: the branch's changes could not be listed"; exit 0
+          fi
+          grep -Ev '^aion2calc/app/static/(build-catalog\.json|crafting-catalog\.json|crafting-success\.json|game-assets)' all.txt > files.txt || true
+          flag() { if grep -Eq "$2" "$3"; then echo "$1=true"; else echo "$1=false"; fi >> "$GITHUB_OUTPUT"; }
+          flag packaging '^(packaging/|pyproject\.toml$|\.github/workflows/ci\.yml$)' files.txt
+          flag overlay '^(aion2calc/(gui/|app/|overlay|launcher\.py$|__main__\.py$)|tools/overlay_|pyproject\.toml$|\.github/workflows/ci\.yml$)' files.txt
+          flag site '^(site/|aion2calc/app/static/|tools/site_smoke\.py$|\.github/workflows/(pages|ci)\.yml$)' all.txt
+          cat "$GITHUB_OUTPUT"; echo "$(wc -l < all.txt) files changed"
+
   test:
     name: Tests and lint
     # a pull request from this repository is already tested by its branch's push run
@@ -98,8 +135,10 @@ jobs:
     name: Website
     # Builds the public site the way pages.yml does and opens every page in Chromium, at desktop and
     # phone width, with axe-core: a missing file, a script error, a page that scrolls sideways on a
-    # phone or a serious accessibility problem fails the job (tools/site_smoke.py).
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    # phone or a serious accessibility problem fails the job (tools/site_smoke.py). Only where the push changes
+    # the site (see "What the push changes"); not on main, whose branch ran it.
+    needs: changes
+    if: needs.changes.outputs.site == 'true' && github.ref != 'refs/heads/main'
     # Ubuntu 24.04, not ubuntu-latest: from November 2026 that is 26.04, where Playwright 1.56 has no Chromium
     # ("Playwright does not support chromium on ubuntu26.04-x64").
     runs-on: ubuntu-24.04
@@ -152,8 +191,11 @@ jobs:
     # with a real mouse (tools/overlay_drag_check.py, 0.2.374), with the game in front, also when Windows holds the
     # overlay's reads of the button back as it does under a game run as administrator. Not a step of the
     # release: a desktop session that misbehaves cannot hold a release back.
+    # Only where the push changes the app, its overlay or the native interface (see "What the push changes"); not on
+    # main, whose branch ran it.
+    needs: changes
     if: >-
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository)
+      needs.changes.outputs.overlay == 'true' && github.ref != 'refs/heads/main'
       && !(github.event_name == 'workflow_dispatch' && inputs.assets_only)
     runs-on: windows-latest
     timeout-minutes: 30
@@ -188,16 +230,15 @@ jobs:
 
   build:
     name: Build (${{ matrix.name }})
-    needs: [test, browser]
+    needs: [test, browser, changes]
     # an asset refresh's run (see the assets_only input) skips the builds: a skipped job counts as passed
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.assets_only) }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: windows-latest, name: windows }
-          - { os: macos-latest, name: macos }
-          - { os: ubuntu-latest, name: linux }
+        # Linux on every push; Windows and macOS on main, a tag, a run by hand, or a branch push that changes the
+        # packaging (see "What the push changes"). To build a branch on all three, run the workflow by hand on it.
+        include: ${{ fromJSON(needs.changes.outputs.packaging == 'true' && '[{"os":"windows-latest","name":"windows"},{"os":"macos-latest","name":"macos"},{"os":"ubuntu-latest","name":"linux"}]' || '[{"os":"ubuntu-latest","name":"linux"}]') }}
     runs-on: ${{ matrix.os }}
     env:
       # each smoke test below also makes one real request through the app's certificate check
