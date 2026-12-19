@@ -1,7 +1,7 @@
 # Assassin PvP comparison example
 
-Open this build in Planner to view skills, specialties, Daevanion nodes and hotbar. The frozen common loadout uses 383 Skill, 268 Stigma and 438 crystal Daevanion points, and up to 52 bonus skill levels from gear rolls and arcana cards, at most 6 on one skill (the build places 48): the highest the community server's contributors had reported for the class on 5 November 2026. These are reported totals, not verified progression maxima.
+Open this build in Planner to view skills, specialties, Daevanion nodes and hotbar. The frozen common loadout uses 383 Skill, 268 Stigma and 438 crystal Daevanion points, and up to 52 bonus skill levels from gear rolls and arcana cards, at most 6 on one skill (the build places 46): the highest the community server's contributors had reported for the class on 5 November 2026. These are reported totals, not verified progression maxima.
 
-Weighted modeled DPS: **17,187.7**. Sustained player-target damage (180 seconds) and burst (30 seconds) each contribute 50%. One allocation is searched for each and the stronger is refined on the weighted objective, each search with one optimization iteration and calibration disabled; the best of the three is kept. Scores compare only the same class, mode and scoring scope.
+Weighted modeled DPS: **14,930.1**. Sustained player-target damage (180 seconds) and burst (30 seconds) each contribute 50%. One allocation is searched for each and the stronger is refined on the weighted objective, each search with one optimization iteration and calibration disabled; the best of the three is kept. Scores compare only the same class, mode and scoring scope.
 
 This stationary damage proxy does not validate PvP coefficients, dedicated progression, defensive skill use, crowd control, movement, opponent matchups or win rates. It is not proof of a global optimum. Personal gear, Genus and HP/skill reserves are excluded from the common comparison.

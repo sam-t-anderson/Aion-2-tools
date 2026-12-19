@@ -2272,9 +2272,9 @@ The reader now takes an element named with the damage, a cooldown written out in
 sentence when "on landing an attack" or "on hit" follows its damage (`kit.generic._PROC_CHANCE`, `_PROC_CERTAIN`).
 Every other passive of the eight classes reads as before, each class's typical build compared in both modes. A
 "deals" without those words stays out: the Gladiator's Murderous Burst deals its damage when Menace reaches 5 stacks,
-not on each hit. Still not read in PvP, as their hits need state the generic kit doesn't keep: the Assassin's Exploit
-Weakness clones, the Gladiator's Murderous Burst and the Sorcerer's Fire Mark; nor Prayer of Amplification's level-10
-option, ×1.5 Empyrean Lord's Grace while it lasts, which the Cleric's boss kit has.
+not on each hit. The passives whose hits need state the generic kit doesn't keep (the Assassin's Exploit Weakness
+clones, the Gladiator's Murderous Burst, the Sorcerer's Fire Mark) and Prayer of Amplification's options came to the
+PvP mode in 0.2.535 ([below](#passives-and-options-the-pvp-kit-models-by-hand-02535)).
 
 The three classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The new
 hits are 15.1 % of the Cleric's PvP damage, 13.2 % of the Sorcerer's (whose search now takes Vitality
@@ -2285,6 +2285,47 @@ Evaporation from level 13 to 20) and 1.1 % of the Spiritmaster's, whose damage i
 | Sorcerer | 12,283.6 | 14,764.8 |
 | Spiritmaster | 48,473.8 | 49,039.0 |
 | Cleric | 8,047.0 | 9,301.6 |
+
+### Passives and options the PvP kit models by hand (0.2.535)
+
+A few passives and one stigma's options do what the generic kit's tooltip reader can't follow. The boss fights'
+hand-written kits model them; since 0.2.535 the PvP kit (`kit.pvp`) does too, the same way:
+
+| Class | Passive or option | PvP since 0.2.535 |
+|---|---|---|
+| Cleric | Prayer of Amplification's options | for the prayer's duration (20 s at level 20, on a 60 s cooldown), besides its +20 % Attack: +10 % PvP Damage Boost from level 5 (the PvP part of "+20% PvE Damage Boost and +10% PvP Damage Boost"), Empyrean Lord's Grace's Critical Hit and Double Chance and its hit half again from 10, Earth's Grace's Critical Damage Boost and Accuracy half again from 15, +15 % Attack from 20 |
+| Gladiator | Murderous Burst | a Menace stack an attack; at five, its hit and its Critical Damage Boost for 3 s, at most once every 3 s as the recorded Gladiators' were (`kit.gladiator`'s `murderous_icd`); up to 4 enemies in World PvP |
+| Assassin | Exploit Weakness | on a Critical Hit, its chance of +Attack (25 % for +15 % Attack for 10 s at level 20, once a second) and its clones (7 %, once a second, 1.55 hits a proc as the recorded clones landed). The boss kit takes the +Attack as up 80 % of a fight; the PvP kit follows the chance. The clones' Insignias aren't modeled in PvP, nor Insignia Explosion's count |
+| Sorcerer | Fire Mark | a Fire attack marks the target for 5 s; Fire damage on a marked target has a 20 % chance of extra Fire damage, once a second. Blaze, which needs "a target afflicted with Fire Mark", couldn't be pressed in PvP before: no hit marked the target |
+
+**A Critical Damage Boost read twice.** The passive reader's Damage Boost rule (`kit.generic.PASSIVE_STATS`) also
+matched the "Damage Boost by {0}%" of "Critical Damage Boost by {0}%", so four passives' Critical Damage Boost counted
+a second time as a Damage Boost of the same size in every PvP number: the Assassin's Assault Stance (19 % at the
+typical build's level), the Ranger's Hunter's Resolve (19 %), the Cleric's Earth's Grace (17 %) and the Chanter's Wind's
+Promise (14.8 %). The rule now skips it. Every other passive's stats read as before, each class's typical build
+compared in both modes. Boss fights didn't use these readings.
+
+**Still not read in PvP.** The generic kit reads a skill option by a list of wordings, and 698 of the eight classes'
+896 option texts match none. Most are defensive or crowd control, but some add damage: Zikel's Blessing's "+10% PvE
+Damage Boost and +5% PvP Damage Boost" (level 10), Illusive Clone's "+20% Critical Damage Boost for the duration" (10)
+and "x1.5 [Exploit Weakness] effect for the duration" (15), Bow of Blessing's "+20% Critical Damage Boost for the
+duration" (15), Tenaciousness's "+20% Attack" (15). A build that equips those stigmas reads lower in PvP than it
+plays.
+
+The six classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Gladiator
+gains Murderous Burst (7.2 % of its PvP damage, the search taking it from level 13 to 20) and its Critical Damage
+Boost; the Sorcerer presses Blaze (30.8 %) and lands Fire Mark (2.5 %); the Cleric's Empyrean Lord's Grace goes from
+15.1 % to 17.8 % with the prayer's options, about what Earth's Grace's false Damage Boost took away; the Assassin's
+clones are 0.4 %, and it, the Ranger and the Chanter lose their false Damage Boost:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 18,315.6 | 20,879.2 |
+| Assassin | 17,187.7 | 14,930.1 |
+| Ranger | 13,412.8 | 10,852.2 |
+| Sorcerer | 14,764.8 | 16,921.2 |
+| Cleric | 9,301.6 | 9,257.5 |
+| Chanter | 27,444.1 | 23,662.8 |
 
 ### Personal multi-scenario optimization
 

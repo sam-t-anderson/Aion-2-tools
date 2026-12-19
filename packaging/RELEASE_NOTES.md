@@ -1,3 +1,26 @@
+## PvP models four more passives, and stops overcounting Critical Damage Boost (0.2.535)
+
+**The PvP mode now models four class effects it had left out.** The boss fights already modelled them.
+
+- **Cleric, Prayer of Amplification's options:** for the prayer's duration, +10 % PvP Damage Boost (level 5), Empyrean Lord's Grace half again, its hit included (level 10), Earth's Grace half again (level 15) and +15 % Attack (level 20).
+- **Gladiator, Murderous Burst:** its hit and Critical Damage Boost at five Menace stacks.
+- **Assassin, Exploit Weakness:** its chance of +Attack and its clones on a Critical Hit.
+- **Sorcerer, Fire Mark:** Fire attacks mark the target, and Fire damage on a marked target can deal extra Fire damage. **Blaze can now be used in PvP:** it needs a marked target, and nothing marked one before.
+
+**PvP numbers were too high for four classes.** Four passives' Critical Damage Boost also counted as a general Damage Boost of the same size: the Assassin's Assault Stance, the Ranger's Hunter's Resolve, the Cleric's Earth's Grace and the Chanter's Wind's Promise (15 to 19 % at typical levels). Boss numbers were not affected.
+
+- **Still missing from PvP:** some stigma options that add damage, such as Zikel's Blessing's +5 % PvP Damage Boost and Illusive Clone's +20 % Critical Damage Boost. The PvP mode doesn't read them yet.
+- **The six classes' bundled PvP builds are searched again** (weighted PvP DPS below).
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 18,315.6 | 20,879.2 |
+| Assassin | 17,187.7 | 14,930.1 |
+| Ranger | 13,412.8 | 10,852.2 |
+| Sorcerer | 14,764.8 | 16,921.2 |
+| Cleric | 9,301.6 | 9,257.5 |
+| Chanter | 27,444.1 | 23,662.8 |
+
 ## PvP counts four passives' hits it had missed (0.2.534)
 
 **The PvP numbers now count the hits of four passives they had always left out:** the Cleric's Empyrean Lord's Grace, the Sorcerer's Vitality Evaporation, and the Spiritmaster's Corrode and Consecutive Countercurrent. Their tooltips are worded in ways the PvP mode didn't recognise.

@@ -19,6 +19,7 @@ from PySide6.QtGui import QFocusEvent  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from aion2calc.gui import builds as b  # noqa: E402
+from aion2calc.kit.base import ClassData  # noqa: E402
 from aion2calc.gui import builds_page as bp  # noqa: E402
 from test_native_settings import FakeApp, _refused  # noqa: E402
 
@@ -134,7 +135,11 @@ def test_an_optimizer_build_and_a_file_read_as_a_draft():
     assert s["budgets"] == {"skill": 383, "stigma": 260, "daevanion": 416, "boards": {}}
     assert s["build"]["bonus"][KEEN] == 0 and s["build"]["bonus"]["11170000"] == 6
     assert s["build"]["specs"]["11170000"] == [11170010, 11170020, 11170030]
-    assert s["build"]["stigmas"] == {"11250000": 20, "11340000": 15, "11390000": 20, "11450000": 20}
+    # the bundled build's stigmas by their ids, whatever its search picked (0.2.535 swapped two levels)
+    assert s["build"]["stigmas"] == {str(sid): SUMMARY["build"]["stigmas"][skill["name"]]
+                                     for sid, skill in ClassData("gladiator").skills.items()
+                                     if skill["name"] in SUMMARY["build"]["stigmas"]}
+    assert len(s["build"]["stigmas"]) == 4
     # every node of the bundled build, whatever its search picked (279 before 0.2.532's PvP values, 269 since)
     nodes = SUMMARY["build"]["daevanion_nodes"]
     assert len(s["build"]["daevanion_nodes"]) == len(nodes) > 200
@@ -383,7 +388,8 @@ def test_files_presets_and_budgets(made, tmp_path):
     chosen["file"] = str(draft)
     page.import_file()
     assert asked[-1] == bp.ASK_IMPORT and page.message_label.text() == bp.IMPORTED
-    assert page.draft["class"] == "gladiator" and page.draft["build"]["stigmas"]["11340000"] == 15
+    assert page.draft["class"] == "gladiator" and \
+        page.draft["build"]["stigmas"]["11340000"] == SUMMARY["build"]["stigmas"]["Lifestealing Blade"]
     profile = tmp_path / "profile.json"
     profile.write_text(json.dumps({"data": {"profile": {"characterName": "A"}}}), encoding="utf-8")
     chosen["file"] = str(profile)
