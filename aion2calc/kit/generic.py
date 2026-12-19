@@ -13,6 +13,7 @@ import re
 
 from ..sim.engine import Action
 from .base import Build, ClassData, spec_slots
+from .game_patches import pvp_damage
 from .sorcerer import Kit
 
 DEFAULT_CAST = 0.95
@@ -163,16 +164,17 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     if idx < len(v) and isinstance(v[idx], (int, float)):
                         static[field] = static.get(field, 0.0) + v[idx] * sc
         cond = _proc_condition(tip, v)
+        k = pvp_damage(cd, sid) if pvp else 1.0       # Season 2's one-mode changes (kit.game_patches, 0.2.532)
         m = re.search(r"\{(\d+)\}% chance to (?:deal|inflict) \{(\d+)\}-\{\d+\}.*?(?:Cooldown: \{(\d+)\})", tip, re.S)
         if m:
             ci, di, icdi = int(m.group(1)), int(m.group(2)), int(m.group(3))
             if di < len(v) and isinstance(v[di], list):
-                procs.append((s["name"], v[ci] / 100.0, v[di], _ms(v[icdi]) if icdi < len(v) else 1.0, cond,
-                              cd.damage_element(sid)))
+                procs.append((s["name"], v[ci] / 100.0, [x * k for x in v[di]], _ms(v[icdi]) if icdi < len(v) else 1.0,
+                              cond, cd.damage_element(sid)))
         elif re.search(r"Deals \{0\}-\{1\} (?:extra )?damage", tip) and _damage_pairs(v):
             m2 = re.search(r"Cooldown: \{(\d+)\}", tip)
             icd = _ms(v[int(m2.group(1))]) if m2 and int(m2.group(1)) < len(v) else 1.0
-            procs.append((s["name"], 1.0, _damage_pairs(v)[0], icd, cond, cd.damage_element(sid)))
+            procs.append((s["name"], 1.0, [x * k for x in _damage_pairs(v)[0]], icd, cond, cd.damage_element(sid)))
 
     # ----------------------------------------------------------------- actives
     fillers = []
@@ -187,6 +189,9 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         v = cd.vals(sid, lvl) or []
         tip = re.sub(r"<[^>]+>", "", s.get("tip", ""))
         pairs = _damage_pairs(v) if re.search(r"damage", tip, re.I) else []
+        if pvp and pairs:
+            k = pvp_damage(cd, sid)                    # Season 2's one-mode changes (kit.game_patches, 0.2.532)
+            pairs = [[f * k, c * k] for f, c in pairs]
         cdv = cd.cd(sid, lvl)
         mp = cd.mp(sid, lvl)
         key = name_to_key[s["name"]]
