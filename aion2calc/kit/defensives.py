@@ -200,7 +200,7 @@ SHIELD_ON_PRESS: dict[str, tuple] = {
     "templar": ((12070000, 4, None),          # Doom Shield: 5 % of Max HP on hit
                 (12130000, 10.0, 12130040),   # Poach, level-12 specialization: 10 %
                 (12220000, 20.0, 12220020)),  # Grapple, stigma level 10: 20 % for 10 s
-    "ranger": ((14120000, 10.0, 14120020),),  # Ambush Kick, stigma level 10: 10 % for 5 s on hit
+    # the Ranger: Ambush Kick's stigma-level-10 shield (10 % for 5 s on hit) is 1 s of Stealth since Season 2 (0.2.525)
     "spiritmaster": ((16060000, 30.0, 16060030),),   # Siphon, stigma level 15: 30 % for 30 s
 }
 

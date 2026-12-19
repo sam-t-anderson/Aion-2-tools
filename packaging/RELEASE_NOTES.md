@@ -1,3 +1,18 @@
+## The Ranger on Season 2 (0.2.525)
+
+**The Ranger's calculations now use Season 2's values**, the fifth class and the first whose damage has an element. The model follows the 16 December patch notes:
+
+- **Elements:** the Ranger's arrows deal the Wind, Fire or Earth damage their tooltips name, so All Element Damage Boost now raises them.
+- **Precision** (Marking Shot) adds +5 % All Element Damage Boost. **Burst Arrow** is used while Precision is up, no longer on a Slowed target, and grants **Inspiration**: +20 % All Element Damage Boost for 5 seconds, 7 with its level-16 option.
+- **Explosive Arrow** waits for Inspiration. In it, it deals 50 % more (100 % from stigma level 10) and opens Arrow Scattershot for 3 seconds even without a stagger, and the app presses it then.
+- **Barrage:** each Arrow Scattershot hit adds +1 % All Element Damage Boost for 5 seconds, up to 10 stacks.
+- **Smaller changes:** Bow of Blessing has a 60-second cooldown. Vaizel's Authority at stigma level 15 multiplies Hunter's Resolve's Critical Damage Boost. Assault Smite takes no cooldown reduction and casts 50 % faster. Snare Shot's Slow lasts 3 seconds. Ambush Kick's stigma-level-10 option grants Stealth instead of a shield.
+- **A fix from before Season 2:** Vaizel's Authority and Bow of Blessing lasted 20 seconds at every stigma level. They now last their tooltip's time: 10 seconds at level 1, up to 20 at level 20.
+
+The optimizer's best boss build for the median level-45 loadout reads 17,924 DPS, 37 % above the same search before Season 2 (13,099). Deadshot, Tempest Shot and Burst Arrow make up 41 % of it. No Season 2 Ranger fight has been uploaded yet to check it against.
+
+The Ranger's bundled builds in the planner are searched again on Season 2's data: 39,535 boss DPS (21,779 before) and 15,905.1 PvP (13,197.7). The boss build's jump comes from its high stigma levels: Explosive Arrow at level 20 is pressed 13 times in a 3-minute fight, and each of its Arrow Scattershot windows, with Arrow Scattershot's level-16 option, takes about 9 seconds off every active skill. That option's "Mastery skills" are taken to be the active skills, which the game doesn't confirm.
+
 ## Season 2's elements in the damage model (0.2.524)
 
 **The damage model now handles all four elements, ready for the elemental classes' Season 2 updates.** Season 2 gives more of the Sorcerer's, Spiritmaster's and Cleric's skills an element, and gives the Ranger, Spiritmaster and Cleric buffs that raise All Element Damage Boost:

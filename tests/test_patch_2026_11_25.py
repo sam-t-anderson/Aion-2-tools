@@ -78,7 +78,7 @@ def test_every_class_equips_five_stigmas_at_level_45():
 
 def test_the_rangers_marking_shot_and_bow_of_blessing():
     cd = ClassData("ranger")
-    assert set(_skill(cd, "Bow of Blessing")["cd"]) == {90}                   # every level: 1 min 30 s
+    assert set(_skill(cd, "Bow of Blessing")["cd"]) == {60}                   # every level: 1 min since Season 2 (0.2.525)
     assert _skill(cd, "Marking Shot")["specs"][0]["text"] == "+10% Perfect Chance for the duration"
     _cd, kit = _kit("ranger", {"Marking Shot": (1, 3, 5)})
     sim = _Sim()

@@ -34,9 +34,9 @@ def test_a_skills_element_comes_with_season_2s_data_only():
     assert ranger.element(14020000) == "wind" and ranger.element(14050000) == "fire"       # Snipe, Drill Dart
     assert cleric.element(17010000) == "earth" and cleric.element(17040000) == "wind"      # Earth's Retribution, Judgment Thunder
     assert gladiator.element(11020000) is None                                             # Keen Strike: melee
-    assert ranger.season == 1 and ranger.damage_element(14020000) is None   # a kit on the data before it tags its own
-    ranger.raw = dict(ranger.raw, season=2)
     assert ranger.season == 2 and ranger.damage_element(14020000) == "wind"
+    ranger.raw = {k: v for k, v in ranger.raw.items() if k != "season"}     # a copy from before Season 2 (0.2.525)
+    assert ranger.season == 1 and ranger.damage_element(14020000) is None   # a kit on the data before it tags its own
     assert ClassData("gladiator").season == 2 and ClassData("gladiator").damage_element(11020000) is None
 
 
@@ -83,10 +83,9 @@ class _Sim:
 
 def test_the_generic_kit_and_a_stagger_skill_give_hits_their_element_on_season_2s_data():
     build = typical_build("ranger")
-    for season, element in ((None, None), (2, "wind")):
+    for season, element in ((1, None), (2, "wind")):
         cd = ClassData("ranger")
-        if season:
-            cd.raw = dict(cd.raw, season=season)
+        cd.raw = dict(cd.raw, season=season)
         kit = generic.build_kit(build, cd)
         sim = _Sim()
         snipe = next(a for a in kit.actions.values() if a.skill_id == 14020000)
