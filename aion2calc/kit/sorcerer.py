@@ -5,6 +5,15 @@ Every number that comes from the game data is read from
 Numbers that the client does not expose (animation lengths, the size of a few
 "extra damage" effects) are collected in :data:`TIMING` and :data:`ASSUME` so
 they are easy to audit and to override.
+
+Season 2 (the 16 December 2026 update, 0.2.527): Hellfire grants Overheated and
+deals 150 % more in it; Bittercold Wind is a 1 s summon of 20 hits that together
+deal its tooltip's value; Winter's Shackles' level-8 option grants Winter's
+Fragments and Winter's Illusion deals 150 % more to a target with Frost; Glacial
+Smite deals extra Water damage to a target with Frost; Cold Snap also strikes a
+target with Frostbite; Grace of Enhancement, Vitality Evaporation, Lumiel's Space
+and The Depths deal Fire damage; Assault Bombardment takes no cooldown reduction
+and casts 50 % faster.
 """
 from __future__ import annotations
 
@@ -50,7 +59,16 @@ ASSUME = {
     "hellfire_dot_frac": 0.25,             # Hellfire "Fire DoT 10s" total vs the hit
     "chain_followup_frac": 1.5,            # Winter's Illusion / The Depths chain; a community L45 parse put Winter's Illusion at ~1.86x (was 0.85)
     "enhanced_proc_icd": 1.0,              # Enhanced Embers / Frostbite internal cooldown
-    "bw_ticks": 7, "fire_wall_hits": 5, "firestorm_balls": 5,
+    "bw_hits": 20,                         # Bittercold Wind's hits since Season 2, whatever the Combat Speed (the notes)
+    "fire_wall_hits": 5, "firestorm_balls": 5,
+    # Season 2, from the 16 December patch notes:
+    "hellfire_heat": 2.5,                  # Hellfire's 150 % more while Overheated, which its own use grants: every
+                                           #   press lands in it (a reading: the Korean logs' Hellfire share, 2.5 times
+                                           #   the kit's before Season 2, fits it; docs/methodology.md)
+    "winters_fragment": {"amp": 0.07, "water_amp": 0.07},   # Winter's Fragments, 10 s: +7 % PvE Damage Boost and
+                                           #   Water Element Boost (and 3.5 % PvP), the notes' numbers
+    "illusion_vs_frost": 2.5,              # Winter's Illusion's 150 % more to a target with Frost
+    "embers_bonus": 1.2,                   # Enhanced Embers' extra damage, 20 % more (the notes)
     "slow_cold_storm": 3.0,
     # Flame Scattershot, usable only on a staggered boss: pressed back to back once the opening skills are out, one
     # train of presses a stagger (0.2.380; 10 Sorcerers, 40 staggers, every fight counted once over its uploads):
@@ -124,7 +142,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
     static["mp_regen"] = roe[1] / 3.0
     gre = cd.vals(SID["GRACE_ENH"], lv("GRACE_ENH"))         # pve%, pvp%, chance, dmg, dmg, icd
     fm = cd.vals(SID["FIRE_MARK"], lv("FIRE_MARK"))          # dur, chance, dmg, dmg, icd
-    cs = cd.vals(SID["COLD_SNAP"], lv("COLD_SNAP"))          # chance, dmg, dmg, icd
+    cs = cd.vals(SID["COLD_SNAP"], lv("COLD_SNAP"))          # chance, dmg, dmg, (Chill's time, Frost Resist %,) icd
+    cs_icd = _ms(next(x for x in reversed(cs) if isinstance(x, dict)))   # its cooldown, the last time value
     ab = cd.vals(SID["ABSORB"], lv("ABSORB"))                # ailment%, [mp,0], icd
     ve = cd.vals(SID["VITAL"], lv("VITAL"))                  # dmg, dmg, hp%, icd
 
@@ -163,20 +182,23 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
                 sim.debuff("fire_mark", _ms(fm[0]), t=t)
         if not direct:
             return
-        if sim.has_debuff("slow", t) and sim.proc("cold_snap", cs[0] / 100, _ms(cs[3]), t):
+        # Cold Snap: on a Slowed target, and since Season 2 one with Frostbite too (Cold Storm's)
+        if (sim.has_debuff("slow", t) or sim.has_debuff("frostbite", t)) and \
+                sim.proc("cold_snap", cs[0] / 100, cs_icd, t):
             f, c = cs[1]
             sim.hit("Cold Snap", f, c / 100, element="water", tags=("proc",))
         if sim.proc("grace_enh", gre[2] / 100, _ms(gre[5]), t):
             f, c = gre[3]
-            sim.hit("Grace of Enhancement", f, c / 100, tags=("proc",))
+            sim.hit("Grace of Enhancement", f, c / 100, element=cd.damage_element(SID["GRACE_ENH"]), tags=("proc",))
         if sim.target.hp_pct(t, sim.cfg.duration) * 100 > ve[2] and sim.proc("vital", 1.0, _ms(ve[3]), t):
             f, c = ve[0]
-            sim.hit("Vitality Evaporation", f, c / 100, tags=("proc",))
+            sim.hit("Vitality Evaporation", f, c / 100, element=cd.damage_element(SID["VITAL"]), tags=("proc",))
         if sim.proc("absorb", 1.0, _ms(ab[2]), t):
             sim.gain_mp(ab[1][0])
         if st("FIRE_WALL", 5) and sim.has_debuff("embers", t) and \
                 sim.proc("enh_embers", 1.0, ASSUME["enhanced_proc_icd"], t):
-            sim.hit("Fire Wall", fire_wall_tick[0], fire_wall_tick[1], element="fire", tags=("proc",))
+            sim.hit("Fire Wall", fire_wall_tick[0], fire_wall_tick[1], element="fire", tags=("proc",),
+                    mult=ASSUME["embers_bonus"])
         if st("COLD_STORM", 5) and sim.has_debuff("frostbite", t) and \
                 sim.proc("enh_frostbite", 1.0, ASSUME["enhanced_proc_icd"], t):
             sim.hit("Cold Storm", cold_storm_tick[0], cold_storm_tick[1], element="water", tags=("proc",))
@@ -236,18 +258,18 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
                             mp=cd.mp(SID["FS"], lv("FS")) * (0.5 if has("FS", 1) else 1.0),
                             skill_speed=0.2 if has("FS", 2) else 0.0, on_cast=fs_cast, element="fire")
 
-    # Bittercold Wind (ground effect, 7 ticks over 2 s)
+    # Bittercold Wind: since Season 2 a 1 s summon of 20 hits whatever the Combat Speed, which together deal the
+    # tooltip's value; the recordings before it landed up to 18 hits of about 0.28 of the old tooltip a hit, the new
+    # tooltip's twentieth (docs/methodology.md). Its level-8 option is "Up to +20% damage when less targets are hit"
+    # (+1 s before), its level-16 option takes 20 s off Frost's cooldown on use (1 s a hit before)
     bw_f, bw_c = dmg("BW")
-    bw_ticks = ASSUME["bw_ticks"]
-    bw_scale, bw_n, bw_dur = (1.5, int(round(bw_ticks * 1.5)), 3.0) if has("BW", 1) else (1.0, bw_ticks, 2.0)
-
-    def bw_each(sim, t, i):
-        if has("BW", 5):
-            sim.reduce_cd("frost", 1.0)
+    bw_mult = 1.2 if has("BW", 1) else 1.0
 
     def bw_cast(sim, a):
-        sim.hit("Bittercold Wind", bw_f * bw_scale, bw_c * bw_scale, element="water", n=bw_n,
-                spread=bw_dur, tags=("crit",) if has("BW", 4) else (), on_each=bw_each)
+        sim.hit("Bittercold Wind", bw_f, bw_c, element="water", n=ASSUME["bw_hits"], spread=1.0, mult=bw_mult,
+                tags=("crit",) if has("BW", 4) else ())
+        if has("BW", 5):
+            sim.reduce_cd("frost", 20.0)
     A["bittercold_wind"] = Action("bittercold_wind", "Bittercold Wind", SID["BW"],
                                   TIMING["bittercold_wind"], cooldown=cd.cd(SID["BW"], lv("BW")),
                                   mp=cd.mp(SID["BW"], lv("BW")), on_cast=bw_cast, element="water")
@@ -304,14 +326,17 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
 
     def ws_cast(sim, a):
         sim.hit("Winter's Shackles", ws_f, ws_c, element="water")
-        if has("SHACK", 4):
-            k = ASSUME["chain_followup_frac"]
-            sim.hit("Winter's Illusion", ws_f * k, ws_c * k, element="water", delay=0.6)
         sim.debuff("slow", 3.0)
         if has("SHACK", 2) and sim.proc("ws_frost", 0.3, 0.0, sim.t):
             sim.debuff("frost", 3.0)
+        if has("SHACK", 4):
+            # Winter's Illusion: its measured share of a Winter's Shackles hit, which Season 2's data raises 3.7 times
+            # (the notes: Winter's Illusion's PvE damage +250 %), and 150 % more to a target with Frost
+            k = ASSUME["chain_followup_frac"] * (ASSUME["illusion_vs_frost"] if sim.has_debuff("frost") else 1.0)
+            sim.hit("Winter's Illusion", ws_f * k, ws_c * k, element="water", delay=0.6)
         if has("SHACK", 3):
-            sim.buff("shackles", 5.0, {"amp": 0.20})
+            # Winter's Fragments since Season 2 (+20 % PvE Damage Boost for 5 s before)
+            sim.buff("winters_fragment", 10.0, dict(ASSUME["winters_fragment"]))
     A["winters_shackles"] = Action("winters_shackles", "Winter's Shackles", SID["SHACK"], ws_cast_t,
                                    cooldown=cd.cd(SID["SHACK"], lv("SHACK")) - (15 if has("SHACK", 5) else 0),
                                    mp=cd.mp(SID["SHACK"], lv("SHACK")), on_cast=ws_cast, element="water")
@@ -336,13 +361,20 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
     # Hellfire (charge 1..3)
     hv = cd.vals(SID["HF"], max(1, lv("HF")))
     (f1, c1), (f3, c3) = hv[0], hv[1]
+    heat = _ms(hv[2]) if len(hv) > 2 and isinstance(hv[2], dict) else 0.0    # Overheated's time (Season 2)
     for k in (1, 2, 3):
         fk = f1 + (f3 - f1) * (k - 1) / 2
         ck = (c1 + (c3 - c1) * (k - 1) / 2) / 100
 
         def hf_cast(sim, a, fk=fk, ck=ck, k=k):
             tags = ("multi", "noparry") if has("HF", 4) else ()
-            sim.hit("Hellfire", fk, ck, element="fire", tags=tags, n=2 if k == 3 else 1)
+            # Season 2: its use grants Overheated, in which it deals 150 % more, so its hit lands in it; a press while
+            # Overheated is still up removes it (its cooldown hardly allows one)
+            hot = bool(heat)
+            sim.hit("Hellfire", fk, ck, element="fire", tags=tags, n=2 if k == 3 else 1,
+                    mult=ASSUME["hellfire_heat"] if hot else 1.0)
+            if hot:
+                sim.buff("overheated", 0.0 if sim.has_buff("overheated") else heat)
             if has("HF", 2):
                 frac = ASSUME["hellfire_dot_frac"]
                 sim.dot("hellfire_dot", "Hellfire (DoT)", fk * frac / 10, ck * frac / 10, 1.0, 10.0,
@@ -430,7 +462,11 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
                             ("LUMIEL", "lumiels_space", None)]:
         if not stig(key):
             continue
+        elem = cd.damage_element(SID[key]) or elem     # Lumiel's Space (and The Depths) deal Fire since Season 2
         f, c = sdmg(key)
+        sv = cd.vals(SID[key], build.stigmas[SID[key]]) or []
+        frozen = (float(sv[2][0]), float(sv[2][1]) / 100.0) if key == "GLACIAL" and len(sv) > 2 and \
+            isinstance(sv[2], list) else None          # Glacial Smite's extra Water damage to a target with Frost
         cdv = cd.cd(SID[key], build.stigmas[SID[key]])
         mult, sspeed, extra_t = 1.0, 0.0, 0.0
         if key == "GLACIAL":
@@ -443,9 +479,11 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
             cdv -= 30 if st(key, 20) else 0
             extra_t = TIMING["chain_followup"] if st(key, 10) else 0.0
 
-        def nuke(sim, a, f=f, c=c, key=key, elem=elem, mult=mult):
+        def nuke(sim, a, f=f, c=c, key=key, elem=elem, mult=mult, frozen=frozen):
             tags = ("multi",) if key == "GLACIAL" and st(key, 20) else ()
             sim.hit(a.name, f, c, element=elem, mult=mult, tags=tags)
+            if frozen and sim.has_debuff("frost"):
+                sim.hit(f"{a.name} (Frost)", frozen[0], frozen[1], element=elem, mult=mult, tags=tags)
             if key == "LUMIEL" and st(key, 10):
                 k = ASSUME["chain_followup_frac"]
                 sim.hit("The Depths", f * k, c * k, element=elem, delay=0.6)
@@ -455,9 +493,12 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
                     sim.buff("assault", 5.0, {"attack_pct": 0.20})
             if key == "GLACIAL" and st(key, 15) and sim.proc("gs_frost", 0.5, 0.0, sim.t):
                 sim.debuff("frost", 3.0)
+        # Assault Bombardment: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "ASSAULT"
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING[akey] + extra_t,
                          cooldown=cdv, mp=cd.mp(SID[key], build.stigmas[SID[key]]),
-                         skill_speed=sspeed, on_cast=nuke, element=elem)
+                         skill_speed=0.5 if assault else sspeed, on_cast=nuke, element=elem,
+                         affected_by_cdr=not assault)
 
     policy = default_policy(A, filler)
     # skills this hand-written kit does not know (added by a build) fall back to the

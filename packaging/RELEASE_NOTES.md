@@ -1,3 +1,19 @@
+## The Sorcerer on Season 2 (0.2.527)
+
+**The Sorcerer's calculations now use Season 2's values**, the sixth class. The model follows the 16 December patch notes:
+
+- **Hellfire** grants Overheated for 7 seconds and deals 150 % more while it lasts. The app takes it that every Hellfire lands in the Overheated its own use grants, on a base about 20 % lower than before. The game doesn't say so outright; Korean players' logs fit it.
+- **Bittercold Wind** is a 1-second summon of 20 hits that together deal its tooltip's damage. Its level-8 option adds 20 % damage on a single target, and its level-16 option takes 20 seconds off Frost's cooldown.
+- **Winter's Shackles** has a 45-second cooldown, and its level-8 option grants Winter's Fragments: +7 % PvE Damage Boost and +7 % Water Element Boost for 10 seconds. Winter's Illusion deals 150 % more to a target with Frost.
+- **Glacial Smite** deals extra Water damage to a target with Frost, and **Cold Snap** also triggers on Frostbite.
+- **Elements:** Grace of Enhancement, Vitality Evaporation, Lumiel's Space and The Depths deal Fire damage.
+- **Smaller changes:** Firestorm, Blaze and Grace of Enhancement deal more, from the data. Enhanced Embers deals 20 % more. Assault Bombardment takes no cooldown reduction and casts 50 % faster.
+- **A fix from before Season 2:** the app counted Bittercold Wind at about a fifth of its damage. Recorded fights show each hit dealing about what the new tooltip gives it.
+
+The optimizer's best boss build for the median level-45 loadout reads 34,719 DPS, against 20,544 before Season 2. Hellfire makes up a third of it, so most of the rise depends on the Overheated reading; with the other reading the build would read about a fifth lower. No Season 2 Sorcerer fight has been uploaded yet to check it against.
+
+The Sorcerer's bundled builds in the planner are searched again on Season 2's data: 78,525 boss DPS (49,658 before) and 14,256.9 PvP (10,485.9).
+
 ## No more links to a Discord server (0.2.526)
 
 **The app and the website no longer link to the Discord server.** Gone from the app, in both the native window and the web interface: the Discord button in the header, the welcome card's "Join the Discord" link and Settings → Community. The website's pages no longer have a Discord link in their menu or the home page's footer, and the README, the contributing guide, the code of conduct and the accessibility page point to GitHub instead. The security policy keeps GitHub's private vulnerability reports as the way to reach the maintainers.

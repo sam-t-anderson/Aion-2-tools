@@ -131,8 +131,9 @@ def _near(colour, wanted, slack=12):
 
 def test_the_daevanion_words(view):
     d = view["daevanion"]
-    assert r.board_tabs(view) == [(0, "Nezekan", "108/134"), (1, "Zikel", "96/134"), (2, "Vaizel", "96/134"),
-                                  (3, "Triniel", "117/168"), (4, "Ariel", "0/232"), (5, "Azphel", "0/232")]
+    assert r.board_tabs(view) == [(0, "Nezekan", "107/134"), (1, "Zikel", "100/134"), (2, "Vaizel", "93/134"),
+                                  (3, "Triniel", "117/168"), (4, "Ariel", "0/232"), (5, "Azphel", "0/232"),
+                                  (6, "Marchutan", "0/232")]                  # Season 2's board (0.2.527)
     # the board shown: the one chosen, else the first (out of range, or not a board); none without boards
     assert r.daevanion_board(view, 4)["name"] == "Ariel"
     assert r.daevanion_board(view, 9)["name"] == r.daevanion_board(view, -1)["name"] == "Nezekan"
@@ -145,9 +146,9 @@ def test_the_daevanion_words(view):
     assert r.ariel_used({"ariel_used": None, "ariel_budget": 40}) == "0 / 40"
     assert r.ariel_used({"ariel_used": 5, "ariel_budget": None}) == "5 / Unknown"
     board = r.daevanion_board(view, 0)
-    assert r.board_line(board) == "108 / 134 points · 68 nodes"
+    assert r.board_line(board) == "107 / 134 points · 67 nodes"
     assert r.daevanion_skills(d)[:2] == [("Flame Scattershot", "+4"), ("Hellfire", "+4")] and len(r.daevanion_skills(d)) == 20
-    assert r.daevanion_stats(d)[:2] == [("HP", "+3,100"), ("Defense Bonus", "+900")] and len(r.daevanion_stats(d)) == 11
+    assert r.daevanion_stats(d)[:2] == [("HP", "+2,700"), ("MP", "+1,200")] and len(r.daevanion_stats(d)) == 11
     # the nodes: a stat, a skill level, the start, a hidden one
     nodes = {(nd["row"], nd["col"]): nd for nd in r.board_nodes(board)}
     speed, earth, start = nodes[(3, 3)], nodes[(3, 7)], nodes[(8, 8)]
@@ -166,8 +167,8 @@ def test_the_daevanion_words(view):
     assert icons == [r.node_icon(earth), r.node_icon(earth), "", "", "", "", f"https://metabot.gg/web/aion2/skills/{2 ** 53 - 1}.webp", "", ""]
     # the copy: each board's points, then the planner's link
     copied = r.daevanion_copy(view).split("\n")
-    assert copied[:2] == ["Nezekan: 108/134 pts", "Zikel: 96/134 pts"] and copied[6].startswith("Planner link: https://metabot.gg/")
-    assert r.daevanion_copy({**view, "links": {}}).split("\n")[-1] == "Azphel: 0/232 pts" and r.planner_link({}) == ""
+    assert copied[:2] == ["Nezekan: 107/134 pts", "Zikel: 100/134 pts"] and copied[7].startswith("Planner link: https://metabot.gg/")
+    assert r.daevanion_copy({**view, "links": {}}).split("\n")[-1] == "Marchutan: 0/232 pts" and r.planner_link({}) == ""
 
 
 def test_the_equipment_words(view, dressed):
@@ -192,7 +193,7 @@ def test_the_equipment_words(view, dressed):
     rolls = r.roll_rows(view)
     assert len(rolls) == 8 and rolls[0] == ("spiritforged spellbook", "Might › Critical Hit › MP")
     assert rolls[-1] == ("spiritforged guard", "Might › Accuracy") and r.roll_rows({"equipment": {"rolls": {}}}) == []
-    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "150.1") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
+    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "236.1") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
     ties = r.enchant_rows({"equipment": {"enchant": [{"slot": "S", "dps": x} for x in (0.25, 0.35, 2.675, -0.04, None)]}})
     assert [dps for _slot, dps in ties] == ["0.3", "0.3", "2.7", "-0.0", "—"]              # toFixed(1), halves up
     assert r.equipment_copy(view).split("\n")[:2] == ["Main hand: Spiritforged Spellbook +10", "Off-hand: Spiritforged Guard +9"]
@@ -205,14 +206,14 @@ def test_the_daevanion_window(qapp, dressed):
     # the tabs, the first chosen; the side's counters and lines
     tabs = _shown(windows, w.BoardTab)
     assert [t.accessibleName() for t in tabs] == [f"{name} {count}" for _i, name, count in r.board_tabs(dressed)]
-    assert [t.objectName() for t in tabs] == ["tabOn"] + ["tab"] * 5
+    assert [t.objectName() for t in tabs] == ["tabOn"] + ["tab"] * 6
     counters = _shown(windows, QLabel, "counter")
     assert [c.accessibleName() for c in counters] == ["Points used 417 / 417", "Ariel crystal used 12 / 40"]
     assert counters[1].toolTip() == r.ARIEL_TIP
-    for words in ("NEZEKAN BOARD", "108 / 134 points · 68 nodes", "SKILL LEVELS", "STATS (ALL BOARDS)", "STATS FROM THIS SYSTEM",
+    for words in ("NEZEKAN BOARD", "107 / 134 points · 67 nodes", "SKILL LEVELS", "STATS (ALL BOARDS)", "STATS FROM THIS SYSTEM",
                   r.LEGEND_NOTE, "Epic 3 pt"):
         assert words in window_texts
-    assert f"Flame Scattershot <b style='color: {theme.COLORS['gold']};'>+4</b>" in window_texts and "HP <b>+3,100</b>" in window_texts
+    assert f"Flame Scattershot <b style='color: {theme.COLORS['gold']};'>+4</b>" in window_texts and "HP <b>+2,700</b>" in window_texts
     # the board: 13 by 13 squares 5 px apart in its padding, each skill's picture asked for once
     board = _shown(windows, w.NodeBoard)[0]
     assert (board.width(), board.height()) == (13 * 39 - 5 + 28, 13 * 39 - 5 + 28) and len(board.nodes) == 89
@@ -229,7 +230,7 @@ def test_the_daevanion_window(qapp, dressed):
     corner = 14 + 2 * 39                                                     # the node at row 3, column 3
     assert _near(pixel(corner + 17, corner + 4), "#f0bf4a")                  # a Unique stat taken: bright
     assert min(_rgb(pixel(corner - 1, corner + 17))) > 150                   # its white ring
-    dim = pixel(14 + 4 * 39 + 17, corner + 4)                                # a Common stat left: dim
+    dim = pixel(14 + 7 * 39 + 17, corner + 4)                                # a Common stat left (row 3, column 8): dim
     assert 40 < max(_rgb(dim)) < 140 and abs(dim.red() - dim.blue()) < 25
     assert _near(pixel(14 + 7 * 39 + 17, 14 + 7 * 39 + 17), "#4fd1b3")       # the start's hexagon
     assert _near(pixel(14 + 8 * 39 + 17, corner + 17), "#c87828")            # Wish of Concentration's picture
@@ -299,7 +300,7 @@ def test_the_equipment_window(qapp, dressed):
         assert _near(QColor(tile.grab().toImage().pixel(1, tile.height() // 2)), colour, 20)
     # the doll, the rolls and enchant priority, the gear's stats
     for words in ("SORCERER", "Example · Testserver", "Combat Power 3,512", r.ROLLS_HEAD, r.ENCHANT_HEAD,
-                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>150.1</b> DPS / level",
+                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>236.1</b> DPS / level",
                   r.EQUIPMENT_GRID.upper()):
         assert words in texts
     _button(windows, "Copy as text").click()
@@ -335,11 +336,11 @@ def test_the_arcana_words(view, dressed):
     assert r.arcana_picks(view)[:2] == [("Chalice / Grail", "Vigor or Frenzy", ["Vigor or Frenzy: Time +20", "Magic or Purity: Space +20"]),
                                         ("Parchment", "Either variant", ["Vigor or Frenzy: Life +20", "Magic or Purity: Destiny +20"])]
     rows = r.arcana_roll_rows(view)
-    assert [row[0] for row in rows] == ["Compass", "Bell", "Parchment", "Chalice", "Mirror"]      # the best at +5 first
-    assert rows[0] == ["Compass", "+0.1%", "+0.3%", "Bittercold Wind +0.1% / +0.1% · Ice Chain +0.0% / +0.1% · "
-                       "Flame Scattershot +0.0% / +0.0% · Winter's Shackles +0.0% / +0.0%"]
-    assert rows[2][1:3] == ["+-0.7%", "+-1.3%"]                                                    # the web page's own sign
-    assert rows[4][3].endswith("Robe of Earth -6.8% / -3.6%")
+    assert [row[0] for row in rows] == ["Parchment", "Compass", "Chalice", "Mirror", "Bell"]      # the best at +5 first
+    assert rows[0] == ["Parchment", "+0.5%", "+1.2%", "Hellfire +0.5% / +1.1% · Wish of Concentration +0.0% / +0.3% · "
+                       "Blaze +0.1% / +0.1% · Firestorm +0.1% / +0.1%"]
+    assert rows[3][1:3] == ["+-0.1%", "+0.2%"]                                                     # the web page's own sign
+    assert rows[3][3].endswith("Robe of Earth -0.8% / -0.4%")
     assert r.arcana_copy(view).split("\n") == ["Chalice / Grail: Vigor or Frenzy", "Parchment: either", "Compass: Magic or Purity",
                                                 "Bell: Magic or Purity", "Mirror: Vigor or Frenzy"]
     assert r.arcana_copy(dressed).split("\n")[:3] == ["Chalice: Chalice of Vigor +5, Time [Siel] +20.3 — Blaze +2, Hellfire +1",
@@ -384,7 +385,7 @@ def test_the_arcana_window(qapp, dressed):
         assert words in texts
     rolls = _shown(windows, QTableWidget)[0]
     assert rolls.rowCount() == 5 and [rolls.horizontalHeaderItem(c).text() for c in range(4)] == r.ROLLS_COLUMNS
-    assert (rolls.item(0, 0).text(), rolls.item(2, 1).text()) == ("Compass", "+-0.7%")
+    assert (rolls.item(0, 0).text(), rolls.item(3, 1).text()) == ("Parchment", "+-0.1%")
     assert _rgb(rolls.item(0, 0).foreground().color()) == _rgb(QColor(theme.COLORS["gold"]))
     _button(windows, "Copy as text").click()
     assert windows.copied == [r.arcana_copy(dressed)]
@@ -426,25 +427,28 @@ def test_the_titles_window(qapp, dressed):
 
 def test_the_hotbar_and_macro_words(view):
     rows = r.hotbar_rows(view)
-    assert len(rows) == 1 and rows[0][0] == "0" and [s and s["binding"] for s in rows[0][1]] == ["1", "2", "3", "4"] + [None] * 8
+    assert len(rows) == 1 and rows[0][0] == "0" and [s and s["binding"] for s in rows[0][1]] == ["1", "2", "3", "4", "5", "6"] + [None] * 6
     many = r.hotbar_rows({"hotbar": {"slots": [{"binding": str(i)} for i in range(13)]}})
     assert [number for number, _slots in many] == ["1", "0"] and many[0][1][0]["binding"] == "12"     # the last row first
     slots = view["hotbar"]["slots"]
-    assert [r.hotbar_note(s) for s in slots] == ["Hold to charge"] + ["Macro key: 4 skills, cast in order"] * 3
+    assert [r.hotbar_note(s) for s in slots] == ["Hold to charge", "Manual"] + [
+        f"Macro key: {n} skills, cast in order" for n in (4, 3, 4, 2)]
     assert (r.hotbar_note({"manual": True}), r.hotbar_note({"stack": [{}]}), r.hotbar_note({})) == ("Manual", "Macro", "Macro")
     assert r.hotbar_tip(slots[0]) == "Hellfire (charge 3) — Manual; hold to charge" and r.hotbar_tip({"name": "X"}) == "X — Macro"
-    assert (r.hotbar_key(slots[1]), r.hotbar_level(slots[1]), r.hotbar_level({})) == ("2", "Lv 20", "Lv —")
+    assert (r.hotbar_key(slots[1]), r.hotbar_level(slots[1]), r.hotbar_level({})) == ("2", "Lv 10", "Lv —")
     assert r.hotbar_copy(view).split("\n") == [
-        "1: Hellfire (charge 3) (manual hold to charge)", "2: Flame Scattershot › Fire Wall › Bittercold Wind › Frost (macro)",
-        "3: Element Enhancement › Cold Storm › Wish of Concentration › Blaze (macro)",
-        "4: Winter's Shackles › Delayed Explosion › Frost Burst › Firestorm (macro)", "Suggested macro key: Right-click"]
+        "1: Hellfire (charge 3) (manual hold to charge)", "2: Cold Storm (manual)",
+        "3: Fire Wall › Flame Scattershot › Frost Burst › Ice Chain (macro)",
+        "4: Frost › Element Enhancement › Winter's Shackles (macro)",
+        "5: Firestorm › Delayed Explosion › Bittercold Wind › Assault Bombardment (macro)",
+        "6: Blaze › Wish of Concentration (macro)", "Suggested macro key: Right-click"]
     assert r.hotbar_reserve(view).startswith("Reserve <span style='font-family: monospace;'>Right-click</span> for the macro")
     # the macro: each key once, the skills it holds, the manual skill, the estimate and the priority
     lines = r.macro_lines(view)
-    assert [s["binding"] for s in lines] == ["2", "3", "4"] and [len(r.held(s)) for s in lines] == [4, 4, 4]
+    assert [s["binding"] for s in lines] == ["3", "4", "5", "6"] and [len(r.held(s)) for s in lines] == [4, 3, 4, 2]
     twice = {"rotation": {"steps": [lines[0], lines[0], {"binding": "Assign key", "key": "a"}, {"binding": "Assign key", "key": "b"},
                                     {"binding": "Assign key", "key": "a"}]}}
-    assert [s.get("key") or s["binding"] for s in r.macro_lines(twice)] == ["flame_scattershot", "a", "b"]
+    assert [s.get("key") or s["binding"] for s in r.macro_lines(twice)] == ["fire_wall", "a", "b"]
     assert r.held({"stack": []}) == [] and r.held({"name": "One"}) == [{"name": "One"}]          # an empty stack holds none
     assert r.chain_note({"chain_of": "Blaze"}) == "Blaze’s chain: press Blaze again while the chain is open"
     assert [r.cast_note(i, n) for i, n in ((0, 1), (0, 4), (2, 4))] == [
@@ -453,20 +457,21 @@ def test_the_hotbar_and_macro_words(view):
     assert r.manual_words(hellfire) == "Hold this skill’s key to charge level 3, then release. Never add it as a macro tap."
     assert r.manual_words({"charged": True}) == "Hold this skill’s key to charge, then release. Never add it as a macro tap."
     assert r.manual_words({"condition": "at 60% MP"}) == "Press manually when ready. Use at 60% MP."
-    assert r.macro_estimate(view) == ("Estimated macro + manual execution: 96.6% of the ideal priority rotation. This assumes "
+    assert r.macro_estimate(view) == ("Estimated macro + manual execution: 99.6% of the ideal priority rotation. This assumes "
                                       "you use the manual skills, including their charges.")
     shares = [r.macro_estimate({"macro": m}).split(": ")[1].split(" of")[0] for m in (
         {"dps_macro": 5, "dps_priority": 0}, {"dps_macro": 0, "dps_priority": 0}, {"dps_macro": None, "dps_priority": 4},
         {"dps_priority": 4}, {"dps_macro": -1, "dps_priority": 0})]
     assert shares == ["Infinity%", "—", "0.0%", "—", "-Infinity%"]                                 # as JavaScript divides
     assert r.macro_estimate({"macro": {"needs_refresh": True}}) == r.REFRESH
-    assert r.priority_items(view)[0] == ("Blaze", ["with Element Enhancement timing"]) and len(r.priority_items(view)) == 15
+    assert r.priority_items(view)[8] == ("Bittercold Wind", ["with Delayed Explosion timing"]) and len(r.priority_items(view)) == 16
     assert r.priority_items({"rotation": {"priority": [{"name": "C", "chain_of": "B", "condition": "x"}]}}) == [("C", ["B’s chain", "x"])]
     assert r.macro_copy(view).split("\n") == [
-        "1. hotbar key 2: Flame Scattershot > Fire Wall > Bittercold Wind > Frost; delay 10 ms",
-        "2. hotbar key 3: Element Enhancement > Cold Storm > Wish of Concentration > Blaze; delay 10 ms",
-        "3. hotbar key 4: Winter's Shackles > Delayed Explosion > Frost Burst > Firestorm; delay 10 ms",
-        "Manual: Hellfire (charge 3) (1; hold to charge)"]
+        "1. hotbar key 3: Fire Wall > Flame Scattershot > Frost Burst > Ice Chain; delay 10 ms",
+        "2. hotbar key 4: Frost > Element Enhancement > Winter's Shackles; delay 10 ms",
+        "3. hotbar key 5: Firestorm > Delayed Explosion > Bittercold Wind > Assault Bombardment; delay 10 ms",
+        "4. hotbar key 6: Blaze > Wish of Concentration; delay 10 ms",
+        "Manual: Hellfire (charge 3) (1; hold to charge), Cold Storm (2)"]
     assert r.macro_instructions(view)[3].endswith("(suggested: <span style='font-family: monospace;'>Right-click</span>).")
     assert r.has_macro(view) and not r.has_macro({"macro": {}}) and r.has_macro({"macro": {}, "rotation": {}})
 
@@ -476,15 +481,16 @@ def test_the_hotbar_window(qapp, view):
     texts = _texts(windows)
     assert r.HOTBAR_SUB in texts and r.HOTBAR_INTRO in texts and r.HOTBAR_MANUAL in texts and r.hotbar_reserve(view) in texts
     slots = _shown(windows, w.HotbarSlot)
-    assert [s.objectName() for s in slots] == ["hotbarManual"] + ["hotbarSlot"] * 3 + ["hotbarEmpty"] * 8
+    assert [s.objectName() for s in slots] == ["hotbarManual"] * 2 + ["hotbarSlot"] * 4 + ["hotbarEmpty"] * 6
     assert slots[0].toolTip() == "Hellfire (charge 3) — Manual; hold to charge"
-    assert [l.text() for l in _shown(slots[0], QLabel)] == ["Hold to charge"] and _shown(slots[4], QLabel)[0].text() == "+"
-    icons = [s.findChildren(w.HotbarIcon)[0] for s in slots[:4]]
-    assert [(i.key, i.level, i.width()) for i in icons] == [("1", "Lv 20", 58), ("2", "Lv 20", 58), ("3", "Lv 20", 58), ("4", "Lv 14", 58)]
+    assert [l.text() for l in _shown(slots[0], QLabel)] == ["Hold to charge"] and _shown(slots[6], QLabel)[0].text() == "+"
+    icons = [s.findChildren(w.HotbarIcon)[0] for s in slots[:6]]
+    assert [(i.key, i.level, i.width()) for i in icons] == [("1", "Lv 20", 58), ("2", "Lv 10", 58), ("3", "Lv 20", 58),
+                                                          ("4", "Lv 12", 58), ("5", "Lv 20", 58), ("6", "Lv 20", 58)]
     settle(lambda: all(i.pixmap is not None for i in icons))
     assert len({s.width() for s in slots}) == 1                                    # twelve columns alike
-    name = slots[1].findChildren(w.AnywhereText)[0]
-    assert name.text == "Flame Scattershot › Fire Wall › Bittercold Wind › Frost"
+    name = slots[2].findChildren(w.AnywhereText)[0]
+    assert name.text == "Fire Wall › Flame Scattershot › Frost Burst › Ice Chain"
     assert name.heightForWidth(40) > name.heightForWidth(400)                     # a word wider than the line breaks
     scroller = _shown(windows, w.Across)[0]
     settle(lambda: scroller.height() > 100)
@@ -501,17 +507,17 @@ def test_the_macro_window(qapp, view):
     titles = [label.text() for label in _shown(windows, QLabel, "winTitle")]
     assert titles == ["SKILL MACRO & ROTATION"] and "Macro" in texts and "Save to Right-click in game" in texts
     assert any(text.startswith("<ol") and "Skill Queue" in text for text in texts)
-    assert [l.text() for l in _shown(windows, QLabel, "macroNumber")] == ["1", "2", "3"]
-    assert [l.text() for l in _shown(windows, QLabel, "macroDelay")] == ["10", "10"]
+    assert [l.text() for l in _shown(windows, QLabel, "macroNumber")] == ["1", "2", "3", "4"]
+    assert [l.text() for l in _shown(windows, QLabel, "macroDelay")] == ["10", "10", "10"]
     icons = _shown(windows, w.HotbarIcon)
-    assert [i.width() for i in icons] == [72] * 12 + [58] and [i.key for i in icons[:5]] == ["2", "2", "2", "2", "3"]
-    assert texts.count("cast first, skipped if it cannot be cast") == 3 and texts.count("then this one, skipped if it cannot be cast") == 9
-    assert "Hotbar key <span style='font-family: monospace;'>2</span>" in texts
+    assert [i.width() for i in icons] == [72] * 13 + [58] * 2 and [i.key for i in icons[:5]] == ["3", "3", "3", "3", "4"]
+    assert texts.count("cast first, skipped if it cannot be cast") == 4 and texts.count("then this one, skipped if it cannot be cast") == 9
+    assert "Hotbar key <span style='font-family: monospace;'>3</span>" in texts
     assert r.manual_words(view["rotation"]["manual"][0]) in texts and r.macro_estimate(view) in texts
     for words in (r.MANUAL_HEAD, r.READY_HEAD, r.READY_NOTE):
         assert words in texts
     priority = next(text for text in texts if text.startswith("<ol") and "Flame Arrow" in text)
-    assert priority.count("<li>") == 15 and f"<span style='color: {theme.COLORS['muted']};'>(when MP is at least 60%)</span>" in priority
+    assert priority.count("<li>") == 16 and f"<span style='color: {theme.COLORS['muted']};'>(when MP is at least 60%)</span>" in priority
     _button(windows, "Copy as text").click()
     assert windows.copied == [r.macro_copy(view)]
     # the editor above its side on a narrow window (it stacks under 1050 px, after the others), beside it on a wide
