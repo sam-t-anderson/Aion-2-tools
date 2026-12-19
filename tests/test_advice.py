@@ -70,7 +70,7 @@ def advised(tmp_path_factory):
         share.save_settings(url=f"http://127.0.0.1:{server.server_address[1]}", key="a2l_test")
         imported = from_text(json.dumps(fight()))                    # an AbyssLogs fight: it records specializations
         imported["meta"].update(source="abysslogs", ref="https://abysslogs.test/report/1")
-        imported["specs"] = {"Flame Arrow": "2, 3", "Blaze": "1, 2"}
+        imported["specs"] = {"Flame Arrow": "1, 3", "Blaze": "1, 2"}     # not the optimized build's Flame Arrow (2, 3 since 0.2.527)
         store.put_encounter(store.connect(), imported)
         bundled = json.loads((ROOT / "results" / "sorcerer_l45" / "build.json").read_text(encoding="utf-8"))
         said = []
@@ -104,11 +104,11 @@ def test_suggestions_rank_by_modeled_gain_and_unmodeled_ones_come_last(advised):
     bundled = json.loads((ROOT / "results" / "sorcerer_l45" / "build.json").read_text(encoding="utf-8"))
     texts = [x["text"] for x in ClassData("sorcerer").by_name["Flame Arrow"]["specs"]]
     optimal = ", ".join(str(n) for n in sorted(texts.index(t) + 1 for t in bundled["build"]["specs"]["Flame Arrow"]))
-    assert optimal != "2, 3"
-    assert ("specializations", f"Flame Arrow: specs 2, 3 in your fights, {optimal} in the optimized build") in {
+    assert optimal != "1, 3"
+    assert ("specializations", f"Flame Arrow: specs 1, 3 in your fights, {optimal} in the optimized build") in {
         (row["area"], row["text"]) for row in top}
     community = [row["text"] for row in top if row["area"] == "community"]
-    assert community == ["Flame Arrow: 75% of the top players on your log server pick specs 1 (you: 2, 3)"]   # Blaze matches already
+    assert community == ["Flame Arrow: 75% of the top players on your log server pick specs 1 (you: 1, 3)"]   # Blaze matches already
 
 
 def test_the_characters_fights_are_compared_with_the_optimal_rotation(advised):

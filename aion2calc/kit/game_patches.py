@@ -92,7 +92,7 @@ SEASON = 2
 #: higher, on mechanics the kits do not play (0.2.516). The launch sync leaves their class pages alone. A class leaves
 #: this set with the update that brings its kit to Season 2; its bundled data is Season 2's from then on, and the class
 #: loader reads it in place of a copy in the user's data folder from before Season 2 (no ``season``).
-BEFORE_SEASON_2 = frozenset({"sorcerer", "spiritmaster", "cleric"})
+BEFORE_SEASON_2 = frozenset({"spiritmaster", "cleric"})
 
 
 def season_of(raw: dict) -> int:

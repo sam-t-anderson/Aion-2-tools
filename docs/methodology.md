@@ -3378,3 +3378,56 @@ window's train, with Arrow Scattershot's level-16 option, takes about 9 s off ev
 Shot and Gale Arrow 22 presses each). It rests on the "Mastery skills" reading and on a whole train in each window. No
 Season 2 Ranger fight has been uploaded to compare it with; the measured values (the action times, Arrow Scattershot's
 train, the basic chain) are from the recordings before it.
+
+## The Sorcerer on Season 2 (0.2.527)
+
+The sixth class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit would have misread Season 2's data in two places:
+Cold Snap's cooldown, which Season 2's tooltip puts after Chill's time, and Bittercold Wind's damage (below). The kit
+now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Hellfire*: its use grants Overheated for 7 s, and it deals 150 % more while Overheated is active; a press while
+  Overheated is still up removes it. The kit takes it that every press lands in the Overheated its own use grants:
+  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. The other reading, only a
+  second press within 7 s gaining it, which a 30 to 45 s cooldown hardly allows, would leave Hellfire about 20 % weaker
+  than before Season 2, a cut the notes don't announce. The archived fidelity comparison with the top Korean dummy
+  logs (the Korean client got Season 2 in January 2026) had Hellfire at 21.4 % of the damage against 8.6 % in the kit
+  before, about the 2.5 times the reading gives, if Korea's Hellfire changed the same way.
+* *Bittercold Wind*: a 1 s summon of 20 hits whatever the Combat Speed, which together deal the tooltip's value, on a
+  20 s cooldown. Season 2's tooltip value is 5.58 times the one before it, while the notes say the hits and the
+  damage stay as they were. The recordings settle it: before Season 2 a Bittercold Wind summon landed 13 to 18 hits
+  (most 18), each about 2,300 damage beside the same player's Blaze at about 9,000 and Ice Chain at about 5,600 (seven
+  fights of two players): 0.42 of the old tooltip at the typical build, about 0.28 of it before crits and boosts,
+  which is the new tooltip's twentieth. The kit before took the old tooltip for the whole cast's damage over 7 hits,
+  about a fifth of what a cast dealt, as the Korean logs' share had shown (14.3 % against the kit's 5.2 %). Its level-8
+  option is "Up to +20% damage when less targets are hit" (+1 s summon before): +20 % on a boss; its level-16 option
+  takes 20 s off Frost's cooldown on use (1 s a hit before).
+* *Winter's Shackles*: a 45 s cooldown (40 s), and 3.7 times its damage before in the data. Its level-8 option grants
+  Winter's Fragments for 10 s: +7 % PvE Damage Boost and +7 % Water Element Boost (and +3.5 % PvP), the notes' numbers
+  (+20 % PvE Damage Boost for 5 s before). *Winter's Illusion*, its chain, keeps its measured 1.5 times a Winter's
+  Shackles hit, so it rises with it (the notes: +250 % PvE damage), and deals 150 % more to a target with Frost
+  (`ASSUME["illusion_vs_frost"]`). Whether the data's raise is Winter's Shackles' own, or Winter's Illusion's shown on
+  its parent, no recording can tell yet.
+* *Glacial Smite* deals its tooltip's extra Water damage to a target with Frost (the tooltip's "Frozen"). *Cold Snap*
+  also strikes a target with Frostbite (Cold Storm's), deals Water damage and inflicts Chill, which lowers Frost
+  Resist, nothing a boss's damage uses; its cooldown is the tooltip's last time value.
+* *Elements*: Grace of Enhancement (+50 % damage in the data), Vitality Evaporation, Lumiel's Space and The Depths deal
+  Fire damage, Soul Freeze and Cold Snap Water, as their tooltips say.
+* *The rest*: Enhanced Embers deals 20 % more (`ASSUME["embers_bonus"]`); Fire Wall's and Cold Storm's summons are
+  usable while moving and unaffected by Combat Speed, as the kit already played them; Assault Bombardment takes no
+  cooldown reduction and casts 50 % faster, as every class's Assault skill; Firestorm and Blaze deal about 20 % more,
+  from the data; Flame Scattershot's level-16 option takes 0.5 s off the active skills' cooldowns a hit
+  (`kit.common.add_stagger_skill`; 1 s off every cooldown before).
+
+**Not modelled**: Frost Burst's and Winter's Illusion's PvP damage changes (+15 %, +5 %), which the data doesn't carry.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 20,544 DPS on the data and kit from
+before Season 2, 34,719 now. Hellfire is 33 % of it (18 % before), twelve charged presses each in its own Overheated (up
+43 % of the fight), Bittercold Wind 16 % (8 %) and Winter's Illusion 5 %; Winter's Fragments is up 25 % of the fight.
+Much of the rise rests on the Hellfire reading: with Hellfire at its base the same presses would be about 13 % of the
+damage and the build about a fifth lower. The typical build reads 14,887 (12,285 before; Season 2's typical build wears
+five stigmas, Delayed Explosion the most levelled), 5 % of it from Overheated, since its default priority presses
+Hellfire uncharged. At the reported budgets of the bundled presets, searched again (the class comparison's boss build,
+also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,525 boss DPS (49,658 before), Hellfire
+38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
+Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
+train, the basic chain, Winter's Illusion's share) are from the recordings before it.

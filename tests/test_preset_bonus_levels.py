@@ -96,8 +96,8 @@ def test_evaluation_with_bonus_levels_reaches_the_fifth_effect_and_third_slot():
     # Ice Chain's first two effects fixed, not the bundled build's own (0.2.384 regenerated it with -1s [Winter's
     # Shackles]): its level-16 Frost now and then opens Frost Burst off the build's searched rotation, so whether six
     # bonus levels and that effect beat the plain build depends on which effects it sits beside
-    summary["build"]["specs"]["Ice Chain"] = ["+20% Skill Speed", "Deals up to 12% more damage when less targets are hit",
-                                              fifth]
+    speed, fewer = (cd.by_name["Ice Chain"]["specs"][i]["text"] for i in (1, 2))   # as Season 2 words them (0.2.527)
+    summary["build"]["specs"]["Ice Chain"] = [speed, fewer, fifth]
     plain = evaluate(candidate(summary, scoring_policy("sorcerer", "pve", budgets)), budgets)
     # without bonus levels the skill stays at 14: the level-16 effect and the third slot are stripped
     assert plain["build"]["effective_levels"]["Ice Chain"] == 14 and len(plain["build"]["specs"]["Ice Chain"]) == 2
