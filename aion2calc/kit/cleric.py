@@ -3,10 +3,15 @@
 The Cleric is a healer that deals damage through a debuff-gated rotation, and
 the generic model does not see the gating or the buffs.  This kit adds:
 
-* **Chain of Torment -> Condemnation.**  Chain of Torment lays a damage-over-time
-  debuff that makes Condemnation (a 3s-cooldown nuke) usable; the Cleric spams
-  Condemnation while it is up, and with its cooldown-reset specialization (every
-  top KR Cleric takes it) again after each critical hit.
+* **Chain of Torment and Debilitating Mark -> Condemnation.**  Since Season 2 (the
+  16 December 2026 update, 0.2.529) Condemnation, a 3s-cooldown nuke, is usable for
+  3s after Chain of Torment and 2s after Debilitating Mark, as their tooltips say
+  (while Chain of Torment's damage-over-time was on the target before); its
+  level-16 option removes its cooldown (a certain Multi-Hit before), so it is
+  pressed back to back in each window, and its level-12 option is +300 skill
+  Critical Hit (a cooldown reset on a critical hit before).  Without the level-16
+  option Debilitating Mark waits until Condemnation's cooldown ends within the
+  window it opens, so each of the two skills is worth a Condemnation.
 * **The basic chain.**  Earth's Retribution, then Thunder and Lightning (0.2.309;
   pressed after 88% of Earth's Retributions in the recorded fights), and
   Discharge, the chain follow-up.
@@ -14,9 +19,15 @@ the generic model does not see the gating or the buffs.  This kit adds:
   **Bolt**.
 * **Light of Protection** (a party aura left on: +PvE Damage Boost), Prayer of
   Amplification (+Attack, and +PvE Damage Boost from stigma level 5) and Earth
-  Punishment (from stigma level 5 Condemnation crits on its targets, so with the
-  cooldown-reset specialization it is pressed back to back), plus the Empyrean
-  Lord's Grace on-hit rider and the Earth's Grace / Empyrean Lord's Grace crit stats.
+  Punishment (its damage-over-time interval halved from stigma level 5 since
+  Season 2, Condemnation crits on its targets before), plus the Empyrean Lord's
+  Grace on-hit rider, the Earth's Grace / Empyrean Lord's Grace crit stats and,
+  since Season 2, Radiant Benediction's All Element Damage Boost on a hit.
+* **Elements** (Season 2).  Each attack deals the element its tooltip names, Earth
+  or Wind, which All Element Damage Boost raises; Thunder and Lightning and Divine
+  Punishment, with no tooltip of their own, take their chain's.  Debilitating
+  Mark's animation is 30% faster, and Assault Mark takes no cooldown reduction
+  and is 50% faster.
 
 Heals carry no damage, so no priority list holds them, but since 0.2.317 they
 take the Cleric's time in a boss fight: the recorded Clerics' heal rate
@@ -28,7 +39,8 @@ expose live in :data:`TIMING` / :data:`ASSUME`.
 """
 from __future__ import annotations
 
-from ..model.damage import crit_probability
+import re
+
 from ..sim.engine import Action
 from .base import Build, ClassData
 from .common import Kit, add_stagger_skill, fallback_to_generic, ms, spec_options  # noqa: F401
@@ -158,13 +170,19 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
 
     # Prayer of Amplification at stigma level 10: "x1.5 [Empyrean Lord's Grace] effect for the duration"
     elg_amp = st("PRAYAMP", 10)
+    # Radiant Benediction since Season 2: a hit gives the caster All Element Damage Boost for 10 s, on a 10 s cooldown
+    rb = cd.vals(SID["RADBEN"], lv("RADBEN")) if lv("RADBEN") > 0 else []
+    radiant = float(rb[2]) / 100.0 if len(rb) > 2 and isinstance(rb[2], (int, float)) else 0.0
 
     def hook(sim, t, info):
         if "proc" in info["tags"] or "dot" in info["tags"]:
             return
         if elg and sim.proc("empyrean_grace", 1.0, elg[2], t):
             k = 1.5 if elg_amp and sim.has_buff("prayamp", t) else 1.0
-            sim.hit("Empyrean Lord's Grace", elg[0] * k, elg[1] * k, tags=("proc",))
+            sim.hit("Empyrean Lord's Grace", elg[0] * k, elg[1] * k, element=cd.damage_element(SID["ELGRACE"]),
+                    tags=("proc",))
+        if radiant and sim.proc("radiant_benediction", 1.0, 10.0, t):
+            sim.buff("radiant_benediction", 10.0, {"elem_amp": radiant}, t=t)
 
     # ----------------------------------------------------------------- actives
     re_f, re_c = dmg("RETRIB")
@@ -193,21 +211,26 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
     # Not in the skill table, so its size is measured against Earth's Retribution.
     tl = ASSUME["thunder_frac"]
 
+    # Since Season 2 the Cleric's attack skills deal elemental damage; the chain's steps take Earth's Retribution's
+    # element, as Discharge always has (Thunder and Lightning has no tooltip of its own in the skill table)
+    tl_el = cd.damage_element(SID["RETRIB"])
+
     def thunder_cast(sim, a):
         sim.buff("retribution_chain", 0.0)            # spent
-        sim.hit("Thunder and Lightning", re_f * tl, re_c * tl)
+        sim.hit("Thunder and Lightning", re_f * tl, re_c * tl, element=tl_el)
     A["thunder_and_lightning"] = Action("thunder_and_lightning", "Thunder and Lightning", 17020000,
                                         TIMING["thunder_and_lightning"], requires=("retribution_chain",),
                                         on_cast=thunder_cast, chain_of="earths_retribution")
 
     ju_f, ju_c = dmg("JUDGMENT")
     dp_frac = ASSUME["divine_punishment_frac"]
+    ju_el = cd.damage_element(SID["JUDGMENT"])        # Wind (Season 2's tooltip), its Divine Punishment's too
 
     def judg_cast(sim, a):
-        sim.hit("Judgment Thunder", ju_f, ju_c, mult=1.12 if has("JUDGMENT", 2) else 1.0)
+        sim.hit("Judgment Thunder", ju_f, ju_c, element=ju_el, mult=1.12 if has("JUDGMENT", 2) else 1.0)
         # Divine Punishment rides every Judgment Thunder (idx5 fires it an extra time).
         n = 2 if has("JUDGMENT", 5) else 1
-        sim.hit("Divine Punishment", ju_f * dp_frac, ju_c * dp_frac, n=n, spread=0.2 * (n - 1))
+        sim.hit("Divine Punishment", ju_f * dp_frac, ju_c * dp_frac, element=ju_el, n=n, spread=0.2 * (n - 1))
     A["judgment_thunder"] = Action("judgment_thunder", "Judgment Thunder", SID["JUDGMENT"],
                                    TIMING["judgment_thunder"], cooldown=ASSUME["judgment_cadence"],
                                    affected_by_cdr=False, on_cast=judg_cast, is_filler=True)
@@ -224,39 +247,41 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
     # "Reduces enemy PvE Damage Tolerance by {2}%" while it lasts, +10% with the level-12 specialization
     to_tol = (float(tv[2]) if len(tv) > 2 and isinstance(tv[2], (int, float)) else 0.0) / 100.0 \
         + (0.10 if has("TORMENT", 4) else 0.0)
+    torment_window = _condemnation_window(cd, SID["TORMENT"])            # 3 s since Season 2
+    to_el = cd.damage_element(SID["TORMENT"])                             # its damage over time's too (Season 2)
 
     def torment_cast(sim, a):
         sim.hit("Chain of Torment", to_f, to_c, element="earth", tags=("noparry",) if has("TORMENT", 5) else ())
-        sim.dot("torment", "Chain of Torment (DoT)", tdot_f, tdot_c, to_every, to_dur)
+        sim.dot("torment", "Chain of Torment (DoT)", tdot_f, tdot_c, to_every, to_dur, element=to_el)
+        if torment_window:
+            _open_condemnation(sim, torment_window)
         if to_tol:
             sim.debuff("torment_tolerance", to_dur, {"tol_red": to_tol})
     A["chain_of_torment"] = Action("chain_of_torment", "Chain of Torment", SID["TORMENT"],
                                    TIMING["chain_of_torment"], cooldown=cd.cd(SID["TORMENT"], lv("TORMENT")),
                                    mp=cd.mp(SID["TORMENT"], lv("TORMENT")), element="earth", on_cast=torment_cast)
 
-    # Condemnation (needs Chain of Torment; low cooldown spam)
+    # Condemnation: usable for the time Chain of Torment and Debilitating Mark open it on use (Season 2; while
+    # Chain of Torment's damage-over-time was on the target before). Its level-12 option is +300 skill Critical Hit
+    # and its level-16 option removes its cooldown (a cooldown reset on a Critical Hit, and a certain Multi-Hit,
+    # before)
     co_f, co_c = dmg("CONDEMN")
-    # Earth Punishment from stigma level 5: "[Condemnation] lands as a Critical Hit on targets afflicted
-    # with [Earth Punishment]" (in the archived server logs 92% of Condemnations within 2 s of an Earth
-    # Punishment tick crit, against 21% otherwise)
-    sure_crit = st("EPUNISH", 5)
+    co_mods = {"crit": 300.0} if has("CONDEMN", 4) else None
+    dm_window = _condemnation_window(cd, SID["DMARK"])     # 2 s since Season 2
 
     def condemn_cast(sim, a):
-        sure = sure_crit and sim.has_debuff("epunish")
-        tags = (("multi",) if has("CONDEMN", 5) else ()) + (("crit",) if sure else ())
-        sim.hit("Condemnation", co_f, co_c, element="earth", tags=tags,
+        sim.hit("Condemnation", co_f, co_c, element="earth", mods=co_mods,
                 mult=1.12 if has("CONDEMN", 2) else 1.0)       # "Up to +12% damage when less targets hit"
         if has("CONDEMN", 1):
             sim.gain_mp(100)
-        # "Resets cooldown on landing a Critical Hit": again right away as often as it crits
-        if has("CONDEMN", 4):
-            p = 1.0 if sure else crit_probability(sim.base, sim.target,
-                                                  extra=sim.stat_mods(sim.t).get("crit", 0.0))
-            if sim.proc("condemnation_reset", p, 0.0, sim.t):
-                sim.reset_cd("condemnation")
+        # Debilitating Mark waits until Condemnation's cooldown ends within the window it opens: pressed right after
+        # a Condemnation, its window would close before Condemnation is back (without the level-16 option)
+        hold = sim.remaining_cd("condemnation") - dm_window if dm_window else 0.0
+        if hold > 0:
+            sim.buff("condemnation_cooling", hold)
     A["condemnation"] = Action("condemnation", "Condemnation", SID["CONDEMN"], TIMING["condemnation"],
-                               cooldown=cd.cd(SID["CONDEMN"], lv("CONDEMN")), element="earth",
-                               requires=("torment",), on_cast=condemn_cast)
+                               cooldown=0.0 if has("CONDEMN", 5) else cd.cd(SID["CONDEMN"], lv("CONDEMN")),
+                               element="earth", requires=("condemnation_window",), on_cast=condemn_cast)
 
     # Debilitating Mark (DoT)
     dv = cd.vals(SID["DMARK"], max(1, lv("DMARK")))
@@ -266,16 +291,21 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
     dmdot_c = float(dv[4][1]) / 100.0 / max(1.0, dm_dur) if isinstance(dv[4][1], (int, float)) else 0.0
 
     dm_every = 0.5 if has("DMARK", 5) else 1.0            # Damage over Time interval -50%
+    dm_el = cd.damage_element(SID["DMARK"])                # Wind (Season 2's tooltip)
 
     def dmark_cast(sim, a):
-        sim.hit("Debilitating Mark", dm_f, dm_c)
-        sim.dot("debil_mark", "Debilitating Mark (DoT)", dmdot_f, dmdot_c, dm_every, dm_dur)
+        sim.hit("Debilitating Mark", dm_f, dm_c, element=dm_el)
+        sim.dot("debil_mark", "Debilitating Mark (DoT)", dmdot_f, dmdot_c, dm_every, dm_dur, element=dm_el)
         if has("DMARK", 1):
             sim.gain_mp(150)
+        if dm_window:
+            _open_condemnation(sim, dm_window)
+    # its animation 30 % faster since Season 2; held while Condemnation would not be back within its window
     A["debilitating_mark"] = Action("debilitating_mark", "Debilitating Mark", SID["DMARK"],
                                     TIMING["debilitating_mark"], cooldown=cd.cd(SID["DMARK"], lv("DMARK")),
                                     mp=0.0 if has("DMARK", 1) else cd.mp(SID["DMARK"], lv("DMARK")),
-                                    on_cast=dmark_cast)
+                                    skill_speed=0.3 if cd.season >= 2 else 0.0, on_cast=dmark_cast,
+                                    requires=("!condemnation_cooling",))
 
     # Divine Aura (strong cooldown; ticks of a fifth of the listed damage through its duration)
     av = cd.vals(SID["DAURA"], max(1, lv("DAURA")))
@@ -298,7 +328,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
     bo_tags = ("crit",) if has("BOLT", 5) else ()
     A["bolt"] = Action("bolt", "Bolt", SID["BOLT"], TIMING["bolt"] / (1.3 if has("BOLT", 3) else 1.0),
                        cooldown=cd.cd(SID["BOLT"], lv("BOLT")), mp=cd.mp(SID["BOLT"], lv("BOLT")),
-                       on_cast=lambda sim, a: sim.hit("Bolt", bo_f, bo_c, mult=bo_mult, tags=bo_tags),
+                       on_cast=lambda sim, a: sim.hit("Bolt", bo_f, bo_c, element=cd.damage_element(SID["BOLT"]),
+                                                      mult=bo_mult, tags=bo_tags),
                        requires_charge=True, charge_level=3)
 
     # ------------------------------------------------------------- stigmas
@@ -353,8 +384,8 @@ def _build_stigmas(A, build, cd, SID, stig, st, graces, static):
 
     # Earth Punishment: its hit, then its listed Damage over Time as a total over the duration (the archived
     # server logs show ten ticks of a tenth of the hit), and [Earth's Blessing] on the caster: +10% Double
-    # Chance from level 10, +10% Attack from 15, both +10 s from 20. Condemnation crits on its targets from
-    # level 5 (see condemn_cast).
+    # Chance from level 10, +10% Attack from 15, both +10 s from 20. From level 5 its ticks come twice as often
+    # since Season 2 ("-50% Damage over Time intervals"; Condemnation crit on its targets before).
     if stig("EPUNISH"):
         elv = build.stigmas[SID["EPUNISH"]]
         ev = cd.vals(SID["EPUNISH"], elv)
@@ -363,6 +394,8 @@ def _build_stigmas(A, build, cd, SID, stig, st, graces, static):
         base_dur = ms(ev[4]) if isinstance(ev[4], dict) else 10.0
         dur = base_dur + (10.0 if elv >= 20 else 0.0)
         tick_f, tick_c = float(ev[2][0]) * every / base_dur, float(ev[2][1]) / 100.0 * every / base_dur
+        if elv >= 5:
+            every *= 0.5
         bless = {k: v for k, v, need in (("double", 0.10, 10), ("attack_pct", 0.10, 15)) if elv >= need}
 
         def ep_cast(sim, a):
@@ -379,10 +412,28 @@ def _build_stigmas(A, build, cd, SID, stig, st, graces, static):
             continue
         akey = key.lower()
         f, c = sdmg(key)
+        el = cd.damage_element(SID[key]) if cd.season >= 2 else "earth"     # Assault Mark: none (Season 2)
+        # Assault Mark: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "ASSAULTMARK" and cd.season >= 2
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
                          cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
                          mp=cd.mp(SID[key], build.stigmas[SID[key]]),
-                         element="earth", on_cast=lambda sim, a, f=f, c=c: sim.hit(a.name, f, c, element="earth"))
+                         element=el, affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0,
+                         on_cast=lambda sim, a, f=f, c=c, el=el: sim.hit(a.name, f, c, element=el))
+
+
+def _condemnation_window(cd: ClassData, sid: int) -> float:
+    """How long a skill's use makes Condemnation usable, as its tooltip says ("[Condemnation] becomes available for 3s
+    on skill use", Season 2); 0 without it."""
+    m = re.search(r"\[Condemnation\] becomes available for (\d+(?:\.\d+)?)s", cd.skills[sid].get("tip") or "")
+    return float(m.group(1)) if m else 0.0
+
+
+def _open_condemnation(sim, seconds: float) -> None:
+    """Condemnation usable for ``seconds`` from now, or longer if a window is already open that long."""
+    cur = sim.buffs.get("condemnation_window")
+    if cur is None or cur.until < sim.t + seconds:
+        sim.buff("condemnation_window", seconds)
 
 
 def _policy(actions: dict, filler: str) -> list:

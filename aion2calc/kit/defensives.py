@@ -352,6 +352,7 @@ def defensives(cls: str, build: Build | None, fight: float, *, casts_per_s: floa
             out.reduction = 1 - (1 - out.reduction) * (1 - up)
             out.tenacity_s += secs * count
             row["uptime"] = up
+            row["count"] = count
         elif eff.what == "resist":
             out.status_resist += value
         elif eff.what == "tenacity":

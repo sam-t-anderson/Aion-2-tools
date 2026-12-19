@@ -15,7 +15,9 @@ from aion2calc.scenarios import typical_build
 
 def _kit(cls, specs=None):
     b = typical_build(cls)
-    b.bonus = {sid: 7 for sid in b.sp}          # effective levels high enough for the chain specs
+    actives = {sid for sid, s in ClassData(cls).skills.items() if s["kind"] == "active"}
+    b.bonus = {sid: 7 for sid in set(b.sp) | actives}   # effective levels high enough for the chain specs (the typical
+                                                        # builds on Season 2's data leave some actives untrained)
     b.specs = specs or {}
     return kit_module(cls).build_kit(b, ClassData(cls)).actions, kit_module(cls)
 

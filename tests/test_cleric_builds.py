@@ -1,8 +1,10 @@
-"""The Cleric build the guides recommend and the archived server logs show (0.2.310): Earth Punishment's
-guaranteed Condemnation crits with Condemnation's cooldown reset, Chain of Torment's Damage Tolerance
-reduction, Divine Aura's measured ticks per specialization mix, Light of Protection as an aura left on and
-Prayer of Amplification's specializations."""
+"""The Cleric build the guides recommend and the archived server logs show (0.2.310), on Season 2's data
+(0.2.529): Earth Punishment's damage over time, twice as often from its level-5 option, Chain of Torment's
+Damage Tolerance reduction, Divine Aura's measured ticks per specialization mix, Light of Protection as an aura
+left on and Prayer of Amplification's specializations. Condemnation's windows are in ``test_season2_cleric``."""
 from dataclasses import replace
+
+import pytest
 
 from aion2calc.kit.base import ClassData
 from aion2calc.kit.cleric import ASSUME, build_kit
@@ -26,29 +28,27 @@ def _cleric(ep_level=None, specs=None):
     b = typical_build("cleric")
     b.stigmas = {EP: ep_level} if ep_level else {}
     b.specs = dict(specs or {})
-    b.bonus = {CON: 4, DA: 10}            # Condemnation and Divine Aura past the level-16 specializations
+    b.bonus = {CON: 4, DA: 10, TOR: 7}    # Condemnation and Divine Aura past the level-16 specializations, Chain of
+                                          # Torment past its level-12 one (untrained on Season 2's typical build)
     return b
 
 
-def test_earth_punishment_makes_condemnation_crit_and_chain_on_its_reset():
-    pol = ["epunish", "chain_of_torment", "condemnation", "earths_retribution"]
-    reset = {CON: (17350040,)}
-    with_ep, _ = _run(_cleric(5, reset), pol, duration=10.0)
-    no_spec, _ = _run(_cleric(4, reset), pol, duration=10.0)     # the crit specialization opens at level 5
-    # within the 10 s window every Condemnation crits, resets itself and is pressed again right away
-    assert with_ep.casts["condemnation"] >= 12
-    assert no_spec.casts["condemnation"] <= 4
-    gaps = [b - a for (a, x), (b, y) in zip(with_ep.timeline, with_ep.timeline[1:])
-            if x == y == "condemnation"]
-    assert gaps and max(gaps) < 0.6                             # back to back, as the recorded Cleric's chains (0.51 s)
-    # Earth Punishment's damage over time totals one listed hit over its 10 s, in 1 s ticks
-    assert with_ep.hits_by["Earth Punishment (DoT)"] == 10
+def test_earth_punishment_ticks_twice_as_often_from_level_5():
+    """Season 2 (0.2.529): its level-5 option halves its damage-over-time interval (Condemnation crit on its targets
+    before): the listed damage over its 10 s, in 1 s ticks of a tenth of it, comes every half second."""
+    pol = ["epunish", "earths_retribution"]
+    five, _ = _run(_cleric(5), pol, duration=10.0)
+    four, _ = _run(_cleric(4), pol, duration=10.0)
+    assert four.hits_by["Earth Punishment (DoT)"] == 10 and five.hits_by["Earth Punishment (DoT)"] == 20
+    dot = "Earth Punishment (DoT)"
+    tick4, tick5 = (r.damage_by[dot] / r.hits_by[dot] for r in (four, five))
+    assert tick5 == pytest.approx(tick4, rel=0.1)                # the same tick size, a level's growth apart
 
 
 def test_earth_punishment_level_20_doubles_the_window_and_blesses_the_caster():
     kit20 = build_kit(_cleric(20), ClassData("cleric"))
     res, _ = _run(_cleric(20), ["epunish", "earths_retribution"], duration=25.0)
-    assert res.hits_by["Earth Punishment (DoT)"] == 20                 # +10 s at level 20, same tick size
+    assert res.hits_by["Earth Punishment (DoT)"] == 40                 # +10 s at level 20, ticks every 0.5 s from 5
     assert "epunish" in kit20.actions and kit20.actions["epunish"].cooldown == 30
 
 

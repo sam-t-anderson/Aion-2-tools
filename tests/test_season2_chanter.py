@@ -157,8 +157,9 @@ def test_a_refresh_skips_a_class_held_back_and_stamps_the_rest(monkeypatch, tmp_
     read = []
     monkeypatch.setattr(metabot, "class_data", lambda cls, fresh=False: read.append(cls) or {"class": cls, "skills": []})
     monkeypatch.setattr(refresh, "DATA", tmp_path)
-    from aion2calc.kit.game_patches import BEFORE_SEASON_2
-    held = sorted(BEFORE_SEASON_2)[0]
+    from aion2calc.kit import game_patches
+    held = "cleric"                                         # held back as the Cleric was until 0.2.529 (none since)
+    monkeypatch.setattr(game_patches, "BEFORE_SEASON_2", frozenset({held}))
     for cls in (held, "chanter"):
         refresh.refresh(only=cls, skip_kr=True)
     assert read == ["chanter"]

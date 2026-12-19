@@ -969,8 +969,9 @@ When the app starts, a background sync checks for new and changed data. The sync
   ([method](methodology.md#the-templar-on-season-2-02522)), the Ranger since 0.2.525
   ([method](methodology.md#the-ranger-on-season-2-02525)), the Sorcerer since 0.2.527
   ([method](methodology.md#the-sorcerer-on-season-2-02527)), the Spiritmaster since 0.2.528
-  ([method](methodology.md#the-spiritmaster-on-season-2-02528)). The Brawler, which metabot.gg now lists, stays out of
-  the class picker until the calculator models it
+  ([method](methodology.md#the-spiritmaster-on-season-2-02528)) and the Cleric since 0.2.529
+  ([method](methodology.md#the-cleric-on-season-2-02529)), so every class the calculator models now syncs Season 2's
+  data. The Brawler, which metabot.gg now lists, stays out of the class picker until the calculator models it
   ([method](methodology.md#metabotgg-refusing-the-launch-sync-and-season-2s-class-data-02516)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit.

@@ -76,11 +76,14 @@ def _sync_classes(tmp_path, listed):
     return sync.Sync(db_path=db)._classes(store.connect(db), listed)
 
 
-def test_the_sync_keeps_the_class_data_a_player_has_while_the_kits_read_the_data_before_season_2(pages, tmp_path):
+def test_the_sync_keeps_the_class_data_a_player_has_while_the_kits_read_the_data_before_season_2(pages, tmp_path,
+                                                                                                  monkeypatch):
     from aion2calc.db import sync
     from aion2calc.paths import user_data
     from aion2calc.scrape import metabot
     listed, read = pages
+    # a class whose kit reads the data from before Season 2, as the Cleric's did until 0.2.529 (none since)
+    monkeypatch.setattr(sync, "BEFORE_SEASON_2", frozenset({"cleric"}))
     # the classes whose kits read Season 2 (the Chanter's from 0.2.518, the Gladiator's from 0.2.521, ...)
     released = sorted(set(metabot.CLASSES) - sync.BEFORE_SEASON_2)
     assert {"chanter", "gladiator"} <= set(released) and sync.BEFORE_SEASON_2 < set(metabot.CLASSES)
@@ -90,14 +93,13 @@ def test_the_sync_keeps_the_class_data_a_player_has_while_the_kits_read_the_data
     assert json.loads((folder / "chanter.json").read_text(encoding="utf-8"))["season"] == 2   # what the loader reads
 
 
-def test_a_class_whose_kit_reads_season_2_takes_metabots_copy_and_the_brawler_stays_out(pages, tmp_path, monkeypatch):
+def test_every_class_whose_kit_reads_season_2_takes_metabots_copy_and_the_brawler_stays_out(pages, tmp_path):
     from aion2calc.db import sync
     from aion2calc.paths import user_data
     from aion2calc.scrape import metabot
     listed, read = pages
-    held = sorted(sync.BEFORE_SEASON_2)[0]
-    monkeypatch.setattr(sync, "BEFORE_SEASON_2", sync.BEFORE_SEASON_2 - {held})
-    released = sorted(set(metabot.CLASSES) - sync.BEFORE_SEASON_2)
-    assert held in released
+    assert not sync.BEFORE_SEASON_2                         # the Cleric's kit was the last to move (0.2.529)
+    released = sorted(metabot.CLASSES)
+    assert "cleric" in released and "brawler" not in released
     assert _sync_classes(tmp_path, listed) == read == released                  # the Brawler's page is listed, not read
     assert sorted(p.name for p in (user_data() / "global" / "classes").iterdir()) == [f"{cls}.json" for cls in released]

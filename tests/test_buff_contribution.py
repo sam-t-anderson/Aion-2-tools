@@ -60,10 +60,10 @@ def test_an_aura_moves_its_share_of_each_hit_to_the_caster_and_keeps_the_total()
 
 def test_auras_that_do_not_stack_credit_only_the_strongest_and_ties_share():
     effects = [_effect(MANTRA, "cha", "sor", effect_id=181900411),          # 16 % on Season 2 (21 % before)
-               _effect(LOP, "cle", "sor", effect_id=174100311)]             # 18.5 %: does not stack
+               _effect(LOP, "cle", "sor", effect_id=174100311)]             # 10.5 % on Season 2 (18.5 %): no stacking
     result = C.summarize(_doc(effects, _hits("sor")), 0)
     given = {r["player"]: r["given"] for r in result["players"]}
-    assert given.get("cha", 0) == 0 and given["cle"] > 0                   # the Cleric's is the stronger now
+    assert given.get("cle", 0) == 0 and given["cha"] > 0                   # the Chanter's is the stronger again
     # Two Chanters' Mantras at the same level apply once; the credit is shared.
     effects = [_effect(MANTRA, "cha", "sor", effect_id=181900411), _effect(MANTRA, "cha2", "sor", effect_id=181900411)]
     rows = {r["player"]: r for r in C.summarize(_doc(effects, _hits("sor")), 0)["players"]}
