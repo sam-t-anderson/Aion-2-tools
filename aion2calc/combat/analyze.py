@@ -227,16 +227,21 @@ def vs_top(enc: dict) -> dict:
     if not p.exists():
         return {}
     top = json.loads(p.read_text(encoding="utf-8"))["skills"]
+    from ..meter.a2parser.lookup import has_skill, skill_name
+    from .a2log import IMPORT_ONLY_CLASSES
     try:
         cd = ClassData(cls)
+    except (OSError, ValueError):     # a class with no class data: the meter's skill names
+        cd = None
 
-        def name_of(code):
-            return cd.skills[code]["name"] if code in cd.skills else None
-    except (OSError, ValueError):     # a class with no class data yet (the Brawler): the meter's skill names
-        from ..meter.a2parser.lookup import has_skill, skill_name
-
-        def name_of(code):
-            return skill_name(code) if isinstance(code, int) and has_skill(code) else None
+    def name_of(code):
+        if cd is not None and code in cd.skills:
+            return cd.skills[code]["name"]
+        # the meter's skill names without class data, and for the ids a class scored for imported characters doesn't
+        # hold in its class data (the Brawler's Rampage variants and chain steps, 0.2.530), as its logs are named
+        if (cd is None or cls in IMPORT_ONLY_CLASSES) and isinstance(code, int) and has_skill(code):
+            return skill_name(code)
+        return None
     agg: dict = {}
     for v in top.values():
         name = name_of(v.get("code"))

@@ -224,8 +224,9 @@ def test_a_class_build_reads_the_daevanion_nodes_a_page_names_by_a_text_row():
 
 def test_the_bundled_class_data_holds_no_unresolved_reference_and_every_typical_build_its_nodes():
     import re
+    from aion2calc.combat.a2log import IMPORT_ONLY_CLASSES
     from aion2calc.paths import PKG_DATA
-    from aion2calc.scenarios import typical_build
+    from aion2calc.scenarios import has_typical_build, typical_build
 
     def strings(value):
         if isinstance(value, dict):
@@ -239,4 +240,7 @@ def test_the_bundled_class_data_holds_no_unresolved_reference_and_every_typical_
     for path in sorted((PKG_DATA / "global" / "classes").glob("*.json")):
         raw = json.loads(path.read_text(encoding="utf-8"))
         assert not [s for s in strings(raw) if re.fullmatch(r"\$[0-9a-f]+", s)], path.name
+        if not has_typical_build(path.stem):          # no top players tracked: only the Brawler (0.2.530)
+            assert path.stem in IMPORT_ONLY_CLASSES, path.name
+            continue
         assert len(typical_build(path.stem).daevanion) > 150, path.name

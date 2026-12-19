@@ -64,8 +64,8 @@ The build signed with Azure Artifact Signing until it was taken out in 0.2.531. 
    * secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` (the app registration's directory
      ID, application ID and secret). Delete the old ones if they are still there, before setting them again.
 6. Put the signing back into the build, as it was in the last signed release, `v0.2.515` (the signing parts were
-   unchanged from then until 0.2.531). Reverting the pull request that took them out (*Windows releases are no
-   longer code-signed (0.2.531)*) does it, if the files have not moved on much; otherwise copy them over:
+   unchanged from then until 0.2.531). Reverting the pull request that took them out (#795, *Windows releases are
+   no longer code-signed (0.2.531)*) does it, if the files have not moved on much; otherwise copy them over:
    * `git show v0.2.515:.github/workflows/ci.yml`, the build job's Windows steps: **Sign this build? (Windows)**
      (it signs only a build that publishes a new release, and a run started by hand), **List the files to sign
      (Windows)**, **Sign the app's files (Windows)** (`azure/artifact-signing-action@v2`, every `.exe`, `.dll`

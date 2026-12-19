@@ -2847,6 +2847,7 @@ A piece keeps its index, marked `continued_in` with the kind of piece, and the l
 - *Importing a Brawler.* Once the class is out globally, importing a Brawler says the calculator does not model it yet; it raised an error before.
 - *The Korean reference.* The bundled `data/kr/a2dil/brawler.json` holds the top 10 Brawler training-dummy minutes on A2DIL (8 November 2026). They spend 80–100 % of the minute in Rampage, 98 % in the median run. Ascending Blow [Rampage] deals 16 % of the damage, Phantom 15 %, Chain Fist [Rampage] 14 % and Exploding Fist [Rampage] 10 %. Eight of the ten struck the dummy from the front (95–99 % of their hits), one from behind and one from the side, so they say nothing of a boss fight's positions. A Brawler's log is compared with it by the meter's skill names (`analyze.vs_top`), and a log that names no class is a Brawler's by its skills' ids.
 - *Not modelled.* There is no class data, kit or bundled build: the class picker does not list the Brawler and the optimizer does not take it. metabot.gg shows the class since December 2026 (read 18 December), so `python -m aion2calc refresh --only brawler` writes its class data, and the data-driven kit (`kit/generic.py`) can simulate its tooltips. Rage and Rampage need a kit of their own, as the other classes' bespoke mechanics have. Until the calculator models it, the launch sync leaves the class out (0.2.516, `a2log.UNMODELLED_CLASSES`), and a refresh skips it while metabot.gg shows no page for it (`metabot.UPCOMING`).
+- *Since 0.2.530* the calculator scores imported Brawlers on a kit of its own, and the class picker still leaves the Brawler out: [The Brawler on Season 2 (0.2.530)](#the-brawler-on-season-2-02530).
 
 ## The 25 November 2026 patch (0.2.510)
 
@@ -3005,8 +3006,8 @@ keeps the class data they have. A class leaves the set with the update that brin
 then writes metabot.gg's copy for it.
 
 **The Brawler.** metabot.gg lists the Brawler's class page too (read 18 December). The sync leaves it out
-(`a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
-without the Rage and Rampage it plays by ([The Brawler](#the-brawler-02390)).
+(then `a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
+without the Rage and Rampage it plays by ([The Brawler](#the-brawler-02390)). Since 0.2.530 the sync reads it for imported Brawlers, which the calculator scores on a kit of its own ([The Brawler on Season 2](#the-brawler-on-season-2-02530)).
 
 ## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
 
@@ -3536,3 +3537,69 @@ Condemnation reaches its no-cooldown option, which the boss build takes with the
 of its damage. The PvP build rises because the PvP mode reads the tooltips, which carry the PvE values where the notes
 change PvE damage only (*The Spiritmaster on Season 2 (0.2.528)*), and the notes raise only the Cleric's PvE damage.
 None of the archived recordings is from Season 2, so none checks these readings yet.
+
+## The Brawler on Season 2 (0.2.530)
+
+**What changed.** metabot.gg has shown the Brawler's class page since the 16 December update (read 18 December): its 35
+skills with names, tooltips and values at every level. The calculator now scores a Brawler imported from its official
+profile, on a kit of its own (`kit/brawler.py`), and the launch sync and a refresh read the page with the eight
+classes'. metabot.gg tracks no Brawler players yet, though: the page's top-player picks, gear and enchant lists are
+empty. So there is no median gear for a default loadout, no typical build and no reported point budgets for a bundled
+build. The class picker, the planner's build drafts, the bundled builds and the class comparison leave the Brawler out
+(`a2log.IMPORT_ONLY_CLASSES`, which replaces `UNMODELLED_CLASSES`), and an imported Brawler's report has no typical top
+build to compare with (`scenarios.has_typical_build`). The import says that its numbers rest on the tooltips and the
+Korean runs.
+
+**What the kit rests on.** No global Brawler fight has been recorded. Its values are the Season 2 tooltips'; its rhythm
+comes from the top ten Korean training-dummy runs on A2DIL (a minute each, read 19 December 2026), whose per-hit
+timelines give:
+
+* *Rampage* up 98.7 % of the minute in the median run (79.6–100 %). The kit presses it first and keeps it up the whole
+  fight; Rage itself is not counted. The global Brawler may not keep it up as long: the runs press Exploding Fist,
+  whose 300 Rage feeds Rampage, every 3.2 s and Ascending Blow every 5.5 s (median), where the global client gives both
+  a 10 s cooldown. The Korean version differs there, and the kit uses the global cooldowns.
+* *The basic chains.* A Roundhouse chain step takes two server ticks, and beside 70 % of them a step of Flurry's chain
+  lands in the same tick (34.4 Roundhouse and 24.0 Flurry chains a minute). Per hit, Roundhouse, Cross Hook and Haymaker
+  deal 0.36, 0.67 and 0.71 of the run's mean hit in 3, 2 and 2 hits, and Flurry, Torrent and Beatdown 0.22, 0.31 and
+  0.38: the follow-ups' presses are 1.24 and 1.31 times Roundhouse's and 0.94 and 1.15 times Flurry's. Roundhouse's
+  press against Flurry's, 1.64, is the tooltips' 75 % against 45.6 %, so the Korean and global values agree there.
+* *Action times*: 0.57 s at 0 % Combat Speed for a Roundhouse step with its Flurry step and 0.33 s for every other
+  press, the runs' cycles (0.45 and 0.26 s) at the global median gear's 8.2 % Combat Speed and Rampage's 18.8 %. Their
+  players' own Combat Speed isn't shown; more would make these longer.
+* *Exploding Fist [Rampage]* lands two hits a press. *Ascending Blow*'s hits are 12.7 times a Roundhouse step's, what its
+  tooltip gives in Martial Spirit (+150 %): the players hold it for Martial Spirit, which the kit does (Ground Smash then
+  waits for the next Ascending Blow). Exploding Fist's hits aren't, so the kit presses it when ready.
+* *Chain Fist [Rampage]* comes every 1.5 s, about once a Roundhouse chain: Roundhouse's hits take 1 s each off its
+  cooldown in Rampage (2 s with Roundhouse's level-16 option, which all ten runs take).
+
+*Typhoon Flurry*, the stagger skill (the dummy is never staggered), takes the median of the eight other classes'
+recorded stagger trains (19.25 hits over 3.16 s, each 0.215 of the tooltip), each hit taking 1 s off Exploding Fist's
+and Ascending Blow's cooldowns, as its tooltip says (`kit.common.add_stagger_skill`'s `cuts`).
+
+**What it models.** Rampage's Combat Speed, Front Attack Damage Boost and PvE Damage Boost, its options' +5 % PvE
+Damage Boost and +5 % Double Chance, and its level-16 option's Martial Spirit on use; Rampage Boost's Attack in
+Rampage. The chains and Chain Fist's cooldown; Martial Spirit (3 s from Ground Smash, +150 % for Ascending Blow and
+Exploding Fist). Chain Fist's options (+20 % on a Front Attack, a certain Critical Hit in Rampage), Roundhouse's,
+Flurry's (+50 % Multi-Hit Chance, +30 % skill Critical Hit, its Critical Damage Boost stacks, which its chain keeps at
+five), Ascending Blow's, Exploding Fist's (+10 % Front Attack Damage Boost) and Ground Smash's (a second use). The
+options "+50 % damage to targets with Incapacitated Immunity" apply to a dungeon boss, as the Templar's Annihilate
+does (0.2.320). The stigmas: Ferocity's PvE Damage Boost (+100 Critical Hit from level 10, Rampage Boost ×1.5 from
+15), Phantom's clones (a 15 % chance a hit, +10 % from level 5, each clone its tooltip's hit), Pulverize's two strikes
+every eighth counted hit (fifth from level 10; a hit counted at most every 0.5 s), Full Force at its tooltip's lowest
+damage (it rises 50 % for each 10 % of the Rage it spends, which the kit doesn't count) and the other damage stigmas
+from their tooltips. The passives: Dominance, Impact Hit, Shatter Frontline (its Accuracy and Critical Hit, and a 25 %
+chance of extra damage on a Front Attack, once a second), Lightweight (extra damage once a second on a target at half
+its HP or more) and Impact Blow (the same on a Staggered target). In the boss scenario every Brawler hit lands from the
+front, as no recorded shares exist (the Korean runs hit the dummy 95–99 % from the front), and no parry rate applies.
+
+**Not modelled.** Sweeping Kick and Focused Block, which work on Blocking the boss's attacks (the Korean runs press
+Sweeping Kick 2.3 times a minute, 2.9 % of their damage); Shoulder Tackle, whose damage comes after a Dodge or in flight
+as the Templar's Shield Rush's does, and which the runs never press; Whirlwind's single-target option; Rage, and Full
+Force's rise with it; Defiance, the defences and the healing.
+
+**What it gives.** A test build (level-10 skills; Phantom 15, Pulverize and Ferocity 10) on the training dummy overlaps
+the Korean runs' damage shares by 79 %, their Rampage variants and chain steps counted as the skills they belong to
+(`report.kr_share_overlap`; without that, 73 % of their damage read as skills missing from the global client). Its
+shares: Exploding Fist 15 %, Ascending Blow 14 %, Chain Fist 10 %, the Roundhouse chain 25 %, Flurry's 9 %, Phantom 7 %
+and the passives' procs 12 %; the runs': Ascending Blow 16 %, Phantom 15 %, Chain Fist 14 %, Exploding Fist 10 %, the
+Roundhouse chain 20 % and Flurry's 7 %. The character optimizer runs on an imported Brawler as on any class.
