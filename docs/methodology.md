@@ -3431,3 +3431,51 @@ also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,52
 38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
 Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
 train, the basic chain, Winter's Illusion's share) are from the recordings before it.
+
+## The Spiritmaster on Season 2 (0.2.528)
+
+The seventh class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit would have misread Season 2's data in three
+places: Spirit's Descent's tooltip, now an All Element Damage Boost, which the kit read as a proc's damage (it raised an
+error); Jointstrike: Curse's joint attack, whose values Season 2 moved two places on; and Dimensional Control, which no
+longer waits for a Spirit skill. The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *The summons* come back every 10 s (15 s); the Water Spirit restores 40 MP (20), which the kit doesn't count.
+* *Dimensional Control*: no Spirit skill needed, a 30 s cooldown (pressed in the second after a Spirit skill before),
+  Wind damage, a 10 s Slow, and on use the Spirits' Combat Speed doubled for 7 s, 9 s with its level-8 option ("Extra
+  damage after 3s" before). The kit doubles what a Spirit does in it: a skill use that comes while it lasts counts
+  twice, with its element for Four Elements, and a basic attack that lands in it twice; the Ancient Spirit swings
+  twice as often. Its level-8 Multi-Hit option is "+300 skill Accuracy", its level-16 Root a Seal.
+* *Spirit's Descent*: 10 s on any summon, the Ancient Spirit's too (30 s before), All Element Damage Boost: 5.3 % at
+  level 1 and 0.3 % a level (11 % at 20), from the data. A Spirit comes every 2.5 s, so it is up almost all the time.
+  While it is, Elemental Fusion deals 100 % more, its delayed damage too (`ASSUME["fusion_descent"]`), and Element
+  Unification's Critical Damage Boost counts 1.5 times.
+* *Elemental Fusion*: about 35 % less PvE damage in the data, and its level-8 option's delayed damage 10 % less:
+  0.216 of the hit (0.24 measured).
+* *Spirit Revitalization* takes 1 s off the Ancient Spirit's cooldown only, on a 21 % chance at level 1 and 1 % more a
+  level, once a second; it took time off every Spirit's before, which the kit didn't count. The Ancient Spirit's
+  level-10 option takes 30 s off its cooldown (1.5 times Spirit's Descent before).
+* *The joint attacks* (Jointstrike: Curse, Jointstrike: Destructive Attack) list one value a Spirit; the kit takes the
+  one of the Spirit present, the Ancient Spirit while it stays, else the Spirit summoned last, at the place its tooltip
+  names it. The kit before took the Water Spirit's from a fixed place; for Jointstrike: Destructive Attack that place
+  held the Fire Spirit's value.
+* *Elements*, as the tooltips say: Fire (Soul's Cry, Elemental Fusion, Magic Block), Wind (Jointstrike: Curse and
+  its Curse, Dimensional Control, Corrode, Siphon), Earth (Jointstrike: Destructive Attack, the Ancient Spirit) and
+  Water (Consecutive Countercurrent); the Spirits' own hits keep their elements.
+* *The rest*: Assault Terror takes no cooldown reduction and casts 50 % faster, as every class's Assault skill;
+  Rapid Scattershot's level-16 option takes 0.5 s off the active skills' cooldowns a hit
+  (`kit.common.add_stagger_skill`).
+
+**Not modelled**, as before Season 2: Elemental Fusion's level-8 "+10% all Element Boost on hit" and its level-12
+charged press. Nor the healing and status changes (Jointstrike: Curse's, Jointstrike: Corrode's), which a boss's damage
+doesn't use.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 16,550 DPS on the data and kit from
+before Season 2, 23,815 now. Elemental Fusion is 29 % of it with its delayed damage, 63 presses all during Spirit's
+Descent (up the whole fight), Combustion 19 % and the Spirits' skills and attacks 29 %; Dimensional Control's haste is
+up 34 % of the fight, and the Ancient Spirit comes 5 times (3 before), its level-10 option and Spirit Revitalization
+taking time off its cooldown. The typical build reads 15,822 (12,345 before). At the reported budgets of the bundled
+presets, searched again: 25,125 boss DPS (17,205 before) and 30,902.8 weighted PvP (48,410.1). The PvP build falls
+because the PvP mode, the generic player-target kit of every class (`kit/pvp.py`), reads the tooltips, which since
+Season 2 carry the PvE value where the notes change PvE damage only: Elemental Fusion's 35 % cut, which a player
+shouldn't take, is most of it; giving the PvP mode the PvP values is a change of its own, for every class. No Season 2
+Spiritmaster fight has been uploaded to compare it with; the pet cadence is the one measured before it.

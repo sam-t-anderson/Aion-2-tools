@@ -11,7 +11,7 @@ Each class is optimized on its own median global loadout with the highest skill,
 | assassin | 33,496 | 31,632 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
 | gladiator | 32,824 | 32,032 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
 | cleric | 29,700 | 19,286 | +54.0% | 78% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
-| spiritmaster | 17,205 | 15,859 | +8.5% | 47% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
+| spiritmaster | 25,125 | 18,668 | +34.6% | 43% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
 
 The Cleric's boss number includes its heals at the recorded Clerics' rate (4.6 a minute, about 3.4 % of the fight). Recorded Clerics still fit about a third as many Condemnations into each Earth Punishment window: they press Judgment Thunder there as well.
 

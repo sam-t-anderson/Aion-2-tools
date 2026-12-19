@@ -28,13 +28,13 @@ def test_spiritmaster_presses_its_summons_and_the_windows_they_open():
     for key in ("summon_fire", "summon_earth", "summon_water", "summon_wind", "dimensional_control",
                 "elemental_fusion"):
         assert res.casts.get(key, 0) > 0, key
-    # every summon is pressed on its cooldown, not spammed (15 s, less Cooldown Reduction)
-    assert 6 <= res.casts["summon_fire"] <= 9
-    # the Spirits' skills are the summon skills (credited like the meter does) and drive the presses
+    # every summon is pressed on its cooldown, not spammed (10 s since Season 2, 15 s before, less Cooldown Reduction)
+    assert 10 <= res.casts["summon_fire"] <= 13
+    # the Spirits' skills are the summon skills (credited like the meter does) and drive Elemental Fusion; Dimensional
+    # Control is a press on its own 30 s cooldown since Season 2 (0.2.528)
     uses = sum(res.hits_by.get(n, 0) for n in ("Summon: Fire Spirit", "Summon: Earth Spirit",
                                                 "Summon: Water Spirit", "Summon: Wind Spirit"))
-    assert res.casts["dimensional_control"] <= uses + res.hits_by.get("Ancient Spirit Skill", 0) + \
-        res.hits_by.get("Summon: Ancient Spirit", 0)
+    assert 3 <= res.casts["dimensional_control"] <= 5
     # four elements per Elemental Fusion, plus the Ancient Spirit's outright grants
     ancient = res.hits_by.get("Ancient Spirit Skill", 0) + res.hits_by.get("Summon: Ancient Spirit", 0)
     assert res.casts["elemental_fusion"] <= uses / 4 + ancient + 1
@@ -42,17 +42,17 @@ def test_spiritmaster_presses_its_summons_and_the_windows_they_open():
     assert res.casts["combustion"] * 60 / 120 < 85
 
 
-def test_dimensional_control_needs_a_spirit_skill_and_spends_the_window():
-    # without summons (and the Ancient Spirit) no Spirit ever casts, so neither press is possible
+def test_dimensional_control_needs_no_spirit_skill_and_hastens_the_spirits():
+    """Season 2 (0.2.528): Dimensional Control is pressed on its 30 s cooldown with no Spirit skill before it, and
+    doubles the Spirits' Combat Speed for 7 s; Elemental Fusion still needs four Spirit skills."""
     _, res, _ = _sim("spiritmaster", ["dimensional_control", "elemental_fusion", "combustion", "cold_shock"])
-    assert res.casts.get("dimensional_control", 0) == 0
+    assert 4 <= res.casts.get("dimensional_control", 0) <= 5                # at 0, 30, 60 and 90 s (and 120)
     assert res.casts.get("elemental_fusion", 0) == 0
-    assert "Spirit's Descent" not in res.damage_by        # only within 10 s of a summon
-    # one summon opens one window: a single Dimensional Control, however high it sits in the priority
-    sim, res, _ = _sim("spiritmaster", ["dimensional_control", "summon_wind", "combustion", "cold_shock"],
-                       duration=8.0)
-    assert res.casts["summon_wind"] == 1
-    assert res.casts.get("dimensional_control", 0) == 1
+    assert "Spirit's Descent" not in res.damage_by        # a buff since Season 2, no damage of its own
+    # a Spirit summoned in the haste uses its arrival skill twice
+    _, hasted, _ = _sim("spiritmaster", ["dimensional_control", "summon_wind", "combustion", "cold_shock"], duration=2.0)
+    _, plain, _ = _sim("spiritmaster", ["summon_wind", "combustion", "cold_shock"], duration=2.0)
+    assert hasted.hits_by["Summon: Wind Spirit"] == 2 * plain.hits_by["Summon: Wind Spirit"] == 2
 
 
 def test_spirit_hits_do_not_feed_the_casters_procs():
