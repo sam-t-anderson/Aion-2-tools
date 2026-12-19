@@ -469,11 +469,27 @@ def _rage_burst(cd: ClassData, level: int) -> dict:
     return out
 
 
-#: Equipped damage/buff stigmas modeled by hand: (flat/coef idx, extra on_cast).
+#: Equipped buff stigmas modeled by hand: the stat each gives, the tooltip's words for it, and the value and time taken
+#: when the tooltip doesn't hold them. Both last their tooltip's time, 10 s at stigma level 1 to 20 s at 20 (0.2.533;
+#: a fixed 20 s before, as the Ranger's Vaizel's Authority and Bow of Blessing did until 0.2.525).
 _STIGMA_BUFF = {
-    "ZIKEL": ("buff", {"attack_pct": 0.20}, 20.0),       # Zikel's Blessing: +20% Attack
-    "LUNGE": ("buff", {"combat_speed": 0.20}, 20.0),     # Lunge Stance: +20% Combat Speed
+    "ZIKEL": ("attack_pct", "Attack", 0.20, 20.0),            # Zikel's Blessing: Attack
+    "LUNGE": ("combat_speed", "Combat Speed", 0.20, 20.0),    # Lunge Stance: Combat Speed
 }
+
+
+def _stigma_buff(cd: ClassData, sid: int, level: int, words: str, value: float, seconds: float) -> tuple:
+    """A buff stigma's share and time at its level, read by its tooltip's placeholders ("Increases the caster's Attack
+    by {0}% ... for {2}"); ``value`` and ``seconds`` where it doesn't name them."""
+    tip = re.sub(r"<[^>]+>", "", cd.skills[sid].get("tip") or "")
+    v = cd.vals(sid, max(1, level)) or []
+    m = re.search(re.escape(words) + r" by \{(\d+)\}%", tip)
+    if m and int(m.group(1)) < len(v) and isinstance(v[int(m.group(1))], (int, float)):
+        value = float(v[int(m.group(1))]) / 100.0
+    m = re.search(r" for \{(\d+)\}", tip)
+    if m and int(m.group(1)) < len(v) and isinstance(v[int(m.group(1))], dict):
+        seconds = ms(v[int(m.group(1))])
+    return value, seconds
 
 
 def _build_stigmas(A, build, cd, stig, st, notes, gain_furor=None):
@@ -483,11 +499,12 @@ def _build_stigmas(A, build, cd, stig, st, notes, gain_furor=None):
         return float(f), float(c) / 100.0
 
     # pure buff stigmas
-    for key, (_, stats, dur) in _STIGMA_BUFF.items():
+    for key, (stat, words, value, seconds) in _STIGMA_BUFF.items():
         if not stig(key):
             continue
         akey = key.lower()
-        extra = dict(stats)
+        share, dur = _stigma_buff(cd, SID[key], build.stigmas[SID[key]], words, value, seconds)
+        extra = {stat: share}
         if key == "ZIKEL" and st("ZIKEL", 10):
             extra["amp"] = extra.get("amp", 0.0) + 0.10     # +10% PvE Damage Boost
         # Zikel's Blessing Lv 15: +50% Multi-Hit chance, and while it lasts every Multi-Hit lands all four extra hits

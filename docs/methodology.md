@@ -3648,3 +3648,19 @@ the Korean runs' damage shares by 79 %, their Rampage variants and chain steps c
 shares: Exploding Fist 15 %, Ascending Blow 14 %, Chain Fist 10 %, the Roundhouse chain 25 %, Flurry's 9 %, Phantom 7 %
 and the passives' procs 12 %; the runs': Ascending Blow 16 %, Phantom 15 %, Chain Fist 14 %, Exploding Fist 10 %, the
 Roundhouse chain 20 % and Flurry's 7 %. The character optimizer runs on an imported Brawler as on any class.
+
+## Zikel's Blessing and Lunge Stance last their tooltip's time (0.2.533)
+
+The Gladiator kit gave its two buff stigmas a fixed +20 % for a fixed 20 s, whatever their level, as the Ranger kit
+did Vaizel's Authority and Bow of Blessing until 0.2.525. Both tooltips give +20 % (Zikel's Blessing's Attack,
+Lunge Stance's Combat Speed) for a time that grows with the stigma's level: 10 s at level 1, 12 s at 5, 14.5 s at 10,
+17 s at 15 and 20 s at 20, on a 60 s cooldown. The kit now reads the share and the time from the tooltip
+(`kit.gladiator._stigma_buff`); Zikel's Blessing's level-10 PvE Damage Boost and level-15 Multi-Hits come with it as
+before, the Multi-Hits already for the buff's own time.
+
+A build with either stigma below level 20 reads lower: the typical build, whose Zikel's Blessing is at level 12
+(15.5 s, up 32 % of a boss fight against 39.5 %), goes from 12,175 to 11,976 boss DPS. The bundled builds and the
+class comparison's typical build at the reported budgets carry Zikel's Blessing at level 20, so they don't change.
+Still not modelled: Zikel's Blessing's +100 Accuracy (a buff's Accuracy doesn't reach the parry chance, and the
+recorded Gladiators are parried 0.04 % of the time) and Lunge Stance's options (its Double Chance, its ×1.5 Identify
+Weakness and its cooldown cut).

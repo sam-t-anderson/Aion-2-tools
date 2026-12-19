@@ -396,14 +396,14 @@ def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(
     assert "Storm Rampage" not in _sim("assassin", pol, build=full)[1].damage_by      # a dummy never staggers
 
 
-@pytest.mark.parametrize("cls, key, sid, unlock, others", [("gladiator", "zikel", 11250000, 15, 20.0),
-                                                            ("ranger", "bowbless", 14220000, 5, None)])
-def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock, others):
+@pytest.mark.parametrize("cls, key, sid, unlock", [("gladiator", "zikel", 11250000, 15),
+                                                    ("ranger", "bowbless", 14220000, 5)])
+def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock):
     """0.2.382: while Zikel's Blessing (its Lv 15 option) or Bow of Blessing (Lv 5) lasts, the recorded Gladiators' and
     Rangers' Multi-Hits came about 0.46 more often and 915 of 916 landed all four extra hits, where outside them they
     land one to four: "+50% Multi-Hit chance" adds 0.5 to the chance and values every Multi-Hit at the four, for the
-    buff's own duration (10 s and 0.5 s a level). The Gladiator's kit gives Zikel's Blessing's other stats 20 s; Bow of
-    Blessing's last the buff's own duration too since 0.2.525 (20 s before). Below the option's level there is none."""
+    buff's own duration (10 s and 0.5 s a level). The buffs' other stats last that duration too, Bow of Blessing's since
+    0.2.525 and Zikel's Blessing's since 0.2.533 (20 s before). Below the option's level there is none."""
     from aion2calc.kit.common import ms
     from aion2calc.model.stats import MULTIHIT_FULL
     for level in (unlock - 1, unlock, 20):
@@ -418,7 +418,7 @@ def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock, o
         assert multi.stats == {"multihit": 0.5, MULTIHIT_FULL: 1.0}
         dur = ms(ClassData(cls).vals(sid, level)[-1])
         assert dur == 10.0 + 0.5 * (level - 1) or (level == 20 and dur == 20.0)
-        assert multi.until - sim.buffs[key].until == pytest.approx(dur - (others or dur))
+        assert multi.until == pytest.approx(sim.buffs[key].until)
 
 
 #: Options the kits read as no Multi-Hit, or as +50 % Multi-Hit chance, until 0.2.382; the recorded hits dealt with each
