@@ -137,11 +137,6 @@ class PlannerPage(QWidget):
         words.setSpacing(4)
         words.addWidget(_label(p.HERO_TITLE, "heroTitle"))
         words.addWidget(_label(p.HERO_TEXT, "muted"))
-        join = _label(f"Questions or builds to share? <a href='{p.DISCORD}' style='color: {theme.COLORS['accent']};'>"
-                      "Join the Discord</a>.", rich=True)
-        join.setTextInteractionFlags(Qt.TextBrowserInteraction)
-        join.linkActivated.connect(self.open_link)
-        words.addWidget(join)
         hero.addLayout(words, 1)
         window.body.addLayout(hero)
         steps = []

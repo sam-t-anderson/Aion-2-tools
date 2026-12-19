@@ -8,7 +8,6 @@ import urllib.parse
 
 from .results import _dict, _list, _number, _whole_number, cap, js_text, n0
 
-DISCORD = "https://discord.gg/9y6zkUyvBv"
 WELCOME_SUB = "three steps to your best build"
 HERO_TITLE = "Aion 2 Calc"
 HERO_TEXT = ("Plan your AION 2 build, check your gear and learn from your fights. Everything runs on this computer; the game "

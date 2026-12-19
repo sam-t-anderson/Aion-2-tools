@@ -9,8 +9,7 @@ function welcomeCard() {
   if (hidden) return "";
   return `<section class="win" id="welcome"><div class="wh"><h2>Welcome</h2><span class="sub">three steps to your best build</span>
       <div class="tools"><button class="btn small" id="whide">Hide</button></div></div><div class="wb">
-    <div class="hero"><img src="/static/logo.png" alt=""><div><p class="herotitle">Aion 2 Calc</p><div class="muted">Plan your AION 2 build, check your gear and learn from your fights. Everything runs on this computer; the game database updates itself.</div>
-      <div class="small" style="margin-top:6px">Questions or builds to share? <a href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a>.</div></div></div>
+    <div class="hero"><img src="/static/logo.png" alt=""><div><p class="herotitle">Aion 2 Calc</p><div class="muted">Plan your AION 2 build, check your gear and learn from your fights. Everything runs on this computer; the game database updates itself.</div></div></div>
     <div class="welcome" style="margin-top:14px">
       <div class="wstep"><div class="n">I</div><h3>Import your character</h3><div class="small muted">Search your name on the official site: gear, rolls, skills, stigmas and Daevanion come in.</div>
         <a class="btn primary small" href="#/character" style="margin-top:8px;display:inline-block">My Character</a></div>

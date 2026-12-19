@@ -31,8 +31,6 @@ from .results import _dict, _truthy
 
 # ------------------------------------------------------------------ index.html's, app.js's and account-view.js's words
 BRAND, TAGLINE = "Aion 2 Calc", "AION 2 build planner & combat analyzer"
-DISCORD_URL = "https://discord.gg/9y6zkUyvBv"
-DISCORD_TIP = "Join the aion2calc Discord"
 SCREENSHOT = "Application screenshot"
 SHOT_FAILED = "Screenshot failed: "
 QUIT, QUIT_TIP = "Quit", "Stop the app"
@@ -329,13 +327,6 @@ class Header(QFrame):
         line.addWidget(self.account)
         self.name: str | None = None
         self.show_account(None)
-        # the Discord
-        discord = QPushButton("\U0001F4AC")
-        discord.setObjectName("iconbtn")
-        discord.setToolTip(DISCORD_TIP)
-        discord.setAccessibleName(DISCORD_TIP)
-        discord.clicked.connect(lambda _checked=False: self.open_link(DISCORD_URL))
-        line.addWidget(discord)
         # Application screenshot, and what it is doing
         shot = self.shot_box = QWidget()                 # left out of the picture it takes (``data-html2canvas-ignore``)
         shot.setObjectName("headerPart")

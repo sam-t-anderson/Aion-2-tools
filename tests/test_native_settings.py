@@ -205,7 +205,7 @@ def test_the_drawn_rows_save_the_apps_settings_and_the_others_open_the_web_page(
     drawn = {r for r in sw.ROW_ORDER if r[0] in DRAWN_GROUPS or r in DRAWN_ROWS}
     assert len(OVERLAY_KEYS) == len(set(OVERLAY_KEYS)) == 62                 # 24 + 5 + 33, one each
     on_the_web = {(row.group, row.title) for row in ROWS}
-    assert on_the_web | drawn == set(sw.ROW_ORDER) and not on_the_web & drawn and len(sw.ROW_ORDER) == 39
+    assert on_the_web | drawn == set(sw.ROW_ORDER) and not on_the_web & drawn and len(sw.ROW_ORDER) == 38
 
 
 def test_the_page_shows_the_settings_without_saving_them_back(qapp, home):
@@ -288,13 +288,13 @@ def test_app_and_data_as_the_web_page_draws_it(qapp, home):
     for words in (sw.NATIVE, sw.NATIVE_NOTE, sw.APP_WINDOW, sw.APP_WINDOW_NOTE, sw.TEXT_LABEL, sw.TEXT_NOTE,
                   sw.TEXT_NATIVE, sw.PERFORMANCE_NOTE, sw.LANGUAGE_NOTE, sw.LAUNCH_LABEL, sw.LAUNCH_NOTE,
                   sw.CHARACTER_NOTE, sw.TRAY, "/data/aion2calc", sw.MAINTENANCE_NOTE, sw.AUTO_UPDATE,
-                  sw.UPDATE_ON_CLOSE, sw.UPDATES_NOTE, "Aion 2 Calc 0.2.475", sw.PATCH_NOTE, sw.AUTHOR, "— questions, builds and help"):
+                  sw.UPDATE_ON_CLOSE, sw.UPDATES_NOTE, "Aion 2 Calc 0.2.475", sw.PATCH_NOTE, sw.AUTHOR):
         assert words in texts, words
     assert f"12,345 items · last update {sw.when(T0 * 1000)}" in texts
     assert f"· up to date (checked {sw.when(T0 * 1000)[11:]})" in texts
     assert any(t.startswith(sw.PERFORMANCE) and sw.OFF_BY_DEFAULT in t for t in texts)
     assert any(t.startswith(sw.CHARACTER_REFRESH) and sw.CHARACTER_REFRESH_DEFAULT in t for t in texts)
-    assert any(sw.DISCORD_URL in t and sw.DISCORD in t for t in texts)
+    assert not any("discord.gg" in t or "Join the" in t for t in texts)          # no Discord server to join
     assert any(sw.PATCH_NOTES_URL in t and sw.ALL_NOTES in t for t in texts)
     assert sw.NATIVE_NOTE.startswith("On by default since 0.2.426. Every page is native: the meter overlay")
     assert "Raid Planner, Build Planner" in sw.NATIVE_NOTE and "web interface" not in sw.NATIVE_NOTE

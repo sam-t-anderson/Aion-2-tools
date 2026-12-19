@@ -157,7 +157,7 @@ class MainWindow(QMainWindow):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
         # the header over everything, as the web pages' top bar (0.2.494): the game database, a newer version, the
-        # account, the Discord, Application screenshot, the language (i18n.js ``picker``; 0.2.483), the theme and Quit
+        # account, Application screenshot, the language (i18n.js ``picker``; 0.2.483), the theme and Quit
         self.language = i18n.picker(self.change_language)
         self.header = Header(self.language)
         self.update_chip = self.header.update_chip

@@ -16,17 +16,15 @@ reporting; the desktop app can also apply updates automatically.
 
 ## Reporting a vulnerability
 
-**Please do not open a public issue, pull request, or Discord message for
-security vulnerabilities.** Public disclosure before a fix is available puts
+**Please do not open a public issue or pull request for security
+vulnerabilities.** Public disclosure before a fix is available puts
 users at risk.
 
 Instead, report privately through GitHub Security Advisories:
 
 > **[Report a vulnerability »](https://github.com/sam-t-anderson/Aion-2-tools/security/advisories/new)**
 
-This opens a private channel visible only to you and the maintainers. If you
-cannot use GitHub advisories, contact the maintainer privately via the
-[Discord server](https://discord.gg/9y6zkUyvBv).
+This opens a private channel visible only to you and the maintainers.
 
 When reporting, please include:
 

@@ -1,3 +1,9 @@
+## No more links to a Discord server (0.2.526)
+
+**The app and the website no longer link to the Discord server.** Gone from the app, in both the native window and the web interface: the Discord button in the header, the welcome card's "Join the Discord" link and Settings → Community. The website's pages no longer have a Discord link in their menu or the home page's footer, and the README, the contributing guide, the code of conduct and the accessibility page point to GitHub instead. The security policy keeps GitHub's private vulnerability reports as the way to reach the maintainers.
+
+Signing in with Discord, the Fera Discord bot and streaming the overlay to Discord work as before.
+
 ## Season 2's elements in the damage model (0.2.524)
 
 **The damage model now handles all four elements, ready for the elemental classes' Season 2 updates.** Season 2 gives more of the Sorcerer's, Spiritmaster's and Cleric's skills an element, and gives the Ranger, Spiritmaster and Cleric buffs that raise All Element Damage Boost:

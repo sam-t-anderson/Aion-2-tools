@@ -39,7 +39,7 @@ ROW_ORDER = (
     ("overlay", "Overlay text effects & per-element fonts"), ("overlay", "Overlay background"),
     ("overlay", "Overlay look presets"), ("overlay", "Hotkeys (Windows)"), ("appearance", "Combat class colors"),
     ("system", "Game database"), ("system", "Storage maintenance"), ("system", "Updates"), ("system", "Version"),
-    ("system", "Patch notes"), ("system", "Community"), ("system", "Stop the app"), ("system", "Author"))
+    ("system", "Patch notes"), ("system", "Stop the app"), ("system", "Author"))
 
 SAVED = "Saved"
 SAVED_NEXT_LAUNCH = "Saved · applies on next launch"
@@ -267,16 +267,13 @@ def version(status) -> dict:
     return {"version": js_text(s.get("version")), "update": None, "state": update_state_text(s.get("update_state"))}
 
 
-# patch notes, the community, stopping the app, the author
+# patch notes, stopping the app, the author
 WHATS_NEW = "What's new in this version"
 ALL_NOTES = "All patch notes on GitHub"
 PATCH_NOTES_URL = "https://github.com/sam-t-anderson/Aion-2-tools/releases"
 PATCH_NOTE = "After an update the app shows the new version's notes once; this shows them again."
 NO_NOTES = "This copy of the app does not hold this version's notes."
 CLOSE = "Close"
-DISCORD_URL = "https://discord.gg/9y6zkUyvBv"
-DISCORD = "Join the aion2calc Discord"
-DISCORD_REST = " — questions, builds and help"
 QUIT = "Quit aion2calc"
 ASK_QUIT = "Stop aion2calc? Start it again from the Start menu or desktop shortcut."
 AUTHOR = "Spirited - Zikel : Asmodian  |  Legion: WhaleWatch"
