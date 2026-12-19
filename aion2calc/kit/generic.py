@@ -27,6 +27,19 @@ CHAIN_FRAC = 1.5           # a chain follow-up ("Adds [X] Chain Skill") vs the b
                            # value (the old 0.60/0.85 placeholders dropped most of a chain's damage).
 EXTRA_FRAC = 0.30          # an "Extra damage on hit" spec that gives no number
 
+#: A passive's damage proc as its tooltip words it: a chance ("Has a {0}% chance to deal {1}-{2} extra Wind damage ...
+#: Cooldown: {3}") or a certain hit ("Deals {0}-{1} Fire damage on hit ...", "... and deals {2}-{3} Earth damage on
+#: landing an attack"). The damage can name its element, and the cooldown can be written out ("Cooldown: 1s"); before
+#: 0.2.534 either kept a passive's hit out of the PvP mode (Empyrean Lord's Grace, Vitality Evaporation, Corrode,
+#: Consecutive Countercurrent). A "deals" inside a sentence counts only on landing an attack or a hit: Murderous
+#: Burst's "Removes Menace at 5 stacks and deals" is every fifth hit's, not a proc.
+_COOLDOWN = r"Cooldown: (?:\{(\d+)\}|(\d+(?:\.\d+)?)s\b)"
+_PROC_DAMAGE = r"\{(\d+)\}-\{\d+\} (?:extra )?(?:(?:Fire|Water|Earth|Wind) )?(?:extra )?damage"
+_PROC_CHANCE = re.compile(r"\{(\d+)\}% chance to (?:deal|inflict) \{(\d+)\}-\{\d+\}.*?" + _COOLDOWN, re.S)
+_PROC_CERTAIN = re.compile(r"\bDeals " + _PROC_DAMAGE
+                           + r"|\bdeals " + _PROC_DAMAGE + r" on (?:landing an attack|hit)\b")
+_PROC_COOLDOWN = re.compile(_COOLDOWN)
+
 
 def _ms(v) -> float:
     return v["ms"] / 1000.0 if isinstance(v, dict) and "ms" in v else float(v)
@@ -165,16 +178,18 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                         static[field] = static.get(field, 0.0) + v[idx] * sc
         cond = _proc_condition(tip, v)
         k = pvp_damage(cd, sid) if pvp else 1.0       # Season 2's one-mode changes (kit.game_patches, 0.2.532)
-        m = re.search(r"\{(\d+)\}% chance to (?:deal|inflict) \{(\d+)\}-\{\d+\}.*?(?:Cooldown: \{(\d+)\})", tip, re.S)
+        m = _PROC_CHANCE.search(tip)
         if m:
-            ci, di, icdi = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            ci, di = int(m.group(1)), int(m.group(2))
             if di < len(v) and isinstance(v[di], list):
-                procs.append((s["name"], v[ci] / 100.0, [x * k for x in v[di]], _ms(v[icdi]) if icdi < len(v) else 1.0,
-                              cond, cd.damage_element(sid)))
-        elif re.search(r"Deals \{0\}-\{1\} (?:extra )?damage", tip) and _damage_pairs(v):
-            m2 = re.search(r"Cooldown: \{(\d+)\}", tip)
-            icd = _ms(v[int(m2.group(1))]) if m2 and int(m2.group(1)) < len(v) else 1.0
-            procs.append((s["name"], 1.0, [x * k for x in _damage_pairs(v)[0]], icd, cond, cd.damage_element(sid)))
+                icd = _proc_cooldown(m.group(3), m.group(4), v)
+                procs.append((s["name"], v[ci] / 100.0, [x * k for x in v[di]], icd, cond, cd.damage_element(sid)))
+        elif (m := _PROC_CERTAIN.search(tip)) and _damage_pairs(v):
+            di = int(m.group(1) or m.group(2))
+            pair = v[di] if di < len(v) and isinstance(v[di], list) else _damage_pairs(v)[0]
+            m2 = _PROC_COOLDOWN.search(tip)
+            icd = _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0
+            procs.append((s["name"], 1.0, [x * k for x in pair], icd, cond, cd.damage_element(sid)))
 
     # ----------------------------------------------------------------- actives
     fillers = []
@@ -350,6 +365,13 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     notes.append("generic kit: tooltip/spec text parsed automatically; verify class-specific interactions")
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler_key, notes=notes, levels=L)
+
+
+def _proc_cooldown(index, seconds, v) -> float:
+    """A proc's cooldown from its tooltip: a value ("Cooldown: {3}") or written out ("Cooldown: 1s"); 1 s otherwise."""
+    if index is not None:
+        return _ms(v[int(index)]) if int(index) < len(v) else 1.0
+    return float(seconds) if seconds is not None else 1.0
 
 
 def _proc_condition(tip: str, v) -> tuple:

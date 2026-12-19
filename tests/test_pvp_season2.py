@@ -65,8 +65,8 @@ def test_the_pvp_kit_reads_those_skills_at_their_pvp_value(monkeypatch, cls, key
 
 
 def test_a_passive_proc_takes_its_factor_too(monkeypatch):
-    """Wind's Promise, the Chanter's extra damage on a Critical Hit: PvE +20 % in Season 2. (The generic kit doesn't
-    read the Cleric's Empyrean Lord's Grace as a proc at all, in either mode.)"""
+    """Wind's Promise, the Chanter's extra damage on a Critical Hit: PvE +20 % in Season 2. (The Cleric's Empyrean
+    Lord's Grace takes its factor too since the generic kit reads it, 0.2.534: tests/test_generic_procs.py.)"""
     def proc_hit(factor=None):
         if factor is not None:
             monkeypatch.setattr(generic, "pvp_damage", lambda cd, sid: factor)
