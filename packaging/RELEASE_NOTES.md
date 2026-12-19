@@ -1,3 +1,19 @@
+## The Spiritmaster on Season 2 (0.2.528)
+
+**The Spiritmaster's calculations now use Season 2's values**, the seventh class. The model follows the 16 December patch notes:
+
+- **Summons** come back every 10 seconds instead of 15.
+- **Dimensional Control** no longer waits for a Spirit's skill: it has a 30-second cooldown, and using it doubles your Spirits' Combat Speed for 7 seconds (9 with its level-8 option). The app counts what a Spirit does in that time twice.
+- **Spirit's Descent** is now All Element Damage Boost (5.3 % at level 1, up to 11 %) for 10 seconds after any summon, so it is up almost all the time. While it lasts, Elemental Fusion deals double damage and Element Unification's Critical Damage Boost counts 1.5 times.
+- **Elemental Fusion** deals about 35 % less on its own, as the data has it, before that doubling.
+- **Spirit Revitalization** now shortens only the Ancient Spirit's cooldown, and the Ancient Spirit's level-10 option takes 30 seconds off it.
+- **Joint attacks** (Jointstrike: Curse, Jointstrike: Destructive Attack) now use the values of the Spirit actually present. The app used to take a fixed one, and for Destructive Attack it was the Fire Spirit's value counted as the Water Spirit's.
+- **Elements and smaller changes:** the skills deal the Fire, Wind, Earth or Water damage their tooltips name. Assault Terror takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 23,815 DPS, 44 % above the same search before Season 2 (16,550). Elemental Fusion makes up 29 % of it. No Season 2 Spiritmaster fight has been uploaded yet to check it against.
+
+The Spiritmaster's bundled builds in the planner are searched again on Season 2's data: 25,125 boss DPS (17,205 before) and 30,902.8 PvP (48,410.1). The PvP number falls because the app's PvP model reads the skills' PvE values, and Season 2 cut Elemental Fusion's PvE damage only; a fix to the PvP model for every class is still to come.
+
 ## The Sorcerer on Season 2 (0.2.527)
 
 **The Sorcerer's calculations now use Season 2's values**, the sixth class. The model follows the 16 December patch notes:

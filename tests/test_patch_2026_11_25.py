@@ -152,10 +152,12 @@ def test_the_stigma_search_also_leaves_the_fifth_slot_empty(monkeypatch):
 def test_the_typical_build_wears_as_many_stigmas_as_the_top_players(monkeypatch):
     """Four, as the top players' picks (from before the patch) add up to: a fifth most-picked stigma would stand in
     for what they will wear in the fifth slot. Once their picks add up to five, five: Season 2's data has them
-    (0.2.518)."""
+    (0.2.518), but for the Spiritmaster, whose top players' picks add up to 4.4 (0.2.528)."""
     from aion2calc.kit.game_patches import BEFORE_SEASON_2
     for cls in CLASSES:
-        assert len(typical_build(cls).stigmas) == (4 if cls in BEFORE_SEASON_2 else 5), cls
+        picked = sum(float(r.get("pick") or 0) for r in ClassData(cls).raw["top_players"]["stigmas"].values())
+        worn = 4 if cls in BEFORE_SEASON_2 or cls == "spiritmaster" else 5
+        assert len(typical_build(cls).stigmas) == min(5, round(picked / 100)) == worn, cls   # five slots at most
     cd = ClassData("ranger")
     picks = {name: dict(row) for name, row in cd.raw["top_players"]["stigmas"].items()}
     for row in picks.values():
