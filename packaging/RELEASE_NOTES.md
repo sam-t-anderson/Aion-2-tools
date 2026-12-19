@@ -1,3 +1,19 @@
+## PvP counts four passives' hits it had missed (0.2.534)
+
+**The PvP numbers now count the hits of four passives they had always left out:** the Cleric's Empyrean Lord's Grace, the Sorcerer's Vitality Evaporation, and the Spiritmaster's Corrode and Consecutive Countercurrent. Their tooltips are worded in ways the PvP mode didn't recognise.
+
+- **Boss numbers don't change:** the boss fights already counted all four.
+- **Empyrean Lord's Grace in PvP:** an Earth hit on every attack, once a second, at two-thirds of its tooltip, since Season 2 raised only its PvE damage.
+- **Vitality Evaporation in PvP:** it counts while the target's HP is above its threshold (70 % at level 1, down to 51 % at level 20), and the PvP mode's stand-in target always is, as the training dummy is. In a real fight it stops once your opponent drops below that.
+- **Not counted in PvP yet:** Prayer of Amplification's level-10 option, which raises Empyrean Lord's Grace by half while it lasts.
+- **The three classes' bundled PvP builds are searched again** (weighted PvP DPS below).
+
+| Class | Before | Now |
+|---|---:|---:|
+| Sorcerer | 12,283.6 | 14,764.8 |
+| Spiritmaster | 48,473.8 | 49,039.0 |
+| Cleric | 8,047.0 | 9,301.6 |
+
 ## Zikel's Blessing and Lunge Stance last their tooltip's time (0.2.533)
 
 **The Gladiator's Zikel's Blessing and Lunge Stance now last as long as their tooltips say.** The app gave both a fixed 20 seconds at any stigma level. Their tooltips give 10 seconds at level 1, rising to 20 seconds at level 20.

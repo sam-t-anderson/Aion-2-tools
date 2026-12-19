@@ -2238,9 +2238,9 @@ Breaking Slice) has no skill of its own in the class data; the generic kit reads
 its skill's factor. A change "in both modes" (Overhead Slam's halving, Savage Roar's +10 %, Grace of Enhancement's
 +50 %) is in the tooltip already and has none. Left out: the notes' PvE changes to an option or a scaling the generic
 kit doesn't read (Insignia Explosion's per-Insignia scaling, Fire Wall's Embers bonus, Elemental Fusion's level-8
-delayed damage), and Empyrean Lord's Grace's hit, whose tooltip ("deals {2}-{3} Earth damage on landing an attack")
-the generic kit has never read as a proc, in either mode. A future balance patch that changes these skills again in
-one mode would need the table measured again.
+delayed damage). Empyrean Lord's Grace's hit, whose tooltip the generic kit didn't read as a proc until 0.2.534
+([below](#passive-damage-procs-the-pvp-mode-didnt-read-02534)), takes its factor since then. A future balance patch
+that changes these skills again in one mode would need the table measured again.
 
 The bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Spiritmaster's comes back to its level before Season 2 (48,410.1) and the Cleric's to about its own (8,062.8), the two classes whose PvE-only changes were largest:
 
@@ -2254,6 +2254,37 @@ The bundled PvP builds, searched again at their reported budgets (weighted PvP D
 | Spiritmaster | 30,902.8 | 48,473.8 |
 | Cleric | 11,416.7 | 8,047.0 |
 | Chanter | 30,483.5 | 27,444.1 |
+
+### Passive damage procs the PvP mode didn't read (0.2.534)
+
+The PvP mode reads a passive's hit from its tooltip; the boss fights' hand-written kits model each class's passives
+themselves. Until 0.2.534 it knew two wordings, "Has a {0}% chance to deal {1}-{2} ... damage ... Cooldown: {3}" and
+"Deals {0}-{1} (extra) damage", so four passives' hits counted in no PvP number:
+
+| Class | Passive | Tooltip | Read as |
+|---|---|---|---|
+| Cleric | Empyrean Lord's Grace | "... and deals {2}-{3} Earth damage on landing an attack on a target. Cooldown: {4}" | every attack, once a second, at 0.667 of the tooltip (Season 2 raised its PvE damage by half, 0.2.532) |
+| Sorcerer | Vitality Evaporation | "Deals {0}-{1} Fire damage on hit if the target's HP is above {2}%. Cooldown: {3}" | every attack, once a second, while the target's HP is above the tooltip's share: always against the player proxy, whose HP stays full as the training dummy's does |
+| Spiritmaster | Corrode | "... with a {1}% chance to deal {2}-{3} Wind damage on landing a Critical Hit. Cooldown: 1s" | a 50 % chance on a Critical Hit, once a second |
+| Spiritmaster | Consecutive Countercurrent | "Has a {0}% chance to deal {1}-{2} Water extra damage on landing an attack on a target that is taking Damage over Time. Cooldown: 1s" | a 50 % chance on half the attacks (the generic kit's reading of a Damage over Time condition), once a second |
+
+The reader now takes an element named with the damage, a cooldown written out in seconds, and a "deals" inside a
+sentence when "on landing an attack" or "on hit" follows its damage (`kit.generic._PROC_CHANCE`, `_PROC_CERTAIN`).
+Every other passive of the eight classes reads as before, each class's typical build compared in both modes. A
+"deals" without those words stays out: the Gladiator's Murderous Burst deals its damage when Menace reaches 5 stacks,
+not on each hit. Still not read in PvP, as their hits need state the generic kit doesn't keep: the Assassin's Exploit
+Weakness clones, the Gladiator's Murderous Burst and the Sorcerer's Fire Mark; nor Prayer of Amplification's level-10
+option, ×1.5 Empyrean Lord's Grace while it lasts, which the Cleric's boss kit has.
+
+The three classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The new
+hits are 15.1 % of the Cleric's PvP damage, 13.2 % of the Sorcerer's (whose search now takes Vitality
+Evaporation from level 13 to 20) and 1.1 % of the Spiritmaster's, whose damage is nearly all Elemental Fusion:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Sorcerer | 12,283.6 | 14,764.8 |
+| Spiritmaster | 48,473.8 | 49,039.0 |
+| Cleric | 8,047.0 | 9,301.6 |
 
 ### Personal multi-scenario optimization
 
