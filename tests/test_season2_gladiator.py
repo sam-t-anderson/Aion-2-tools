@@ -185,3 +185,19 @@ def test_rush_strike_and_mocking_blade_wait_for_furors_last_second():
     assert sim.buffs["furor_held"][0] == pytest.approx(10.0 - ASSUME["furor_refresh"])
     result = simulate(typical_build("gladiator"), SCENARIOS["boss"]("gladiator_l45_global_median"))
     assert result.uptime["furor"] > 0.7
+
+
+@pytest.mark.parametrize("level, seconds", [(1, 10.0), (10, 14.5), (12, 15.5), (20, 20.0)])
+def test_zikels_blessing_and_lunge_stance_last_their_tooltips_time(level, seconds):
+    """+20 % Attack and +20 % Combat Speed for 10 s at stigma level 1 to 20 s at 20, as the tooltips say (a fixed 20 s
+    before 0.2.533); Zikel's Blessing's level-10 PvE Damage Boost and level-15 Multi-Hits come with it."""
+    ZIKEL, LUNGE = 11250000, 11400000
+    _cd, kit = _kit(stigmas={ZIKEL: level, LUNGE: level})
+    sim = _Sim()
+    _cast(kit, "zikel", sim)
+    _cast(kit, "lunge", sim)
+    until, stats = sim.buffs["zikel"]
+    assert until == pytest.approx(seconds) and stats["attack_pct"] == pytest.approx(0.20)
+    assert ("amp" in stats) == (level >= 10)
+    assert ("zikel_multihit" in sim.buffs) == (level >= 15)
+    assert sim.buffs["lunge"] == (pytest.approx(seconds), {"combat_speed": pytest.approx(0.20)})

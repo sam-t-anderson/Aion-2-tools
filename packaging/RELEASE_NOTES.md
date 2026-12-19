@@ -1,3 +1,10 @@
+## Zikel's Blessing and Lunge Stance last their tooltip's time (0.2.533)
+
+**The Gladiator's Zikel's Blessing and Lunge Stance now last as long as their tooltips say.** The app gave both a fixed 20 seconds at any stigma level. Their tooltips give 10 seconds at level 1, rising to 20 seconds at level 20.
+
+- **A build with either stigma below level 20 reads lower:** the typical Gladiator, with Zikel's Blessing at level 12 (15.5 seconds), goes from 12,175 to 11,976 boss DPS.
+- **The bundled builds don't change:** they have Zikel's Blessing at level 20 already.
+
 ## PvP numbers use PvP damage again (0.2.532)
 
 **The PvP mode now uses each skill's PvP damage.** Season 2 changed many skills' damage in PvE only, and a tooltip shows the PvE value. Since each class moved to Season 2, the app's PvP mode had read those PvE values, so PvP numbers were off: the Spiritmaster's Elemental Fusion counted 35 % low, and the Cleric's main skills up to 60 % high.
