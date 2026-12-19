@@ -3326,3 +3326,55 @@ Enhancement.
   before it: the Ranger, the Sorcerer, the Spiritmaster and the Cleric, which read that data until their own updates,
   keep the numbers they have, and each gets its skills' elements with its Season 2 update. No class's numbers change
   with this version: the four classes on Season 2's data have no elemental skill.
+
+## The Ranger on Season 2 (0.2.525)
+
+The fifth class to leave `kit.game_patches.BEFORE_SEASON_2`, and the first elemental one on
+[Season 2's elements](#season-2s-elements-02524). Its arrows deal the element their tooltips name: Wind (Snipe, Tempest
+Shot, Marking Shot, Gale Arrow, Burst Arrow, Suppressing Arrow, Deadshot, Arrow Scattershot, every stigma but Explosive
+Arrow, and the proc passives), Fire (Drill Dart and its Bleed, Explosive Arrow) and Earth (Snare Shot, Explosion Trap).
+The kit before this version ran on Season 2's values with none of the new mechanics: Burst Arrow waited for a Slow, and
+nothing raised All Element Damage Boost. It now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Precision* (Marking Shot, 10 s; 15 s with its level-8 option): +5 % All Element Damage Boost, the tooltip's fifth
+  value, besides its +300 Critical Hit. Deadshot still deals 35 % more in it.
+* *Burst Arrow* is usable while Precision is up (on a Slowed or Rooted target before) and grants *Inspiration*, the
+  notes' Resonance: +20 % All Element Damage Boost for 5 s, 7 s with its level-16 option (a 25 % chance to reset its
+  cooldown before). Its level-12 option is "Extra damage on hit" with no number: 30 %, as the other kits take such an
+  option (`ASSUME["extra_damage_frac"]`, a reading).
+* *Explosive Arrow* (stigma) waits for Inspiration. In it, it deals 50 % more (100 % from stigma level 10) and opens
+  Arrow Scattershot for its tooltip's 3 s, stagger or not. Level 5 takes 20 s off its cooldown, level 20 half of what is
+  left of it on a hit in Inspiration (it dealt 20 % more on a Slowed or Rooted target before).
+* *Arrow Scattershot* outside a stagger: one train of presses in each window Explosive Arrow opens (its own action,
+  `arrow_scattershot_window`; the recorded train, 18.2 hits in 2.49 s at 0 % Combat Speed, fits in the 3 s). It is the
+  same skill on the same key, so a macro or a hotbar holds it once: the window press is a chain step of the stagger
+  action (`Action.chain_of`), which the macro's Arrow Scattershot key presses while the window is open. Each hit adds a
+  *Barrage* stack, +1 % All Element Damage Boost for 5 s, up to 10. Its level-16 option takes 0.5 s off the active
+  skills' cooldowns a hit (`kit.common.add_stagger_skill`, the "Mastery skills" reading of
+  [0.2.518](#the-chanter-on-season-2-02518); 1 s off every cooldown before).
+* *Drill Dart's Bleed* lasts its tooltip's 6 s, 8 s with its level-8 option (Season 2 put two reductions ahead of the
+  time in the tooltip, where the kit read it). *Snare Shot's Slow*, which Rooting Eye's proc needs, lasts 3 s (5 s), 5 s
+  with its level-16 option; Snare Shot no longer opens Burst Arrow.
+* *Stigmas*: Bow of Blessing's cooldown is 60 s (90 s since the 25 November patch). Vaizel's Authority from level 15
+  multiplies Hunter's Resolve, a Critical Damage Boost, by 1.5 (Hunter's Soul before, which the kit left out). Assault
+  Smite takes no cooldown reduction and casts 50 % faster, as every class's Assault skill.
+* *A fix from before Season 2*: Vaizel's Authority and Bow of Blessing last their tooltip's time at the stigma's level,
+  10 s at level 1 and 0.5 s more a level (15.5 s at the typical build's level 12). The kit gave both 20 s at every
+  level, though the recorded Rangers' Multi-Hits had shown Bow of Blessing's own time
+  ([0.2.382](#multi-hit-from-the-recordings-02382)). The Gladiator's kit still gives Zikel's Blessing's other stats 20 s.
+* *The defensive model*: Ambush Kick's stigma-level-10 option is a second of Stealth, where it was a 10 % shield.
+
+**Not modelled**, as before Season 2: Marking Shot's level-12 option (a second press), and Vaizel's Authority's
+level-10 (Focused Eye's effect ×1.5) and level-20 (a cooldown cut on a Critical Hit) options.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 13,099 DPS on the data from before
+Season 2, 15,714 on Season 2's values with the kit before this version, 17,924 now. Deadshot is 17 % of it, Tempest
+Shot 13 %, Burst Arrow 11 %, Drill Dart and Explosive Arrow 10 % each and Arrow Scattershot 4 %; Precision is up the
+whole fight, Inspiration 36 % of it and Barrage 38 %, and each of the 7 Explosive Arrows opens a window the kit presses
+Arrow Scattershot in. At the reported budgets of the bundled presets, searched again, the boss build reaches 39,535 DPS
+(21,779 before), 15,905.1 weighted PvP (13,197.7). The boss build's jump is Season 2's combination at high stigma levels:
+Explosive Arrow at level 20 halves its cooldown in Inspiration (13 presses in 180 s), each opens a window, and each
+window's train, with Arrow Scattershot's level-16 option, takes about 9 s off every active skill (Burst Arrow, Marking
+Shot and Gale Arrow 22 presses each). It rests on the "Mastery skills" reading and on a whole train in each window. No
+Season 2 Ranger fight has been uploaded to compare it with; the measured values (the action times, Arrow Scattershot's
+train, the basic chain) are from the recordings before it.

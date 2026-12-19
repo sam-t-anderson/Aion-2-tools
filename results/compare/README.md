@@ -7,10 +7,10 @@ Each class is optimized on its own median global loadout with the highest skill,
 | sorcerer | 49,658 | 44,920 | +10.5% | 78% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
 | templar | 44,018 | 40,432 | +8.9% | 66% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
 | chanter | 42,510 | 31,919 | +33.2% | 41% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
+| ranger | 39,535 | 26,806 | +47.5% | 62% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
 | assassin | 33,496 | 31,632 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
 | gladiator | 32,824 | 32,032 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
 | cleric | 29,700 | 19,286 | +54.0% | 78% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
-| ranger | 21,779 | 17,334 | +25.6% | 61% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
 | spiritmaster | 17,205 | 15,859 | +8.5% | 47% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
 
 The Cleric's boss number includes its heals at the recorded Clerics' rate (4.6 a minute, about 3.4 % of the fight). Recorded Clerics still fit about a third as many Condemnations into each Earth Punishment window: they press Judgment Thunder there as well.

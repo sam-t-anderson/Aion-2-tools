@@ -307,12 +307,14 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
                                     cast=TIMING["arrow_scattershot"])
     if scattershot is not None and "explosive" in A:
         # Season 2: Explosive Arrow pressed in Inspiration opens Arrow Scattershot for 3 s outside a stagger too; the
-        # train of presses fits in it, and the press spends the window
+        # train of presses fits in it, and the press spends the window. The same skill on the same key: a macro or a
+        # hotbar holds it once, as a chain step is pressed with its parent's key (``Action.chain_of``)
         def window_cast(sim, a, press=scattershot.on_cast):
             sim.buff("scattershot_window", 0.0)
             press(sim, a)
         A["arrow_scattershot_window"] = replace(scattershot, key="arrow_scattershot_window", cooldown=0.0,
-                                                requires=("scattershot_window",), on_cast=window_cast)
+                                                requires=("scattershot_window",), on_cast=window_cast,
+                                                chain_of="arrow_scattershot")
 
     policy = _policy(A, filler)
     fallback_to_generic(A, policy, build, cd, notes)
@@ -328,27 +330,30 @@ def _build_stigmas(A, build, cd, stig, st, notes, *, el=lambda key: None, hres_c
         return float(f), float(c) / 100.0
 
     # Vaizel's Authority: +Attack%; from stigma level 15 x1.5 Hunter's Resolve (its Critical Damage Boost) while it
-    # lasts, since Season 2 (x1.5 Hunter's Soul before, which the kit left out). Bow of Blessing: +Critical Hit
+    # lasts, since Season 2 (x1.5 Hunter's Soul before, which the kit left out). Bow of Blessing: +Critical Hit. Both
+    # last their tooltip's time at the stigma's level, 10 s at level 1 to 20 s at level 20 (20 s at every level before
+    # 0.2.525)
     if stig("VAIZEL"):
         vv = cd.vals(SID["VAIZEL"], build.stigmas[SID["VAIZEL"]])
         vstats = {"attack_pct": vv[0] / 100.0}
         if st("VAIZEL", 15) and hres_crit_dmg:
             vstats["crit_dmg"] = 0.5 * hres_crit_dmg
+        vdur = next((ms(x) for x in vv if isinstance(x, dict)), 20.0)
         A["vaizel"] = Action("vaizel", cd.skills[SID["VAIZEL"]]["name"], SID["VAIZEL"], TIMING["stigma"],
                             cooldown=cd.cd(SID["VAIZEL"], build.stigmas[SID["VAIZEL"]]),
-                            on_cast=lambda sim, a, s=vstats: sim.buff("vaizel", 20.0, dict(s)))
+                            on_cast=lambda sim, a, s=vstats, d=vdur: sim.buff("vaizel", d, dict(s)))
     if stig("BOWBLESS"):
         bv = cd.vals(SID["BOWBLESS"], build.stigmas[SID["BOWBLESS"]])
         stats = {"crit": float(bv[0])}
         if st("BOWBLESS", 15):
             stats["crit_dmg"] = 0.20
+        bdur = ms(bv[-1]) if isinstance(bv[-1], dict) else 20.0
         # Lv 5: +50% Multi-Hit Chance, and while it lasts every Multi-Hit lands all four extra hits (0.2.382, the
         # recorded Rangers' Multi-Hits in it), for the buff's own duration
-        multi = ((ms(bv[-1]) if isinstance(bv[-1], dict) else 20.0, {"multihit": 0.5, MULTIHIT_FULL: 1.0})
-                 if st("BOWBLESS", 5) else None)
+        multi = (bdur, {"multihit": 0.5, MULTIHIT_FULL: 1.0}) if st("BOWBLESS", 5) else None
 
-        def bowbless(sim, a, s=stats, multi=multi):
-            sim.buff("bowbless", 20.0, s)
+        def bowbless(sim, a, s=stats, multi=multi, d=bdur):
+            sim.buff("bowbless", d, s)
             if multi:
                 sim.buff("bowbless_multihit", multi[0], dict(multi[1]))
         A["bowbless"] = Action("bowbless", cd.skills[SID["BOWBLESS"]]["name"], SID["BOWBLESS"], TIMING["stigma"],
