@@ -167,11 +167,12 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         if m:
             ci, di, icdi = int(m.group(1)), int(m.group(2)), int(m.group(3))
             if di < len(v) and isinstance(v[di], list):
-                procs.append((s["name"], v[ci] / 100.0, v[di], _ms(v[icdi]) if icdi < len(v) else 1.0, cond))
+                procs.append((s["name"], v[ci] / 100.0, v[di], _ms(v[icdi]) if icdi < len(v) else 1.0, cond,
+                              cd.damage_element(sid)))
         elif re.search(r"Deals \{0\}-\{1\} (?:extra )?damage", tip) and _damage_pairs(v):
             m2 = re.search(r"Cooldown: \{(\d+)\}", tip)
             icd = _ms(v[int(m2.group(1))]) if m2 and int(m2.group(1)) < len(v) else 1.0
-            procs.append((s["name"], 1.0, _damage_pairs(v)[0], icd, cond))
+            procs.append((s["name"], 1.0, _damage_pairs(v)[0], icd, cond, cd.damage_element(sid)))
 
     # ----------------------------------------------------------------- actives
     fillers = []
@@ -286,7 +287,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
 
         def on_cast(sim, a, dmg=dmg, hits=hits, mult=mult, tags=tuple(tags), on_hit_cd=tuple(on_hit_cd),
                     resets=tuple(resets), buffs=tuple(buffs), buff_stats=buff_stats, dur_buff=dur_buff,
-                    on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less):
+                    on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid)):
             # World PvP: an area skill lands on every enemy it reaches (the scenario's count, at most the
             # tooltip's); damage and crowd control count once per enemy hit
             k = min(a.targets, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1
@@ -307,10 +308,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     for g, sec in on_hit_cd:
                         if g != a.key:
                             sim.reduce_cd(g, sec)
-                sim.hit(a.name, dmg[0], dmg[1] / 100.0, n=hits, spread=0.3 * (hits - 1),
+                sim.hit(a.name, dmg[0], dmg[1] / 100.0, n=hits, spread=0.3 * (hits - 1), element=el,
                         mult=mult, tags=htags, mods=mods, on_each=each if on_hit_cd else None)
                 if chain:
-                    sim.hit(f"{a.name} (chain)", dmg[0] * CHAIN_FRAC, dmg[1] / 100.0 * CHAIN_FRAC,
+                    sim.hit(f"{a.name} (chain)", dmg[0] * CHAIN_FRAC, dmg[1] / 100.0 * CHAIN_FRAC, element=el,
                             mult=mult, tags=htags, delay=0.55)
             for g in resets:
                 sim.reset_cd(g)
@@ -332,10 +333,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     def hook(sim, t, info):
         if "proc" in info["tags"] or "dot" in info["tags"]:
             return
-        for name, chance, (f, c), icd, cond in procs:
+        for name, chance, (f, c), icd, cond, el in procs:
             p = chance * _cond_factor(sim, t, info, cond)
             if p > 0 and sim.proc(name, p, icd, t):
-                sim.hit(name, f, c / 100.0, tags=("proc",))
+                sim.hit(name, f, c / 100.0, tags=("proc",), element=el)
 
     order = sorted((k for k, a in A.items() if not a.is_filler and k not in utility),
                    key=lambda k: (A[k].cooldown == 0, -A[k].cooldown))

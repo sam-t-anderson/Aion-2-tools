@@ -181,6 +181,8 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
                 mp_press += float(m.group(1))
     n = max(1, round(hits))
     tags = ("multi",) if multi else ()          # a certain Multi-Hit, no Multi-Hit chance on top
+    if element is None:
+        element = cd.damage_element(sid)        # its tooltip's element, on Season 2's class data (0.2.524)
 
     def each(sim, t, i):
         if cdr:
