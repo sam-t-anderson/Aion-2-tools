@@ -1,7 +1,6 @@
 # Aion 2 Calc
 
 [![CI](https://github.com/sam-t-anderson/Aion-2-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/sam-t-anderson/Aion-2-tools/actions/workflows/ci.yml)
-[![Signed with Azure Artifact Signing](https://img.shields.io/badge/signed%20with-Azure%20Artifact%20Signing-0078D4)](docs/code-signing.md)
 
 A desktop companion and community website for **AION 2**: optimize your build, review combat, and plan encounters.
 
@@ -39,9 +38,8 @@ Latest release: **[v0.2.515](https://github.com/sam-t-anderson/Aion-2-tools/rele
 
 `Get-FileHash` prints the hash in capitals; letter case does not matter. The release page shows each file's
 SHA-256 beside it, and from 0.2.348 each release also lists them in its notes and in `SHA256SUMS.txt`
-(`sha256sum -c SHA256SUMS.txt` checks every file at once). On Windows, the
-signature is the stronger check: right-click the installer or `aion2calc.exe` → **Properties → Digital
-Signatures** shows the publisher, signed with Azure Artifact Signing and timestamped by Microsoft
+(`sha256sum -c SHA256SUMS.txt` checks every file at once). The Windows builds are not code-signed since
+0.2.531, so this is the check to rely on; releases 0.2.346 to 0.2.515 were signed
 ([code signing](docs/code-signing.md)).
 
 ## What you can do

@@ -222,35 +222,23 @@ def _ci_step(ci, name):
     return ci[start:] if end == -1 else ci[start:end]
 
 
-def test_only_a_release_is_signed_and_the_compiler_signs_the_uninstaller():
-    # Each file signed takes one signature from the plan's monthly allowance (about 44 a Windows build),
-    # so only a build that publishes a new release is signed, or a run started by hand to test the setup.
-    # Inno Setup signs the uninstaller it writes (unins000.exe) only while it compiles, so the compiler
-    # signs Setup and the uninstaller through SignTool, and every build not signed for real rehearses that
-    # with a throwaway certificate (docs/code-signing.md).
+def test_the_windows_build_is_not_signed_and_the_docs_say_how_to_sign_it_again():
+    # The Azure Artifact Signing account was stopped (0.2.531): the build signs nothing, and docs/code-signing.md
+    # keeps what signing again takes, with the last signed release (v0.2.515) as the place to copy the steps from.
     import pathlib
-    ci = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    decide = _ci_step(ci, "Sign this build? (Windows)")
-    assert "id: sign" in decide and "workflow_dispatch" in decide and 'gh release view "v$VERSION"' in decide
-    for name in ("List the files to sign (Windows)", "Sign the app's files (Windows)",
-                 "Sign tool for the installer (Windows)", "Check the signatures (Windows)"):
-        assert "        if: steps.sign.outputs.yes == '1'" in _ci_step(ci, name)
-    assert "- name: Sign the installer (Windows)" not in ci           # the compiler signs Setup itself
-    tool = _ci_step(ci, "Sign tool for the installer (Windows)")
-    assert "@('Microsoft.Windows.SDK.BuildTools', '10.0.28000.2705')" in tool       # versions pinned
-    assert "@('Microsoft.ArtifactSigning.Client', '1.0.146')" in tool
-    assert "/dlib $q" in tool and "/dmdf $q" in tool and "$q $p'" in tool
-    installer = _ci_step(ci, "Windows installer")
-    assert "@('/DSign', \"/Saion2calcsign=$env:SIGN_COMMAND\")" in installer
-    assert "AZURE_CLIENT_SECRET: ${{ steps.sign.outputs.yes == '1' && secrets.AZURE_CLIENT_SECRET || '' }}" in installer
-    installed = _ci_step(ci, "Install, update and a failed update (Windows)")
-    assert "SIGNED: ${{ steps.sign.outputs.yes }}" in installed and "Get-AuthenticodeSignature (Join-Path $app 'unins000.exe')" in installed
-    rehearsal = _ci_step(ci, "Rehearse signing the installer (Windows)")
-    assert "        if: runner.os == 'Windows' && steps.sign.outputs.yes != '1'" in rehearsal
-    assert "/DSign \"/Saion2calcsign=$command\"" in rehearsal and "Programs\\aion2calc\\unins000.exe" in rehearsal
+    root = pathlib.Path(__file__).resolve().parents[1]
+    ci = (root / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "artifact-signing-action" not in ci and "AZURE_" not in ci and "steps.sign." not in ci
+    assert "/DSign" not in _ci_step(ci, "Windows installer") and "Get-AuthenticodeSignature" not in ci
     iss = _installer_source()
-    signing = iss[iss.index("#ifdef Sign"):iss.index("#endif", iss.index("#ifdef Sign"))]
-    assert "SignTool=aion2calcsign $f" in signing and "SignedUninstaller=yes" in signing
+    assert "#ifdef Sign" not in iss and "SignTool=" not in iss and "SignedUninstaller" not in iss
+    doc = " ".join((root / "docs" / "code-signing.md").read_text(encoding="utf-8").split())    # the prose's lines joined
+    assert "not code-signed since 0.2.531" in doc and "v0.2.515" in doc
+    for step in ("Sign this build? (Windows)", "Sign the app's files (Windows)", "Sign tool for the installer (Windows)",
+                 "Check the signatures (Windows)", "Rehearse signing the installer (Windows)",
+                 "SignTool=aion2calcsign $f", "SignedUninstaller=yes", "AZURE_SIGNING_ENDPOINT", "AZURE_CLIENT_SECRET"):
+        assert step in doc, step
+
 
 def test_update_check_reads_github_releases(home, monkeypatch):
     from http.server import BaseHTTPRequestHandler

@@ -1,3 +1,18 @@
+## Windows releases are no longer code-signed (0.2.531)
+
+**The Windows installer and the app are no longer code-signed.** The code-signing service was stopped, so releases go out unsigned. No release had gone out since 0.2.515, because signing failed; this one carries everything merged since then.
+
+- **Installing:** Windows SmartScreen may say "Windows protected your PC". Choose **More info**, then **Run anyway**.
+- **Smart App Control:** with Windows 11's Smart App Control on, Windows blocks the app outright, so it can't be installed.
+- **Checking a download:** compare its SHA-256 with the one in these notes or in `SHA256SUMS.txt`. The app's own updates check this for you, as before.
+
+**Also in this release** (the notes of each are in the app's release notes):
+- **Season 2 for every class:** the Chanter, Assassin, Gladiator, Templar, Ranger, Sorcerer, Spiritmaster and Cleric now use Season 2's values (0.2.518–0.2.529), with Season 2's elements in the damage model (0.2.524).
+- **Imported Brawlers are scored** on My Character (0.2.530).
+- **Season 2's dungeons:** their last bosses and Frenzy timers (0.2.517).
+- **The database sync reads metabot.gg again** (0.2.516), and the bundled builds load again (0.2.520).
+- **No more links to a Discord server** (0.2.526).
+
 ## Imported Brawlers are scored (0.2.530)
 
 **You can now import a Brawler on My Character.** Its current build is scored, and the optimizer finds the best build for its gear and points, as for the other classes. Until now, importing a Brawler only said the class wasn't modelled.
