@@ -1,3 +1,24 @@
+## PvP reads the skill options it missed (0.2.536)
+
+**The PvP mode now counts the skill options and buffs that change damage which it didn't read before.** It reads options from their wording, and Season 2's wording often didn't match. Boss numbers don't change.
+
+- **Skill options:** "+50% Multi-Hit Chance on hit", "Lands as a Critical Hit", "+20% skill speed", "+30% skill Critical Hit" and "+300 skill Critical Hit", and timed buffs such as Shadowstrike's "+20% caster Critical Damage Boost for 10s".
+- **Buff options, while the buff lasts:** for example Zikel's Blessing's +5 % PvP Damage Boost and full Multi-Hits, Bow of Blessing's, Illusive Clone's and Tempest's Call's, and every "x1.5 [passive] effect", such as Guardian Blessing's Wind's Promise or Wave Armor's Murderous Burst.
+- **Buffs PvP left out entirely:** Lunge Stance, Swift Contract, Power of the Storm and Element Enhancement. Light of Protection and Undefeated Mantra now count as always-on auras (+7.5 % PvP Damage Boost at level 20).
+- **Still not counted in PvP:** options that need something the PvP mode doesn't track, such as Furor stacks, Stealth, Inspiration, Impact-type statuses, damage over time and back attacks. Also "Remove cooldown", extra strikes, area changes, the summons' options, Accuracy, and effects on the enemy.
+- **The eight classes' bundled PvP builds are searched again** (weighted PvP DPS below). Most of the gain comes from the buffs they can now use: for example, the Chanter's PvP build now takes Undefeated Mantra, Guardian Blessing and Power of the Storm, and the Sorcerer's takes Element Enhancement.
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,879.2 | 26,182.3 |
+| Templar | 14,563.3 | 15,375.7 |
+| Assassin | 14,930.1 | 18,724.3 |
+| Ranger | 10,852.2 | 12,949.4 |
+| Sorcerer | 16,921.2 | 23,798.7 |
+| Spiritmaster | 49,039.0 | 49,287.2 |
+| Cleric | 9,257.5 | 11,599.2 |
+| Chanter | 23,662.8 | 38,353.8 |
+
 ## PvP models four more passives, and stops overcounting Critical Damage Boost (0.2.535)
 
 **The PvP mode now models four class effects it had left out.** The boss fights already modelled them.

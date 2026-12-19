@@ -1,12 +1,10 @@
 """Experimental player-target kit using mode-specific generic skill data.
 
-The generic kit reads each class's skills from their tooltips (``kit.generic``). A few passives and one stigma's
-options do what a tooltip reader can't follow; the boss fights' hand-written kits model them, and since 0.2.535 this
-kit does too, the same way:
+The generic kit reads each class's skills and their options from their tooltips (``kit.generic``); a buff's options
+count while it lasts, Prayer of Amplification's included (0.2.535 here, the generic reading since 0.2.536). A few
+passives do what a tooltip reader can't follow; the boss fights' hand-written kits model them, and since 0.2.535 this
+kit does too, the same way, raised while a buff's "x1.5 [passive] effect" lasts (``Kit.scales``, 0.2.536):
 
-* the Cleric's Prayer of Amplification options, for the prayer's duration: +10 % PvP Damage Boost from level 5,
-  Empyrean Lord's Grace's effect half again from 10 (its Critical Hit and Double Chance, and its hit through the
-  generic kit's ``proc_scale``), Earth's Grace's half again from 15, +15 % Attack from 20 (``kit.cleric``);
 * the Gladiator's Murderous Burst: a Menace stack an attack, and at five its hit and its Critical Damage Boost, at most
   once every 3 s as the recorded Gladiators' were (``kit.gladiator``);
 * the Assassin's Exploit Weakness on a Critical Hit: its chance of +Attack, and its clones' hits (``kit.assassin``;
@@ -16,13 +14,9 @@ kit does too, the same way:
 """
 from __future__ import annotations
 
-import re
-from dataclasses import replace
-
 from .common import ms
 from .game_patches import pvp_damage
-from .generic import _cond_factor, _key, build_kit as generic_build_kit, passive_stats
-from .generic import spec_options as generic_spec_options
+from .generic import _cond_factor, build_kit as generic_build_kit, scale_of, spec_options as generic_spec_options
 
 
 def spec_options(cd, build):
@@ -30,12 +24,7 @@ def spec_options(cd, build):
 
 
 def build_kit(build, cd, filler=None):
-    prayer = _prayer_of_amplification(build, cd) if build.cls == "cleric" else None
-    scale = None
-    if prayer and "Empyrean Lord's Grace" in prayer["factors"]:
-        k, key = prayer["factors"]["Empyrean Lord's Grace"], prayer["key"]
-        scale = {"Empyrean Lord's Grace": lambda sim, t, k=k, key=key: k if sim.has_buff(key, t) else 1.0}
-    kit = generic_build_kit(build, cd, filler=filler, pvp=True, proc_scale=scale)
+    kit = generic_build_kit(build, cd, filler=filler, pvp=True)
     if build.cls == "assassin":
         # Defiance's level-8 chain, Storm Slice: Defiance breaks the crowd control players land (kit.assassin)
         from .assassin import storm_slice
@@ -44,14 +33,6 @@ def build_kit(build, cd, filler=None):
             kit.actions[action.key] = action
             kit.policy = [action.key] + [e for e in kit.policy if e != action.key]
         _exploit_weakness(build, cd, kit)
-    elif build.cls == "cleric" and prayer and prayer["key"] in kit.actions:
-        a = kit.actions[prayer["key"]]
-
-        def on_cast(sim, act, cast=a.on_cast, stats=prayer["stats"], seconds=prayer["seconds"]):
-            cast(sim, act)
-            if stats:
-                sim.buff(f"{act.key}_options", seconds, dict(stats))
-        kit.actions[a.key] = replace(a, on_cast=on_cast)
     elif build.cls == "gladiator":
         _murderous_burst(build, cd, kit)
     elif build.cls == "sorcerer":
@@ -68,37 +49,6 @@ def _passive(cd, kit, name):
     """A passive's id and its values at the kit's level (from level 1, as the generic kit reads passives)."""
     sid = _skill(cd, name)
     return (sid, cd.vals(sid, max(1, kit.levels.get(sid, 1))) or []) if sid is not None else (None, [])
-
-
-def _prayer_of_amplification(build, cd):
-    """Prayer of Amplification's options at its equipped level, read from their text as the Cleric's boss kit takes
-    them: the action key the generic kit gives it, its duration, the stats its options add for that duration (the PvP
-    part of "+20% PvE Damage Boost and +10% PvP Damage Boost", "+15% additional Attack", and half again of each
-    "x1.5 [Grace] effect for the duration" Grace's stats), and each Grace's factor. None when it isn't equipped."""
-    sid = _skill(cd, "Prayer of Amplification")
-    if sid is None or sid not in build.stigmas:
-        return None
-    level, skill = build.stigmas[sid], cd.skills[sid]
-    v = cd.vals(sid, level) or []
-    md = re.search(r"for \{(\d+)\}", re.sub(r"<[^>]+>", "", skill.get("tip", "")))
-    seconds = ms(v[int(md.group(1))]) if md and int(md.group(1)) < len(v) else 10.0
-    levels = build.effective_levels(cd)
-    stats, factors = {}, {}
-    for option in skill.get("specs", []):
-        if option["unlock"] > level:
-            continue
-        text = option["text"]
-        if m := re.search(r"\+(\d+)% PvP Damage Boost", text):
-            stats["amp"] = stats.get("amp", 0.0) + float(m.group(1)) / 100
-        elif m := re.search(r"\+(\d+)% additional Attack", text):
-            stats["attack_pct"] = stats.get("attack_pct", 0.0) + float(m.group(1)) / 100
-        elif m := re.search(r"x([\d.]+) \[(.+?)\] effect for the duration", text):
-            factor, grace = float(m.group(1)), _skill(cd, m.group(2))
-            factors[m.group(2)] = factor
-            if grace is not None:
-                for field, value in passive_stats(cd, grace, levels.get(grace, 1), pvp=True):
-                    stats[field] = stats.get(field, 0.0) + (factor - 1) * value
-    return {"key": _key(skill["name"]), "seconds": seconds, "stats": stats, "factors": factors}
 
 
 def _murderous_burst(build, cd, kit):
@@ -120,8 +70,9 @@ def _murderous_burst(build, cd, kit):
         if state["menace"] >= ASSUME["murderous_stacks"] and t - state["last"] >= ASSUME["murderous_icd"]:
             state["menace"], state["last"] = 0, t
             n = min(4, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1      # "up to 4 enemies"
-            sim.hit("Murderous Burst", flat, coef, mult=n, element=cd.damage_element(sid), tags=("proc",))
-            sim.buff("murderous_burst", seconds, {"crit_dmg": crit_dmg}, t=t)
+            k = scale_of(kit.scales, "Murderous Burst", sim, t)                 # Wave Armor's level-15 option
+            sim.hit("Murderous Burst", flat * k, coef * k, mult=n, element=cd.damage_element(sid), tags=("proc",))
+            sim.buff("murderous_burst", seconds, {"crit_dmg": crit_dmg * k}, t=t)
     kit.hooks.append(hook)
 
 
@@ -142,10 +93,11 @@ def _exploit_weakness(build, cd, kit):
         if "proc" in info["tags"] or "dot" in info["tags"]:
             return
         crit = _cond_factor(sim, t, info, ("crit",))
+        k = scale_of(kit.scales, "Exploit Weakness", sim, t)                    # Illusive Clone's level-15 option
         if sim.proc("exploit_attack", attack_chance * crit, attack_cd, t):
-            sim.buff("exploit_weakness", attack_for, {"attack_pct": attack}, t=t)
+            sim.buff("exploit_weakness", attack_for, {"attack_pct": attack * k}, t=t)
         if sim.proc("exploit_clones", clone_chance * crit, clone_cd, t):
-            sim.hit("Exploit Weakness", flat, coef, n=2, element=cd.damage_element(sid), tags=("proc",))
+            sim.hit("Exploit Weakness", flat * k, coef * k, n=2, element=cd.damage_element(sid), tags=("proc",))
     kit.hooks.append(hook)
 
 

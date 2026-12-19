@@ -102,6 +102,7 @@ class Kit:
     notes: list = field(default_factory=list)
     levels: dict = field(default_factory=dict)
     essential: tuple = ()     # actions every priority list should hold (see opt.rotation.with_essentials)
+    scales: dict = field(default_factory=dict)   # the generic kit's passive scales (kit.generic.build_kit, 0.2.536)
 
 
 def _ms(v) -> float:

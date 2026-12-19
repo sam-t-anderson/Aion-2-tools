@@ -133,13 +133,17 @@ def test_an_optimizer_build_and_a_file_read_as_a_draft():
     s = b.from_summary(CATALOG, SUMMARY)
     assert (s["name"], s["level"], s["mode"]) == ("gladiator_45_PVP", 45, "pvp")
     assert s["budgets"] == {"skill": 383, "stigma": 260, "daevanion": 416, "boards": {}}
-    assert s["build"]["bonus"][KEEN] == 0 and s["build"]["bonus"]["11170000"] == 6
-    assert s["build"]["specs"]["11170000"] == [11170010, 11170020, 11170030]
-    # the bundled build's stigmas by their ids, whatever its search picked (0.2.535 swapped two levels)
+    # the bundled build's bonus levels, Overhead Slam's options and stigmas by their ids, whatever its search picked
+    # (0.2.535 swapped two stigma levels, 0.2.536's search took five stigmas and "+30% skill Critical Hit")
+    glad = ClassData("gladiator")
+    assert s["build"]["bonus"][KEEN] == SUMMARY["build"]["bonus"].get("Keen Strike", 0)
+    assert s["build"]["bonus"]["11170000"] == SUMMARY["build"]["bonus"]["Overhead Slam"]
+    assert s["build"]["specs"]["11170000"] == [x["id"] for x in glad.skills[11170000]["specs"]
+                                               if x["text"] in SUMMARY["build"]["specs"]["Overhead Slam"]]
     assert s["build"]["stigmas"] == {str(sid): SUMMARY["build"]["stigmas"][skill["name"]]
-                                     for sid, skill in ClassData("gladiator").skills.items()
+                                     for sid, skill in glad.skills.items()
                                      if skill["name"] in SUMMARY["build"]["stigmas"]}
-    assert len(s["build"]["stigmas"]) == 4
+    assert len(s["build"]["stigmas"]) == len(SUMMARY["build"]["stigmas"]) >= 4
     # every node of the bundled build, whatever its search picked (279 before 0.2.532's PvP values, 269 since)
     nodes = SUMMARY["build"]["daevanion_nodes"]
     assert len(s["build"]["daevanion_nodes"]) == len(nodes) > 200
@@ -388,8 +392,9 @@ def test_files_presets_and_budgets(made, tmp_path):
     chosen["file"] = str(draft)
     page.import_file()
     assert asked[-1] == bp.ASK_IMPORT and page.message_label.text() == bp.IMPORTED
+    zikel = str(ClassData("gladiator").by_name["Zikel's Blessing"]["id"])
     assert page.draft["class"] == "gladiator" and \
-        page.draft["build"]["stigmas"]["11340000"] == SUMMARY["build"]["stigmas"]["Lifestealing Blade"]
+        page.draft["build"]["stigmas"].get(zikel) == SUMMARY["build"]["stigmas"].get("Zikel's Blessing")
     profile = tmp_path / "profile.json"
     profile.write_text(json.dumps({"data": {"profile": {"characterName": "A"}}}), encoding="utf-8")
     chosen["file"] = str(profile)

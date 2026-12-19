@@ -63,12 +63,12 @@ def test_prayer_of_amplification_brings_its_options_for_its_duration():
     earth = dict(generic.passive_stats(cd, _skill(cd, "Earth's Grace"), levels.get(_skill(cd, "Earth's Grace"), 1),
                                        pvp=True))
     assert set(grace) == {"crit", "double"} and set(earth) == {"crit_dmg", "accuracy"}
-    assert sim.buffs["prayer_of_amplification"].stats == {"attack_pct": pytest.approx(0.20)}
-    options = sim.buffs["prayer_of_amplification_options"]
-    assert options.until == sim.buffs["prayer_of_amplification"].until == pytest.approx(20.0)
-    assert options.stats == pytest.approx({"amp": 0.10, "attack_pct": 0.15, "crit": grace["crit"] / 2,
-                                           "double": grace["double"] / 2, "crit_dmg": earth["crit_dmg"] / 2,
-                                           "accuracy": earth["accuracy"] / 2})
+    # one buff since 0.2.536, the generic reading of a buff's options (a separate one in 0.2.535)
+    prayer = sim.buffs["prayer_of_amplification"]
+    assert prayer.until == pytest.approx(20.0)
+    assert prayer.stats == pytest.approx({"amp": 0.10, "attack_pct": 0.20 + 0.15, "crit": grace["crit"] / 2,
+                                          "double": grace["double"] / 2, "crit_dmg": earth["crit_dmg"] / 2,
+                                          "accuracy": earth["accuracy"] / 2})
 
 
 def test_below_level_five_the_prayer_has_no_options():
@@ -76,7 +76,7 @@ def test_below_level_five_the_prayer_has_no_options():
     kit, sim = _pvp("cleric", b)
     a = kit.actions["prayer_of_amplification"]
     a.on_cast(sim, a)
-    assert "prayer_of_amplification" in sim.buffs and "prayer_of_amplification_options" not in sim.buffs
+    assert sim.buffs["prayer_of_amplification"].stats == {"attack_pct": pytest.approx(0.20)}
 
 
 @pytest.mark.parametrize("prayer_level, factor", [(20, 1.5), (9, 1.0)])
