@@ -64,12 +64,13 @@ jobs:
             every; echo "Every check: $GITHUB_EVENT_NAME on $GITHUB_REF"; exit 0
           fi
           # The branch's changes against main (the API lists at most 300 files: more, or no answer, runs everything).
-          # The catalogs the asset refresh writes are data the builds and the desktop check never read.
+          # The catalogs the asset refresh writes are data the builds and the desktop check never read, and the release
+          # notes, which every change edits, a file the build only copies in.
           if ! gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq '.files[].filename' > all.txt \
              || [ "$(wc -l < all.txt)" -ge 300 ]; then
             every; echo "Every check: the branch's changes could not be listed"; exit 0
           fi
-          grep -Ev '^aion2calc/app/static/(build-catalog\.json|crafting-catalog\.json|crafting-success\.json|game-assets)' all.txt > files.txt || true
+          grep -Ev '^(aion2calc/app/static/(build-catalog\.json|crafting-catalog\.json|crafting-success\.json|game-assets)|packaging/RELEASE_NOTES\.md$)' all.txt > files.txt || true
           flag() { if grep -Eq "$2" "$3"; then echo "$1=true"; else echo "$1=false"; fi >> "$GITHUB_OUTPUT"; }
           flag packaging '^(packaging/|pyproject\.toml$|\.github/workflows/ci\.yml$)' files.txt
           flag overlay '^(aion2calc/(gui/|app/|overlay|launcher\.py$|__main__\.py$)|tools/overlay_|pyproject\.toml$|\.github/workflows/ci\.yml$)' files.txt
@@ -530,6 +531,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: aion2calc-${{ matrix.name }}
+          # The Release job of the same run publishes them; kept 3 days, not GitHub's 90, as every run's builds (about
+          # 140 MB each) filled the repository's Actions storage: 534 GB in December 2026
+          retention-days: 3
           path: |
             dist/aion2calc-setup-*.exe
             dist/aion2calc-*-windows-portable.zip
