@@ -1,3 +1,23 @@
+## PvP numbers use PvP damage again (0.2.532)
+
+**The PvP mode now uses each skill's PvP damage.** Season 2 changed many skills' damage in PvE only, and a tooltip shows the PvE value. Since each class moved to Season 2, the app's PvP mode had read those PvE values, so PvP numbers were off: the Spiritmaster's Elemental Fusion counted 35 % low, and the Cleric's main skills up to 60 % high.
+
+- **What changed:** for every skill the 16 December notes changed in one mode only, the PvP mode now takes its value from before Season 2, or the notes' own PvP change where they give one. Judgment, Burst Arrow and Winter's Shackles have their own PvP changes; Arrow Scattershot and Frost Burst changed in PvP only.
+- **Which skills:** 31 skills across the eight classes; the methodology lists each with its factor.
+- **The bundled PvP builds are searched again:** the Spiritmaster's is back to its level before Season 2, and the Cleric's close to its own (weighted PvP DPS below).
+- **PvE numbers don't change.**
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,470.6 | 18,315.6 |
+| Templar | 16,504.8 | 14,563.3 |
+| Assassin | 17,211.6 | 17,187.7 |
+| Ranger | 15,905.1 | 13,412.8 |
+| Sorcerer | 14,256.9 | 12,283.6 |
+| Spiritmaster | 30,902.8 | 48,473.8 |
+| Cleric | 11,416.7 | 8,047.0 |
+| Chanter | 30,483.5 | 27,444.1 |
+
 ## Windows releases are no longer code-signed (0.2.531)
 
 **The Windows installer and the app are no longer code-signed.** The code-signing service was stopped, so releases go out unsigned. No release had gone out since 0.2.515, because signing failed; this one carries everything merged since then.

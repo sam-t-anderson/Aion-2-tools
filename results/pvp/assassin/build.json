@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 438,
  "dps": {
-  "pvp": 16554.142631854516,
-  "pvp_burst": 17869.09439586864
+  "pvp": 16487.169776913328,
+  "pvp_burst": 17888.29886738213
  },
- "score": 17211.618513861577,
+ "score": 17187.734322147728,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -218,14 +218,15 @@
   },
   "stigmas": {
    "Savage Fang": 20,
+   "Assault Ambush": 16,
    "Throw Shadowblade": 20,
-   "Triniel's Dagger": 20,
-   "Spiral Slice": 16
+   "Aerial Bind": 20
   },
   "specs": {
    "Quick Slice": [],
    "Savage Roar": [
-    "-20% MP consumed"
+    "-20% MP consumed",
+    "+20% skill speed"
    ],
    "Shadowstrike": [],
    "Ambush": [],
@@ -248,17 +249,17 @@
     "Adds rotate effect",
     "+50% Multi-Hit Chance on hit"
    ],
+   "Defiance": [
+    "Adds [Storm Slice] Chain Skill",
+    "Restores 1,000 Stamina on using [Defiance]",
+    "Restores 20% HP on using [Defiance]"
+   ],
    "Whirlwind Slice": [
-    "+50% Multi-Hit Chance on hit",
-    "Changes to AoE damage"
+    "+50% Multi-Hit Chance on hit"
    ],
    "Shadow Fall": [
     "Absorbs 1000, 1000% HP",
     "+10m range"
-   ],
-   "Defiance": [
-    "Adds [Storm Slice] Chain Skill",
-    "Restores 1,000 Stamina on using [Defiance]"
    ]
   },
   "daevanion_nodes": [
@@ -350,11 +351,9 @@
    410191,
    410192,
    410193,
-   420033,
    420034,
    420035,
    420036,
-   420037,
    420038,
    420039,
    420040,
@@ -370,7 +369,6 @@
    420065,
    420067,
    420068,
-   420069,
    420070,
    420071,
    420072,
@@ -384,7 +382,6 @@
    420088,
    420093,
    420094,
-   420095,
    420097,
    420099,
    420100,
@@ -417,12 +414,10 @@
    420159,
    420161,
    420162,
-   420163,
    420168,
    420171,
    420174,
    420176,
-   420178,
    420184,
    420185,
    420186,
@@ -443,28 +438,33 @@
    430052,
    430054,
    430058,
+   430063,
    430067,
    430068,
    430069,
    430072,
    430073,
    430082,
+   430084,
    430087,
    430093,
-   430097,
+   430094,
+   430095,
+   430096,
    430098,
    430099,
    430100,
    430101,
    430102,
    430103,
-   430108,
-   430123,
+   430111,
    430124,
    430125,
    430126,
    430127,
    430128,
+   430129,
+   430130,
    430131,
    430132,
    430139,
@@ -474,7 +474,7 @@
    430154,
    430157,
    430158,
-   430159,
+   430161,
    430162,
    430163,
    430170,
@@ -482,10 +482,11 @@
    430174,
    430175,
    430176,
-   430178,
+   430184,
    430185,
    430186,
    430187,
+   430188,
    430189,
    430191,
    430192,
@@ -494,17 +495,18 @@
    440019,
    440022,
    440023,
+   440032,
    440034,
+   440035,
+   440036,
    440037,
    440039,
    440040,
    440041,
+   440042,
    440044,
    440047,
    440049,
-   440052,
-   440053,
-   440054,
    440057,
    440059,
    440062,
@@ -513,7 +515,6 @@
    440065,
    440066,
    440067,
-   440069,
    440070,
    440071,
    440072,
@@ -525,11 +526,14 @@
    440093,
    440094,
    440095,
+   440097,
+   440098,
    440100,
    440101,
    440102,
    440103,
    440104,
+   440109,
    440115,
    440117,
    440119,
@@ -547,21 +551,26 @@
    440141,
    440145,
    440147,
-   440152,
    440153,
-   440156,
+   440154,
    440157,
+   440159,
    440160,
    440162,
    440163,
    440164,
    440167,
+   440169,
    440172,
    440173,
    440174,
+   440177,
    440179,
    440182,
+   440184,
    440187,
+   440189,
+   440190,
    440194,
    440197,
    440198,
@@ -573,7 +582,7 @@
   "stigma_spent": 268,
   "daevanion_cost": 438,
   "bonus": {
-   "Defiance": 3,
+   "Defiance": 6,
    "Heart Gore": 6,
    "Infiltrate": 6,
    "Exploit Weakness": 6,
@@ -584,33 +593,91 @@
   },
   "effective_levels": {
    "Quick Slice": 3,
-   "Savage Roar": 11,
+   "Savage Roar": 12,
    "Shadowstrike": 7,
-   "Ambush": 5,
+   "Ambush": 3,
    "Heart Gore": 20,
-   "Storm Rampage": 13,
-   "Whirlwind Slice": 14,
+   "Storm Rampage": 12,
+   "Whirlwind Slice": 11,
    "Flash Slice": 2,
    "Infiltrate": 20,
    "Shadow Fall": 12,
    "Insignia Explosion": 14,
-   "Defiance": 16,
+   "Defiance": 20,
    "Heightened Sixth Sense": 13,
    "Exploit Weakness": 20,
-   "Apply Poison": 13,
+   "Apply Poison": 12,
    "Rear Smite": 20,
    "Assault Stance": 20,
    "Impact Hit": 20,
    "Ambush Stance": 20,
-   "Defense Break": 13,
-   "Revitalization Contract": 12,
-   "Determination": 13,
+   "Defense Break": 14,
+   "Revitalization Contract": 14,
+   "Determination": 14,
    "Savage Fang": 20,
+   "Assault Ambush": 16,
    "Throw Shadowblade": 20,
-   "Triniel's Dagger": 20,
-   "Spiral Slice": 16
+   "Aerial Bind": 20
   },
   "specialties": [
+   {
+    "id": 13260000,
+    "skill": "Defiance",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 13260010,
+      "number": 1,
+      "text": "Adds [Storm Slice] Chain Skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13260020,
+      "number": 2,
+      "text": "Restores 1,000 Stamina on using [Defiance]",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13260030,
+      "number": 3,
+      "text": "Restores 20% HP on using [Defiance]",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13260040,
+      "number": 4,
+      "text": "+2s Tenacity duration",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13260050,
+      "number": 5,
+      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
    {
     "id": 13350000,
     "skill": "Heart Gore",
@@ -728,64 +795,6 @@
     "free": 0
    },
    {
-    "id": 13260000,
-    "skill": "Defiance",
-    "kind": "active",
-    "level": 16,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 13260010,
-      "number": 1,
-      "text": "Adds [Storm Slice] Chain Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13260020,
-      "number": 2,
-      "text": "Restores 1,000 Stamina on using [Defiance]",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13260030,
-      "number": 3,
-      "text": "Restores 20% HP on using [Defiance]",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 13260040,
-      "number": 4,
-      "text": "+2s Tenacity duration",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 13260050,
-      "number": 5,
-      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": 20,
-    "free": 0
-   },
-   {
     "id": 13130000,
     "skill": "Insignia Explosion",
     "kind": "active",
@@ -844,111 +853,53 @@
     "free": 0
    },
    {
-    "id": 13210000,
-    "skill": "Whirlwind Slice",
+    "id": 13100000,
+    "skill": "Savage Roar",
     "kind": "active",
-    "level": 14,
+    "level": 12,
     "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 13210010,
+      "id": 13100010,
       "number": 1,
-      "text": "+50% Multi-Hit Chance on hit",
+      "text": "-20% MP consumed",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13210020,
+      "id": 13100020,
       "number": 2,
-      "text": "Changes to AoE damage",
+      "text": "+20% skill speed",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13210030,
+      "id": 13100030,
       "number": 3,
-      "text": "+16m range",
+      "text": "Obtains 1 extra insignia if [Savage Back Kick] target is a player",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 13210040,
+      "id": 13100040,
       "number": 4,
-      "text": "+20% Stun Chance",
+      "text": "-1s [Shadowstrike] cooldown on hit",
       "unlock": 12,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 13210050,
+      "id": 13100050,
       "number": 5,
-      "text": "25% chance to reset [Whirlwind Slice] cooldown on Evasion",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 16,
-    "next_slot_level": 20,
-    "free": 0
-   },
-   {
-    "id": 13340000,
-    "skill": "Storm Rampage",
-    "kind": "active",
-    "level": 13,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 13340010,
-      "number": 1,
-      "text": "Absorbs 500, 500% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13340020,
-      "number": 2,
-      "text": "Restores 120 MP on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13340030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 13340040,
-      "number": 4,
-      "text": "Multi-Hit on hit",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 13340050,
-      "number": 5,
-      "text": "-0.5s all Mastery skill cooldowns on hit",
+      "text": "Increases skill Accuracy by 300 and skill Critical Hit by 30%",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1018,53 +969,111 @@
     "free": 0
    },
    {
-    "id": 13100000,
-    "skill": "Savage Roar",
+    "id": 13340000,
+    "skill": "Storm Rampage",
     "kind": "active",
-    "level": 11,
-    "slots": 1,
+    "level": 12,
+    "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 13100010,
+      "id": 13340010,
       "number": 1,
-      "text": "-20% MP consumed",
+      "text": "Absorbs 500, 500% HP",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13100020,
+      "id": 13340020,
       "number": 2,
-      "text": "+20% skill speed",
+      "text": "Restores 120 MP on hit",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
-      "id": 13100030,
+      "id": 13340030,
       "number": 3,
-      "text": "Obtains 1 extra insignia if [Savage Back Kick] target is a player",
+      "text": "Changes to mobile skill",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 13100040,
+      "id": 13340040,
       "number": 4,
-      "text": "-1s [Shadowstrike] cooldown on hit",
+      "text": "Multi-Hit on hit",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13340050,
+      "number": 5,
+      "text": "-0.5s all Mastery skill cooldowns on hit",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 13210000,
+    "skill": "Whirlwind Slice",
+    "kind": "active",
+    "level": 11,
+    "slots": 1,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 13210010,
+      "number": 1,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13210020,
+      "number": 2,
+      "text": "Changes to AoE damage",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13210030,
+      "number": 3,
+      "text": "+16m range",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13210040,
+      "number": 4,
+      "text": "+20% Stun Chance",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 13100050,
+      "id": 13210050,
       "number": 5,
-      "text": "Increases skill Accuracy by 300 and skill Critical Hit by 30%",
+      "text": "25% chance to reset [Whirlwind Slice] cooldown on Evasion",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1137,7 +1146,7 @@
     "id": 13060000,
     "skill": "Ambush",
     "kind": "active",
-    "level": 5,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1308,6 +1317,55 @@
     "free": 0
    },
    {
+    "id": 13230000,
+    "skill": "Aerial Bind",
+    "kind": "stigma",
+    "level": 20,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 13230010,
+      "number": 1,
+      "text": "+16m [Aerial Bind] range",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13230020,
+      "number": 2,
+      "text": "Adds [Aerial Slaughter] Chain Skill",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13230030,
+      "number": 3,
+      "text": "x1.5 [Ambush Stance] effect for 10s on first strike of [Aerial Bind]",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13230040,
+      "number": 4,
+      "text": "-30s cooldown",
+      "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 13270000,
     "skill": "Savage Fang",
     "kind": "stigma",
@@ -1406,93 +1464,44 @@
     "free": 0
    },
    {
-    "id": 13300000,
-    "skill": "Triniel's Dagger",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 13300010,
-      "number": 1,
-      "text": "Changes to mobile skill",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13300020,
-      "number": 2,
-      "text": "+20% additional Back Attack damage increase",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13300030,
-      "number": 3,
-      "text": "-15s cooldown",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13300040,
-      "number": 4,
-      "text": "+3% all skill cooldowns",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 13280000,
-    "skill": "Spiral Slice",
+    "id": 13700000,
+    "skill": "Assault Ambush",
     "kind": "stigma",
     "level": 16,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 13280010,
+      "id": 13700010,
       "number": 1,
-      "text": "Removes up to 2 buffs",
+      "text": "+20% Attack for 5s on hit",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13280020,
+      "id": 13700020,
       "number": 2,
-      "text": "Rotates and inflicts Stun for 3s when removing 2 or more buffs",
+      "text": "500 MP damage on hit",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13280030,
+      "id": 13700030,
       "number": 3,
-      "text": "Removes up to 3 buffs",
+      "text": "+10m range",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 13280040,
+      "id": 13700040,
       "number": 4,
-      "text": "-30s cooldown",
+      "text": "+20% Blind Chance",
       "unlock": 20,
       "available": false,
       "selected": false,
@@ -1506,57 +1515,58 @@
   ]
  },
  "policy": [
-  "storm_slice",
+  "assault_ambush",
   "throw_shadowblade",
-  "triniel_s_dagger",
   "savage_fang",
   "infiltrate",
-  "spiral_slice",
+  "aerial_bind",
+  "storm_slice",
   "heart_gore [mp_hi]",
-  "whirlwind_slice",
-  "insignia_explosion",
-  "ambush",
-  "shadow_fall",
   "shadowstrike",
+  "shadow_fall",
+  "ambush",
+  "whirlwind_slice",
   "flash_slice",
+  "insignia_explosion",
   "quick_slice"
  ],
  "shares": {
-  "Heart Gore": 0.7300161504404001,
-  "Triniel's Dagger": 0.04857213346085408,
-  "Ambush Stance": 0.04551728998853657,
-  "Throw Shadowblade (chain)": 0.04412591158336737,
-  "Infiltrate (chain)": 0.03207595784890119,
-  "Throw Shadowblade": 0.029762903503035315,
-  "Savage Fang": 0.02962123467378017,
-  "Infiltrate": 0.02283544073919013,
-  "Spiral Slice": 0.012244344303835824,
-  "Storm Slice": 0.00522863345810268
+  "Heart Gore": 0.7524309479370132,
+  "Ambush Stance": 0.046895559313358315,
+  "Throw Shadowblade (chain)": 0.04545666172391054,
+  "Infiltrate (chain)": 0.0325189637736082,
+  "Throw Shadowblade": 0.03065147425018453,
+  "Savage Fang": 0.026162657770378187,
+  "Infiltrate": 0.023136674062302444,
+  "Aerial Bind (chain)": 0.015591197551933455,
+  "Aerial Bind": 0.01116624761428756,
+  "Storm Slice": 0.00868083074696299,
+  "Assault Ambush": 0.007308785256063546
  },
  "opener": [
   [
    0.0,
-   "storm_slice"
+   "assault_ambush"
   ],
   [
-   0.49,
+   0.91,
    "throw_shadowblade"
   ],
   [
-   1.4,
-   "triniel_s_dagger"
-  ],
-  [
-   2.31,
+   1.82,
    "savage_fang"
   ],
   [
-   3.22,
+   2.72,
    "infiltrate"
   ],
   [
-   4.13,
-   "spiral_slice"
+   3.63,
+   "aerial_bind"
+  ],
+  [
+   4.54,
+   "storm_slice"
   ],
   [
    5.03,
@@ -1688,7 +1698,7 @@
   ],
   [
    29.94,
-   "triniel_s_dagger"
+   "heart_gore"
   ]
  ],
  "stats": {
@@ -1718,26 +1728,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 16700.83267153431,
+     "score": 16874.686404265616,
      "dps": {
-      "pvp": 16299.596945001462,
-      "pvp_burst": 17102.068398067157
+      "pvp": 16524.243065385777,
+      "pvp_burst": 17225.129743145455
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 17126.23188189948,
+     "score": 16781.979889229944,
      "dps": {
-      "pvp": 16481.328467857173,
-      "pvp_burst": 17771.135295941785
+      "pvp": 16221.60111837443,
+      "pvp_burst": 17342.358660085458
      }
     },
     {
      "objective": "weighted",
-     "score": 17211.618513861577,
+     "score": 17187.734322147728,
      "dps": {
-      "pvp": 16554.142631854516,
-      "pvp_burst": 17869.09439586864
+      "pvp": 16487.169776913328,
+      "pvp_burst": 17888.29886738213
      }
     }
    ]

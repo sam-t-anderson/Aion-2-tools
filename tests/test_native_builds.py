@@ -135,7 +135,10 @@ def test_an_optimizer_build_and_a_file_read_as_a_draft():
     assert s["build"]["bonus"][KEEN] == 0 and s["build"]["bonus"]["11170000"] == 6
     assert s["build"]["specs"]["11170000"] == [11170010, 11170020, 11170030]
     assert s["build"]["stigmas"] == {"11250000": 20, "11340000": 15, "11390000": 20, "11450000": 20}
-    assert len(s["build"]["daevanion_nodes"]) == 279 and list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
+    # every node of the bundled build, whatever its search picked (279 before 0.2.532's PvP values, 269 since)
+    nodes = SUMMARY["build"]["daevanion_nodes"]
+    assert len(s["build"]["daevanion_nodes"]) == len(nodes) > 200
+    assert list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
     assert s["source"]["basis"].startswith("Imported optimizer allocation.")
     wrong = json.loads(json.dumps(SUMMARY))
     wrong["build"]["sp"] = {"No such skill": 1}

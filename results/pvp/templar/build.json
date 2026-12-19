@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 15943.605248376263,
-  "pvp_burst": 17066.001427852465
+  "pvp": 13925.239803420656,
+  "pvp_burst": 15201.335933002196
  },
- "score": 16504.803338114365,
+ "score": 14563.287868211426,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -217,18 +217,15 @@
    "Block Pain": 10
   },
   "stigmas": {
+   "Second Skin": 20,
+   "Doom Shield": 20,
    "Assault Fury": 20,
-   "Executing Blade": 20,
-   "Taunt": 17,
-   "Comrade in Arms": 16,
-   "Armor of Balance": 17
+   "Executing Blade": 20
   },
   "specs": {
    "Vicious Strike": [],
    "Pummel": [],
-   "Poach": [
-    "Moves to the target if target has Incapacitated Immunity"
-   ],
+   "Poach": [],
    "Shield Smite": [],
    "Judgment": [
     "Absorbs 100, 100% HP",
@@ -239,8 +236,8 @@
     "30% chance to inflict Stun for 3s"
    ],
    "Warding Strike": [
-    "+100 Block during Warding",
-    "Heal over Time during Warding"
+    "-5s cooldown",
+    "+100 Block during Warding"
    ],
    "Shield Rush": [
     "Restores 300 Stamina on hit",
@@ -372,7 +369,6 @@
    220065,
    220067,
    220068,
-   220069,
    220070,
    220071,
    220072,
@@ -380,6 +376,7 @@
    220078,
    220080,
    220081,
+   220082,
    220084,
    220086,
    220088,
@@ -405,6 +402,7 @@
    220138,
    220140,
    220142,
+   220144,
    220145,
    220146,
    220148,
@@ -427,7 +425,6 @@
    220189,
    220190,
    220191,
-   220192,
    230033,
    230039,
    230040,
@@ -562,7 +559,7 @@
    240209
   ],
   "sp_spent": 383,
-  "stigma_spent": 295,
+  "stigma_spent": 300,
   "daevanion_cost": 416,
   "bonus": {
    "Punishment": 6,
@@ -574,7 +571,7 @@
   "effective_levels": {
    "Vicious Strike": 3,
    "Pummel": 4,
-   "Poach": 8,
+   "Poach": 7,
    "Shield Smite": 3,
    "Judgment": 23,
    "Flash Rampage": 12,
@@ -591,14 +588,13 @@
    "Guarding Seal": 13,
    "Impact Hit": 23,
    "Insulting Roar": 10,
-   "Fury": 11,
+   "Fury": 12,
    "Survival Willpower": 13,
-   "Block Pain": 12,
+   "Block Pain": 13,
+   "Second Skin": 20,
+   "Doom Shield": 20,
    "Assault Fury": 20,
-   "Executing Blade": 20,
-   "Taunt": 17,
-   "Comrade in Arms": 16,
-   "Armor of Balance": 17
+   "Executing Blade": 20
   },
   "specialties": [
    {
@@ -963,7 +959,7 @@
       "text": "-5s cooldown",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -981,7 +977,7 @@
       "text": "Heal over Time during Warding",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -1069,8 +1065,8 @@
     "id": 12130000,
     "skill": "Poach",
     "kind": "active",
-    "level": 8,
-    "slots": 1,
+    "level": 7,
+    "slots": 0,
     "automatic": false,
     "effects": [
      {
@@ -1078,8 +1074,8 @@
       "number": 1,
       "text": "Moves to the target if target has Incapacitated Immunity",
       "unlock": 8,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1087,7 +1083,7 @@
       "number": 2,
       "text": "-20% Status Effect Resist for 5s on hit",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -1096,7 +1092,7 @@
       "number": 3,
       "text": "Resets cooldown on defeating an enemy",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -1119,8 +1115,8 @@
       "free": false
      }
     ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
+    "next_effect_level": 8,
+    "next_slot_level": 8,
     "free": 0
    },
    {
@@ -1347,6 +1343,55 @@
     "free": 0
    },
    {
+    "id": 12070000,
+    "skill": "Doom Shield",
+    "kind": "stigma",
+    "level": 20,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 12070010,
+      "number": 1,
+      "text": "Resets [Annihilate] cooldown on hit",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12070020,
+      "number": 2,
+      "text": "+200 Block for 5s on hit",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12070030,
+      "number": 3,
+      "text": "Resets cooldown on defeating an enemy",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12070040,
+      "number": 4,
+      "text": "+25% Knockdown Chance",
+      "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 12410000,
     "skill": "Executing Blade",
     "kind": "stigma",
@@ -1396,149 +1441,51 @@
     "free": 0
    },
    {
-    "id": 12200000,
-    "skill": "Armor of Balance",
+    "id": 12190000,
+    "skill": "Second Skin",
     "kind": "stigma",
-    "level": 17,
+    "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 12200010,
+      "id": 12190010,
       "number": 1,
-      "text": "+20% Ailment-type, Mental-type Resist for the duration",
+      "text": "+10% all Element Tolerance for the duration",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12200020,
+      "id": 12190020,
       "number": 2,
-      "text": "+20% Move Speed for the duration",
+      "text": "+20% Block for the duration",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12200030,
+      "id": 12190030,
       "number": 3,
-      "text": "x1.5 [Warding Shield] effect for the duration",
+      "text": "x1.5 [Ironclad Defense] effect for the duration",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12200040,
+      "id": 12190040,
       "number": 4,
-      "text": "+50% additional Impact-type Resist",
+      "text": "+20% PvE Damage Tolerance increase and +10% PvP Damage Tolerance increase",
       "unlock": 20,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      }
     ],
-    "next_effect_level": 20,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 12120000,
-    "skill": "Taunt",
-    "kind": "stigma",
-    "level": 17,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 12120010,
-      "number": 1,
-      "text": "Adds 10% PvE Damage Tolerance reduction and 5% PvP Damage Tolerance reduction effect to Shrink",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12120020,
-      "number": 2,
-      "text": "+10% Shrink Attack reduction",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12120030,
-      "number": 3,
-      "text": "-5s cooldown",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12120040,
-      "number": 4,
-      "text": "+2s Taunt duration, +5s Shrink duration",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 20,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 12250000,
-    "skill": "Comrade in Arms",
-    "kind": "stigma",
-    "level": 16,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 12250010,
-      "number": 1,
-      "text": "Restores 25% of Max HP once if hit during Comrade in Arms while HP is 25% or less",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12250020,
-      "number": 2,
-      "text": "x1.5 [Guarding Seal] Protective Shield effect for the duration",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12250030,
-      "number": 3,
-      "text": "x1.5 [Block Pain] effect for the duration",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12250040,
-      "number": 4,
-      "text": "Restores 50% of caster's Max HP when the effect ends",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 20,
+    "next_effect_level": null,
     "next_slot_level": null,
     "free": 0
    }
@@ -1552,12 +1499,12 @@
   "judgment"
  ],
  "shares": {
-  "Judgment": 0.7193983352039038,
-  "Annihilate": 0.1329546486897508,
-  "Punishment": 0.06448857538752115,
-  "Executing Blade": 0.04102830488580933,
-  "Punishing Benediction": 0.037921141126848745,
-  "Assault Fury": 0.004208994706164793
+  "Judgment": 0.6787270999493191,
+  "Annihilate": 0.15222548872194086,
+  "Punishment": 0.07383574024744793,
+  "Executing Blade": 0.046975068748811466,
+  "Punishing Benediction": 0.0434175434843087,
+  "Assault Fury": 0.004819058848172407
  },
  "opener": [
   [
@@ -1740,26 +1687,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 16260.210985983154,
+     "score": 14257.794040863333,
      "dps": {
-      "pvp": 15906.179684663757,
-      "pvp_burst": 16614.242287302553
+      "pvp": 13847.999229679841,
+      "pvp_burst": 14667.588852046827
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 12951.737959554335,
+     "score": 11598.854025571709,
      "dps": {
-      "pvp": 9289.233631806115,
-      "pvp_burst": 16614.242287302553
+      "pvp": 8529.350496119943,
+      "pvp_burst": 14668.357555023476
      }
     },
     {
      "objective": "weighted",
-     "score": 16504.803338114365,
+     "score": 14563.287868211426,
      "dps": {
-      "pvp": 15943.605248376263,
-      "pvp_burst": 17066.001427852465
+      "pvp": 13925.239803420656,
+      "pvp_burst": 15201.335933002196
      }
     }
    ]

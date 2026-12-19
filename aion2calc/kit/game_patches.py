@@ -96,6 +96,42 @@ SEASON = 2
 BEFORE_SEASON_2 = frozenset()
 
 
+#: Season 2 changed some skills' damage in one mode only, mostly PvE ("PvE damage will be increased by approximately
+#: 50%"), and the tooltips carry the PvE value. The PvP mode, the generic player-target kit of every class
+#: (``kit/pvp.py``), multiplies those skills' tooltip damage by this since 0.2.532: the skill's coefficient before
+#: Season 2 (the class data of v0.2.515) over Season 2's, one ratio at every level from 10, times the notes' own PvP
+#: change where they give one. A chain step or a companion strike with no skill of its own in the class data is read
+#: from its skill's values in the generic kit, so it takes its skill's factor.
+SEASON_2_PVP_DAMAGE: dict[str, dict[int, float]] = {
+    # Keen Strike 0.769, Rending Blow 0.833, Rush Strike 0.5, Ruinous Blow 0.833 (Overhead Slam's halving is both modes')
+    "gladiator": {11020000: 0.769, 11010000: 0.833, 11360000: 0.5, 11100000: 0.833},
+    # Judgment: PvE +30 % (0.746) and PvP +10 %
+    "templar": {12240000: 0.821},
+    # Quick Slice 0.909, Savage Fang 0.833, Triniel's Dagger 0.769 (Savage Roar's +10 % is both modes')
+    "assassin": {13010000: 0.909, 13270000: 0.833, 13300000: 0.769},
+    # Tempest Shot 1.334, Drill Dart 0.769, Arrow Scattershot PvP -30 %, Burst Arrow PvE 0.446 and PvP +30 %, Deadshot
+    # 0.76, Explosive Arrow 0.555, Supporting Fire 0.869
+    "ranger": {14340000: 1.334, 14050000: 0.769, 14330000: 0.7, 14080000: 0.58, 14010000: 0.76, 14360000: 0.555,
+               14380000: 0.869},
+    # Firestorm 0.833, Blaze 0.833, Winter's Shackles PvE 0.269 and PvP +5 %, Frost Burst PvP +15 %
+    "sorcerer": {15040000: 0.833, 15050000: 0.833, 15110000: 0.283, 15220000: 1.15},
+    # Elemental Fusion: PvE -35 %
+    "spiritmaster": {16300000: 1.587},
+    # Incandescent Blow 0.907, Dark Crush 0.89, Spinning Strike 0.826, Wind's Promise 0.833
+    "chanter": {18040000: 0.907, 18100000: 0.89, 18290000: 0.826, 18800000: 0.833},
+    # Earth's Retribution 0.656, Judgment Thunder 0.825, Divine Aura 0.626, Condemnation 0.652, Bolt 0.758, Empyrean
+    # Lord's Grace 0.667, Noble Aura 0.907
+    "cleric": {17010000: 0.656, 17040000: 0.825, 17150000: 0.626, 17350000: 0.652, 17060000: 0.758, 17730000: 0.667,
+               17440000: 0.907},
+}
+
+
+def pvp_damage(cd, sid: int) -> float:
+    """What a skill's tooltip damage is multiplied by in the PvP mode (``SEASON_2_PVP_DAMAGE``; 1 for the rest, and for
+    class data from before Season 2, whose tooltips carry both modes' value)."""
+    return SEASON_2_PVP_DAMAGE.get(cd.cls, {}).get(sid, 1.0) if cd.season >= SEASON else 1.0
+
+
 def season_of(raw: dict) -> int:
     """The season a class's data is from: its ``season`` stamp, 1 without one."""
     season = raw.get("season") if isinstance(raw, dict) else None
