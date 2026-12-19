@@ -183,7 +183,8 @@ EFFECTS: dict[str, tuple] = {
         Effect(12720000, "heal_hp", (1, 2), pct=False, on="block", cooldown=3, label="Warding Shield: heal on Block"),
         Effect(12740000, "defense_pct", 0, on="always", label="Ironclad Defense: Defense"),
         Effect(12800000, "pvp_tol", 2, on="struck", duration=0, cooldown=3, label="Block Pain: PvP Damage Tolerance"),
-        Effect(12350000, "pvp_tol", 7, duration=4, cooldown_cut=(12350010, 5.0), label="Warding Strike: Warding"),
+        # Warding's PvP Damage Tolerance: the seventh value since Season 2 dropped the Judgment trigger's time (0.2.521)
+        Effect(12350000, "pvp_tol", 6, duration=4, cooldown_cut=(12350010, 5.0), label="Warding Strike: Warding"),
         Effect(12350000, "heal_hp", (2, 3), pct=False, cooldown_cut=(12350010, 5.0), label="Warding Strike: heal"),
         Effect(12190000, "pvp_tol", 1, duration=2, label="Second Skin: PvP Damage Tolerance"),
         Effect(12230000, "hp_pct", 0, duration=1, label="Noble Armor: Max HP"),

@@ -98,7 +98,7 @@ def test_the_typical_build_baseline_holds_to_the_characters_level_and_budgets(te
     assert b.daevanion_cost(templar) <= 40 and dv.connected(templar, b.daevanion)
     assert all(level <= trainable_level(templar.skills[sid], 24) for sid, level in b.sp.items())
     full = typical_build("templar")
-    assert full.level == 45 and len(full.stigmas) == 4
+    assert full.level == 45 and len(full.stigmas) == 5          # the top players wear five on Season 2's data (0.2.522)
     assert typical_build("templar", daev_budget=10000).daevanion == full.daevanion
 
 

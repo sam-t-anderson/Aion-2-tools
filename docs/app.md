@@ -965,7 +965,8 @@ When the app starts, a background sync checks for new and changed data. The sync
   brought up to Season 2: the Chanter since 0.2.518
   ([method](methodology.md#the-chanter-on-season-2-02518)), the Assassin since
   0.2.519 ([method](methodology.md#the-assassin-on-season-2-02519)), the Gladiator since 0.2.521
-  ([method](methodology.md#the-gladiator-on-season-2-02521)). The Brawler, which metabot.gg now lists, stays out of
+  ([method](methodology.md#the-gladiator-on-season-2-02521)), the Templar since 0.2.522
+  ([method](methodology.md#the-templar-on-season-2-02522)). The Brawler, which metabot.gg now lists, stays out of
   the class picker until the calculator models it
   ([method](methodology.md#metabotgg-refusing-the-launch-sync-and-season-2s-class-data-02516)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip

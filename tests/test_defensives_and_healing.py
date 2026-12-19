@@ -92,18 +92,23 @@ def test_every_class_has_defensive_passives_that_read_at_its_levels():
         # Defiance: 60 s at level 1, a second less a level, so three or four breaks in 180 s (the typical builds on
         # Season 2's data carry more Daevanion nodes, and Defiance levels with them; 0.2.520), 5 s of Tenacity each
         assert d.status_resist > 0.1 and d.breaks in (3, 4) and d.tenacity_s == pytest.approx(5.0 * d.breaks), cls
-    tmp = D.defensives("templar", typical_build("templar"), 180.0)
+    # without the stigmas the top players wear, whose own effects add to these (Noble Armor's Max HP on Season 2's
+    # typical build, 0.2.522)
+    plain = typical_build("templar")
+    plain.stigmas = {}
+    tmp = D.defensives("templar", plain, 180.0)
     cd = ClassData("templar")
-    lv = typical_build("templar").effective_levels(cd)
+    lv = plain.effective_levels(cd)
     eh = cd.vals(12710000, lv[12710000])                                           # Enhance Health
     assert tmp.stats["hp"] == pytest.approx(eh[0]) and tmp.stats["hp_pct"] == pytest.approx(eh[1] / 100)
     # a higher passive level gives more; a stigma counts only when slotted, its options at their stigma level
     b = typical_build("templar")
+    b.stigmas = {}
     b.sp[12710000] = 10
     assert D.defensives("templar", b, 180.0).stats["hp"] > tmp.stats["hp"]
     assert "pvp_tol" in tmp.stats
     b2 = typical_build("templar")
-    b2.stigmas[12190000] = 4                                                       # Second Skin, below level 20
+    b2.stigmas = {12190000: 4}                                                     # Second Skin, below level 20
     with_skin = D.defensives("templar", b2, 180.0)
     up = 10.0 / 90.0                                                                # 10 s at level 4 (14.5 at 10), cd 90 s
     v = cd.vals(12190000, 4)

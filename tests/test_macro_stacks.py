@@ -85,7 +85,8 @@ def test_the_templars_macro_is_built_from_hotbar_keys(templar, plan):
     assert all(len(k) == 1 for k in keys if "vicious_strike" in k)   # ... and if on a line, never stacked
     assert "punishing_strike" not in placed                          # Pummel's key presses its chain step
     manual = [m[0] if isinstance(m, tuple) else m for m in plan.manual]
-    assert "punishment" in manual                                    # a charge skill: a macro only taps it
+    # Punishment, a charge skill a macro only taps before Season 2, is an instant press since (0.2.522): on a key
+    assert "punishment" in placed and "punishment" not in manual
     assert all(kit.actions[m].requires_charge or (kit.actions[m].cooldown or 0) >= 30 for m in manual)
     assert "judgment" in placed
     # beats the best layout of one skill per line (by 1.03 % in 0.2.377 and 0.97 % in 0.2.378, whose search takes
@@ -110,7 +111,10 @@ def test_the_plan_saves_and_shows_its_keys(templar, plan):
     assert len(keys) == len(lines) == len(doc["steps"])              # each key on one line, with its own binding
     stacks = [s for s in view["hotbar"]["slots"] if s.get("stack")]
     assert sorted(s["binding"] for s in stacks) == sorted(keys - {"LMB"})
-    assert next(s for s in view["hotbar"]["slots"] if s["key"] == "punishment")["manual"]
+    # Punishment is pressed by its key since Season 2 (0.2.522), no longer by hand as a charge skill
+    punishment = next(s for s in view["hotbar"]["slots"] if "punishment" in [x if isinstance(x, str) else x["key"]
+                                                                            for x in s.get("stack") or []])
+    assert not punishment["manual"]
 
 
 def test_the_basic_attack_may_keep_a_line_of_its_own(templar):
