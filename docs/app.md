@@ -266,7 +266,7 @@ Recovered build titles use saved character identity and PvE/PvP mode when availa
 
 ## Experimental PvP optimization
 
-My Character provides separate PvE and PvP damage actions. PvP uses the generic class kit against a stationary neutral player proxy, excludes PvE/boss stat buckets and learned PvE skill/proc/critical calibration, and assesses sustained (180 seconds) and burst (30 seconds) damage. Saved results retain this model description. It does not optimize dedicated PvP progression, defensive skill use, crowd control, movement or opponent-specific defenses, and its skill coefficients are not validated PvP coefficients. PvP output is excluded from PvE community preset submission.
+My Character provides separate PvE and PvP damage actions. PvP uses the generic class kit against a stationary neutral player proxy, excludes PvE/boss stat buckets and learned PvE skill/proc/critical calibration, and assesses sustained (180 seconds) and burst (30 seconds) damage. Saved results retain this model description. It does not optimize dedicated PvP progression, defensive skill use, crowd control, movement or opponent-specific defenses, and its skill coefficients are not validated PvP coefficients. PvP output is excluded from PvE community preset submission. Since 0.2.532 the PvP mode takes a skill's PvP damage where Season 2 changed its damage in one mode only, as a tooltip shows the PvE value ([method](methodology.md#season-2s-one-mode-damage-changes-02532)).
 
 The optional HP reserve below also applies to PvP. It models your manual pressure assumptions, not verified opponent builds or win probability.
 

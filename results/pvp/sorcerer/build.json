@@ -159,10 +159,10 @@
  },
  "daevanion_budget": 417,
  "dps": {
-  "pvp": 8002.181641735594,
-  "pvp_burst": 20511.591508083602
+  "pvp": 8942.509714434082,
+  "pvp_burst": 15624.649320226883
  },
- "score": 14256.886574909598,
+ "score": 12283.579517330483,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -228,7 +228,7 @@
    "Flame Arrow": [
     "+20% MP restored",
     "Absorbs 100, 100% HP",
-    "+50% Multi-Hit Chance on hit"
+    "Reset [Blaze] cooldown on landing [Pyroclasm]"
    ],
    "Ice Chain": [],
    "Firestorm": [
@@ -244,22 +244,22 @@
    "Blaze": [],
    "Flame Scattershot": [],
    "Frost": [
-    "-5s cooldown",
+    "Restores 200 MP",
     "Reset [Frost Burst] cooldown on landing Frost"
    ],
    "Winter's Shackles": [
     "Changes to mobile skill",
-    "30% chance to inflict Frost for 3s on landing [Winter's Shackles]",
-    "Adds [Winter's Illusion] Chain Skill"
+    "Adds [Winter's Illusion] Chain Skill",
+    "-15s [Winter's Shackles] cooldown"
    ],
    "Frost Burst": [
     "Absorbs 700, 700% HP",
+    "Changes to mobile skill",
     "Ignores Block and Evasion and lands as a Critical Hit"
    ],
    "Wish of Concentration": [
-    "-10% MP Cost",
     "+10% additional Attack",
-    "-10s all skill cooldowns"
+    "+500 Max MP"
    ],
    "Hellfire": [
     "+30% Skill Speed",
@@ -426,7 +426,6 @@
    630067,
    630068,
    630069,
-   630070,
    630071,
    630072,
    630079,
@@ -439,6 +438,7 @@
    630096,
    630097,
    630098,
+   630099,
    630102,
    630103,
    630108,
@@ -561,10 +561,10 @@
    "Firestorm": 6,
    "Hellfire": 6,
    "Winter's Shackles": 6,
+   "Frost": 2,
    "Flame Arrow": 6,
-   "Frost Burst": 2,
+   "Frost Burst": 6,
    "Bittercold Wind": 6,
-   "Wish of Concentration": 6,
    "Robe of Flame": 6,
    "Grace of Enhancement": 6
   },
@@ -575,10 +575,10 @@
    "Bittercold Wind": 20,
    "Blaze": 2,
    "Flame Scattershot": 3,
-   "Frost": 14,
+   "Frost": 16,
    "Winter's Shackles": 20,
-   "Frost Burst": 16,
-   "Wish of Concentration": 20,
+   "Frost Burst": 20,
+   "Wish of Concentration": 14,
    "Hellfire": 20,
    "Defiance": 7,
    "Fire Mark": 12,
@@ -746,7 +746,7 @@
       "text": "+50% Multi-Hit Chance on hit",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -762,6 +762,64 @@
       "id": 15210050,
       "number": 5,
       "text": "Reset [Blaze] cooldown on landing [Pyroclasm]",
+      "unlock": 16,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 15220000,
+    "skill": "Frost Burst",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 15220010,
+      "number": 1,
+      "text": "Absorbs 700, 700% HP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15220020,
+      "number": 2,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15220030,
+      "number": 3,
+      "text": "75% chance to Knock Back 2m",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 15220040,
+      "number": 4,
+      "text": "Ignores Block and Evasion and lands as a Critical Hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15220050,
+      "number": 5,
+      "text": "50% chance to reset cooldown",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -853,7 +911,7 @@
       "text": "30% chance to inflict Frost for 3s on landing [Winter's Shackles]",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -880,135 +938,19 @@
       "text": "-15s [Winter's Shackles] cooldown",
       "unlock": 16,
       "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 15310000,
-    "skill": "Wish of Concentration",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 15310010,
-      "number": 1,
-      "text": "-10% MP Cost",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15310020,
-      "number": 2,
-      "text": "+10% additional Attack",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15310030,
-      "number": 3,
-      "text": "+500 Max MP",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15310040,
-      "number": 4,
-      "text": "+10% Combat Speed",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15310050,
-      "number": 5,
-      "text": "-10s all skill cooldowns",
-      "unlock": 16,
-      "available": true,
       "selected": true,
       "free": false
      }
     ],
     "next_effect_level": null,
     "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 15220000,
-    "skill": "Frost Burst",
-    "kind": "active",
-    "level": 16,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 15220010,
-      "number": 1,
-      "text": "Absorbs 700, 700% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15220020,
-      "number": 2,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15220030,
-      "number": 3,
-      "text": "75% chance to Knock Back 2m",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15220040,
-      "number": 4,
-      "text": "Ignores Block and Evasion and lands as a Critical Hit",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15220050,
-      "number": 5,
-      "text": "50% chance to reset cooldown",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": 20,
     "free": 0
    },
    {
     "id": 15150000,
     "skill": "Frost",
     "kind": "active",
-    "level": 14,
+    "level": 16,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -1018,7 +960,7 @@
       "text": "Restores 200 MP",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -1027,7 +969,7 @@
       "text": "-5s cooldown",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -1052,6 +994,64 @@
       "id": 15150050,
       "number": 5,
       "text": "+1s Frost duration",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 15310000,
+    "skill": "Wish of Concentration",
+    "kind": "active",
+    "level": 14,
+    "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 15310010,
+      "number": 1,
+      "text": "-10% MP Cost",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 15310020,
+      "number": 2,
+      "text": "+10% additional Attack",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15310030,
+      "number": 3,
+      "text": "+500 Max MP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15310040,
+      "number": 4,
+      "text": "+10% Combat Speed",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 15310050,
+      "number": 5,
+      "text": "-10s all skill cooldowns",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1542,50 +1542,46 @@
   ]
  },
  "policy": [
-  "blaze",
-  "bittercold_wind",
-  "firestorm",
-  "hellfire",
-  "delayed_explosion",
-  "fire_wall",
-  "wish_of_concentration",
-  "glacial_smite",
-  "assault_bombardment",
   "winter_s_shackles",
-  "lumiel_s_space",
+  "hellfire",
+  "firestorm",
+  "blaze",
   "frost_burst",
-  "frost",
+  "delayed_explosion",
+  "assault_bombardment",
+  "bittercold_wind",
+  "lumiel_s_space",
+  "fire_wall",
+  "glacial_smite",
   "flame_arrow"
  ],
  "shares": {
-  "Bittercold Wind": 0.36050497835274486,
-  "Flame Arrow": 0.3307769726019736,
-  "Grace of Enhancement": 0.0740579391684971,
-  "Hellfire": 0.058399977142128426,
-  "Firestorm": 0.045304923264231745,
-  "Frost Burst": 0.03012690273138416,
-  "Winter's Shackles (chain)": 0.023665642156680818,
-  "Winter's Shackles": 0.015822011752471707,
-  "Frost": 0.011872401487005347,
-  "Glacial Smite": 0.01043123089394159,
-  "Delayed Explosion": 0.010117494115214745,
-  "Lumiel's Space (chain)": 0.009141152070773342,
-  "Assault Bombardment": 0.0076472861042617205,
-  "Lumiel's Space": 0.006148001758136961,
-  "Fire Wall": 0.005983086400551509
+  "Bittercold Wind": 0.4775430473116658,
+  "Flame Arrow": 0.30417216892077703,
+  "Grace of Enhancement": 0.06751657238845583,
+  "Hellfire": 0.049944429896428874,
+  "Firestorm": 0.03899258535416589,
+  "Winter's Shackles (chain)": 0.010650384984343897,
+  "Glacial Smite": 0.00972796127335922,
+  "Delayed Explosion": 0.008845722506528424,
+  "Lumiel's Space (chain)": 0.00784533091665524,
+  "Winter's Shackles": 0.0071806443449315424,
+  "Assault Bombardment": 0.006513168625518572,
+  "Fire Wall": 0.005789530252845754,
+  "Lumiel's Space": 0.00527845322432486
  },
  "opener": [
   [
    0.0,
-   "bittercold_wind"
+   "winter_s_shackles"
   ],
   [
    0.91,
-   "firestorm"
+   "hellfire"
   ],
   [
-   1.82,
-   "hellfire"
+   1.63,
+   "firestorm"
   ],
   [
    2.53,
@@ -1593,135 +1589,135 @@
   ],
   [
    3.44,
-   "fire_wall"
-  ],
-  [
-   4.35,
-   "wish_of_concentration"
-  ],
-  [
-   4.94,
-   "firestorm"
-  ],
-  [
-   5.84,
-   "glacial_smite"
-  ],
-  [
-   6.75,
    "assault_bombardment"
   ],
   [
-   7.66,
-   "winter_s_shackles"
-  ],
-  [
-   8.57,
-   "hellfire"
-  ],
-  [
-   9.29,
+   4.35,
    "bittercold_wind"
   ],
   [
-   10.19,
-   "firestorm"
-  ],
-  [
-   11.1,
+   5.26,
    "lumiel_s_space"
   ],
   [
-   12.01,
+   6.17,
+   "fire_wall"
+  ],
+  [
+   7.08,
+   "firestorm"
+  ],
+  [
+   7.98,
+   "glacial_smite"
+  ],
+  [
+   8.89,
+   "flame_arrow"
+  ],
+  [
+   9.66,
+   "hellfire"
+  ],
+  [
+   10.38,
+   "flame_arrow"
+  ],
+  [
+   11.15,
+   "flame_arrow"
+  ],
+  [
+   11.92,
+   "firestorm"
+  ],
+  [
+   12.83,
+   "flame_arrow"
+  ],
+  [
+   13.6,
+   "flame_arrow"
+  ],
+  [
+   14.37,
+   "flame_arrow"
+  ],
+  [
+   15.14,
+   "flame_arrow"
+  ],
+  [
+   15.9,
+   "flame_arrow"
+  ],
+  [
+   16.67,
+   "firestorm"
+  ],
+  [
+   17.58,
+   "flame_arrow"
+  ],
+  [
+   18.35,
+   "hellfire"
+  ],
+  [
+   19.07,
+   "flame_arrow"
+  ],
+  [
+   19.84,
+   "flame_arrow"
+  ],
+  [
+   20.61,
+   "flame_arrow"
+  ],
+  [
+   21.38,
+   "firestorm"
+  ],
+  [
+   22.29,
    "delayed_explosion"
   ],
   [
-   12.92,
-   "frost"
-  ],
-  [
-   13.83,
-   "frost_burst"
-  ],
-  [
-   14.74,
-   "flame_arrow"
-  ],
-  [
-   15.5,
-   "firestorm"
-  ],
-  [
-   16.41,
-   "flame_arrow"
-  ],
-  [
-   17.18,
-   "hellfire"
-  ],
-  [
-   17.9,
-   "flame_arrow"
-  ],
-  [
-   18.67,
-   "flame_arrow"
-  ],
-  [
-   19.44,
-   "flame_arrow"
-  ],
-  [
-   20.21,
-   "firestorm"
-  ],
-  [
-   21.12,
-   "flame_arrow"
-  ],
-  [
-   21.89,
-   "flame_arrow"
-  ],
-  [
-   22.66,
-   "flame_arrow"
-  ],
-  [
-   23.43,
-   "flame_arrow"
-  ],
-  [
-   24.2,
-   "flame_arrow"
-  ],
-  [
-   24.97,
-   "firestorm"
-  ],
-  [
-   25.87,
-   "flame_arrow"
-  ],
-  [
-   26.64,
-   "hellfire"
-  ],
-  [
-   27.36,
-   "flame_arrow"
-  ],
-  [
-   28.13,
+   23.19,
    "bittercold_wind"
   ],
   [
-   29.04,
-   "frost"
+   24.1,
+   "flame_arrow"
   ],
   [
-   29.95,
-   "frost_burst"
+   24.87,
+   "flame_arrow"
+  ],
+  [
+   25.64,
+   "flame_arrow"
+  ],
+  [
+   26.41,
+   "firestorm"
+  ],
+  [
+   27.32,
+   "flame_arrow"
+  ],
+  [
+   28.09,
+   "winter_s_shackles"
+  ],
+  [
+   29.0,
+   "hellfire"
+  ],
+  [
+   29.72,
+   "flame_arrow"
   ]
  ],
  "stats": {
@@ -1751,26 +1747,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 12218.573472690598,
+     "score": 10498.532541496652,
      "dps": {
-      "pvp": 11502.445983633554,
-      "pvp_burst": 12934.70096174764
+      "pvp": 9770.207188943432,
+      "pvp_burst": 11226.857894049872
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 13746.29687018825,
+     "score": 11396.02945237715,
      "dps": {
-      "pvp": 7218.269846157226,
-      "pvp_burst": 20274.323894219273
+      "pvp": 6402.052989902962,
+      "pvp_burst": 16390.00591485134
      }
     },
     {
      "objective": "weighted",
-     "score": 14256.886574909598,
+     "score": 12283.579517330483,
      "dps": {
-      "pvp": 8002.181641735594,
-      "pvp_burst": 20511.591508083602
+      "pvp": 8942.509714434082,
+      "pvp_burst": 15624.649320226883
      }
     }
    ]

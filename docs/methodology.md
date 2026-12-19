@@ -2210,6 +2210,40 @@ My Character provides separate PvE and PvP damage actions. PvP uses the generic 
 
 The optional HP reserve below also applies to PvP, but it is a manual incoming-pressure constraint, not a simulation of an optimized opponent or a competitive win probability.
 
+### Season 2's one-mode damage changes (0.2.532)
+
+The 16 December 2026 update (Season 2) changed many skills' damage in PvE only ("PvE damage will be increased by
+approximately 50%"), a few in PvP only, and Judgment, Burst Arrow and Winter's Shackles in each mode by its own amount.
+A tooltip carries one value, the PvE one, so from each class's move to Season 2 (0.2.518–0.2.529) until 0.2.532 the
+PvP mode read the PvE value: the Spiritmaster's Elemental Fusion 35 % low, the Cleric's skills up to 60 % high. Since
+0.2.532 the PvP mode multiplies those skills' tooltip damage by their PvP factor (`kit.game_patches.SEASON_2_PVP_DAMAGE`):
+the skill's coefficient before Season 2 (the class data of v0.2.515) over Season 2's, one ratio at levels 10 to 20,
+times the notes' own PvP change where they give one. The ratios match the notes' changes (Condemnation 0.652 for
+"+50 %", Elemental Fusion 1.587 for "-35 %", Divine Aura 0.626 for "+60 %"); where they don't quite (Burst Arrow's PvE
+"+100 %" is 2.24 times in the data, Winter's Shackles' "+250 %" 3.72 times), the data's is taken.
+
+| Class | Skills (PvP factor) |
+|---|---|
+| Gladiator | Keen Strike 0.769, Rending Blow 0.833, Rush Strike 0.5, Ruinous Blow 0.833 |
+| Templar | Judgment 0.821 (PvE +30 %, PvP +10 %) |
+| Assassin | Quick Slice 0.909, Savage Fang 0.833, Triniel's Dagger 0.769 |
+| Ranger | Tempest Shot 1.334, Drill Dart 0.769, Arrow Scattershot 0.7 (PvP −30 % only), Burst Arrow 0.58 (PvE ×2.24, PvP +30 %), Deadshot 0.76, Explosive Arrow 0.555, Supporting Fire 0.869 |
+| Sorcerer | Firestorm 0.833, Blaze 0.833, Winter's Shackles 0.283 (PvE ×3.72, PvP +5 %), Frost Burst 1.15 (PvP +15 % only) |
+| Spiritmaster | Elemental Fusion 1.587 |
+| Chanter | Incandescent Blow 0.907, Dark Crush 0.89, Spinning Strike 0.826, Wind's Promise 0.833 |
+| Cleric | Earth's Retribution 0.656, Judgment Thunder 0.825, Divine Aura 0.626, Condemnation 0.652, Bolt 0.758, Empyrean Lord's Grace 0.667, Noble Aura 0.907 |
+
+A chain step or a companion strike the notes name with its skill (Thunder and Lightning, Discharge, Divine Punishment,
+Breaking Slice) has no skill of its own in the class data; the generic kit reads it from its skill's values, so it takes
+its skill's factor. A change "in both modes" (Overhead Slam's halving, Savage Roar's +10 %, Grace of Enhancement's
++50 %) is in the tooltip already and has none. Left out: the notes' PvE changes to an option or a scaling the generic
+kit doesn't read (Insignia Explosion's per-Insignia scaling, Fire Wall's Embers bonus, Elemental Fusion's level-8
+delayed damage), and Empyrean Lord's Grace's hit, whose tooltip ("deals {2}-{3} Earth damage on landing an attack")
+the generic kit has never read as a proc, in either mode. A future balance patch that changes these skills again in
+one mode would need the table measured again.
+
+PRESETS
+
 ### Personal multi-scenario optimization
 
 Personal character search can use its primary scenario or an equal-weight pair within the same mode. Frozen gear, Genus lines, point budgets and HP/trained-skill reserves are shared across scenarios. Current-build specialties and priority are evaluated with the same selected objective before comparison. Full weighted simulations score specialty/stigma choices, skill curves and priority changes; weighted finite-difference slopes guide approximate board proposals before full-score acceptance. Results preserve both component DPS and combined modeled DPS. Higher combined damage does not guarantee higher primary damage, survivability or PvP win probability. Ancillary skill-share, macro and sensitivity views remain primary-scenario views.
