@@ -19,7 +19,7 @@ from .render.boards import render_boards
 from .render.links import (gamers4life_build_url, gamers4life_daevanion_url, metabot_build_url,
                            metabot_daevanion_url)
 from .run import kit_module, prepare
-from .scenarios import SCENARIOS, typical_build, comparison_scenario
+from .scenarios import SCENARIOS, comparison_scenario, has_typical_build, typical_build
 from .sim.engine import Sim
 
 
@@ -95,15 +95,31 @@ def kr_share_overlap(cls: str, shares: dict) -> dict | None:
     if not path.exists():
         return None
     cd = ClassData(cls)
+    from .combat.a2log import IMPORT_ONLY_CLASSES
+    alias = getattr(kit_module(cls), "SKILL_OF", {}) if cls in IMPORT_ONLY_CLASSES else {}
+
+    def global_id(code):
+        # the Brawler's Korean runs name its Rampage variants and chain steps by ids its class data doesn't hold:
+        # each counts as the skill it belongs to (0.2.530)
+        if cls in IMPORT_ONLY_CLASSES and code not in cd.skills:
+            from .meter.a2parser.lookup import has_skill, skill_name
+            if has_skill(code):
+                name = skill_name(code).replace(" [Rampage]", "")
+                hit = cd.by_name.get(alias.get(name, name))
+                if hit:
+                    return hit["id"]
+        return code
     kr: dict = {}
     for v in json.loads(path.read_text(encoding="utf-8"))["skills"].values():
         if v["code"]:
-            kr[v["code"]] = kr.get(v["code"], 0.0) + v["mean_share"]
+            code = global_id(v["code"])
+            kr[code] = kr.get(code, 0.0) + v["mean_share"]
     tot = sum(kr.values()) or 1.0
     kr = {k: v / tot for k, v in kr.items()}
     sim: dict = {}
     for name, v in shares.items():
         base = name.split(" (")[0]
+        base = alias.get(base, base)
         s = cd.by_name.get(base) or next((x for n, x in cd.by_name.items() if base.startswith(n)), None)
         if s:
             sim[s["id"]] = sim.get(s["id"], 0.0) + v
@@ -132,6 +148,8 @@ def _board_images(cd, build, comm, out: Path, daev_budget: int) -> None:
         render_boards(cd, build.daevanion, str(out / "images" / "daevanion_ariel.png"),
                       f"{cls.capitalize()} L45 (global) — Ariel board ({build.ariel_cost(cd)} Daevanion Crystal: Ariel)",
                       boards=(ARIEL,), summary_lines=board_lines)
+    if comm is None:                    # no typical build to draw (the Brawler, 0.2.530)
+        return
     comm_crystal = {n for n in comm.daevanion if cd.node_index[n][0]["name"] in CRYSTAL_BOARDS}
     render_boards(cd, comm_crystal, str(out / "images" / "daevanion_community.png"),
                   f"{cls.capitalize()} L45 — most common global top-player Daevanion (metabot, aggregate)",
@@ -192,8 +210,9 @@ def _build_card(cd, summary: dict, build, policy, out: Path) -> None:
                       f"Damage Boost bucket: {100 * st['boost_bucket']:.1f}%",
                       f"Combat Speed: {100 * st['combat_speed']:.1f}%   Cooldown Red.: {100 * st['cdr']:.1f}%",
                       f"DPS  {scen_name}: {dps[scen_name]:,.0f}   {other}: {dps[other]:,.0f}",
-                      f"vs typical top build: {100 * (dps[scen_name] / base['community_optimized_rotation'] - 1):+.1f}%"
-                      + (" (unpaused reference)" if summary.get("action_timing") else " (same rotation optimizer)"),
+                      (f"vs typical top build: {100 * (dps[scen_name] / base['community_optimized_rotation'] - 1):+.1f}%"
+                       + (" (unpaused reference)" if summary.get("action_timing") else " (same rotation optimizer)"))
+                      if base else "vs typical top build: none for this class yet",
                       f"macro execution: {100 * m['dps_macro'] / m['dps_priority']:.1f}% of ideal priority"]
         links = summary["links"]
         render_build_card(
@@ -271,7 +290,8 @@ def rerender(out_dir: str) -> str:
             mp = plan_macro(stats.derived(), kit, policy, scen.target, scen.config)
             summary["macro"] = describe_plan(mp)
         path.write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
-    _board_images(ClassData(cls), build, typical_build(cls), Path(out_dir), summary["daevanion_budget"])
+    _board_images(ClassData(cls), build, typical_build(cls) if has_typical_build(cls) else None, Path(out_dir),
+                  summary["daevanion_budget"])
     _build_card(ClassData(cls), summary, build, policy, Path(out_dir))
     return write_markdown(summary, out_dir, extra={
         "gear_lines": _gear_lines(lo), "weapon_compare": summary.get("weapon_compare"),
@@ -367,27 +387,32 @@ def run_report(cls: str, out_dir: str, scenario_name: str = "boss", daev_budget:
     build, policy = res.build, res.policy
 
     # baseline: the typical top global build (live statistics) with the best legal
-    # specs for its levels, played with the default priority and with an optimized rotation
-    opt.log("Report: scoring the typical top-player build at the same budgets, for comparison")
-    comm = typical_build(cls, sp_budget=opt.sp_budget, stigma_points=opt.stigma_points, level=level,
-                         daev_budget=daev_budget)
-    if bonus_pool:
+    # specs for its levels, played with the default priority and with an optimized rotation; none for a class whose
+    # top players metabot.gg doesn't track (the Brawler, 0.2.530)
+    comm = naive = comm_rot = comm_other = None
+    if has_typical_build(cls):
+        opt.log("Report: scoring the typical top-player build at the same budgets, for comparison")
+        comm = typical_build(cls, sp_budget=opt.sp_budget, stigma_points=opt.stigma_points, level=level,
+                             daev_budget=daev_budget)
+    if comm is not None and bonus_pool:
         # the same bonus levels from gear rolls and arcana cards (none past a skill's last level): the gain is what
         # the allocation and the rotation add
         reach = opt._with_gear(comm).effective_levels(cd)
         comm.bonus = {sid: n for sid, n in ((sid, min(v, (cd.skills[sid].get("max") or 40) - reach.get(sid, 1)))
                                             for sid, v in build.bonus.items()) if n > 0}
-    baseline_opt = (optimizer_for(cls, baseline_scen, baseline_other, objective, verbose=False, level=level)
-                    if (skill_reserves or {}).get("specs") or (survival or {}).get("action_windows") else opt)
-    comm = baseline_opt.optimize_specs(comm, list(kit_module(cls, pvp=scen.target.is_player).build_kit(baseline_opt._with_gear(comm), cd).policy))
-    cd_, cb, ckit, cstats = prepare(comm, baseline_scen)
-    naive = Sim(cstats.derived(), ckit.actions, ckit.policy, baseline_scen.target, baseline_scen.config,
-                hooks=ckit.hooks, cond_mods=ckit.cond_mods).run()
-    comm_rot = optimize_rotation(cstats.derived(), ckit, baseline_scen.target, baseline_scen.config, restarts=2)
+    if comm is not None:
+        baseline_opt = (optimizer_for(cls, baseline_scen, baseline_other, objective, verbose=False, level=level)
+                        if (skill_reserves or {}).get("specs") or (survival or {}).get("action_windows") else opt)
+        comm = baseline_opt.optimize_specs(comm, list(kit_module(cls, pvp=scen.target.is_player).build_kit(baseline_opt._with_gear(comm), cd).policy))
+        cd_, cb, ckit, cstats = prepare(comm, baseline_scen)
+        naive = Sim(cstats.derived(), ckit.actions, ckit.policy, baseline_scen.target, baseline_scen.config,
+                    hooks=ckit.hooks, cond_mods=ckit.cond_mods).run()
+        comm_rot = optimize_rotation(cstats.derived(), ckit, baseline_scen.target, baseline_scen.config, restarts=2)
 
     final, kit, stats = _sim(build, scen, policy, record_damage=True)
     final_other, _, _ = _sim(build, other, policy, record_damage=True)
-    comm_other, _, _ = _sim(comm, baseline_other, comm_rot.policy)
+    if comm is not None:
+        comm_other, _, _ = _sim(comm, baseline_other, comm_rot.policy)
     # The same rotation stretched over the share of a boss fight the class's recorded players spend pressing
     # nothing or dodging (sim.engine.FIGHT_INACTIVE): a whole fight's DPS beside the rotation's, for the fight
     # scenario of the two that has the party taking damage.
@@ -433,8 +458,8 @@ def run_report(cls: str, out_dir: str, scenario_name: str = "boss", daev_budget:
         "damage_traces": {name: {"version": 1, "duration_s": result.duration, "total": result.total,
                                   "events": result.damage_events}
                           for name, result in ((scenario_name, final), (other_name, final_other))},
-        "baseline": {"community_naive": naive.dps, "community_optimized_rotation": comm_rot.dps,
-                     "community_other_scenario": comm_other.dps},
+        "baseline": ({"community_naive": naive.dps, "community_optimized_rotation": comm_rot.dps,
+                      "community_other_scenario": comm_other.dps} if comm is not None else None),
         "build": {"sp": {cd.skills[k]["name"]: v for k, v in sorted(build.sp.items())},
                   "sp_spent": build.sp_spent(), "stigma_spent": build.stigma_spent(),
                   "sp_unspent": max(0, opt.sp_budget - build.sp_spent()),
@@ -497,10 +522,10 @@ def run_report(cls: str, out_dir: str, scenario_name: str = "boss", daev_budget:
         if progress:
             progress("World PvP: scoring survival and crowd control on the final build")
         world = assess_world(cls, build, scen, policy)
-        typical = assess_world(cls, comm, baseline_scen, comm_rot.policy)
+        typical = assess_world(cls, comm, baseline_scen, comm_rot.policy) if comm is not None else None
         summary["world_pvp"] = {**world, "typical_build": {k: typical[k] for k in
                                                            ("score", "dps", "alive_share", "acting_share", "effective_hp",
-                                                            "control_s_per_min", "controlled_self")}}
+                                                            "control_s_per_min", "controlled_self")} if typical else None}
         summary["objective"] = {"kind": "world", "weights": {scenario_name: 1.0}, "components": {scenario_name: world["dps"]},
                                 "score": world["score"], "durations": {scenario_name: scen.config.duration},
                                 "label": "World PvP score (DPS x share of the fight survived x share not controlled)",

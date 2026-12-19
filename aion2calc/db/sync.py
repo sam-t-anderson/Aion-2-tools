@@ -6,9 +6,10 @@ How it finds things
     * the equipment universe is whatever metabot's category pages list
       (weapons, armor, accessories, arcana, theostones), so new items appear
       automatically.
-    * classes are discovered from the sitemap, so a new class shows up too, once
-      the calculator models it (``a2log.UNMODELLED_CLASSES``); a class whose kit
-      reads the data from before Season 2 keeps its copy (``BEFORE_SEASON_2``).
+    * classes are discovered from the sitemap: the calculator's eight and the
+      classes it scores for imported characters (``a2log.IMPORT_ONLY_CLASSES``,
+      the Brawler since 0.2.530); a class whose kit reads the data from before
+      Season 2 keeps its copy (``BEFORE_SEASON_2``).
 
 What it writes
     * items into the SQLite catalog (``db/store.py``)
@@ -27,7 +28,7 @@ import time
 import traceback
 from dataclasses import dataclass, field
 
-from ..combat.a2log import UNMODELLED_CLASSES
+from ..combat.a2log import IMPORT_ONLY_CLASSES
 from ..kit.base import valid_base_stats
 from ..kit.game_patches import BEFORE_SEASON_2, SEASON
 from ..paths import read_json, write_user_json
@@ -208,10 +209,11 @@ class Sync:
     def _classes(self, conn, pages: dict[str, str]) -> list[str]:
         urls = {u: m for u, m in pages.items() if re.fullmatch(r".*/en/aion-2/classes/[a-z]+", u)}
         listed = sorted(u.rsplit("/", 1)[-1] for u in urls) or list(metabot.CLASSES)
-        # Left out (0.2.516): a class the calculator does not model yet (the Brawler, whose page metabot.gg has listed
-        # since December 2026, would join the class picker on the data-driven kit, without the Rage and Rampage it
-        # plays by), and a class whose kit reads the data from before Season 2, which keeps the copy it has.
-        found = [c for c in listed if c not in UNMODELLED_CLASSES and c not in BEFORE_SEASON_2]
+        # Read: the calculator's classes and those it scores for imported characters (the Brawler since 0.2.530; a
+        # class metabot.gg lists that the calculator doesn't know is left out, 0.2.516). Left out too: a class whose kit
+        # reads the data from before Season 2, which keeps the copy it has.
+        known = set(metabot.CLASSES) | set(IMPORT_ONLY_CLASSES)
+        found = [c for c in listed if c in known and c not in BEFORE_SEASON_2]
         changed = []
         self._say("classes", f"{len(found)} classes", 0, len(found))
         for i, cls in enumerate(found):

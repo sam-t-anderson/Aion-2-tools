@@ -71,6 +71,12 @@ What the profile does not show, and how it is handled:
 | bonus from owned (unequipped) titles | estimated (+4 Attack, +20 Crit, +30 Accuracy) |
 | stats of uncommon wings | counted only for wings in a small table (Ultimate Daeva Wings) |
 
+**Brawlers** (since 0.2.530). An imported Brawler is scored and optimized like the other classes, on a model built
+from its Season 2 skill values and the top Korean training-dummy runs, as no global Brawler fight has been recorded
+yet; the page says so. metabot.gg tracks no Brawler players yet, so there is no typical top build to compare it with,
+and the class picker, the bundled builds and the class comparison leave the Brawler out
+([method](methodology.md#the-brawler-on-season-2-02530)).
+
 **Imported before** lists the newest eight imports. Click one to fetch its current official profile again. This refresh is separate from reopening a saved optimization snapshot.
 
 **At launch** (since 0.2.329). Two settings under **Settings → App & data → My Character at launch**, both off by default: *Show the character you opened last when My Character opens* opens the page straight on the newest of the characters imported before, from the snapshot saved at its last import, so it shows at once and without asking the official site; *Refresh that character from the official site when the app opens* fetches its current profile instead of showing that snapshot. With **Page at launch** set to My Character, the app starts on your character. The character opens once per app session; **Imported before** and **Search** work as before.
@@ -971,8 +977,9 @@ When the app starts, a background sync checks for new and changed data. The sync
   ([method](methodology.md#the-sorcerer-on-season-2-02527)), the Spiritmaster since 0.2.528
   ([method](methodology.md#the-spiritmaster-on-season-2-02528)) and the Cleric since 0.2.529
   ([method](methodology.md#the-cleric-on-season-2-02529)), so every class the calculator models now syncs Season 2's
-  data. The Brawler, which metabot.gg now lists, stays out of the class picker until the calculator models it
-  ([method](methodology.md#metabotgg-refusing-the-launch-sync-and-season-2s-class-data-02516)).
+  data. Since 0.2.530 the sync reads the Brawler's page too, for imported Brawlers; the class picker leaves the
+  Brawler out until metabot.gg tracks Brawler players
+  ([method](methodology.md#the-brawler-on-season-2-02530)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit.
 

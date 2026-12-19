@@ -15,10 +15,9 @@ from .rsc import find_object, flight, resolve_text_refs, text_lines
 BASE = "https://metabot.gg/en/aion-2"
 CLASSES = ["gladiator", "templar", "assassin", "ranger",
            "sorcerer", "spiritmaster", "cleric", "chanter"]
-#: classes a refresh skips while metabot shows no page for them: the Brawler (the client's Fighter), whose page
-#: metabot has shown since December 2026 (read 18 December). ``python -m aion2calc refresh --only brawler`` reads it;
-#: the launch sync leaves it out while the calculator does not model it (``a2log.UNMODELLED_CLASSES``).
-UPCOMING = ["brawler"]
+#: classes a refresh skips while metabot shows no page for them; none since metabot.gg showed the Brawler's
+#: (December 2026), which a refresh reads with the calculator's eight (``a2log.IMPORT_ONLY_CLASSES``, 0.2.530)
+UPCOMING: list[str] = []
 
 
 def class_data(cls: str, fresh: bool = False) -> dict:

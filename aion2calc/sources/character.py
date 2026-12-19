@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from ..kit.base import Build, ClassData, stigma_points_to_reach
 from ..model.character import LABEL_MAP, parse_bonus_text
-from ..combat.a2log import UNMODELLED_CLASSES
+from ..combat.a2log import IMPORT_ONLY_CLASSES
 from .official import CLASS_KEYS, key_of
 
 #: official stat id -> (Stats field, scale for plain numbers); "%" values divide by 100
@@ -137,12 +137,12 @@ def faction_of(profile: dict) -> str | None:
 def from_profile(ch: dict) -> ImportedCharacter:
     p = ch["profile"]
     cls = CLASS_KEYS.get(p.get("className"), (p.get("className") or "").lower())
-    if cls in UNMODELLED_CLASSES:
-        raise ValueError(f"{p.get('characterName') or 'This character'} is a Brawler. The calculator models the eight "
-                         "classes out in the global game: the Brawler's skills are in the global client without "
-                         "their names or values, so its builds cannot be scored until the class comes out there.")
     cd = ClassData(cls)
     warnings = []
+    if cls in IMPORT_ONLY_CLASSES:
+        # the Brawler since 0.2.530: its kit reads the Season 2 tooltips and the Korean training-dummy runs
+        warnings.append("No global Brawler fight has been recorded yet: its scores come from the Season 2 tooltips and "
+                        "the top Korean training-dummy runs, and have no typical top build to compare with.")
     if cd.raw.get("base_stats_source") == "bundled fallback":
         warnings.append("Synced base stats were incomplete; scoring uses the bundled class base-stat table.")
     comps, systems = [], {"equipment": [], "arcana": [], "manastones": [], "titles": [], "skills": [],

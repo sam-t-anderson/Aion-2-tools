@@ -1,3 +1,13 @@
+## Imported Brawlers are scored (0.2.530)
+
+**You can now import a Brawler on My Character.** Its current build is scored, and the optimizer finds the best build for its gear and points, as for the other classes. Until now, importing a Brawler only said the class wasn't modelled.
+
+- **What the model is built from:** the Brawler's Season 2 skill values from metabot.gg, and the top ten Korean training-dummy runs for how the class plays. Rampage stays up the whole fight, the Roundhouse and Flurry chains fill in, Chain Fist comes round after Roundhouse's hits, and Ascending Blow is saved for Martial Spirit.
+- **Not yet checked against the global game:** no global Brawler fight has been recorded, and the page says so.
+- **No typical build to compare with:** metabot.gg tracks no Brawler players yet. An imported Brawler's results have no typical top build beside them, and the class picker, the bundled builds and the class comparison still leave the Brawler out.
+- **Not modelled yet:** Sweeping Kick and Focused Block, which need the boss's attacks to Block; Shoulder Tackle, which hits after a Dodge; Rage itself, so Full Force counts at its lowest damage; and the class's defences and healing.
+- **Kept up to date:** the launch sync now updates the Brawler's class data.
+
 ## The Cleric on Season 2 (0.2.529)
 
 **The Cleric's calculations now use Season 2's values**, the eighth and last class the calculator models. The model follows the 16 December patch notes:

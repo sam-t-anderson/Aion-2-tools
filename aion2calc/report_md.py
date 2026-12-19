@@ -173,8 +173,9 @@ def write_markdown(summary: dict, out_dir: str, extra: dict | None = None) -> st
     w("| Build | " + scen + " DPS | " + other + " DPS |")
     w("|---|---:|---:|")
     w(f"| **Optimized (this report)** | **{s['dps'][scen]:,.0f}** | **{s['dps'][other]:,.0f}** |")
-    w(f"| Typical top global build, optimized rotation | {base['community_optimized_rotation']:,.0f} | {base['community_other_scenario']:,.0f} |")
-    w(f"| Typical top global build, default priority | {base['community_naive']:,.0f} | — |")
+    if base:
+        w(f"| Typical top global build, optimized rotation | {base['community_optimized_rotation']:,.0f} | {base['community_other_scenario']:,.0f} |")
+        w(f"| Typical top global build, default priority | {base['community_naive']:,.0f} | — |")
     fight = s.get("whole_fight")
     if fight and fight.get("dps") is not None and fight.get("scenario"):
         w(f"\n**Whole fight:** {fight['dps']:,.0f} DPS on the {fight['scenario']} scenario, the same rotation stretched over "
@@ -187,15 +188,19 @@ def write_markdown(summary: dict, out_dir: str, extra: dict | None = None) -> st
         w(f"\n**Healing:** {heal['per_minute']:,.0f} a minute in a boss fight ({heal['hps']:,.0f} HPS; {top}): each heal at "
           f"this build's level times {heal['multiplier']:.2f} for its Attack (1 + Attack / 2,000, measured from recorded "
           "heals), as often as the recorded healers heal (a heal over time counted by what its ticks took, 0.2.401).")
-    gain = s["dps"][scen] / base["community_optimized_rotation"] - 1
-    w(f"\nThe optimized build is **{100 * gain:+.1f}%** over the typical top global build played with the same "
-      f"rotation optimizer, and **{100 * (s['dps'][scen] / base['community_naive'] - 1):+.1f}%** over that build "
-      "played with the default priority. *Typical top global build* = average skill levels, the four most-picked "
-      "damage stigmas and the most-picked Daevanion nodes of the top tracked global L45 players of this class "
-      "(metabot.gg live data), fitted to this build's skill and stigma points (spare points raise its most-levelled "
-      "skills and stigmas first) and given the best legal specializations for its levels (specs are not published)"
-      + (", with the same bonus levels from gear rolls and arcana cards as this build"
-         if s.get("bonus_allowance") else "") + ".\n")
+    if not base:
+        w("\nThere is no typical top global build for this class to compare with: metabot.gg lists no top "
+          "players' picks for it yet (the Brawler, scored for imported characters since 0.2.530).\n")
+    else:
+        gain = s["dps"][scen] / base["community_optimized_rotation"] - 1
+        w(f"\nThe optimized build is **{100 * gain:+.1f}%** over the typical top global build played with the same "
+          f"rotation optimizer, and **{100 * (s['dps'][scen] / base['community_naive'] - 1):+.1f}%** over that build "
+          "played with the default priority. *Typical top global build* = average skill levels, the four most-picked "
+          "damage stigmas and the most-picked Daevanion nodes of the top tracked global L45 players of this class "
+          "(metabot.gg live data), fitted to this build's skill and stigma points (spare points raise its most-levelled "
+          "skills and stigmas first) and given the best legal specializations for its levels (specs are not published)"
+          + (", with the same bonus levels from gear rolls and arcana cards as this build"
+             if s.get("bonus_allowance") else "") + ".\n")
 
     w("## Rotation (priority list)\n")
     w("Use the highest skill that is ready; the last entry is the filler.\n")
