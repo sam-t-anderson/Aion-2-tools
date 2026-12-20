@@ -1,3 +1,11 @@
+## Wave Armor's burn, Enhanced Crimson Flames and Deadshot's level 16 (0.2.545)
+
+**Three damage effects the tooltips give no number for now count.**
+
+- **Wave Armor (Gladiator)** is a burn over its 10 seconds (20 at level 20), ticking once a second like every other burn in the game data. The calculator took it for a single hit. A burn's ticks ignore the boss's Defense, so it now deals about twice what it did when pressed.
+- **Enhanced Crimson Flames (Griffon Arrow at level 15, Ranger):** while the burn is on the target, each of the Ranger's hits adds an extra hit, sized and timed from a recorded Ranger who had it: 0.68 of the burn's value, at most once every 0.64 seconds. A Ranger with the arrow at level 15 or higher gains about 8% boss DPS.
+- **Deadshot's level 16 (Ranger):** "Extra damage on landing [Deadshot]" now counts at +30%, as the calculator values the other options that give no number.
+
 ## Passive procs no longer multi-hit (0.2.544)
 
 **Procs no longer get the Multi-Hit chance.** In recorded fights, passives' hits and on-hit extra hits never multi-hit, and neither do the attacks of the stigma summons Noble Aura and Supporting Fire's orb. The calculator still gave them all the Multi-Hit chance, so it counted them slightly high.
