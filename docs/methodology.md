@@ -2739,9 +2739,20 @@ every damage record with its extra hits. An attacker's class comes from its own 
 
 Enhanced Embers' and Frostbite's hits are recorded under Fire Wall's and Cold Storm's own ids: these are the ones after
 the wall is gone, or after the storm's first hit, which nothing else deals. Fire Wall's own hits while it stands,
-its first among them, multi-hit as the Sorcerers' pressed hits do. Under today's meter the Water and Wind Spirits
-also deal hits under a second family of ids (16990002, 16990003, named basic attacks too) that don't multi-hit (2 of
-890). The archive's 0.2.307 exports have none of them, and the kit doesn't model them.
+its first among them, multi-hit as the Sorcerers' pressed hits do.
+
+The Water and Wind Spirits also send records under a second family of ids (16990002, 16990003, named basic attacks
+too), 890 of them in the captures, 2 with extra hits. They are not damage. Each lands on the Spiritmaster, one for
+each of the Spirit's basic attacks that lands on an enemy (the Wind Spirit's 61 for 61 and 34 for 34, the Water
+Spirit's 19 for 21 and 9 for 9 in two captures). These are the summons' tooltips' restores, "each time an attack
+lands":
+
+* *The Wind Spirit* "restores 1.5% of the Spiritmaster's HP". Its records read 68 to 258, by the player.
+* *The Water Spirit* restores MP. Its records read 20 in every capture.
+
+The game sends these restores in the layout of a damage record. The meter's fights leave them out (none in a replayed
+capture's nine fights, as in the archive's 0.2.307 exports), and the kit counts none of them as damage, rightly.
+(0.2.544 first described them as Spirit hits the kit doesn't model; corrected the same day.)
 
 **What the model does now.** `model.damage.expected_hit` gives a hit tagged `"proc"` no Multi-Hit chance, the
 buffs' that land every Multi-Hit whole included. That covers every passive's hit in the kits, the generic reading's
