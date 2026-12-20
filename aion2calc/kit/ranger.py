@@ -28,7 +28,7 @@ from dataclasses import replace
 from ..model.stats import MULTIHIT_FULL
 from ..sim.engine import Action
 from .base import Build, ClassData
-from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
+from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, press_before, spec_options  # noqa: F401
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -326,10 +326,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     # Supporting Fire and Griffon Arrow, read from their tooltips, come before Tempest Shot, which is pressed whenever
     # nothing else is ready: below it they never came up, and the recorded Rangers press both (``PRESSED_FALLBACKS``).
     # Ambush Kick and Ensnaring Trap stay below it, as no recorded Ranger pressed either.
-    for key in PRESSED_FALLBACKS:
-        if key in policy and "tempest_shot" in policy:
-            policy.remove(key)
-            policy.insert(policy.index("tempest_shot"), key)
+    press_before(policy, PRESSED_FALLBACKS, "tempest_shot")
     add_weave(A, WEAVE, sn_f, sn_c, mp=120 * (1.2 if has("SNIPE", 1) else 1.0), skip=("snipe",), element=el("SNIPE"))
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler, notes=notes, levels=L)

@@ -10892,7 +10892,7 @@
   }
  },
  "baseline": {
-  "community_naive": 18029.566438891492,
+  "community_naive": 18029.042544520515,
   "community_optimized_rotation": 18668.008818928945,
   "community_other_scenario": 21561.582446506447
  },

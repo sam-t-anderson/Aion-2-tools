@@ -563,16 +563,18 @@ def _policy(actions: dict, filler: str) -> list:
     # Sword Aura Rampage first: it is there only in a stagger window, once (0.2.379).
     # Buffs, then the Ruinous Blow nuke and Rage Burst, then Rush Strike and Mocking Blade: since Season 2 these
     # four grant the Furor that Overhead Slam needs, and the two gap-closers restore or cost no MP and hit hard, so
-    # they come back on cooldown. Then the Overhead Slam + Upward Strike core and Rending Blow with the Smashing
-    # Blow that follows it (the highest-frequency damage skills in a real parse; Smashing Blow first, as it is only
-    # there in Rending Blow's chain window and costs the same MP), then the damage stigmas. The basic chain comes
-    # next: it is the Gladiator's MP engine (every step restores MP), so it must out-prioritise the low-damage
-    # crowd-control skills left — otherwise, when Rending Blow has drained MP, the engine would cast a
+    # they come back on cooldown. Then the damage stigmas, on their cooldowns: below the core they never came up
+    # (before 0.2.542), Rending Blow and Smashing Blow being always ready one or the other, and the recorded
+    # Gladiators who carry Lifestealing Blade press it on its cooldown. Then the Overhead Slam + Upward Strike core
+    # and Rending Blow with the Smashing Blow that follows it (the highest-frequency damage skills in a real parse;
+    # Smashing Blow first, as it is only there in Rending Blow's chain window and costs the same MP). The basic
+    # chain comes next: it is the Gladiator's MP engine (every step restores MP), so it must out-prioritise the
+    # low-damage crowd-control skills left — otherwise, when Rending Blow has drained MP, the engine would cast a
     # non-restoring CC skill instead and the rotation would starve. A real dummy parse skipped those skills
     # before Season 2, so they stay below the always-available filler.
     damage = ["sword_aura_rampage", "zikel", "lunge", "ruinous_blow", "rage", "rush_strike", "mocking_blade",
-              "overhead_slam", "basic_combo", "rending_blow",
-              "lifesteal", "assault", "forcedrest", "wrathwave", "fracrush", "bladetoss"]
+              "lifesteal", "assault", "forcedrest", "wrathwave", "fracrush", "bladetoss",
+              "overhead_slam", "basic_combo", "rending_blow"]
     cc = ["aerial_snare", "leaping_slam", "ankle_slice", "crushing_wave"]
     pol = [k for k in damage if k in actions]
     if filler in actions:

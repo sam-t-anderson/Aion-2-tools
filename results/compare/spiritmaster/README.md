@@ -18,7 +18,7 @@ Damage objective subject to the saved HP and trained-skill reserves. Balanced us
 |---|---:|---:|
 | **Optimized (this report)** | **25,125** | **28,986** |
 | Typical top global build, optimized rotation | 18,668 | 21,562 |
-| Typical top global build, default priority | 18,030 | — |
+| Typical top global build, default priority | 18,029 | — |
 
 **Whole fight:** 20,738 DPS on the boss scenario, the same rotation stretched over the 30% of a recorded boss fight this class's players spend pressing nothing or dodging (the log server's public uploads). The table above is the rotation's own DPS, which the optimizer compares builds by; a parse on the log server is a whole fight's.
 

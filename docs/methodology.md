@@ -2485,12 +2485,13 @@ over time ([below](#damage-over-time-in-the-tooltip-reading-02540)): its Crimson
 from it (median of 7 player-fights). Its hit alone was worth less than the Tempest Shots it costs at the typical
 build's level 1 (14,613 DPS pressing it, against 14,733).
 
-Three other kits have an always-ready skill above the skills they read from tooltips, so those skills don't come up in
-the default priority either: Keen Strike for the Gladiator's Crushing Wave, Wave Armor and Tenaciousness, Combustion
-for the Spiritmaster's Flame Blessing and Jointstrike: Corrode, and Incandescent Blow for the Chanter's Guardian
-Blessing after its first use. The Gladiator keeps its crowd-control skills there on purpose, Crushing Wave among
-them, as a recorded dummy fight skipped them. The optimizer's priority search can still move any of these skills up
-where it pays.
+Three other kits had an always-ready core above the skills they read from tooltips, so those skills didn't come up in
+the default priority either: the Spiritmaster's Combustion above Flame Blessing and Jointstrike: Corrode, the
+Chanter's Incandescent Blow above Guardian Blessing after its first use, and the Gladiator's Rending Blow and Smashing
+Blow, one of the two always ready, above Crushing Wave, Wave Armor and Tenaciousness and the kit's own damage stigmas.
+The Gladiator keeps its crowd-control skills there on purpose, Crushing Wave among them, as a recorded dummy fight
+skipped them. 0.2.542 moves the ones the recorded players press above the core
+([below](#the-default-priority-presses-what-players-press-02542)).
 
 The Ranger's bundled builds, searched again:
 
@@ -2587,6 +2588,59 @@ The Sorcerer's example in `results/sorcerer_l45`, which the planner and the log 
 import, kept the class comparison's boss build from before this version, and the numbers it was saved with (78,525 boss
 DPS, about 74,000 with the fix), until 0.2.541 made it the class comparison's boss build again: 78,108 boss DPS, with
 Hellfire as its one manual key and four macro keys.
+
+### The default priority presses what players press (0.2.542)
+
+Each kit's default priority ends in an always-ready core, and nothing below it comes up:
+
+* Tempest Shot for the Ranger;
+* Combustion for the Spiritmaster;
+* Incandescent Blow with Onslaught for the Chanter;
+* for the Gladiator, Rending Blow and the Smashing Blow of its chain, one of the two always ready.
+
+`kit.common.fallback_to_generic` puts the skills a kit reads from tooltips just before its filler, below that core. The
+Gladiator's kit also listed its own damage stigmas after its core. So none of these skills was pressed in a default
+rotation. The optimizer's priority search could move them up, but the default priority is what the typical builds, an
+imported character's current rotation and the class comparison's typical top build play.
+
+`kit.common.press_before` now moves a kit's cooldown skills above its core where the recorded players press them. The
+counts are presses of each skill in the archived recordings' boss fights of 60 s or more; a skill's ticks and chain,
+which the log names as casts, count once.
+
+| Class | Moved above the core | Recorded presses | Left below |
+|---|---|---|---|
+| Gladiator | Its damage stigmas: Lifestealing Blade, Assault Strike, Forced Restraint, Wrath Wave, Fracturing Rush, Blade Toss | Lifestealing Blade in 9 of 60 player-fights, on its cooldown; no recorded Gladiator carried the others | Tenaciousness (32 of 60, see below); Wave Armor (none); Crushing Wave and the other crowd-control skills (5 of 60) |
+| Spiritmaster | Flame Blessing | 7 of 13 | Jointstrike: Corrode (8 of 13, see below); Cursed Cloud, Cry of Terror, Seize Magic (none) |
+| Chanter | Guardian Blessing (a buff from level 15, its Wind's Promise option) | 4 of 49, on its cooldown | |
+| Ranger | Supporting Fire and Griffon Arrow ([0.2.539](#supporting-fires-orb-02539), [0.2.540](#damage-over-time-in-the-tooltip-reading-02540)) | 18 and 12 of 22 | Ambush Kick, Ensnaring Trap (none) |
+
+Two of the skills recorded players press stay below:
+
+* *Tenaciousness* makes the Gladiator immune to damage for 3 s. Its level-15 +20 % Attack lasts those 3 s and doesn't
+  pay for the press (−0.3 % at level 20), so it is pressed for survival, which a DPS rotation doesn't value.
+* *Jointstrike: Corrode*'s reading lacks the Spirit's joint attack and "Increases damage taken from the Spirit by 10%",
+  both of which the Spiritmaster kit would need to model. Without them it costs 1.8 to 2.8 % of the typical build's
+  damage when pressed.
+
+Each moved skill, pressed, in the typical build with it in place:
+
+* *Gladiator*: Lifestealing Blade adds 1.7 % at level 1 (the typical build's) and 2.4 % at 20; the other damage
+  stigmas 0.2 to 1.5 %.
+* *Spiritmaster*: Flame Blessing adds 0.2 % at level 1, 3.0 % at 10 and 6.1 % at 20.
+* *Chanter*: Guardian Blessing adds 3.0 % at levels 15 and 20, pressed every 120 s where it came up once a fight.
+
+The typical builds: the Gladiator's boss fight goes from 11,976 to 12,176 DPS and the Spiritmaster's from 15,822 to
+15,855; no other class's changes.
+
+The bundled boss builds don't change: their optimized priorities already pressed these skills. Searched again, the
+Gladiator's and the Spiritmaster's searches found better builds (33,231 DPS against 32,824, and 25,814 against
+25,125), but each reads the same on the code before. Those gains are the search's, not this change's, so the stored
+builds are kept. The Chanter's search found none better (45,221 against 45,258).
+
+What changes is each class page's typical top build played with the default priority. The class comparison's typical
+column doesn't use it; it takes that build with its rotation optimized. The Gladiator's goes from 30,414 to 30,715, the
+Chanter's from 26,977 to 28,469 (Guardian Blessing on its cooldown), and the Spiritmaster's stays at 18,029. These are
+computed as the report computes them, which reproduces the stored values on the code before.
 
 ### Personal multi-scenario optimization
 
