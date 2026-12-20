@@ -2784,6 +2784,34 @@ Ranger's builds find nothing better: its boss build 41,091 against the stored bu
 against 16,564.7.
 The Sorcerer example (`results/sorcerer_l45`) follows the class comparison's Sorcerer build again (78,043).
 
+### Burns and options with no number (0.2.545)
+
+The tooltip reading skipped three damage effects because their tooltips give no number or no interval:
+
+* *Wave Armor* (Gladiator): "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}". With no
+  interval, the reading took its value for one hit on the cast. It's now a burn of that total over its time (10 s,
+  20 s at level 20). It ticks once a second (`kit.generic.DOT_DEFAULT_EVERY`), as all twelve burns the tooltips do time
+  tick. No recorded Gladiator pressed it. Its ticks ignore the boss's Defense, as every burn's do, where the hit's
+  small flat value lost much of itself to it. Pressed before the typical build's core, it deals 0.91 % of the damage at
+  level 1 (0.49 % as a hit) and 1.43 % at level 20 (0.65 %).
+* *Enhanced Crimson Flames*, Griffon Arrow's level 15 (Ranger): "Extra damage when hit while afflicted with Crimson
+  Flames". One recorded Ranger had it, over 10 of its burns. While the burn lasted, each of the Ranger's hits landed
+  an extra Griffon Arrow hit: 242 in all, a median 0.64 s apart (tenth percentile 0.51 s). A median one was 6.84 of the
+  burn's ticks, a tick a tenth of the burn's tooltip value, and 3 of the 242 multi-hit. The reading now lands one on
+  each of the caster's hits while its burn lasts: 0.68 of the burn's tooltip value, at most one every 0.64 s, as a
+  proc (`ENHANCED_DOT_FRAC`, `ENHANCED_DOT_ICD`). The arrow's own hit, which lays the burn, doesn't set one off. In the
+  recorded Ranger's fights the extra hits were 14.1 % of its damage in the 21 s after each arrow, about 6 to 7 % over
+  a fight with an arrow every 45 s. The typical Ranger's, with the arrow at level 15, read 7.7 % of its damage.
+* *Deadshot*'s level 16 (Ranger): "Extra damage on landing [Deadshot]". The kits value an "extra damage" option with
+  no number at 30 % (Burst Arrow's, Ruinous Blow's, Pummel's). Deadshot's had been left out of the Ranger kit, and of
+  the PvP mode's reading, whose rule read "Extra damage on hit" only.
+
+Three other options read as extra damage but aren't. The Brawler's Time Bomb (level 15) and Discharge Energy (level
+20) change where the hit lands: at the caster, or around the target. Judgment's and Dark Crush's need an Impact-type
+status, which a boss doesn't take.
+
+<!-- PENDING-EFFECT -->
+
 ### Personal multi-scenario optimization
 
 Personal character search can use its primary scenario or an equal-weight pair within the same mode. Frozen gear, Genus lines, point budgets and HP/trained-skill reserves are shared across scenarios. Current-build specialties and priority are evaluated with the same selected objective before comparison. Full weighted simulations score specialty/stigma choices, skill curves and priority changes; weighted finite-difference slopes guide approximate board proposals before full-score acceptance. Results preserve both component DPS and combined modeled DPS. Higher combined damage does not guarantee higher primary damage, survivability or PvP win probability. Ancillary skill-share, macro and sensitivity views remain primary-scenario views.

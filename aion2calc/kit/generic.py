@@ -495,7 +495,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             summon["every"] = summon["icd"] + 1 / (ORB_TRIGGERS_PER_S * summon["chance"])
         # buff skills: "Increases ... Attack by {0}% ... for {n}"
         buff_stats = {}
-        if not pairs:
+        if not pairs and not dot:              # a burn of its own (Wave Armor's, 0.2.545) makes a damage skill
             m = re.search(r"Attack by \{(\d+)\}%", tip)
             md = re.search(r"for \{(\d+)\}", tip)
             if m and md:
@@ -534,11 +534,11 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 for field, value in raised.items():
                     buff_stats[field] = buff_stats.get(field, 0.0) + value
                 timed = timed or bool(buff_stats) or bool(timed_proc) or bool(summon)
-            if not buff_stats and not timed and not dot and not control_of(s["name"], tip, v, active_specs):
-                continue      # utility skill: not part of a DPS rotation (a burn of its own is damage, 0.2.545)
+            if not buff_stats and not timed and not control_of(s["name"], tip, v, active_specs):
+                continue      # utility skill: not part of a DPS rotation
             cast = BUFF_CAST
         effect = None
-        mde = re.search(r"for \{(\d+)\}", tip) if pairs and (amplify or opt_stats) else None
+        mde = re.search(r"for \{(\d+)\}", tip) if (pairs or dot) and (amplify or opt_stats) else None
         if mde and int(mde.group(1)) < len(v) and isinstance(v[int(mde.group(1))], dict):
             # a damage skill's options for as long as its effect lasts, the tooltip's "for {n}": its "xN [passive]
             # effect for the duration" (Wave Armor's Murderous Burst), and since 0.2.537 its stat options (Flame
