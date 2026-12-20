@@ -85,17 +85,20 @@ def test_guardian_blessing_raises_the_chanters_winds_promise():
 
 
 def test_flame_blessings_options_last_its_duration():
+    """Its buff since 0.2.538, Flame Blessing being a buff with an extra hit (tests/test_timed_procs_and_summons.py)."""
     cd, _b, kit, sim, _hits = _boss("spiritmaster", {"Flame Blessing": 15})
     _cast(kit, sim, "flame_blessing")
-    effect = sim.buffs["flame_blessing_effect"]
-    assert effect.stats == pytest.approx({"crit": 100.0, "crit_dmg": 0.10})
-    assert effect.until == pytest.approx(ms(cd.vals(cd.by_name["Flame Blessing"]["id"], 15)[3]))
+    buff = sim.buffs["flame_blessing"]
+    assert buff.stats == pytest.approx({"crit": 100.0, "crit_dmg": 0.10})
+    assert buff.until == pytest.approx(ms(cd.vals(cd.by_name["Flame Blessing"]["id"], 15)[3]))
 
 
 def test_noble_auras_own_critical_hit():
+    """On its summon's attacks since 0.2.538 (tests/test_timed_procs_and_summons.py)."""
     _cd, _b, kit, sim, hits = _boss("cleric", {"Noble Aura": 5})
     _cast(kit, sim, "noble_aura")
-    assert hits[0][3]["mods"]["crit"] == pytest.approx(200.0)
+    sim._advance_to(3.0)
+    assert hits and all(h[3]["mods"]["crit"] == pytest.approx(200.0) for h in hits)
 
 
 def test_tenaciousness_attack_option():
