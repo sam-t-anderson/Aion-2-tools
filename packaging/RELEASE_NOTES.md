@@ -1,3 +1,10 @@
+## The Sorcerer example matches the class comparison again (0.2.541)
+
+**The Sorcerer example the planner and the log review show before you import a character now uses the class comparison's current boss build.** It still had the build from before 0.2.540, with numbers that counted Fire Wall's and Cold Storm's burns ten times over.
+
+- **Its numbers:** 78,108 boss DPS (78,525 before), with Soul Freeze in place of Assault Bombardment.
+- **Its rotation:** Hellfire is the one manual key, held to a level-3 charge, and four macro keys hold the rest.
+
 ## Burns, bleeds and poisons count everywhere (0.2.540)
 
 **Damage over time now counts in PvP, and the Sorcerer's Fire Wall and Cold Storm burns are fixed in boss fights.**

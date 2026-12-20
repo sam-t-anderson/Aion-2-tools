@@ -2584,8 +2584,9 @@ The Assassin's and Spiritmaster's searches found nothing better than their store
 the code now reads them. No PvP recording checks the burns' values in PvP; they are the boss fights' measure.
 
 The Sorcerer's example in `results/sorcerer_l45`, which the planner and the log review show for the Sorcerer before an
-import, is the class comparison's boss build as it was before this version, and keeps the numbers it was saved with
-(78,525 boss DPS, about 74,000 with the fix).
+import, kept the class comparison's boss build from before this version, and the numbers it was saved with (78,525 boss
+DPS, about 74,000 with the fix), until 0.2.541 made it the class comparison's boss build again: 78,108 boss DPS, with
+Hellfire as its one manual key and four macro keys.
 
 ### Personal multi-scenario optimization
 

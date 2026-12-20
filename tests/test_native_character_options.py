@@ -166,29 +166,29 @@ def test_the_skill_reserves_panel(qapp, view, tmp_path):
     panel = SkillReserves(store, key, view, toasts.append)
     assert panel.button.text() == c.RESERVES_TITLE and not panel.body.isVisibleTo(panel)            # closed
     names = [panel.table.cell(i + 1, 1).text() for i in range(len(panel.rows))]
-    # the example's skills (Season 2's, 0.2.527: Bittercold Wind trained, five stigmas)
-    assert len(names) == 27 and names[:3] == ["Bittercold Wind", "Blaze", "Firestorm"] and names[22] == "Cold Storm · keep equipped"
+    # the example's skills (0.2.541: five stigmas, Soul Freeze before Cold Storm)
+    assert len(names) == 27 and names[:3] == ["Bittercold Wind", "Blaze", "Hellfire"] and names[23] == "Cold Storm · keep equipped"
     retained = [i for i, box in enumerate(panel.boxes) if box.isChecked()]
-    assert retained == [1, 2, 22]                         # kept, an effect kept (Firestorm), a stigma kept
-    assert [panel.levels[i].text() for i in (1, 2, 11, 22, 26)] == ["8", "10", "1", "15", "10"]
+    assert retained == [1, 4, 23]                         # kept, an effect kept (Firestorm), a stigma kept
+    assert [panel.levels[i].text() for i in (1, 4, 11, 23, 26)] == ["8", "10", "1", "15", "10"]
     assert [f.isEnabled() for f in panel.levels] == [i in retained for i in range(27)]               # the others off
-    assert [check.isChecked() for _e, check in panel.effects[2]] == [False, True, False, False, False]
+    assert [check.isChecked() for _e, check in panel.effects[4]] == [False, True, False, False, False]
     assert panel.effects[1][0][1].text() == "1. Absorbs 300, 300% HP · effect Lv 8" and panel.effects[13] == []
     # a box, a minimum and an effect: each kept at once
-    panel.boxes[4].click()                                # Hellfire
-    assert panel.levels[4].isEnabled()
-    _typed(panel.levels[4], "7")
-    panel.effects[3][1][1].click()                        # an effect retains its skill (Flame Scattershot)
-    assert panel.boxes[3].isChecked() and panel.levels[3].isEnabled()
+    panel.boxes[2].click()                                # Hellfire
+    assert panel.levels[2].isEnabled()
+    _typed(panel.levels[2], "7")
+    panel.effects[7][1][1].click()                        # an effect retains its skill (Flame Scattershot)
+    assert panel.boxes[7].isChecked() and panel.levels[7].isEnabled()
     assert json.loads(store.value(key)) == {"sp": {"15010000": 10, "15040000": 10, "15050000": 8, "15060000": 7},
                                             "stigmas": {"15200000": 15},
                                             "specs": {"15010000": [15010020], "15040000": [15040020]}}
     # a minimum outside its range: said, and not kept
-    _typed(panel.levels[22], "21")
+    _typed(panel.levels[23], "21")
     assert toasts == [c.RESERVE_BAD] and json.loads(store.value(key))["stigmas"] == {"15200000": 15}
     with pytest.raises(ValueError, match="Reserve levels must be whole numbers"):
         panel.read()
-    _typed(panel.levels[22], "20")
+    _typed(panel.levels[23], "20")
     assert panel.read()["stigmas"] == {"15200000": 20} and len(toasts) == 1
     # nothing kept: every minimum off at its trained level
     (tmp_path / "fresh").mkdir()
