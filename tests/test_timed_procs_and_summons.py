@@ -192,15 +192,16 @@ def test_supporting_fire_takes_its_pvp_factor():
     assert pvp_damage(cd, sid) == pytest.approx(0.869, abs=0.001)
 
 
-def test_the_rangers_boss_fight_presses_supporting_fire():
-    """It comes before Tempest Shot, which is pressed whenever nothing else is ready: below it, it never came up
-    before 0.2.539. Ambush Kick and Ensnaring Trap stay below it, as no recorded Ranger pressed them, and Griffon Arrow
-    until its burn is read."""
+def test_the_rangers_boss_fight_presses_supporting_fire_and_griffon_arrow():
+    """Both come before Tempest Shot, which is pressed whenever nothing else is ready: below it neither came up,
+    Supporting Fire before 0.2.539 and Griffon Arrow before 0.2.540, when the tooltip reading took its burn. Ambush
+    Kick and Ensnaring Trap stay below it, as no recorded Ranger pressed them."""
     _cd, kit, sim, _hits = _sim("ranger", {"Supporting Fire": 10, "Griffon Arrow": 10, "Ambush Kick": 1,
                                            "Ensnaring Trap": 1})
     pol = [p if isinstance(p, str) else p[0] for p in kit.policy]
-    assert pol.index("supporting_fire") < pol.index("tempest_shot")
-    assert min(pol.index(k) for k in ("griffon_arrow", "ambush_kick", "ensnaring_trap")) > pol.index("tempest_shot")
+    assert max(pol.index("supporting_fire"), pol.index("griffon_arrow")) < pol.index("tempest_shot")
+    assert min(pol.index("ambush_kick"), pol.index("ensnaring_trap")) > pol.index("tempest_shot")
     res = sim.run()
-    assert res.casts.get("supporting_fire", 0) >= 2
+    assert res.casts.get("supporting_fire", 0) >= 2 and res.casts.get("griffon_arrow", 0) >= 3
     assert res.damage_by.get("Supporting Fire", 0) > 0.03 * res.total
+    assert res.damage_by.get("Griffon Arrow (Crimson Flames)", 0) > 0

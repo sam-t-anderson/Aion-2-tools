@@ -1,3 +1,18 @@
+## Burns, bleeds and poisons count everywhere (0.2.540)
+
+**Damage over time now counts in PvP, and the Sorcerer's Fire Wall and Cold Storm burns are fixed in boss fights.**
+
+- **What was missing:** the PvP mode reads every skill from its tooltip, and boss fights read some skills the same way. That reading counted no damage over time at all. It now counts the burns of 12 skills: Drill Dart's Bleed and Griffon Arrow's Crimson Flames (Ranger), Fire Wall and Cold Storm (Sorcerer), Jointstrike: Curse, Cursed Cloud and Jointstrike: Corrode (Spiritmaster), Chain of Torment, Debilitating Mark, Earth Punishment and Voice of Doom (Cleric), and Apply Poison (Assassin).
+- **How a burn counts:** the tooltip's number is the burn's total, spread over its ticks. A 10-second burn deals a tenth of it every second, which is what recorded fights show. Options that lengthen a burn add ticks; options that halve its interval make it tick twice as often.
+- **Passives that need a burning target,** Concentrated Fire (Ranger) and Consecutive Countercurrent (Spiritmaster), now fire only while a burn is on the target. PvP used to count them on half your attacks.
+- **The Sorcerer's Fire Wall and Cold Storm burns were ten times too strong in boss fights:** each tick dealt the burn's whole total. The typical Sorcerer's boss DPS goes from 14,887 to 13,703. Enhanced Embers' and Enhanced Frostbite's extra hits don't change; recorded fights show them at the size the calculator already used.
+- **Boss fights now press Griffon Arrow,** as recorded Rangers do, now that its burn counts.
+- **The bundled builds:**
+  - **Sorcerer, boss:** searched again, 78,108 DPS (78,525 before; the old build reads 74,000 with the fix).
+  - **Ranger, boss:** 42,303 DPS, with the same stigmas as before (41,946).
+  - **PvP, weighted DPS:** Assassin 19,322.9 (18,724.3), Ranger 17,006.7 (16,422.1), Sorcerer 24,261.1 (23,798.7), Spiritmaster 50,136.7 (50,410.5), Cleric 16,322.9 (14,642.8). The Cleric's PvP build now uses Earth Punishment and Voice of Doom, and the Sorcerer's Fire Wall.
+- **Still not counted:** Wave Armor's damage over time (its tooltip gives no interval), and options without a number, such as Griffon Arrow's Enhanced Crimson Flames.
+
 ## Supporting Fire fires its orb's shots (0.2.539)
 
 **The Ranger's Supporting Fire now works as its tooltip says, and boss fights use it.** It was counted as a single hit per use, and boss fights never used it at all.

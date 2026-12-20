@@ -2479,10 +2479,11 @@ The typical Ranger carries it at level 1: its boss fight goes from 14,505 to 14,
 and its dummy fight from 16,526 to 16,716.
 
 The kit's other stigmas read from tooltips stay below Tempest Shot. No recorded Ranger pressed Ambush Kick or Ensnaring
-Trap. Griffon Arrow, pressed in 12 of the 22, waits for its burn: the tooltip reading has no damage over time, and its
-Crimson Flames deal half its hit every second for 10 s (20 s from level 10, twice as often at level 20). The Rangers who
-pressed it had 10.8 % of their damage from it (median of 7 player-fights). Its hit alone is worth less than the Tempest
-Shots it costs at the typical build's level 1 (14,613 DPS pressing it, against 14,733).
+Trap. Griffon Arrow, pressed in 12 of the 22, waited for its burn until 0.2.540, when the tooltip reading took damage
+over time ([below](#damage-over-time-in-the-tooltip-reading-02540)): its Crimson Flames deal half its hit's value over
+10 s (20 s from level 10, ticking twice as often at level 20). The Rangers who pressed it had 10.8 % of their damage
+from it (median of 7 player-fights). Its hit alone was worth less than the Tempest Shots it costs at the typical
+build's level 1 (14,613 DPS pressing it, against 14,733).
 
 Three other kits have an always-ready skill above the skills they read from tooltips, so those skills don't come up in
 the default priority either: Keen Strike for the Gladiator's Crushing Wave, Wave Armor and Tenaciousness, Combustion
@@ -2502,6 +2503,89 @@ The Ranger's bundled builds, searched again:
 * *PvP build:* Supporting Fire at 20 too, 19.9 % of its damage, with Explosive Arrow at 15 (17) and Ensnaring Trap at 10
   (20): 16,422.1 weighted PvP DPS against 12,957.7. The same build reads 12,290.7 on the code before. The orb's rate
   is the boss fights' measure; no PvP recording checks it.
+
+### Damage over time in the tooltip reading (0.2.540)
+
+The PvP mode reads every skill from its tooltip, and the boss kits read the skills they don't model by hand the same
+way (`kit.common.fallback_to_generic`). Until 0.2.540 that reading had no damage over time: a burn, bleed or poison
+counted for nothing in PvP, and a skill a boss kit read from its tooltip (Griffon Arrow, Cursed Cloud, Jointstrike:
+Corrode) lost its own. It now reads every such clause in the data (`kit.generic.dot_of`), twelve skills of five classes:
+
+| Class | Skill | Wording |
+|---|---|---|
+| Assassin | Apply Poison (passive) | "a {0}% chance to ... inflict Poison for {4} on landing an attack. Poison deals {5}~{6} Damage over Time every 1s" |
+| Ranger | Drill Dart | "Inflicts Bleed on targets, dealing {2}-{3} Fire damage every 1s and ... for {6}" |
+| Ranger | Griffon Arrow | "Inflicts Crimson Flames for {2}. Crimson Flames: Takes {3}-{4} Fire Damage over Time every 1s" |
+| Sorcerer | Fire Wall, Cold Storm | "Embers: Deals {3}-{4} Fire Damage over Time every {5} for {2}", and Frostbite the same way |
+| Spiritmaster | Jointstrike: Curse, Cursed Cloud, Jointstrike: Corrode | "deals {2}-{3} Fire Damage over Time every 1s for {4}"; Corrode's time from "inflicting Corrode for {2}" |
+| Cleric | Chain of Torment, Debilitating Mark, Earth Punishment, Voice of Doom | "deals {4} Damage over Time every {5} for {6}", "{2} damage every {3} for {4}" |
+
+**What a tick is.** The tooltip's value is the burn's total over the tooltip's time, spread evenly over its ticks, as
+the client's other multi-hit values are ([Tooltip totals](#damage-calculation)). The hand-written kits read it that way
+(Drill Dart's Bleed, Chain of Torment's and Debilitating Mark's, Earth Punishment's, Curse, Apply Poison), and the
+recorded ticks confirm it: a tenth of the total a second for a 10 s burn.
+
+* *Drill Dart's Bleed* ticks 249 at the median of the recordings. The typical build's kit gives 352; the whole value
+  every second would be six times that.
+* *Griffon Arrow's Crimson Flames* tick about 380. At level 20 and 3,500 Attack a tenth of the total is about 430, and
+  the whole value about 4,300.
+* *Fire Wall's Embers and Cold Storm's Frostbite* tick 566 and 457 at the median. The Sorcerer's kit dealt them whole
+  every second, about 3,700 and 2,600 at the typical build's gear: ten times the recorded ticks. Their recorded shares
+  are 0.2 % and 0.3 % of the Sorcerers' damage (0.1 to 1.7 %), where the bundled boss build had Embers at 4.6 %. The kit
+  now deals a tenth a tick too: 524 and 418 at the typical build's gear. Enhanced Embers' and Enhanced Frostbite's
+  extra hit, about one a second while the burn lasts, stays the whole value: the recorded hits after the wall and the
+  storm are that size (about 4,000 to 5,000 and 3,200 to 3,700), as the kit already had them.
+
+**Options.** Some options add ticks of the same size: "+10s Damage over Time duration", "+3s Damage over Time", and a
+burn's own, such as "+2s Bleed duration", "+10s Corrode effect duration", "+10s Frostbite duration" and Earth
+Punishment's "+10s [Earth Punishment] and [Earth's Blessing] duration". A summon's "summoning duration" doesn't.
+"-50% Damage over Time intervals" and "reduces Damage over Time interval by 50%" make the ticks come twice as often at
+the same size. The recorded ticks of Chain of Torment, Debilitating Mark and Griffon Arrow at those options show this
+(every 0.5 s, about the size of the 1 s ticks), and the Cleric's kit already had it. The Ranger's kit instead spreads
+Drill Dart's Bleed over its longer time with "+2s Bleed duration", and keeps that reading.
+
+**Passives on a burning target.** Concentrated Fire (Ranger) and Consecutive Countercurrent (Spiritmaster) deal their
+hit "to a target taking Damage over Time". The PvP mode took that as half the attacks; it now checks for a burn on the
+target, so a rotation that applies none gets neither.
+
+**Not read.** Wave Armor's "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no
+interval and stays one hit. Options with no number aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and
+"Inflicts Damage over Time to target on hit" (Punishment), which the boss kits model by hand. Nor are the burns'
+riders: "Damage over Time amount increases when targets move", and Enhanced Crimson Flames' extra damage. A burn's
+ticks don't crit or Multi-Hit, as the simulation's damage over time never does.
+
+**What it changes.**
+
+* *Boss fights.* The typical Sorcerer's boss fight goes from 14,887 to 13,703 DPS: Embers and Frostbite were 5.1 % and
+  4.4 % of it, and are 0.9 % and 0.8 %. The Ranger's kit presses Griffon Arrow before Tempest Shot, as the recorded
+  Rangers do (`kit.ranger.PRESSED_FALLBACKS`). From level 10 its hit and burn add damage: 14,823 DPS at level 10 and
+  15,059 at 20, against 14,733 without it. At the typical build's level 1 they cost a little: 14,687. No other class's
+  typical or bundled boss DPS changes; the Spiritmaster's Cursed Cloud and Jointstrike: Corrode stay below Combustion
+  in its default priority.
+* *The bundled boss builds.* The Sorcerer's, as stored, reads 74,000 DPS with the fix (78,525 before). Searched again,
+  it takes Soul Freeze in Assault Bombardment's place and reads 78,108. That build reads 82,959 on the code before, so
+  its gain over the old build is the search's, not the fix's. The class comparison's typical Sorcerer reads 54,130
+  against 50,875: it takes the bundled build's bonus skill levels, which the new search places differently (Robe of
+  Earth and Wish of Concentration among them). The Ranger's boss build doesn't change with the fix; it carries no
+  Griffon Arrow. Re-evaluated so its typical top build, which carries Griffon Arrow at level 20, reads the burn, it is
+  polished a little on the way: 42,303 DPS against 41,946, the same on the code before. Its typical top build reads
+  30,176 against 29,707.
+* *PvP*, weighted DPS of the bundled builds:
+
+| Class | Before | Now | |
+|---|---:|---:|---|
+| Assassin | 18,724.3 | 19,322.9 | the same build: Apply Poison |
+| Ranger | 16,422.1 | 17,006.7 | searched again (the old build reads 16,984.1, the new one 16,406.8 on the code before): Drill Dart's Bleed, and Concentrated Fire while it bleeds |
+| Sorcerer | 23,798.7 | 24,261.1 | searched again: Fire Wall at 20, its Embers 1.9 % of the damage (23,536.5 on the code before) |
+| Spiritmaster | 50,410.5 | 50,136.7 | the same build: it applies no burn, so Consecutive Countercurrent no longer lands |
+| Cleric | 14,642.8 | 16,322.9 | searched again: Earth Punishment and Voice of Doom at 5, Debilitating Mark's and Chain of Torment's burns 10 % of the damage (13,722.0 on the code before) |
+
+The Assassin's and Spiritmaster's searches found nothing better than their stored builds, which are kept and read as
+the code now reads them. No PvP recording checks the burns' values in PvP; they are the boss fights' measure.
+
+The Sorcerer's example in `results/sorcerer_l45`, which the planner and the log review show for the Sorcerer before an
+import, is the class comparison's boss build as it was before this version, and keeps the numbers it was saved with
+(78,525 boss DPS, about 74,000 with the fix).
 
 ### Personal multi-scenario optimization
 
@@ -2600,7 +2684,7 @@ The model does not reproduce movement or boss mechanics, complete party interact
 | Flame Arrow chain multipliers | 1.00 / 1.12 / 1.33 (A2DIL share ratios) | `ASSUME` |
 | Blaze "delayed damage" size | 30 % of the main hit | `ASSUME` |
 | Hellfire "Fire DoT" size | 25 % of the hit over 10 s | `ASSUME` |
-| Enhanced Embers / Frostbite | one extra Embers/Frostbite tick per landed attack, 1 s ICD | `ASSUME` |
+| Enhanced Embers / Frostbite | one extra hit of the whole Embers/Frostbite value per landed attack, 1 s ICD: the size of the recorded hits after the wall and the storm (a burn's tick is a tenth of that value, [0.2.540](#damage-over-time-in-the-tooltip-reading-02540)) | `ASSUME` |
 | Base MP at 45 | 2,500 (+gear, +Robe of Earth %) | `run.py` |
 | Gear rolls | expected value of each item's random roll pool | loadout JSON |
 | Loadouts | `*_l45_global_median` = most common gear of top tracked global players; `sorcerer_l45_geared` = first-month upgrade target (Rupture Tome +10, Bakarma Guard +10, Aulamus +10, Abyssal Bracelets +10, Unbound by Genus + Empty Closet, 5 Unique arcana +5) | `data/global/loadouts/` |

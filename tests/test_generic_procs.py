@@ -55,8 +55,6 @@ def test_empyrean_lords_grace_hits_once_a_second_in_pvp():
     ("sorcerer", "Vitality Evaporation", 15800000, (), [0.0, 0.5, 1.0], 2),
     # a 50 % chance on a Critical Hit, once a second ("Cooldown: 1s")
     ("spiritmaster", "Corrode", 16740000, ("crit",), [0.0, 1.0, 2.0, 3.0], 2),
-    # a 50 % chance on a target taking Damage over Time, which the generic kit takes as half the hits
-    ("spiritmaster", "Consecutive Countercurrent", 16800000, (), [0.0, 1.0, 2.0, 3.0], 1),
 ])
 def test_the_other_passives_worded_that_way_hit_too(cls, name, sid, tags, times, landed):
     cd = ClassData(cls)
@@ -65,6 +63,29 @@ def test_the_other_passives_worded_that_way_hit_too(cls, name, sid, tags, times,
     (flat, coef), k = _damage(cd, kit, sid)
     assert len(mine) == landed
     assert mine[0][1:] == (pytest.approx(flat * k), pytest.approx(coef * k / 100), cd.damage_element(sid))
+
+
+def test_a_hit_on_a_target_taking_damage_over_time_needs_one():
+    """Consecutive Countercurrent's 50 % chance "on landing an attack on a target that is taking Damage over Time":
+    since 0.2.540 the tooltip reading has damage over time, so it lands only while one is on the target (the generic
+    kit took it as half the hits before)."""
+    cd = ClassData("spiritmaster")
+    hits, kit = _hits("spiritmaster", [0.0, 1.0, 2.0, 3.0])
+    assert not [h for h in hits if h[0] == "Consecutive Countercurrent"]
+    scenario = SCENARIOS["pvp"]("spiritmaster_l45_global_median")
+    _cd, _b, kit, stats = prepare(typical_build("spiritmaster"), scenario)
+    sim = Sim(stats.derived(), kit.actions, kit.policy, scenario.target, scenario.config, hooks=kit.hooks,
+              cond_mods=kit.cond_mods)
+    hits = []
+    sim.dot("curse", "Curse", 1.0, 0.0, 1.0, 10.0)                       # any damage over time on the target
+    sim.hit = lambda name, flat, coef, **kw: hits.append((name, flat, coef, kw.get("element")))
+    for t in (0.0, 1.0, 2.0, 3.0):
+        for hook in kit.hooks:
+            hook(sim, t, {"tags": (), "source": "Attack", "element": None, "dmg": 1.0})
+    mine = [h for h in hits if h[0] == "Consecutive Countercurrent"]
+    (flat, coef), k = _damage(cd, kit, 16800000)
+    assert len(mine) == 2                                                  # 50 %, once a second
+    assert mine[0][1:] == (pytest.approx(flat * k), pytest.approx(coef * k / 100), "water")
 
 
 def test_a_hit_on_every_fifth_attack_is_not_a_proc():
