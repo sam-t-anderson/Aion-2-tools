@@ -123,16 +123,18 @@ def test_a_buff_whose_options_are_all_that_is_modeled():
     assert sim.buffs["battlefield_banner"].until == pytest.approx(ms(v[0]))
 
 
-def test_zikels_blessing_brings_its_options_in_pvp_only():
+def test_zikels_blessing_brings_its_options():
     cd, b = _build("gladiator", stigmas={"Zikel's Blessing": 15})
     kit, sim, _hits = _pvp(b, "gladiator")
     _cast(kit, sim, "zikel_s_blessing")
     assert sim.buffs["zikel_s_blessing"].stats == pytest.approx(
         {"attack_pct": 0.20, "amp": 0.05, "multihit": 0.50, MULTIHIT_FULL: 1.0})
-    # the boss kits' generic fallback reads it as before (the Gladiator's boss kit models it by hand)
+    # the boss kits' generic fallback reads the options too since 0.2.537, the PvE Damage Boost (the Gladiator's boss
+    # kit models Zikel's Blessing by hand)
     a = generic.build_kit(b, cd).actions["zikel_s_blessing"]
     defaults = dict(zip(a.on_cast.__code__.co_varnames[2:a.on_cast.__code__.co_argcount], a.on_cast.__defaults__))
-    assert defaults["buff_stats"] == {"attack_pct": pytest.approx(0.20)}
+    assert defaults["buff_stats"] == pytest.approx({"attack_pct": 0.20, "amp": 0.10, "multihit": 0.50,
+                                                    MULTIHIT_FULL: 1.0})
 
 
 # -------------------------------------------------------------------------------------------- a damage skill's
@@ -217,8 +219,8 @@ def test_a_damage_skills_effect_raises_a_pvp_passive():
         return next(h for h in hits if h[0] == "Murderous Burst")
     plain, raised = burst(False), burst(True)
     assert raised[1] == pytest.approx(plain[1] * 1.5)
-    # the boss kits' generic fallback has no Murderous Burst hook to raise
-    assert "Murderous Burst" not in generic.build_kit(b, cd).scales
+    # the boss kits' generic fallback raises it too since 0.2.537, for the Gladiator boss kit's own Murderous Burst
+    assert ("wave_armor_effect", 1.5) in generic.build_kit(b, cd).scales["Murderous Burst"]
 
 
 def test_a_buff_with_nothing_modeled_to_raise_is_not_pressed():

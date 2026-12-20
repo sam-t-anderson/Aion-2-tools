@@ -981,7 +981,10 @@ When the app starts, a background sync checks for new and changed data. The sync
   Brawler out until metabot.gg tracks Brawler players
   ([method](methodology.md#the-brawler-on-season-2-02530)).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
-  by the generic kit, even for classes with a hand-written kit.
+  by the generic kit, even for classes with a hand-written kit. Since 0.2.537 that
+  reading counts the skill's options as the PvP mode does: a buff's stats while it
+  lasts, "x1.5 [passive] effect", "+300 skill Critical Hit" and the like
+  ([method](methodology.md#the-boss-kits-fallback-reads-the-options-too-02537)).
 
 To sync by hand, use **Settings → Game database → Check now** (or **Full re-sync**
 on the Database page).

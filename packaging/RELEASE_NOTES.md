@@ -1,3 +1,13 @@
+## Boss fights read the skill options the PvP mode learned (0.2.537)
+
+**Skills a class's boss calculation doesn't model by hand now count their options too.** Those skills are read from their tooltips, the same way the PvP mode reads every skill, and that reading now takes the options 0.2.536 taught the PvP mode.
+
+- **Skills affected:** Wave Armor's ×1.5 Experienced Counterstrike and Murderous Burst (Gladiator), Tenaciousness's +20 % Attack, Flame Blessing's Critical Hit options (Spiritmaster), Noble Aura's +200 Critical Hit (Cleric), and Guardian Blessing's ×1.5 Wind's Promise (Chanter).
+- **Raised the way the boss calculation models them:** Experienced Counterstrike as a Front Attack Damage Boost, and Murderous Burst's and Wind's Promise's hits through their own code.
+- **Most numbers unchanged:** the bundled boss builds as saved, and each class's typical build at its default levels, give the same DPS. Those builds have these skills below their options' levels or never use them.
+- **The Chanter:** re-optimized, its bundled boss build now uses Guardian Blessing: 45,258 boss DPS, up from 42,510. The class comparison's typical Chanter build, at the reported skill budgets, has Guardian Blessing at level 15 and reads 33,439, up from 31,919. Re-optimizing the Gladiator's, Cleric's and Spiritmaster's boss builds found nothing better from these options.
+- **In PvP,** Marking Shot's "+10% Perfect Chance for the duration" now counts for its 10 seconds. The Ranger's PvP build reads 12,957.7 weighted PvP DPS, up from 12,949.4.
+
 ## PvP reads the skill options it missed (0.2.536)
 
 **The PvP mode now counts the skill options and buffs that change damage which it didn't read before.** It reads options from their wording, and Season 2's wording often didn't match. Boss numbers don't change.

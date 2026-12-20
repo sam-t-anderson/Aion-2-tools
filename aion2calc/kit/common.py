@@ -64,7 +64,7 @@ def ms(v) -> float:
 
 
 def fallback_to_generic(A: dict, policy: list, build, cd: ClassData, notes: list,
-                        *, pvp: bool = False, exclude: set | None = None, timing: dict | None = None) -> None:
+                        *, pvp: bool = False, exclude: set | None = None, timing: dict | None = None) -> dict:
     """Fill in any active/stigma the hand-written kit does not model.
 
     Mutates ``A`` and ``policy`` in place.  Only skills the build actually has
@@ -75,20 +75,28 @@ def fallback_to_generic(A: dict, policy: list, build, cd: ClassData, notes: list
     background stream) so the generic reading does not double-count them.
     ``timing`` is the kit's ``TIMING``: a skill it times (a measured action time)
     keeps that time instead of the generic default.
+
+    Returns the generic reading's ``scales`` of the buffs it added (0.2.537): a fallback buff's "x1.5 [passive] effect"
+    for the hand-written kit's own hook of that passive (Wave Armor's Murderous Burst, ``kit.gladiator``).
     """
     known = {a.skill_id for a in A.values()} | (exclude or set())
     unknown = {sid for sid, s in cd.skills.items()
                if sid not in known and s["kind"] in ("active", "stigma")
                and (s["kind"] != "stigma" or sid in build.stigmas)}
     if not unknown:
-        return
+        return {}
     from . import generic
     g = generic.build_kit(build, cd, pvp=pvp)
+    added = set()
     for k, a in g.actions.items():
         if a.skill_id in unknown and k not in A and not a.is_filler:
             A[k] = replace(a, cast=timing[k]) if timing and k in timing else a
             policy.insert(max(0, len(policy) - 1), k)
             notes.append(f"{a.name}: not in the hand-written kit, simulated from its tooltip")
+            added.add(k)
+    scales = {name: [(key, f) for key, f in entries if key in added or key.removesuffix("_effect") in added]
+              for name, entries in g.scales.items()}
+    return {name: entries for name, entries in scales.items() if entries}
 
 
 def add_weave(A: dict, weave: dict, flat: float, coef: float, *, mp: float = 0.0,
