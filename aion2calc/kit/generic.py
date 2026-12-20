@@ -14,7 +14,7 @@ import re
 from ..sim.engine import Action
 from .base import Build, ClassData, spec_slots
 from .game_patches import pvp_damage
-from ..model.stats import MULTIHIT_FULL
+from ..model.stats import MULTIHIT_FULL, MULTIHIT_PROCS
 from .common import STIGMA_SPEC_STATS
 from .sorcerer import Kit
 
@@ -623,7 +623,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             p = chance * _cond_factor(sim, t, info, cond)
             if p > 0 and sim.proc(name, p, icd, t):
                 m = scale_of(scales, name, sim, t)
-                sim.hit(name, f * m, c / 100.0 * m, tags=("proc",), element=el)
+                sim.hit(name, f * m, c / 100.0 * m, tags=("proc", "multihits") if name in MULTIHIT_PROCS else ("proc",),
+                        element=el)
 
     order = sorted((k for k, a in A.items() if not a.is_filler and k not in utility),
                    key=lambda k: (A[k].cooldown == 0, -A[k].cooldown))

@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 14535.52279871812,
-  "pvp_burst": 16215.854961721643
+  "pvp": 14528.821045806992,
+  "pvp_burst": 16206.801698077503
  },
- "score": 15375.688880219881,
+ "score": 15367.811371942247,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1552,11 +1552,11 @@
   "judgment"
  ],
  "shares": {
-  "Judgment": 0.6968880119777427,
-  "Annihilate": 0.1592215268822902,
-  "Punishment": 0.09066338417263281,
-  "Punishing Benediction": 0.043575066807550245,
-  "Empyrean Lord's Punishment": 0.009652010159784981
+  "Judgment": 0.697209467603652,
+  "Annihilate": 0.15929497147410762,
+  "Punishment": 0.0907052047440953,
+  "Punishing Benediction": 0.04313389380665253,
+  "Empyrean Lord's Punishment": 0.009656462371494565
  },
  "opener": [
   [

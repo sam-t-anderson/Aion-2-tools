@@ -12,7 +12,8 @@ Formula (community-verified pieces, see docs/methodology.md)::
     crit        = 1 + P(crit) x (0.5 + Crit Damage Boost)   [+ Critical Attack flat on crit]
     double      = Double (Smite) doubles damage; Perfect uses max weapon roll; they are exclusive
     multi-hit   = 1 + P(multi) x 0.11; a certain Multi-Hit ("multi" tag) x 1.20, as is every Multi-Hit
-                  while a buff lands them whole ("multihit_full")
+                  while a buff lands them whole ("multihit_full"); none on a proc ("proc" tag: passives,
+                  on-hit extra hits, a stigma summon's attacks) but the ones tagged "multihits"
 
 A direct hit lands from the front, from behind or from the side, in the target's shares (each
 class's recorded mix on bosses). Front / Back Attack add flat damage, Front / Back Attack Damage
@@ -20,6 +21,7 @@ Boost is its own multiplier and Front / Back Attack Critical Hit adds Critical H
 from its side only; a hit from behind is never parried. The expected hit is the share-weighted sum.
 
 Damage-over-time ticks ignore defense and position and never crit / double / perfect / multi-hit.
+A proc's hit never multi-hits (0.2.544, model.stats.MULTIHIT_PROCS), a summon's own attacks (the Spirits') do.
 """
 from __future__ import annotations
 
@@ -127,8 +129,14 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     p_d = min(1.0, max(0.0, d.double + g("double", 0.0) - target.double_resist))
     p_p = min(1.0, max(0.0, d.perfect + g("perfect", 0.0)))
     # a certain Multi-Hit lands four extra hits (+20 %); one from the Multi-Hit chance one to four (+11 % on
-    # average), four while a buff makes them whole
-    p_m = 1.0 if "multi" in ctx.tags else min(1.0, d.multihit + g("multihit", 0.0))
+    # average), four while a buff makes them whole. A proc never multi-hits in the recordings, Empyrean Lord's
+    # Grace aside ("multihits"; 0.2.544)
+    if "multi" in ctx.tags:
+        p_m = 1.0
+    elif "proc" in ctx.tags and "multihits" not in ctx.tags:
+        p_m = 0.0
+    else:
+        p_m = min(1.0, d.multihit + g("multihit", 0.0))
     m_bonus = MULTI_HIT_ON_HIT if "multi" in ctx.tags or g(MULTIHIT_FULL, 0.0) > 0.0 else MULTIHIT_BONUS
     w_avg_roll = (1 - p_d) * (1 - p_p) + 2.0 * p_d     # Double doubles the average roll
     w_max_roll = (1 - p_d) * p_p                        # Perfect uses the maximum roll

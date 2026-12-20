@@ -1396,7 +1396,8 @@ Crush. Zikel's Blessing from Lv 15 and Bow of Blessing from Lv 5 add 0.5 to the 
 (10 s and 0.5 s a level: 17 s at 15, 20 s at 20; the kits keep 20 s for the buffs' other stats) and value every
 Multi-Hit in it at the four (`MULTIHIT_FULL`); neither option was modelled before. Battlefield Banner keeps its +10 % at
 11 % a Multi-Hit. Every direct hit still takes the chance, the passives', theostones' and echoes' that never multi-hit
-too: 0.6 % of their damage at the typical builds' 5.5 % Multi-Hit chance.
+too: 0.6 % of their damage at the typical builds' 5.5 % Multi-Hit chance. Since 0.2.544 a proc's hit takes none
+([below](#multi-hit-on-procs-02544)).
 
 **The optimizer's choices.** Each bundled class build in its boss scenario, under its own rotation, with every legal
 combination of the options of each skill that has a Multi-Hit option (the optimizer's coordinate step over one skill):
@@ -1425,7 +1426,9 @@ The bundled builds are not regenerated. Replayed in the boss scenario: Ranger 12
 −0.15 %, Templar, Cleric and Chanter −0.1 % or less. A new run would change the Sorcerer's Hellfire options, the
 Gladiator's and Ranger's stigma levels and likely the Chanter's Incandescent Blow level.
 
-**Still open.** The passives', theostones' and echoes' hits never multi-hit, and the model gives them the chance. The
+**Still open.** The passives', theostones' and echoes' hits never multi-hit, and the model gives them the chance
+(until 0.2.544: [Multi-Hit on procs](#multi-hit-on-procs-02544); the model has no theostone hits, and an echo takes
+its share of the hit it copies). The
 recorded players multi-hit on 0.26 of their pressed hits, where the typical builds' gear gives a 5.5 % chance; the
 profiles hold Multi-Hit chance on Daevanion nodes (+1.5 % and +4.5 %) and on item lines the typical loadouts may not
 all hold. Battlefield Banner's +10 %: too few hits in its windows. Chain steps take their first skill's options (the
@@ -2678,14 +2681,17 @@ gains at every level, where pressing it later in the priority does less:
 
 | Corrode's level | 1 (the typical build's) | 5 | 10 | 20 |
 |---|---|---|---|---|
-| Before the summons (0.2.543) | 15,867 | 16,240 | 16,269 | 16,653 |
-| Before Jointstrike: Curse | 15,849 | 16,203 | 16,228 | 16,598 |
-| Before Combustion | 15,833 | 16,161 | 16,185 | 16,610 |
+| Before the summons (0.2.543) | 15,875 | 16,264 | 16,295 | 16,684 |
+| Before Jointstrike: Curse | 15,855 | 16,221 | 16,248 | 16,622 |
+| Before Combustion | 15,839 | 16,179 | 16,204 | 16,633 |
+
+(0.2.543 gave this table, and the typical build's 15,867 below, as measured before the joint attack landed on the
+corroded target; corrected in 0.2.544.)
 
 **What it changes.** Only the Spiritmaster's boss numbers; every other class's typical and bundled boss DPS, and the
 Spiritmaster's PvP build (50,136.7), read as before. The PvP mode reads Corrode from its tooltip as it did.
 
-* *The typical build*: 15,855 to 15,867 boss DPS.
+* *The typical build*: 15,855 to 15,875 boss DPS.
 * *The bundled boss build*, searched again, takes Corrode at level 7 (1 before) and the Ancient Spirit at 15 (16),
   and presses Corrode after Elemental Fusion, before the Fire Spirit's summon: 27,098 boss DPS against 25,125. Corrode's
   hit, burn and joint attack are 1.7 % of its damage, and the Spirits' hits 41.0 % (37.8 % in the old build). The same
@@ -2704,6 +2710,67 @@ classes' stored figures weren't recomputed when theirs moved:
   (+35.3 % before).
 
 Every other class's stored figures reproduce exactly on this code, as do all eight classes' bundled builds.
+
+### Multi-Hit on procs (0.2.544)
+
+0.2.382 found that passives', theostones' and echoes' hits never multi-hit, but left the model giving every direct hit
+the Multi-Hit chance ([Multi-Hit from the recordings](#multi-hit-from-the-recordings-02382)). The kits have since
+tagged more hits as procs (`"proc"`): Flame Blessing's and Enhanced Embers' and Frostbite's extra hits, and the
+attacks of the summons read from tooltips (Noble Aura and Supporting Fire's orb, `kit.generic._summon`).
+
+**What the recordings show.** The ten fight captures of the diagnostics archive, replayed through the meter, give
+every damage record with its extra hits. An attacker's class comes from its own skills' ids, a summon's from its owner
+(`engine.summon_owners`):
+
+| Hits | Records | With a Multi-Hit |
+|---|---:|---:|
+| Pressed skills and their chain steps | 67,765 | 37 % |
+| Passives', Empyrean Lord's Grace aside | 12,944 | 7 |
+| Empyrean Lord's Grace | 1,624 | 427 (26 %) |
+| Noble Aura | 602 | 0 |
+| Supporting Fire's orb | 360 | 0 |
+| Flame Blessing's extra hits | 90 | 0 |
+| Enhanced Embers' and Frostbite's extra hits | 331 | 0 |
+| Fire Wall's own hits while it stands | 343 | 14 % |
+| The Spirits' skills | 1,086 | 25 % |
+| The Spirits' basic attacks | 885 | 23 % |
+| Theostones | 1,922 | 2 |
+| Damage over time | 16,405 | 0 |
+
+Enhanced Embers' and Frostbite's hits are recorded under Fire Wall's and Cold Storm's own ids: these are the ones after
+the wall is gone, or after the storm's first hit, which nothing else deals. Fire Wall's own hits while it stands,
+its first among them, multi-hit as the Sorcerers' pressed hits do. Under today's meter the Water and Wind Spirits
+also deal hits under a second family of ids (16990002, 16990003, named basic attacks too) that don't multi-hit (2 of
+890). The archive's 0.2.307 exports have none of them, and the kit doesn't model them.
+
+**What the model does now.** `model.damage.expected_hit` gives a hit tagged `"proc"` no Multi-Hit chance, the
+buffs' that land every Multi-Hit whole included. That covers every passive's hit in the kits, the generic reading's
+procs, Flame Blessing's and Enhanced Embers' and Frostbite's extra hits, and Noble Aura's and the orb's attacks.
+Empyrean Lord's Grace is tagged `"multihits"` (`model.stats.MULTIHIT_PROCS`) and keeps the chance, in the Cleric kit
+and in the PvP mode's reading alike. A certain Multi-Hit (`"multi"`) stays as it was. The Spiritmaster's Spirits are
+summons of their own (`"pet"`, not `"proc"`) and keep the chance, as recorded. The Brawler's procs, which no recording
+shows, are taken as the other classes' passives.
+
+**What it changes.** Every class reads a little lower. The Ranger drops most: its Supporting Fire orb and its
+passives had the Multi-Hit chance, and inside Bow of Blessing they also had its whole Multi-Hits. Next is the Gladiator,
+whose Murderous Burst had Zikel's Blessing's.
+
+| Class | Typical build, boss DPS | Bundled boss build | Bundled PvP build (weighted) |
+|---|---|---|---|
+| Gladiator | 12,176 → 12,169 | 32,824 → 32,734 (−0.27 %) | 26,182.3 → 26,069.8 (−0.43 %) |
+| Templar | 13,281 → 13,273 | 44,018 → 44,002 | 15,375.7 → 15,367.8 |
+| Assassin | 11,983 → 11,974 | 33,496 → 33,481 | 19,322.9 → 19,317.4 |
+| Ranger | 14,687 → 14,572 (−0.79 %) | 42,303 → 41,778 (−1.24 %) | 17,006.7 → 16,564.7 (−2.60 %) |
+| Sorcerer | 13,703 → 13,692 | 78,108 → 78,043 | 24,261.1 → 24,240.3 |
+| Spiritmaster | 15,875 → 15,867 | 27,098 → 27,097 | 50,136.7 → 50,132.9 |
+| Cleric | 10,702 → 10,695 | 30,755 → 30,725 | 16,322.9 → 16,297.1 |
+| Chanter | 12,998 → 12,992 | 45,258 → 45,230 | 38,353.8 → 38,324.9 |
+
+The bundled builds are re-evaluated as they stand: the same builds and priorities, with every number as this code
+reads it, the class comparison's typical column included (the Ranger's 29,725, against 30,176). Searched again, the
+Ranger's builds find nothing better: its boss build 41,091 against the stored build's 41,778, its PvP build 16,515.9
+against 16,564.7.
+The Sorcerer example (`results/sorcerer_l45`) follows the class comparison's Sorcerer build again (78,043).
 
 ### Personal multi-scenario optimization
 

@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 34786.275546766396,
-  "pvp_burst": 41921.32455180442
+  "pvp": 34759.67222156401,
+  "pvp_burst": 41890.168296936434
  },
- "score": 38353.800049285404,
+ "score": 38324.920259250226,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1506,13 +1506,13 @@
   "onslaught"
  ],
  "shares": {
-  "Spinning Strike": 0.2219872984102744,
-  "Onslaught (chain)": 0.1996527651583594,
-  "Onslaught": 0.15227831337448497,
-  "Wind's Promise": 0.12717219911499572,
-  "Dark Crush (chain)": 0.11943593760237285,
-  "Dark Crush": 0.09034191057174643,
-  "Rushing Smash": 0.08913157576776307
+  "Spinning Strike": 0.22215719645340798,
+  "Onslaught (chain)": 0.19980556945999975,
+  "Onslaught": 0.15239485962573124,
+  "Wind's Promise": 0.1265041801047878,
+  "Dark Crush (chain)": 0.11952734793180964,
+  "Dark Crush": 0.09041105377916868,
+  "Rushing Smash": 0.08919979264509255
  },
  "opener": [
   [

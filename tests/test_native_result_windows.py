@@ -193,7 +193,7 @@ def test_the_equipment_words(view, dressed):
     rolls = r.roll_rows(view)
     assert len(rolls) == 8 and rolls[0] == ("spiritforged spellbook", "Might › Critical Hit › MP")
     assert rolls[-1] == ("spiritforged guard", "Might › Accuracy") and r.roll_rows({"equipment": {"rolls": {}}}) == []
-    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "229.8") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
+    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "229.6") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
     ties = r.enchant_rows({"equipment": {"enchant": [{"slot": "S", "dps": x} for x in (0.25, 0.35, 2.675, -0.04, None)]}})
     assert [dps for _slot, dps in ties] == ["0.3", "0.3", "2.7", "-0.0", "—"]              # toFixed(1), halves up
     assert r.equipment_copy(view).split("\n")[:2] == ["Main hand: Spiritforged Spellbook +10", "Off-hand: Spiritforged Guard +9"]
@@ -300,7 +300,7 @@ def test_the_equipment_window(qapp, dressed):
         assert _near(QColor(tile.grab().toImage().pixel(1, tile.height() // 2)), colour, 20)
     # the doll, the rolls and enchant priority, the gear's stats
     for words in ("SORCERER", "Example · Testserver", "Combat Power 3,512", r.ROLLS_HEAD, r.ENCHANT_HEAD,
-                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>229.8</b> DPS / level",
+                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>229.6</b> DPS / level",
                   r.EQUIPMENT_GRID.upper()):
         assert words in texts
     _button(windows, "Copy as text").click()

@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 305,
  "dps": {
-  "pvp": 49179.92397566682,
-  "pvp_burst": 51093.40541411953
+  "pvp": 49176.63934839404,
+  "pvp_burst": 51089.1839441864
  },
- "score": 50136.664694893174,
+ "score": 50132.91164629022,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1404,9 +1404,9 @@
   "cold_shock"
  ],
  "shares": {
-  "Elemental Fusion": 0.9888938781939699,
-  "Flame Blessing": 0.005649919992850114,
-  "Corrode": 0.005456201813180094
+  "Elemental Fusion": 0.9889599288197394,
+  "Flame Blessing": 0.005616318636985591,
+  "Corrode": 0.0054237525432744476
  },
  "opener": [
   [

@@ -290,10 +290,11 @@ def test_an_echo_skips_the_tagged_hits_and_keeps_its_own_key():
     sim = Sim(stats.derived(), actions, ["x"], Target(), SimConfig(duration=10.0))
     res = sim.run()
     hit = res.damage_by["Strike"] / res.hits_by["Strike"]
+    proc = res.damage_by["Proc"] / res.hits_by["Proc"]                    # no Multi-Hit chance on a proc (0.2.544)
     inside = sum(1 for t, _ in res.timeline if t <= 5.0)                  # the hits land as cast; the echoes end at 5 s
     assert 4 <= inside < res.casts["x"]
     # the fifth on the strikes only, the other echo (0.05, the 0.1 replaced) on the strikes and the procs alike
-    assert res.damage_by["Clone"] == pytest.approx(inside * hit * (0.2 + 0.05 + 0.05), rel=1e-9)
+    assert res.damage_by["Clone"] == pytest.approx(inside * (hit * (0.2 + 0.05) + proc * 0.05), rel=1e-9)
     assert res.echo_of == {"Clone": {"Strike": pytest.approx(inside * hit * 0.2, rel=1e-9)}}
 
 
