@@ -60,6 +60,16 @@ HOOKED_PASSIVES = frozenset({"Murderous Burst", "Exploit Weakness", "Fire Mark"}
 #: A buff whose effect is a chance of an extra hit on each attack while it lasts (0.2.538): "Has a {0}% chance to deal
 #: {1}-{2} extra Fire damage to enemies on landing an attack for {3}. Cooldown: {4}" (Flame Blessing).
 _TIMED_PROC = re.compile(r"\{(\d+)\}% chance to (?:deal|inflict) \{\d+\}-\{\d+\}[^.]*?on landing an attack for \{(\d+)\}")
+#: An orb that, while it lasts, has a chance to fire a shot as the caster attacks (0.2.539): "Summons an orb that provides
+#: supporting fire for {0} near the caster. The orb has a {1}% chance to fire a shot dealing {2}-{3} Wind damage ...
+#: Firing Cooldown: {7}" (Supporting Fire).
+_ORB = re.compile(r"[Ss]ummons .*? for \{(\d+)\}.*?has a \{(\d+)\}% chance to fire a shot dealing \{\d+\}-\{\d+\}", re.S)
+#: How often an orb gets its chance to fire, from the recorded orbs whose chance is known: the 30 s ones (level 10 and
+#: up, so 50 %) fired 1.17 shots a second (median of 14 summons, 0.90 to 1.31), each shot the 0.5 s firing cooldown
+#: after the last plus a wait that fits 5.7 chances a second. So an orb fires every ``cooldown + 1 / (5.7 x chance)``
+#: s: 1.18 shots a second at 50 % and 0.83 at 25 %, where the slowest recorded 15 s orbs fired 0.87 to 0.99. The
+#: simulation's own hits come sparser than the game's skill and passive events, so the orb fires at this rate.
+ORB_TRIGGERS_PER_S = 5.7
 #: A summon that attacks on its own while it lasts (0.2.538): "Summons a Noble Aura near the caster that lasts for {0}.
 #: ... Deals {1}-{2} Earth damage to a target within 20m. Aura Attack Cooldown: {3}" (Noble Aura).
 _SUMMON = re.compile(r"[Ss]ummons .*? that lasts for \{(\d+)\}.*?Attack Cooldown: \{(\d+)\}", re.S)
@@ -280,6 +290,12 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             timed_proc = {"chance": float(v[int(mtp.group(1))]) / 100, "dmg": pairs[0],
                           "icd": _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0}
             pairs = []
+        elif pairs and (mo := _ORB.search(tip)) and max(int(mo.group(1)), int(mo.group(2))) < len(v):
+            # an orb (Supporting Fire, 0.2.539): a summon whose shots come at the recorded rate (ORB_TRIGGERS_PER_S)
+            m2 = _PROC_COOLDOWN.search(tip, mo.end())
+            summon = {"lasts": _ms(v[int(mo.group(1))]), "chance": float(v[int(mo.group(2))]) / 100, "dmg": pairs[0],
+                      "icd": _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0}
+            pairs = []
         elif pairs and (msu := _SUMMON.search(tip)) and max(int(msu.group(1)), int(msu.group(2))) < len(v):
             summon = {"lasts": _ms(v[int(msu.group(1))]), "every": _ms(v[int(msu.group(2))]), "dmg": pairs[0]}
             pairs = []
@@ -316,6 +332,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 timed_proc["icd"] *= 1 - float(m.group(1)) / 100          # Flame Blessing's level 20
             elif summon and (m := re.fullmatch(r"-(\d+(?:\.\d+)?)s Aura attack cooldown", t)):
                 summon["every"] = max(0.5, summon["every"] - float(m.group(1)))   # Noble Aura's level 20
+            elif summon and "chance" in summon and (m := re.fullmatch(r"\+(\d+)% activation chance", t)):
+                summon["chance"] += float(m.group(1)) / 100                  # Supporting Fire's level 5
+            elif summon and "chance" in summon and (m := re.fullmatch(r"\+(\d+)s duration", t)):
+                summon["lasts"] += float(m.group(1))                           # Supporting Fire's level 10
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
                 resets.append(name_to_key.get(m.group(1), _key(m.group(1))))
             elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I):
@@ -363,6 +383,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             elif opt := option_stats(t, pvp=pvp):
                 for field, value in opt.items():
                     opt_stats[field] = opt_stats.get(field, 0.0) + value
+        if summon and "chance" in summon:
+            summon["every"] = summon["icd"] + 1 / (ORB_TRIGGERS_PER_S * summon["chance"])
         # buff skills: "Increases ... Attack by {0}% ... for {n}"
         buff_stats = {}
         if not pairs:
@@ -397,7 +419,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             if md and int(md.group(1)) < len(v) and (buff_stats or opt_stats or amplify or timed_proc or summon):
                 # its options for as long as it lasts, and each "xN [passive] effect" while it lasts: the passive's
                 # stats N times over and its hit N times as large (``scales``), 0.2.536
-                dur_buff = _ms(v[int(md.group(1))])
+                dur_buff = summon["lasts"] if summon else _ms(v[int(md.group(1))])
                 for field, value in opt_stats.items():
                     buff_stats[field] = buff_stats.get(field, 0.0) + value
                 raised, timed = amplified(amplify, key)
@@ -485,7 +507,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             if timed_proc:
                 _hook_timed_proc(sim, a.key, a.name, timed_proc, el)
             if summon:
-                _summon(sim, a.key, a.name, summon, el, crit_flat)
+                # an orb's "Critical Hit on hit" (Supporting Fire's level 20) is on its shots
+                _summon(sim, a.key, a.name, summon, el, crit_flat, tuple(t for t in htags if t in ("crit", "multi")))
         apply_dur_by[key] = apply_dur
         A[key] = Action(key, s["name"], sid, cast, cooldown=cdv, mp=mp, requires=requires,
                         skill_speed=skill_speed, on_cast=on_cast, is_filler=is_filler,
@@ -554,10 +577,11 @@ def _hook_timed_proc(sim, key: str, name: str, proc: dict, element) -> None:
     sim.hooks = list(sim.hooks) + [hook]
 
 
-def _summon(sim, key: str, name: str, summon: dict, element, crit: float) -> None:
-    """A summon that attacks every ``summon["every"]`` seconds for ``summon["lasts"]`` (Noble Aura, 0.2.538), one at a
-    time: a cast while it is out renews it. Its attacks are the summon's ("pet"), so the caster's on-hit passives don't
-    take them ("proc"), and its "+200 Aura Critical Hit" is on each."""
+def _summon(sim, key: str, name: str, summon: dict, element, crit: float, tags: tuple = ()) -> None:
+    """A summon that attacks every ``summon["every"]`` seconds for ``summon["lasts"]`` (Noble Aura, 0.2.538, and
+    Supporting Fire's orb, 0.2.539, which fires at the recorded rate, ``ORB_TRIGGERS_PER_S``), one at a time: a cast
+    while it is out renews it. Its attacks are the summon's ("pet"), so the caster's on-hit passives don't take them
+    ("proc"); Noble Aura's "+200 Aura Critical Hit" is on each, and ``tags`` too (the orb's "Critical Hit on hit")."""
     state = sim.kit_state.setdefault(f"{key}_summon", {"until": 0.0, "out": False})
     state["until"] = sim.t + summon["lasts"]
     if state["out"]:
@@ -570,7 +594,7 @@ def _summon(sim, key: str, name: str, summon: dict, element, crit: float) -> Non
         if sim.t > state["until"] + 1e-9:
             state["out"] = False
             return
-        sim.hit(name, flat, coef / 100.0, element=element, tags=("pet", "proc"), mods=mods)
+        sim.hit(name, flat, coef / 100.0, element=element, tags=("pet", "proc") + tags, mods=mods)
         sim.schedule(sim.t + summon["every"], attack)
     sim.schedule(sim.t + summon["every"], attack)
 

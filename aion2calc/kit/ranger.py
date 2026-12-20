@@ -83,6 +83,12 @@ WEAVE = {
     "per_press": 0.05,
 }
 
+#: Stigmas this kit reads from their tooltips (``fallback_to_generic``) that the recorded Rangers press: the rotation
+#: takes them before Tempest Shot (0.2.539). Griffon Arrow, pressed in 12 of 22 recorded boss fights, waits for its
+#: burn: the tooltip reading has no damage over time, and its hit alone is worth less than the Tempest Shots it costs
+#: at low levels.
+PRESSED_FALLBACKS = ("supporting_fire",)
+
 
 def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     L = build.effective_levels(cd)
@@ -318,6 +324,14 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
 
     policy = _policy(A, filler)
     fallback_to_generic(A, policy, build, cd, notes)
+    # Supporting Fire, read from its tooltip, comes before Tempest Shot, which is pressed whenever nothing else is
+    # ready: below it, it never came up (before 0.2.539), and the recorded Rangers press it, in 18 of 22 boss fights.
+    # Ambush Kick and Ensnaring Trap stay below it, as no recorded Ranger pressed either, and so does Griffon Arrow
+    # for now (``PRESSED_FALLBACKS``).
+    for key in PRESSED_FALLBACKS:
+        if key in policy and "tempest_shot" in policy:
+            policy.remove(key)
+            policy.insert(policy.index("tempest_shot"), key)
     add_weave(A, WEAVE, sn_f, sn_c, mp=120 * (1.2 if has("SNIPE", 1) else 1.0), skip=("snipe",), element=el("SNIPE"))
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler, notes=notes, levels=L)

@@ -1,3 +1,13 @@
+## Supporting Fire fires its orb's shots (0.2.539)
+
+**The Ranger's Supporting Fire now works as its tooltip says, and boss fights use it.** It was counted as a single hit per use, and boss fights never used it at all.
+
+- **The orb:** for its 15 seconds (30 from level 10), it fires Wind shots at the rate recorded Rangers' orbs did: about 0.8 shots a second at its 25% chance, and 1.2 at 50% (level 5 and up). From level 20 every shot is a Critical Hit. Its shots don't set off your on-hit passives. This applies in boss fights and in PvP.
+- **Boss fights now press it.** It sat behind Tempest Shot, which is always ready, so it never came up. Recorded Rangers press it in most boss fights.
+- **The typical Ranger** carries it at level 1: boss DPS goes from 14,505 to 14,733.
+- **The Ranger's bundled builds now use Supporting Fire at level 20:** 41,946 boss DPS, up from 39,535, and 16,422.1 weighted PvP DPS, up from 12,957.7. The class comparison's typical Ranger build reads 29,707, up from 26,806.
+- **Not yet counted: Griffon Arrow's burn.** The calculator doesn't read damage over time from tooltips yet, so only Griffon Arrow's first hit counts, and boss fights still don't press it by default.
+
 ## Flame Blessing and Noble Aura work as their tooltips say (0.2.538)
 
 **Two stigmas were counted as a single hit per use, and now work as their tooltips describe.** Both changes apply in boss fights and PvP.

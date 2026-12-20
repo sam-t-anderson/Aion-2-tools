@@ -2434,7 +2434,7 @@ Each brings its mechanics in its own action, so the PvP mode and the boss kits t
 The typical Cleric, whose stigmas follow metabot.gg's top players' picks, carries Noble Aura at level 1: its boss fight
 goes from 9,623 to 10,702 DPS. The typical Spiritmaster's Flame Blessing, at level 1 and last in its priority, isn't
 pressed in a boss fight, which doesn't change. The Ranger's Supporting Fire, an orb with a chance of a shot for its time,
-is worded otherwise and still reads as one hit a cast.
+is worded otherwise and read as one hit a cast until 0.2.539 ([below](#supporting-fires-orb-02539)).
 
 The two classes' bundled builds, searched again. The Cleric's boss build takes Noble Aura at level 20, 16.2 % of its
 damage: 30,755 boss DPS against 29,050, and its typical top build at the reported budgets 26,872 against 24,996. Its
@@ -2442,6 +2442,66 @@ PvP build takes Noble Aura at 20 too, 31 % of its damage: 14,642.8 weighted PvP 
 Spiritmaster's PvP build takes Flame Blessing at 16: 50,410.5 against 49,287.2, of which the same build reads
 49,930.2 without the change, Flame Blessing's share being small (0.6 %). Its boss build's search found nothing from
 Flame Blessing, and the build is kept.
+
+### Supporting Fire's orb (0.2.539)
+
+The Ranger's Supporting Fire summons an orb that shoots on its own while it is out: "Summons an orb that provides
+supporting fire for {0} near the caster. The orb has a {1}% chance to fire a shot dealing {2}-{3} Wind damage and
+absorbing {4}% HP. ... Firing Cooldown: {7}". The generic reading took it for one hit a cast until 0.2.539. It is now a
+summon, as Noble Aura is (`kit.generic._summon`): 15 s, 30 s with the level-10 "+15s duration", on a 90 s cooldown (60 s
+with the level-15 option), one orb at a time. Its chance is 25 %, 50 % with the level-5 "+25% activation chance".
+
+**How often it fires.** The rate comes from the recordings, as the simulation's own hits come sparser than the game's
+skill and passive events. The archived fights hold 46 orbs of recorded Rangers with five shots or more, each shot
+logged as a cast of the stigma. The 14 that fired for 20 s or more are level 10 and up, so their chance is 50 %:
+
+* they fired 1.17 shots a second (median; 0.90 to 1.31);
+* their gaps were the 0.5 s firing cooldown (the median of the 14 orbs' shortest gaps is 0.496 s) plus a wait;
+* that wait fits 5.7 chances a second (`generic.ORB_TRIGGERS_PER_S`). The caster's own skill presses and passives'
+  procs logged while the orbs were out come to the same, 5.7 a second (median of the 14). That doesn't count chain
+  steps, which the log names apart from the skills, or potions and items.
+
+So an orb fires every 0.5 + 1 / (5.7 × chance) s: 1.18 shots a second at 50 %, and 0.83 at 25 %, where the slowest of
+the 15 s orbs fired 0.87 to 0.99.
+
+**Its shots** deal the tooltip's Wind damage. They are the orb's, so the Ranger's on-hit passives don't take them, and
+with the level-20 "Critical Hit on hit" each lands as a Critical Hit. In PvP they take Season 2's PvP factor, 0.869.
+
+**Checked against the recordings' damage.** Rangers whose orbs lasted 30 s had 5.5 % of their damage from it (median
+of 5 player-fights, up to 11 %), and the 15 s orbs 2.9 % (7). The typical build's orb at level 10 is 5.7 % of its boss
+fight, at levels 1 and 5 1.7 % and 2.7 %.
+
+**The Ranger's boss kit now presses it.** The kit reads Supporting Fire from its tooltip
+(`kit.common.fallback_to_generic`), which puts it just before the kit's filler, Snipe. Tempest Shot has no cooldown and
+comes before it, so it is always ready, and Supporting Fire never came up in a boss fight. The recorded Rangers press it,
+in 18 of 22 player-fights of 60 s or more, so the kit now takes it before Tempest Shot (`kit.ranger.PRESSED_FALLBACKS`).
+The typical Ranger carries it at level 1: its boss fight goes from 14,505 to 14,733 DPS, the orb 1.7 % of its damage,
+and its dummy fight from 16,526 to 16,716.
+
+The kit's other stigmas read from tooltips stay below Tempest Shot. No recorded Ranger pressed Ambush Kick or Ensnaring
+Trap. Griffon Arrow, pressed in 12 of the 22, waits for its burn: the tooltip reading has no damage over time, and its
+Crimson Flames deal half its hit every second for 10 s (20 s from level 10, twice as often at level 20). The Rangers who
+pressed it had 10.8 % of their damage from it (median of 7 player-fights). Its hit alone is worth less than the Tempest
+Shots it costs at the typical build's level 1 (14,613 DPS pressing it, against 14,733).
+
+Three other kits have an always-ready skill above the skills they read from tooltips, so those skills don't come up in
+the default priority either: Keen Strike for the Gladiator's Crushing Wave, Wave Armor and Tenaciousness, Combustion
+for the Spiritmaster's Flame Blessing and Jointstrike: Corrode, and Incandescent Blow for the Chanter's Guardian
+Blessing after its first use. The Gladiator keeps its crowd-control skills there on purpose, Crushing Wave among
+them, as a recorded dummy fight skipped them. The optimizer's priority search can still move any of these skills up
+where it pays.
+
+The Ranger's bundled builds, searched again:
+
+* *Boss build:* Supporting Fire at level 20, 8.3 % of its damage, with Ambush Kick at 10 in Ensnaring Trap's place and
+  Vaizel's Authority at 15 (17): 41,946 boss DPS against 39,535. The same build reads 38,552 on the code before. Its
+  priority puts the orb first, and the search found pressing Ambush Kick pays a little (0.7 % of the damage).
+* *The class comparison's typical top build* at the reported budgets carries Supporting Fire and Griffon Arrow at level
+  20, with the optimized build's bonus levels: 29,707 DPS against 26,806 with its rotation optimized, and 28,724 against
+  26,314 in its default priority.
+* *PvP build:* Supporting Fire at 20 too, 19.9 % of its damage, with Explosive Arrow at 15 (17) and Ensnaring Trap at 10
+  (20): 16,422.1 weighted PvP DPS against 12,957.7. The same build reads 12,290.7 on the code before. The orb's rate
+  is the boss fights' measure; no PvP recording checks it.
 
 ### Personal multi-scenario optimization
 

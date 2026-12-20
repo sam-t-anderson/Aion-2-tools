@@ -3,7 +3,11 @@ Flame Blessing is a buff whose effect is a chance of extra Fire damage on each a
 chance to deal {1}-{2} extra Fire damage to enemies on landing an attack for {3}. Cooldown: {4}"), and Noble Aura a
 summon that attacks every 2 s for 300 s ("Summons a Noble Aura ... that lasts for {0}. ... Aura Attack Cooldown: {3}").
 Both bring their mechanics in their action, so the PvP mode and a boss kit that takes them from the generic reading
-(the Spiritmaster's and the Cleric's) get them alike."""
+(the Spiritmaster's and the Cleric's) get them alike.
+
+Supporting Fire (0.2.539) is an orb of the same kind: "Summons an orb that provides supporting fire for {0} ... The orb
+has a {1}% chance to fire a shot dealing {2}-{3} Wind damage ... Firing Cooldown: {7}". It fires at the rate the
+recorded orbs did (``generic.ORB_TRIGGERS_PER_S``), and the Ranger's boss kit now presses it."""
 import pytest
 
 from aion2calc.kit import generic
@@ -132,3 +136,71 @@ def test_the_typical_clerics_boss_fight_has_its_aura():
     assert res.casts.get("noble_aura", 0) >= 1 and res.damage_by.get("Noble Aura", 0) > 0
     assert generic.build_kit(typical_build("cleric"), ClassData("cleric")).actions["noble_aura"].requires == \
         ("!noble_aura",)
+
+
+# ---------------------------------------------------------------------------------------------- Supporting Fire
+@pytest.mark.parametrize("level, chance, lasts, cooldown", [(1, 0.25, 15.0, 90.0), (5, 0.5, 15.0, 90.0),
+                                                           (10, 0.5, 30.0, 90.0), (20, 0.5, 30.0, 60.0)])
+def test_supporting_fires_orb_fires_while_it_is_out(level, chance, lasts, cooldown):
+    """Its options: +25 % activation chance from level 5, +15 s from 10, -30 s cooldown from 15, Critical Hit on its
+    shots at 20. A shot every firing cooldown + 1 / (ORB_TRIGGERS_PER_S x chance) s; no hit on the cast."""
+    cd, kit, sim, hits = _sim("ranger", {"Supporting Fire": level})
+    sid = cd.by_name["Supporting Fire"]["id"]
+    v = cd.vals(sid, level)
+    assert kit.actions["supporting_fire"].cooldown == cooldown
+    _cast(kit, sim, "supporting_fire")
+    assert not hits                                                            # the cast summons, it doesn't hit
+    every = ms(v[7]) + 1 / (generic.ORB_TRIGGERS_PER_S * chance)
+    sim._advance_to(10.0)
+    shots = [h for h in hits if h[1] == "Supporting Fire"]
+    assert len(shots) == int(10.0 / every)
+    assert shots[0][2:4] == (pytest.approx(v[2][0]), pytest.approx(v[2][1] / 100))
+    assert shots[0][4]["element"] == "wind"
+    assert shots[0][4]["tags"] == (("pet", "proc", "crit") if level >= 20 else ("pet", "proc"))
+    # one orb at a time, and it leaves when its time is up
+    assert not sim.usable(kit.actions["supporting_fire"])
+    sim._advance_to(lasts + 5.0)
+    assert max(h[0] for h in hits if h[1] == "Supporting Fire") <= lasts + 1e-6
+    assert sim.usable(kit.actions["supporting_fire"]) or sim.ready.get("supporting_fire", 0.0) > sim.t
+
+
+def test_the_orbs_rate_is_the_recorded_one():
+    """The 30 s orbs (level 10 and up, so 50 %) fired 1.17 shots a second in the recorded fights, the slowest 15 s
+    ones 0.87 to 0.99 (25 %, levels 1 to 4)."""
+    rate = lambda chance: 1 / (0.5 + 1 / (generic.ORB_TRIGGERS_PER_S * chance))   # noqa: E731
+    assert rate(0.5) == pytest.approx(1.17, abs=0.02)
+    assert 0.8 < rate(0.25) < 0.9
+
+
+def test_supporting_fires_shots_dont_set_off_the_rangers_passives():
+    """Its shots are the orb's: the Ranger's hits on landing an attack don't take them."""
+    _cd, kit, sim, hits = _sim("ranger", {"Supporting Fire": 20}, "pvp")
+    _cast(kit, sim, "supporting_fire")
+    sim._advance_to(10.0)
+    assert len([h for h in hits if h[1] == "Supporting Fire"]) >= 10           # a shot every 0.85 s
+    assert all(h[1] == "Supporting Fire" for h in hits)
+
+
+def test_supporting_fire_takes_its_pvp_factor():
+    cd, kit, sim, hits = _sim("ranger", {"Supporting Fire": 20}, "pvp")
+    sid = cd.by_name["Supporting Fire"]["id"]
+    _cast(kit, sim, "supporting_fire")
+    sim._advance_to(2.0)
+    shot = next(h for h in hits if h[1] == "Supporting Fire")
+    assert shot[4]["tags"] == ("pet", "proc", "crit")                         # the orb's shot, not a hit of the cast
+    assert shot[2] == pytest.approx(cd.vals(sid, 20)[2][0] * pvp_damage(cd, sid))
+    assert pvp_damage(cd, sid) == pytest.approx(0.869, abs=0.001)
+
+
+def test_the_rangers_boss_fight_presses_supporting_fire():
+    """It comes before Tempest Shot, which is pressed whenever nothing else is ready: below it, it never came up
+    before 0.2.539. Ambush Kick and Ensnaring Trap stay below it, as no recorded Ranger pressed them, and Griffon Arrow
+    until its burn is read."""
+    _cd, kit, sim, _hits = _sim("ranger", {"Supporting Fire": 10, "Griffon Arrow": 10, "Ambush Kick": 1,
+                                           "Ensnaring Trap": 1})
+    pol = [p if isinstance(p, str) else p[0] for p in kit.policy]
+    assert pol.index("supporting_fire") < pol.index("tempest_shot")
+    assert min(pol.index(k) for k in ("griffon_arrow", "ambush_kick", "ensnaring_trap")) > pol.index("tempest_shot")
+    res = sim.run()
+    assert res.casts.get("supporting_fire", 0) >= 2
+    assert res.damage_by.get("Supporting Fire", 0) > 0.03 * res.total
