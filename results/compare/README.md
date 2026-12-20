@@ -10,7 +10,7 @@ Each class is optimized on its own median global loadout with the highest skill,
 | ranger | 39,535 | 26,806 | +47.5% | 62% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
 | assassin | 33,496 | 31,632 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
 | gladiator | 32,824 | 32,032 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
-| cleric | 29,050 | 24,996 | +16.2% | 57% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
+| cleric | 30,755 | 26,872 | +14.4% | 59% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
 | spiritmaster | 25,125 | 18,668 | +34.6% | 43% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
 
 The Cleric's boss number includes its heals at the recorded Clerics' rate (4.6 a minute, about 3.4 % of the fight), recorded before Season 2. Since Season 2 Condemnation comes in the windows Chain of Torment and Debilitating Mark open (0.2.529); no recorded Season 2 fight checks it yet.

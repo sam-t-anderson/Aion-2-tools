@@ -1,3 +1,14 @@
+## Flame Blessing and Noble Aura work as their tooltips say (0.2.538)
+
+**Two stigmas were counted as a single hit per use, and now work as their tooltips describe.** Both changes apply in boss fights and PvP.
+
+- **Flame Blessing (Spiritmaster):** a buff that, for its duration, gives each of your attacks a chance to deal extra Fire damage. Its level-20 option halves the time between those hits. Its Critical Hit options count while the buff lasts.
+- **Noble Aura (Cleric):** a summon that attacks your target every 2 seconds for 5 minutes, or every second from level 20. Its "+200 Aura Critical Hit" applies to each attack. Its attacks don't set off your on-hit passives, and it isn't summoned again while it's out.
+- **The typical Cleric** carries Noble Aura, as top players do: boss DPS goes from 9,623 to 10,702.
+
+- **The Cleric's bundled builds now use Noble Aura:** 30,755 boss DPS, up from 29,050, and 14,642.8 weighted PvP DPS, up from 11,599.2. The class comparison's typical Cleric build reads 26,872, up from 24,996.
+- **The Spiritmaster's bundled PvP build now uses Flame Blessing:** 50,410.5 weighted PvP DPS, up from 49,287.2. Part of that gain comes from the re-optimization rather than from Flame Blessing.
+
 ## Boss fights read the skill options the PvP mode learned (0.2.537)
 
 **Skills a class's boss calculation doesn't model by hand now count their options too.** Those skills are read from their tooltips, the same way the PvP mode reads every skill, and that reading now takes the options 0.2.536 taught the PvP mode.

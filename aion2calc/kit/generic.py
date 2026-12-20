@@ -57,6 +57,12 @@ _BUFF_TOOLTIP_STATS = ((r"Combat Speed by \{(\d+)\}%", "combat_speed", 0.01), (r
 #: The passives the kits model with their own hooks, the PvP kit's (``kit.pvp``) and the boss kits' (Murderous Burst's
 #: in ``kit.gladiator``): a buff's "x1.5 [passive] effect" raises them too (``Kit.scales``).
 HOOKED_PASSIVES = frozenset({"Murderous Burst", "Exploit Weakness", "Fire Mark"})
+#: A buff whose effect is a chance of an extra hit on each attack while it lasts (0.2.538): "Has a {0}% chance to deal
+#: {1}-{2} extra Fire damage to enemies on landing an attack for {3}. Cooldown: {4}" (Flame Blessing).
+_TIMED_PROC = re.compile(r"\{(\d+)\}% chance to (?:deal|inflict) \{\d+\}-\{\d+\}[^.]*?on landing an attack for \{(\d+)\}")
+#: A summon that attacks on its own while it lasts (0.2.538): "Summons a Noble Aura near the caster that lasts for {0}.
+#: ... Deals {1}-{2} Earth damage to a target within 20m. Aura Attack Cooldown: {3}" (Noble Aura).
+_SUMMON = re.compile(r"[Ss]ummons .*? that lasts for \{(\d+)\}.*?Attack Cooldown: \{(\d+)\}", re.S)
 #: A skill option's buff on the caster for a number of seconds: "+20% caster Critical Damage Boost for 10s on hit".
 _SELF_BUFF = {"Attack": "attack_pct", "Critical Damage Boost": "crit_dmg", "Combat Speed": "combat_speed",
               "Double Chance": "double", "Perfect Chance": "perfect"}
@@ -266,6 +272,17 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         if pvp and pairs:
             k = pvp_damage(cd, sid)                    # Season 2's one-mode changes (kit.game_patches, 0.2.532)
             pairs = [[f * k, c * k] for f, c in pairs]
+        # 0.2.538: a buff whose effect is an extra hit on each attack (Flame Blessing), and a summon that attacks on its
+        # own (Noble Aura): no hit of their own on the cast, which the reading took them for before
+        timed_proc = summon = None
+        if pairs and (mtp := _TIMED_PROC.search(tip)) and int(mtp.group(1)) < len(v):
+            m2 = _PROC_COOLDOWN.search(tip, mtp.end())
+            timed_proc = {"chance": float(v[int(mtp.group(1))]) / 100, "dmg": pairs[0],
+                          "icd": _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0}
+            pairs = []
+        elif pairs and (msu := _SUMMON.search(tip)) and max(int(msu.group(1)), int(msu.group(2))) < len(v):
+            summon = {"lasts": _ms(v[int(msu.group(1))]), "every": _ms(v[int(msu.group(2))]), "dmg": pairs[0]}
+            pairs = []
         cdv = cd.cd(sid, lvl)
         mp = cd.mp(sid, lvl)
         key = name_to_key[s["name"]]
@@ -295,6 +312,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     on_cast_cd.append((target, float(m.group(1))))
             elif m := re.search(r"-(\d+)s all skill cooldowns(.*)$", t):
                 (on_hit_cd if "on hit" in m.group(2) else on_cast_cd).append(("all", float(m.group(1))))
+            elif timed_proc and (m := re.fullmatch(r"-(\d+)% extra damage cooldown", t)):
+                timed_proc["icd"] *= 1 - float(m.group(1)) / 100          # Flame Blessing's level 20
+            elif summon and (m := re.fullmatch(r"-(\d+(?:\.\d+)?)s Aura attack cooldown", t)):
+                summon["every"] = max(0.5, summon["every"] - float(m.group(1)))   # Noble Aura's level 20
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
                 resets.append(name_to_key.get(m.group(1), _key(m.group(1))))
             elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I):
@@ -373,7 +394,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     field = amp_field if field == "amp" else field
                     static[field] = static.get(field, 0.0) + value
                 continue
-            if md and int(md.group(1)) < len(v) and (buff_stats or opt_stats or amplify):
+            if md and int(md.group(1)) < len(v) and (buff_stats or opt_stats or amplify or timed_proc or summon):
                 # its options for as long as it lasts, and each "xN [passive] effect" while it lasts: the passive's
                 # stats N times over and its hit N times as large (``scales``), 0.2.536
                 dur_buff = _ms(v[int(md.group(1))])
@@ -382,7 +403,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 raised, timed = amplified(amplify, key)
                 for field, value in raised.items():
                     buff_stats[field] = buff_stats.get(field, 0.0) + value
-                timed = timed or bool(buff_stats)
+                timed = timed or bool(buff_stats) or bool(timed_proc) or bool(summon)
             if not buff_stats and not timed and not control_of(s["name"], tip, v, active_specs):
                 continue      # utility skill: not part of a DPS rotation
             cast = BUFF_CAST
@@ -407,6 +428,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         mreq = re.search(r"afflicted with ([A-Z][\w' :]+?)(?= within| and|,|\.|$)", tip)
         if mreq and mreq.group(1) in name_to_key and mreq.group(1) != s["name"]:
             requires = requires + (name_to_key[mreq.group(1)],)
+        if summon:
+            requires = requires + ("!" + key,)        # not summoned again while it is out: a cast only renews it
         if pairs:
             mb = re.search(rf"increases the caster's (?:{boost_kind} )?Damage Boost by \{{(\d+)\}}%.*?for \{{(\d+)\}}", tip)
             if mb and int(mb.group(1)) < len(v) and int(mb.group(2)) < len(v):
@@ -420,7 +443,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         def on_cast(sim, a, dmg=dmg, hits=hits, mult=mult, tags=tuple(tags), on_hit_cd=tuple(on_hit_cd),
                     resets=tuple(resets), buffs=tuple(buffs), buff_stats=buff_stats, dur_buff=dur_buff,
                     on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid),
-                    crit_share=crit_share, crit_flat=crit_flat, timed=timed, effect=effect):
+                    crit_share=crit_share, crit_flat=crit_flat, timed=timed, effect=effect, timed_proc=timed_proc,
+                    summon=summon):
             # World PvP: an area skill lands on every enemy it reaches (the scenario's count, at most the
             # tooltip's); damage and crowd control count once per enemy hit
             k = min(a.targets, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1
@@ -458,6 +482,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 sim.buff(a.key, dur_buff, buff_stats)
             if effect:
                 sim.buff(effect[0], effect[1], dict(effect[2]))
+            if timed_proc:
+                _hook_timed_proc(sim, a.key, a.name, timed_proc, el)
+            if summon:
+                _summon(sim, a.key, a.name, summon, el, crit_flat)
         apply_dur_by[key] = apply_dur
         A[key] = Action(key, s["name"], sid, cast, cooldown=cdv, mp=mp, requires=requires,
                         skill_speed=skill_speed, on_cast=on_cast, is_filler=is_filler,
@@ -506,6 +534,45 @@ def passive_stats(cd: ClassData, sid: int, level: int, *, pvp: bool = False) -> 
                 if idx < len(v) and isinstance(v[idx], (int, float)):
                     out.append((field, v[idx] * sc))
     return out
+
+
+def _hook_timed_proc(sim, key: str, name: str, proc: dict, element) -> None:
+    """A buff's extra hit while it lasts (Flame Blessing, 0.2.538), hooked into this simulation once. The skill's
+    action brings it, so a boss kit that takes the skill from the generic reading gets it too; the simulation's hook
+    list is copied, never the kit's own changed. A proc's, a burn's or a summon's hit doesn't set it off."""
+    flag = f"{key}_timed_proc"
+    if sim.kit_state.get(flag):
+        return
+    sim.kit_state[flag] = True
+
+    def hook(sim, t, info):
+        if {"proc", "dot", "pet"} & set(info["tags"]) or not sim.has_buff(key, t):
+            return
+        if sim.proc(flag, proc["chance"], proc["icd"], t):
+            flat, coef = proc["dmg"]
+            sim.hit(name, flat, coef / 100.0, element=element, tags=("proc",))
+    sim.hooks = list(sim.hooks) + [hook]
+
+
+def _summon(sim, key: str, name: str, summon: dict, element, crit: float) -> None:
+    """A summon that attacks every ``summon["every"]`` seconds for ``summon["lasts"]`` (Noble Aura, 0.2.538), one at a
+    time: a cast while it is out renews it. Its attacks are the summon's ("pet"), so the caster's on-hit passives don't
+    take them ("proc"), and its "+200 Aura Critical Hit" is on each."""
+    state = sim.kit_state.setdefault(f"{key}_summon", {"until": 0.0, "out": False})
+    state["until"] = sim.t + summon["lasts"]
+    if state["out"]:
+        return
+    state["out"] = True
+    flat, coef = summon["dmg"]
+    mods = {"crit": crit} if crit else None
+
+    def attack():
+        if sim.t > state["until"] + 1e-9:
+            state["out"] = False
+            return
+        sim.hit(name, flat, coef / 100.0, element=element, tags=("pet", "proc"), mods=mods)
+        sim.schedule(sim.t + summon["every"], attack)
+    sim.schedule(sim.t + summon["every"], attack)
 
 
 def scale_of(scales: dict, name: str, sim, t: float) -> float:

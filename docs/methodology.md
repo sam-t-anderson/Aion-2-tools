@@ -2401,8 +2401,8 @@ too Marking Shot's "+10% Perfect Chance for the duration" (level 8) lasts its 10
 Fallback skills keep their place just before the filler, so the default priority presses a fallback buff only when
 nothing else is ready; the optimizer's priority search moves it up where it pays. Every class's typical build at its
 default levels and its bundled boss build as stored simulate to the same DPS as before: their fallback skills are below
-their options' levels, or never pressed in their priority. Still misread by the generic reading: Flame Blessing, a chance of extra Fire damage on
-every attack for 17 s, is one hit a cast, and Noble Aura, an aura that attacks every 2 s for 300 s, one hit a cast.
+their options' levels, or never pressed in their priority. The generic reading took Flame Blessing and Noble Aura for
+one hit a cast until 0.2.538 ([below](#flame-blessing-and-noble-aura-in-the-generic-reading-02538)).
 
 The bundled builds of the classes these options reach, searched again: the Chanter's boss build takes Guardian
 Blessing at level 15 in Barrier Spell's place and presses it first, Wind's Promise 10.1 % of its damage against
@@ -2410,6 +2410,38 @@ Blessing at level 15 in Barrier Spell's place and presses it first, Wind's Promi
 Gladiator's, the Cleric's and the Spiritmaster's searches found nothing better that these options make, and their
 builds are kept. The Ranger's PvP build, with Marking Shot's option, reads 12,957.7 weighted PvP DPS against
 12,949.4.
+
+### Flame Blessing and Noble Aura in the generic reading (0.2.538)
+
+The generic reading took two stigmas for a skill that hits once a cast; since 0.2.538 it reads what their tooltips say.
+Each brings its mechanics in its own action, so the PvP mode and the boss kits that take them from the generic reading
+(the Spiritmaster's, the Cleric's) get them alike:
+
+* *Flame Blessing* (Spiritmaster): "Has a {0}% chance to deal {1}-{2} extra Fire damage to enemies on landing an attack
+  for {3}. Cooldown: {4}". A buff for its time (20 s at level 20, on a 60 s cooldown), and while it lasts each of the
+  caster's attacks has its chance of the extra Fire hit, once its cooldown allows (1 s, 0.5 s with the level-20 "-50%
+  extra damage cooldown"); a proc's, a burn's or a summon's hit doesn't set it off. Its "+100 Critical Hit" and "+10%
+  Critical Damage Boost" (levels 10 and 15) are the buff's. The extra hit is hooked into the simulation by the buff's
+  action on its first cast (`kit.generic._hook_timed_proc`), so a boss kit that takes only the action gets it.
+* *Noble Aura* (Cleric): "Summons a Noble Aura near the caster that lasts for {0}. The Aura follows the caster and
+  attacks their target together. Deals {1}-{2} Earth damage to a target within 20m. Aura Attack Cooldown: {3}". A
+  summon that attacks every 2 s for 300 s (every 1 s from level 20, "-1s Aura attack cooldown"), one at a time: it isn't
+  summoned again while it's out (`kit.generic._summon`). Its attacks are the summon's, so the Cleric's on-hit passives
+  (Empyrean Lord's Grace) don't take them, and its "+200 Aura Critical Hit" (level 5) is on each; in PvP it takes Season
+  2's PvP factor, 0.907. Its damage against Debilitating Mark's and Incapacitated Immunity's targets (levels 10 and 15)
+  isn't read.
+
+The typical Cleric, whose stigmas follow metabot.gg's top players' picks, carries Noble Aura at level 1: its boss fight
+goes from 9,623 to 10,702 DPS. The typical Spiritmaster's Flame Blessing, at level 1 and last in its priority, isn't
+pressed in a boss fight, which doesn't change. The Ranger's Supporting Fire, an orb with a chance of a shot for its time,
+is worded otherwise and still reads as one hit a cast.
+
+The two classes' bundled builds, searched again. The Cleric's boss build takes Noble Aura at level 20, 16.2 % of its
+damage: 30,755 boss DPS against 29,050, and its typical top build at the reported budgets 26,872 against 24,996. Its
+PvP build takes Noble Aura at 20 too, 31 % of its damage: 14,642.8 weighted PvP DPS against 11,599.2. The
+Spiritmaster's PvP build takes Flame Blessing at 16: 50,410.5 against 49,287.2, of which the same build reads
+49,930.2 without the change, Flame Blessing's share being small (0.6 %). Its boss build's search found nothing from
+Flame Blessing, and the build is kept.
 
 ### Personal multi-scenario optimization
 
