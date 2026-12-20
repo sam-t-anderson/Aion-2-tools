@@ -20,14 +20,14 @@ Before you run a download, check that it is the file this repository's release b
 match the one below exactly.
 
 <!-- checksums:start -->
-Latest release: **[v0.2.543](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.543)** · [SHA256SUMS.txt](https://github.com/sam-t-anderson/Aion-2-tools/releases/download/v0.2.543/SHA256SUMS.txt)
+Latest release: **[v0.2.544](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.544)** · [SHA256SUMS.txt](https://github.com/sam-t-anderson/Aion-2-tools/releases/download/v0.2.544/SHA256SUMS.txt)
 
 | File | SHA-256 |
 |---|---|
-| `aion2calc-setup-0.2.543.exe` | `98bfa2c8df2825dc0021471eec2cd4c3b96e98621e4db9755095e4fc4d635fd6` |
-| `aion2calc-0.2.543-windows-portable.zip` | `db29739d626a7a14e7107a57e1d9098023ac4e97ee072ee5cece1ca1e310c2ac` |
-| `aion2calc-0.2.543-macos.zip` | `ceb5f2b78de309e672ce3c9cd090e08688a2098b68e42d4a2fe2ac4bafb5f5d3` |
-| `aion2calc-0.2.543-linux.tar.gz` | `eae1e39b5e3f2e5d6d645bfc3154197a2d4e2457aa628bbe4806f556acc06719` |
+| `aion2calc-setup-0.2.544.exe` | `59a34421f98f9e5edb37bfeb737dbb3323af5b0fc1b9771194d1e7d706a1cb9a` |
+| `aion2calc-0.2.544-windows-portable.zip` | `7a6b5482c3b36c53f39147a53f78eb6c106b88b121eee59f8d4ec65a4cbe64bd` |
+| `aion2calc-0.2.544-macos.zip` | `72b86cb1f3b30e6c426dc0497ef5b699bf8b6a26e74be589dc886913f27d8446` |
+| `aion2calc-0.2.544-linux.tar.gz` | `4031f38b8b26671cccfdda0ba83ce60285d00aefcc2703e9b9e83b2609af8541` |
 <!-- checksums:end -->
 
 | Your computer | Command |
