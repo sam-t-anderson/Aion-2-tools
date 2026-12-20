@@ -99,6 +99,21 @@ def fallback_to_generic(A: dict, policy: list, build, cd: ClassData, notes: list
     return {name: entries for name, entries in scales.items() if entries}
 
 
+def press_before(policy: list, keys, before: str) -> None:
+    """Move the skills ``keys`` just before ``before`` in a kit's default ``policy``, in their order (0.2.542).
+
+    ``before`` is the first entry of the kit's always-ready core, a skill with no cooldown or a pair of them of which
+    one is always ready: below it nothing comes up, so a cooldown skill the class's recorded players press goes above
+    it (the Ranger's Supporting Fire and Griffon Arrow, 0.2.539 and 0.2.540; the Spiritmaster's Flame Blessing and the
+    Chanter's Guardian Blessing, 0.2.542). A key the policy lacks is left out; nothing moves without ``before``."""
+    if before not in policy:
+        return
+    for key in keys:
+        if key in policy and key != before:
+            policy.remove(key)
+            policy.insert(policy.index(before), key)
+
+
 def add_weave(A: dict, weave: dict, flat: float, coef: float, *, mp: float = 0.0,
               element: str | None = None, skip: tuple = (), step_mods: dict | None = None,
               on_step: Callable | None = None) -> None:

@@ -36,7 +36,7 @@ import re
 
 from ..sim.engine import EPS, Action
 from .base import Build, ClassData
-from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
+from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, press_before, spec_options  # noqa: F401
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -100,6 +100,13 @@ WEAVE = {
               "rapid_scattershot": 0.72},
     "per_press": 0.02,
 }
+
+#: Stigmas this kit reads from their tooltips (``fallback_to_generic``) that the recorded Spiritmasters press: the
+#: rotation takes them before Combustion (0.2.542). Flame Blessing is pressed in 7 of 13 recorded boss fights.
+#: Jointstrike: Corrode, pressed in 8 of 13, stays below until its Spirit's joint attack and "Increases damage taken
+#: from the Spirit by 10%" are modelled: without them it is worth less than the Combustions it costs. Cursed Cloud, Cry
+#: of Terror and Seize Magic stay below too, as no recorded Spiritmaster pressed them.
+PRESSED_FALLBACKS = ("flame_blessing",)
 
 #: The four summons: kit key, Spirit name, element.
 SPIRITS = (("FIRESP", "Fire", "fire"), ("EARTHSP", "Earth", "earth"), ("WATERSP", "Water", "water"),
@@ -379,6 +386,9 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
     # (an unlevelled one is left out on purpose); the generic reading must not re-add them.
     pet_ids = {SID[k] for k in ("FIRESP", "WATERSP", "EARTHSP", "WINDSP", "DIMCTRL", "FUSION", "ANCIENT")}
     fallback_to_generic(A, policy, build, cd, notes, exclude=pet_ids)
+    # Flame Blessing, read from its tooltip, comes before Combustion, which is pressed whenever nothing else is ready:
+    # below it, it never came up (before 0.2.542), and the recorded Spiritmasters press it (``PRESSED_FALLBACKS``)
+    press_before(policy, PRESSED_FALLBACKS, "combustion")
     add_weave(A, WEAVE, cs_f, cs_c, mp=100 * (1.2 if has("COLD", 1) else 1.0), element="water", skip=("cold_shock",))
     essential = tuple(k for k in policy if k == "dimensional_control" or k == "elemental_fusion"
                       or k.startswith("summon_"))

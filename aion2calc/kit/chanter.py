@@ -30,7 +30,7 @@ import re
 from ..model.stats import crit_chance
 from ..sim.engine import Action
 from .base import Build, ClassData
-from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
+from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, press_before, spec_options  # noqa: F401
 from .common import stigma_spec_stats
 from .generic import scale_of
 
@@ -125,6 +125,11 @@ WEAVE = {
               "tremor_crush": 0.08, "gust_rampage": 0.14},
     "per_press": 0.09,
 }
+
+#: Stigmas this kit reads from their tooltips (``fallback_to_generic``) that the recorded Chanters press: the rotation
+#: takes them before Incandescent Blow (0.2.542). Guardian Blessing: the 4 of 49 recorded boss fights with it press
+#: it on its cooldown.
+PRESSED_FALLBACKS = ("guardian_blessing",)
 
 
 def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
@@ -348,6 +353,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
 
     policy = _policy(A, filler)
     fallback_scales.update(fallback_to_generic(A, policy, build, cd, notes))
+    # Guardian Blessing, read from its tooltip (from level 15, where its Wind's Promise option makes it a buff), comes
+    # before Incandescent Blow, which with Onslaught is always ready: below them it came up once a fight, at the start
+    # (before 0.2.542), where the recorded Chanters who carry it press it on its cooldown (``PRESSED_FALLBACKS``)
+    press_before(policy, PRESSED_FALLBACKS, "incandescent_blow")
     # Piercing Strike is folded into Dark Crush when the chain is taken, so the steps woven after it are too.
     weave = dict(WEAVE, after=dict(WEAVE["after"]))
     if has("DCRUSH", 4):

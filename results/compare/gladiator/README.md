@@ -18,11 +18,11 @@ Damage objective subject to the saved HP and trained-skill reserves. Balanced us
 |---|---:|---:|
 | **Optimized (this report)** | **32,824** | **38,696** |
 | Typical top global build, optimized rotation | 32,032 | 37,184 |
-| Typical top global build, default priority | 30,414 | — |
+| Typical top global build, default priority | 30,715 | — |
 
 **Whole fight:** 21,914 DPS on the boss scenario, the same rotation stretched over the 38% of a recorded boss fight this class's players spend pressing nothing or dodging (the log server's public uploads). The table above is the rotation's own DPS, which the optimizer compares builds by; a parse on the log server is a whole fight's.
 
-The optimized build is **+2.5%** over the typical top global build played with the same rotation optimizer, and **+7.9%** over that build played with the default priority. *Typical top global build* = average skill levels, the four most-picked damage stigmas and the most-picked Daevanion nodes of the top tracked global L45 players of this class (metabot.gg live data), fitted to this build's skill and stigma points (spare points raise its most-levelled skills and stigmas first) and given the best legal specializations for its levels (specs are not published), with the same bonus levels from gear rolls and arcana cards as this build.
+The optimized build is **+2.5%** over the typical top global build played with the same rotation optimizer, and **+6.9%** over that build played with the default priority. *Typical top global build* = average skill levels, the four most-picked damage stigmas and the most-picked Daevanion nodes of the top tracked global L45 players of this class (metabot.gg live data), fitted to this build's skill and stigma points (spare points raise its most-levelled skills and stigmas first) and given the best legal specializations for its levels (specs are not published), with the same bonus levels from gear rolls and arcana cards as this build.
 
 ## Rotation (priority list)
 

@@ -1,3 +1,13 @@
+## Boss fights press the cooldown skills players press (0.2.542)
+
+**Some skills were never used in the calculator's default boss rotation, because a skill that's always ready sat above them.** They're now pressed on their cooldowns, where recorded players press them. The default rotation is what the typical builds, a character's current rotation and the class comparison's typical builds use; the optimizer finds its own order.
+
+- **Gladiator:** its damage stigmas, such as Lifestealing Blade. The typical Gladiator's boss DPS goes from 11,976 to 12,176.
+- **Spiritmaster:** Flame Blessing, from +0.2% at level 1 to +6.1% at level 20.
+- **Chanter:** Guardian Blessing, every 120 seconds instead of once a fight (+3.0%).
+- **The bundled builds don't change:** the optimizer's own rotations already pressed these skills. In each class page's default rotation, the typical builds read higher: the Gladiator's 30,715 (30,414) and the Chanter's 28,469 (26,977).
+- **Still left out:** Tenaciousness, which players press for its invincibility, something a damage rotation doesn't value; and Jointstrike: Corrode, whose Spirit attack and Spirit damage bonus aren't modelled yet.
+
 ## The Sorcerer example matches the class comparison again (0.2.541)
 
 **The Sorcerer example the planner and the log review show before you import a character now uses the class comparison's current boss build.** It still had the build from before 0.2.540, with numbers that counted Fire Wall's and Cold Storm's burns ten times over.
