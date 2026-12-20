@@ -47,7 +47,7 @@ SID = dict(
     SSTRIKE=16710000, SPROT=16720000, SDESCENT=16730000, CORRODE=16740000, SREVITAL=16750000,
     MFOCUS=16760000, COUNTER=16800000, SCOMMUNION=16770000, REVITAL=16790000, EUNIFY=16780000,
     KAISINEL=16360000, MAGICBLK=16260000, JDESTRUCT=16240000, ENHANCE=16190000,
-    ATERROR=16700000, SIPHON=16060000, ANCIENT=16250000,
+    ATERROR=16700000, SIPHON=16060000, ANCIENT=16250000, JCORRODE=16150000,
 )
 
 #: Action time in seconds at 0% Combat Speed.  Combustion, Jointstrike: Curse (0.2.307), the summons,
@@ -56,6 +56,7 @@ SID = dict(
 #: skills, and Soul's Cry and the stigmas have too few presses.
 TIMING = {
     "cold_shock": 0.85, "combustion": 0.50, "jointstrike_curse": 0.46, "soul_cry": 0.95,
+    "jointstrike_corrode": 0.35,  # 0.2.543: 27 recorded presses by 8 Spiritmasters in 3 fights
     "chain_followup": 0.55, "stigma": 1.00,
     "summon": 0.24, "dimensional_control": 0.36, "elemental_fusion": 0.34,
     "spirit_arrival": 0.30,       # summon press -> the Spirit uses its skill (recorded pet casts)
@@ -103,9 +104,8 @@ WEAVE = {
 
 #: Stigmas this kit reads from their tooltips (``fallback_to_generic``) that the recorded Spiritmasters press: the
 #: rotation takes them before Combustion (0.2.542). Flame Blessing is pressed in 7 of 13 recorded boss fights.
-#: Jointstrike: Corrode, pressed in 8 of 13, stays below until its Spirit's joint attack and "Increases damage taken
-#: from the Spirit by 10%" are modelled: without them it is worth less than the Combustions it costs. Cursed Cloud, Cry
-#: of Terror and Seize Magic stay below too, as no recorded Spiritmaster pressed them.
+#: Jointstrike: Corrode, pressed in 8 of 13, is the kit's own since 0.2.543 (``_build_stigmas``). Cursed Cloud, Cry of
+#: Terror and Seize Magic stay below, as no recorded Spiritmaster pressed them.
 PRESSED_FALLBACKS = ("flame_blessing",)
 
 #: The four summons: kit key, Spirit name, element.
@@ -446,6 +446,9 @@ def _build_stigmas(A, build, cd, stig, st, notes):
                              cooldown=cd.cd(SID["ENHANCE"], build.stigmas[SID["ENHANCE"]]),
                              on_cast=lambda sim, a, s=amp: sim.buff("enhance", 10.0, {"amp": s}))
 
+    if stig("JCORRODE"):
+        _corrode(A, build, cd)
+
     for key in ("SIPHON", "MAGICBLK", "JDESTRUCT", "ATERROR"):
         if not stig(key):
             continue
@@ -472,12 +475,50 @@ def _build_stigmas(A, build, cd, stig, st, notes):
                          affected_by_cdr=not assault, on_cast=nuke)
 
 
+def _corrode(A, build, cd):
+    """Jointstrike: Corrode by hand (0.2.543; read from its tooltip before, which took its hit and burn only): "deals
+    {0}-{1} Fire damage ..., inflicting Corrode for {2}. Corrode: Increases damage taken from the Spirit by 10% and deals
+    {3}-{4} Fire Damage over Time every 1s. The Spirit joins for a coordinated assault." Its hit; Corrode's burn, its
+    total over the tooltip's time a tick a second; the Spirit's hits taking 10 % more while Corrode lasts
+    (``vuln_pet``), 25 % from level 5 ("+15% extra damage taken from Spirit during Corrode"); and the joint hit of the
+    Spirit present, as Jointstrike: Destructive Attack's, on the corroded target. Level 20's "+10s Corrode effect
+    duration" lengthens the burn and the bonus. A press takes the recorded 0.35 s (``TIMING``)."""
+    sid = SID["JCORRODE"]
+    level = build.stigmas[sid]
+    v = cd.vals(sid, level)
+    hit_f, hit_c = float(v[0][0]), float(v[0][1]) / 100.0
+    base = ms(v[2])
+    lasts = base
+    tick_f, tick_c = float(v[3][0]) / base, float(v[3][1]) / 100.0 / base
+    m = re.search(r"damage taken from the Spirit by (\d+)%", re.sub(r"<[^>]+>", "", cd.skills[sid].get("tip") or ""))
+    taken = float(m.group(1)) / 100.0 if m else 0.0
+    for spec in cd.skills[sid].get("specs") or []:
+        if spec["unlock"] > level:
+            continue
+        if mo := re.fullmatch(r"\+(\d+)% extra damage taken from Spirit during Corrode", spec["text"]):
+            taken += float(mo.group(1)) / 100.0
+        elif mo := re.fullmatch(r"\+(\d+)s Corrode effect duration", spec["text"]):
+            lasts += float(mo.group(1))
+    joins = _joints(cd, sid, v)
+    element = cd.damage_element(sid)
+
+    def cast(sim, a):
+        sim.hit(a.name, hit_f, hit_c, element=element)
+        sim.dot("jointstrike_corrode", "Jointstrike: Corrode (Corrode)", tick_f, tick_c, 1.0, lasts, element=element)
+        sim.debuff("jointstrike_corrode_spirit", lasts, {"vuln_pet": taken})
+        _join(sim, a.name + " (Spirit)", joins)        # the Spirit joins in on a target already corroded
+    # The key the tooltip reading gave it, so a rotation saved before 0.2.543 keeps pressing it.
+    A["jointstrike_corrode"] = Action("jointstrike_corrode", cd.skills[sid]["name"], sid, TIMING["jointstrike_corrode"],
+                                      cooldown=cd.cd(sid, level), mp=cd.mp(sid, level), element=element, on_cast=cast)
+
+
 def _policy(actions: dict, filler: str) -> list:
     # Dimensional Control's window is brief and an element is lost while Four Elements waits, so both
-    # come before the summons that feed them.
+    # come before the summons that feed them. Jointstrike: Corrode comes just before the summons too, so
+    # their Spirits' skills land while their damage taken is up (0.2.543).
     order = ["rapid_scattershot", "ancient_spirit", "enhance", "siphon", "magicblk", "jdestruct", "aterror",
-             "dimensional_control", "elemental_fusion", "summon_fire", "summon_earth", "summon_water",
-             "summon_wind", "jointstrike_curse", "soul_cry", "combustion"]
+             "dimensional_control", "elemental_fusion", "jointstrike_corrode", "summon_fire", "summon_earth",
+             "summon_water", "summon_wind", "jointstrike_curse", "soul_cry", "combustion"]
     pol = [k for k in order if k in actions]
     pol.append(filler)
     return pol

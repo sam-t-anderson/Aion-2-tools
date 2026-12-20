@@ -42,9 +42,10 @@ def _fight(cls, stigmas):
     # pressed by the recorded Gladiators for its invincibility, and Wave Armor stay below
     ("gladiator", {"Lifestealing Blade": 10, "Assault Strike": 10, "Tenaciousness": 20, "Wave Armor": 20},
      "overhead_slam", ("lifesteal", "assault"), ("tenaciousness", "wave_armor")),
-    # Flame Blessing; Jointstrike: Corrode stays below until its Spirit's effects are modelled, Cursed Cloud below
+    # Flame Blessing, and Jointstrike: Corrode, the kit's own since 0.2.543 (pressed before the summons); Cursed
+    # Cloud below
     ("spiritmaster", {"Flame Blessing": 10, "Jointstrike: Corrode": 10, "Cursed Cloud": 10},
-     "combustion", ("flame_blessing",), ("jointstrike_corrode", "cursed_cloud")),
+     "combustion", ("flame_blessing", "jointstrike_corrode"), ("cursed_cloud",)),
     # Guardian Blessing (a buff from level 15, its Wind's Promise option), on its cooldown
     ("chanter", {"Guardian Blessing": 15}, "incandescent_blow", ("guardian_blessing",), ()),
 ])
