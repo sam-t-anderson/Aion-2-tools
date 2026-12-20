@@ -1,3 +1,12 @@
+## Passive procs no longer multi-hit (0.2.544)
+
+**Procs no longer get the Multi-Hit chance.** In recorded fights, passives' hits and on-hit extra hits never multi-hit, and neither do the attacks of the stigma summons Noble Aura and Supporting Fire's orb. The calculator still gave them all the Multi-Hit chance, so it counted them slightly high.
+
+- **Still multi-hit:** the Cleric's Empyrean Lord's Grace (26% of its recorded hits, like the Clerics' own skills), and the Spiritmaster's Spirits, whose skills and basic attacks multi-hit as often as pressed skills.
+- **Every class reads a little lower.** The Ranger drops most: its bundled boss build goes from 42,303 to 41,778 DPS (−1.2%) and its PvP build from 17,006.7 to 16,564.7 (−2.6%), because Supporting Fire's orb and its passives had Bow of Blessing's Multi-Hits too. The Gladiator's builds drop 0.3–0.4%, every other class's under 0.2%.
+- **The bundled builds are the same builds,** with their numbers recomputed. New searches for the Ranger's boss and PvP builds found nothing better.
+- **Correction to 0.2.543:** with Jointstrike: Corrode the typical Spiritmaster read 15,875 boss DPS, not 15,867, and up to +5.2% at level 20, not +5.0%. Those two figures were measured before Corrode's last change, which lands the Spirit's joint attack after Corrode takes hold.
+
 ## The Spiritmaster's Jointstrike: Corrode counts what it does for the Spirits (0.2.543)
 
 **Jointstrike: Corrode now counts its effect on the Spirits, and boss fights press it.** Before, the calculator counted only its hit and burn, so pressing it looked like a loss and the default rotation skipped it, though recorded Spiritmasters press it in most boss fights.

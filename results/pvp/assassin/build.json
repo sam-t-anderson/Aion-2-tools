@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 438,
  "dps": {
-  "pvp": 17831.08245840591,
-  "pvp_burst": 20814.700726335297
+  "pvp": 17825.84338679316,
+  "pvp_burst": 20808.928977772655
  },
- "score": 19322.8915923706,
+ "score": 19317.386182282906,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1582,19 +1582,19 @@
   "quick_slice"
  ],
  "shares": {
-  "Heart Gore": 0.7428306214361171,
-  "Ambush Stance": 0.04449279430505249,
-  "Throw Shadowblade (chain)": 0.040418642833606834,
-  "Apply Poison": 0.034564802580672925,
-  "Infiltrate (chain)": 0.02898945325569584,
-  "Throw Shadowblade": 0.02724509852063984,
-  "Savage Fang": 0.024827815614136384,
-  "Infiltrate": 0.020526686796245117,
-  "Aerial Bind (chain)": 0.00990587984013648,
-  "Storm Slice": 0.007986321335605064,
-  "Aerial Bind": 0.007077860306595247,
-  "Assault Ambush": 0.0067682401233529945,
-  "Exploit Weakness": 0.004365783052143949
+  "Heart Gore": 0.7430489416994225,
+  "Ambush Stance": 0.04423822958866414,
+  "Throw Shadowblade (chain)": 0.04043052200025834,
+  "Apply Poison": 0.03457496128520496,
+  "Infiltrate (chain)": 0.02899797334747077,
+  "Throw Shadowblade": 0.027253105941054616,
+  "Savage Fang": 0.024835112587478298,
+  "Infiltrate": 0.02053271965425719,
+  "Aerial Bind (chain)": 0.009908791209475012,
+  "Storm Slice": 0.007988668540642816,
+  "Aerial Bind": 0.007079940512070335,
+  "Assault Ambush": 0.006770229330479362,
+  "Exploit Weakness": 0.004340804303520922
  },
  "opener": [
   [

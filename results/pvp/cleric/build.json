@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 412,
  "dps": {
-  "pvp": 14270.026745474084,
-  "pvp_burst": 18375.831296414195
+  "pvp": 14244.857749657529,
+  "pvp_burst": 18349.27773574527
  },
- "score": 16322.929020944139,
+ "score": 16297.067742701398,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1546,20 +1546,20 @@
   "earth_s_retribution"
  ],
  "shares": {
-  "Noble Aura": 0.2932954274187175,
-  "Condemnation": 0.19694374033984072,
-  "Earth's Retribution": 0.092234820239958,
-  "Empyrean Lord's Grace": 0.08870300288473651,
-  "Bolt": 0.08502784045164834,
-  "Debilitating Mark (DoT)": 0.06587072726454006,
-  "Divine Aura": 0.05745997114742514,
-  "Chain of Torment (DoT)": 0.036376971366459454,
-  "Debilitating Mark": 0.026365407782055792,
-  "Earth Punishment (DoT)": 0.017631726681351677,
-  "Voice of Doom (DoT)": 0.013597023939720761,
-  "Chain of Torment": 0.011131575060386265,
-  "Earth Punishment": 0.00900701483982381,
-  "Voice of Doom": 0.006354750583335188
+  "Noble Aura": 0.2920467631818818,
+  "Condemnation": 0.1972917168703069,
+  "Earth's Retribution": 0.0923977883682158,
+  "Empyrean Lord's Grace": 0.08885973070524252,
+  "Bolt": 0.08517807469043319,
+  "Debilitating Mark (DoT)": 0.06598711312729075,
+  "Divine Aura": 0.05756149618887132,
+  "Chain of Torment (DoT)": 0.03644124521574822,
+  "Debilitating Mark": 0.02641199237067229,
+  "Earth Punishment (DoT)": 0.017662879878026616,
+  "Voice of Doom (DoT)": 0.01362104828904532,
+  "Chain of Torment": 0.01115124325020257,
+  "Earth Punishment": 0.009022929180479729,
+  "Voice of Doom": 0.00636597868358428
  },
  "opener": [
   [

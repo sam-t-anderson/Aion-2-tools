@@ -130,19 +130,19 @@ def _opened(page, identifier):
 def test_the_overviews_words(view):
     assert [r.n0(x) for x in (None, "x", 49658.18, 0.5, 1.5, -2.5)] == ["—", "—", "49,658", "1", "2", "-2"]
     assert (r.pct(0.0536862), r.pct(None), r.pct(0.25, 0), r.sp(0.0125), r.sp(-0.3)) == ("5.4%", "—", "25%", "+1.3%", "-30.0%")
-    assert r.kpis(view) == [("boss DPS", "78,108"), ("dummy DPS", "75,866"), ("Typical top build", "54,130"),
+    assert r.kpis(view) == [("boss DPS", "78,043"), ("dummy DPS", "75,794"), ("Typical top build", "54,113"),
                             ("Crit chance", "5.4%"), ("Cooldown red.", "6.5%"), ("Combat speed", "8.2%")]
     goal = r.objective(view)
-    assert goal.startswith("<b>boss modeled DPS: 78,108</b><br>boss 100.0% · 180s · 78,108 DPS")
+    assert goal.startswith("<b>boss modeled DPS: 78,043</b><br>boss 100.0% · 180s · 78,043 DPS")
     assert "Damage objective subject to the saved HP" in goal
     assert r.overview_notes(view, when) == [goal] and r.model_note(view) == ""
     weights = r.weight_rows(view)
-    assert weights[0][:2] == ("Cooldown Reduction +3%", "+3.95%") and weights[0][2] == pytest.approx(98.652, abs=0.001)
+    assert weights[0][:2] == ("Cooldown Reduction +3%", "+3.94%") and weights[0][2] == pytest.approx(98.618, abs=0.001)
     assert len(weights) == 12
     assert r.weight_rows({"weights": [{"label": "Big", "pct": 9}, {"label": "Loss", "pct": -1}]}) == [
         ("Big", "+9.00%", 100.0), ("Loss", "-1.00%", 0.0)]
     shares = r.share_rows(view["shares"])
-    assert shares[0] == ("Hellfire", "39.3%", 100.0) and len(shares) == 12 and shares[1][2] == pytest.approx(14.306488885 / 39.256747614 * 100)
+    assert shares[0] == ("Hellfire", "39.3%", 100.0) and len(shares) == 12 and shares[1][2] == pytest.approx(14.318423548 / 39.289496115 * 100)
     # the healing share: none without the key, the line asking for fights, then recorded and modelled
     assert r.healing(view) is None
     assert r.healing({"healing": None}) == {"lines": [
@@ -241,7 +241,7 @@ def test_the_saved_runs_and_a_build_opened(qapp, view):
         assert name.upper() in texts and value in texts
     assert view["loadout_name"] in texts and r.objective(view) in texts
     bars = [bar for bar in windows.findChildren(w.Bar) if bar.isVisibleTo(windows)]
-    assert len(bars) == 24 and bars[12].words == "39.3%" and bars[0].share == pytest.approx(98.65, abs=0.01)
+    assert len(bars) == 24 and bars[12].words == "39.3%" and bars[0].share == pytest.approx(98.62, abs=0.01)
     assert "STAT PRIORITY (DPS PER UPGRADE)" in texts and "DAMAGE SHARE" in texts and "HEALING SHARE" not in texts
     comparison = next(b for b in windows.findChildren(QToolButton) if b.text() == "Contribute a community comparison")
     assert comparison.isVisibleTo(windows) and not comparison.isChecked()                # closed, as on the web page

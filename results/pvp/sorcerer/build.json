@@ -159,10 +159,10 @@
  },
  "daevanion_budget": 417,
  "dps": {
-  "pvp": 22158.04894221042,
-  "pvp_burst": 26364.087514542913
+  "pvp": 22138.19857871036,
+  "pvp_burst": 26342.384199157696
  },
- "score": 24261.068228376666,
+ "score": 24240.291388934027,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1504,16 +1504,16 @@
   "flame_arrow"
  ],
  "shares": {
-  "Bittercold Wind": 0.4215901678895176,
-  "Blaze": 0.2684168183184922,
-  "Flame Arrow": 0.08065082786863387,
-  "Vitality Evaporation": 0.07061638673889871,
-  "Grace of Enhancement": 0.043726839453830976,
-  "Hellfire": 0.043689870514081706,
-  "Fire Mark": 0.03462756948928569,
-  "Fire Wall (Embers)": 0.019301821693992534,
-  "Fire Wall": 0.012894226422473296,
-  "Assault Bombardment": 0.004485471610791821
+  "Bittercold Wind": 0.42196818952713655,
+  "Blaze": 0.26865749604998,
+  "Flame Arrow": 0.08072314397168448,
+  "Vitality Evaporation": 0.07025466467207715,
+  "Hellfire": 0.04372904532805275,
+  "Grace of Enhancement": 0.0435028551426356,
+  "Fire Mark": 0.034450194851710594,
+  "Fire Wall (Embers)": 0.019319128801229685,
+  "Fire Wall": 0.01290578811664765,
+  "Assault Bombardment": 0.004489493538846484
  },
  "opener": [
   [

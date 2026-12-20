@@ -4,14 +4,14 @@ Each class is optimized on its own median global loadout with the highest skill,
 
 | Class | Optimized DPS | Typical top build DPS | Gain | KR share overlap | Skill / stigma / Daevanion points | Bonus levels (most on one skill) | Report |
 |---|---:|---:|---:|---:|---:|---:|---|
-| sorcerer | 78,108 | 54,130 | +44.3% | 68% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
-| chanter | 45,258 | 33,255 | +36.1% | 40% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
-| templar | 44,018 | 40,432 | +8.9% | 66% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
-| ranger | 42,303 | 30,176 | +40.2% | 67% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
-| assassin | 33,496 | 31,632 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
-| gladiator | 32,824 | 32,032 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
-| cleric | 30,755 | 26,872 | +14.4% | 59% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
-| spiritmaster | 27,098 | 19,543 | +38.7% | 43% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
+| sorcerer | 78,043 | 54,113 | +44.2% | 68% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
+| chanter | 45,230 | 33,239 | +36.1% | 40% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
+| templar | 44,002 | 40,418 | +8.9% | 66% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
+| ranger | 41,778 | 29,725 | +40.5% | 67% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
+| assassin | 33,481 | 31,617 | +5.9% | 67% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
+| gladiator | 32,734 | 31,948 | +2.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
+| cleric | 30,725 | 26,863 | +14.4% | 60% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
+| spiritmaster | 27,096 | 19,542 | +38.7% | 43% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
 
 The Cleric's boss number includes its heals at the recorded Clerics' rate (4.6 a minute, about 3.4 % of the fight), recorded before Season 2. Since Season 2 Condemnation comes in the windows Chain of Torment and Debilitating Mark open (0.2.529); no recorded Season 2 fight checks it yet.
 

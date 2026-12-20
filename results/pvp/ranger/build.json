@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 415,
  "dps": {
-  "pvp": 14736.312427932331,
-  "pvp_burst": 19277.00385955435
+  "pvp": 14408.820181729292,
+  "pvp_burst": 18720.637446167548
  },
- "score": 17006.65814374334,
+ "score": 16564.72881394842,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1558,22 +1558,22 @@
   "snipe"
  ],
  "shares": {
-  "Supporting Fire": 0.18990625944589218,
-  "Marking Shot": 0.15307015103897978,
-  "Drill Dart": 0.0959803628188788,
-  "Snipe (chain)": 0.09180014418765037,
-  "Burst Arrow": 0.09073580486818869,
-  "Snipe": 0.06831259214186458,
-  "Explosive Arrow": 0.05944000951070534,
-  "Deadshot": 0.05081648708810712,
-  "Concentrated Fire": 0.05064067273911395,
-  "Rooting Eye": 0.034136953561154273,
-  "Melee Fire": 0.026834809869638897,
-  "Hunter's Soul": 0.02478343255808957,
-  "Drill Dart (Bleed)": 0.023574370873951738,
-  "Suppressing Arrow": 0.02263581198956683,
-  "Ensnaring Trap (chain)": 0.010364261184823158,
-  "Ensnaring Trap": 0.006967876123397106
+  "Supporting Fire": 0.17885197079464893,
+  "Marking Shot": 0.156549220592083,
+  "Drill Dart": 0.09816186166573058,
+  "Snipe (chain)": 0.09388663253593985,
+  "Burst Arrow": 0.09279810227856261,
+  "Snipe": 0.06986524141934389,
+  "Explosive Arrow": 0.060790997446114124,
+  "Deadshot": 0.051971474470192326,
+  "Concentrated Fire": 0.049159595830660326,
+  "Rooting Eye": 0.03311149588086567,
+  "Melee Fire": 0.026030189193113857,
+  "Drill Dart (Bleed)": 0.024110183214793055,
+  "Hunter's Soul": 0.023836670025782162,
+  "Suppressing Arrow": 0.02315029220512902,
+  "Ensnaring Trap (chain)": 0.010599826285424292,
+  "Ensnaring Trap": 0.007126246161619207
  },
  "opener": [
   [

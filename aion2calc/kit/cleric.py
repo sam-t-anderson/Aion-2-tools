@@ -179,8 +179,9 @@ def build_kit(build: Build, cd: ClassData, filler: str = "earths_retribution") -
             return
         if elg and sim.proc("empyrean_grace", 1.0, elg[2], t):
             k = 1.5 if elg_amp and sim.has_buff("prayamp", t) else 1.0
+            # a proc that multi-hits like a pressed skill (model.stats.MULTIHIT_PROCS)
             sim.hit("Empyrean Lord's Grace", elg[0] * k, elg[1] * k, element=cd.damage_element(SID["ELGRACE"]),
-                    tags=("proc",))
+                    tags=("proc", "multihits"))
         if radiant and sim.proc("radiant_benediction", 1.0, 10.0, t):
             sim.buff("radiant_benediction", 10.0, {"elem_amp": radiant}, t=t)
 

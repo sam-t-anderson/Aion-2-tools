@@ -39,6 +39,14 @@ MULTIHIT_BONUS = 0.11
 #: values its Multi-Hits at :data:`MULTI_HIT_ON_HIT`.
 MULTIHIT_FULL = "multihit_full"
 
+#: The passives whose hits take the Multi-Hit chance like a pressed skill's. A hit tagged "proc" (a passive's, an
+#: on-hit extra hit's such as Enhanced Embers', a stigma summon's attack such as Noble Aura's or Supporting Fire's
+#: orb's) never multi-hits: 0.2.544 replayed the ten fight captures and found 7 Multi-Hits in 12,944 passive hits
+#: outside this one, none in 602 of Noble Aura's, 360 of the orb's, 90 of Flame Blessing's or 331 of Enhanced Embers'
+#: and Frostbite's, and 2 in 1,922 theostone hits; Empyrean Lord's Grace multi-hit on 427 of its 1,624 (26 %, as the
+#: Clerics' pressed hits). A proc with this name is tagged "multihits" (docs/methodology.md "Multi-Hit on procs").
+MULTIHIT_PROCS = frozenset({"Empyrean Lord's Grace"})
+
 #: Weapon Damage Boost is applied at 66% efficiency (community calculator).
 WEAPON_AMP_EFF = 0.66
 
