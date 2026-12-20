@@ -54,8 +54,9 @@ _OPTION_STATS = (
 #: Contract's Combat Speed, Power of the Storm's, Element Enhancement's Fire and Water Boost.
 _BUFF_TOOLTIP_STATS = ((r"Combat Speed by \{(\d+)\}%", "combat_speed", 0.01), (r"Fire Boost by \{(\d+)\}%", "fire_amp", 0.01),
                        (r"Water Boost by \{(\d+)\}%", "water_amp", 0.01))
-#: The passives the PvP kit models with its own hooks (``kit.pvp``): a buff's "x1.5 [passive] effect" raises them too.
-PVP_HOOKED_PASSIVES = frozenset({"Murderous Burst", "Exploit Weakness", "Fire Mark"})
+#: The passives the kits model with their own hooks, the PvP kit's (``kit.pvp``) and the boss kits' (Murderous Burst's
+#: in ``kit.gladiator``): a buff's "x1.5 [passive] effect" raises them too (``Kit.scales``).
+HOOKED_PASSIVES = frozenset({"Murderous Burst", "Exploit Weakness", "Fire Mark"})
 #: A skill option's buff on the caster for a number of seconds: "+20% caster Critical Damage Boost for 10s on hit".
 _SELF_BUFF = {"Attack": "attack_pct", "Critical Damage Boost": "crit_dmg", "Combat Speed": "combat_speed",
               "Double Chance": "double", "Perfect Chance": "perfect"}
@@ -105,6 +106,9 @@ PASSIVE_STATS = [
     (r"Multi-hit Chance by \{(\d+)\}%", "multihit", 0.01),
     (r"Combat Speed by \{(\d+)\}%", "combat_speed", 0.01),
 ]
+#: Boss mode's positional Damage Boosts (``passive_stats``, 0.2.537): the boss kits' ``front_amp`` and ``back_amp``.
+_POSITIONAL_STATS = [(r"Front Attack Damage Boost by \{(\d+)\}%", "front_amp", 0.01),
+                     (r"Back Attack Damage Boost by \{(\d+)\}%", "back_amp", 0.01)]
 CONDITIONAL_PASSIVE = re.compile(r"\bwhen\b|\bfor \{\d+\}|on Block|on Evasion|after", re.I)
 
 #: Crowd control that stops a player acting (World PvP credits it); Root, Slow, Knock Back, Blind and
@@ -241,7 +245,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             for field, value in raised:
                 field = "amp" if field in ("amp_all", "amp_pvp", "amp_pve") else field
                 stats[field] = stats.get(field, 0.0) + (factor - 1) * value
-            if raised or any(p[0] == passive for p in procs) or (pvp and passive in PVP_HOOKED_PASSIVES):
+            if raised or any(p[0] == passive for p in procs) or passive in HOOKED_PASSIVES:
                 scales.setdefault(passive, []).append((buff_key, factor))
                 raised_any = True
         return stats, raised_any
@@ -293,24 +297,22 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 (on_hit_cd if "on hit" in m.group(2) else on_cast_cd).append(("all", float(m.group(1))))
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
                 resets.append(name_to_key.get(m.group(1), _key(m.group(1))))
-            elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I if pvp else 0):
+            elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I):
                 skill_speed += float(m.group(1)) / 100
-            elif re.search(r"Critical Hit on hit|lands as a? ?Critical Hit", t, re.I if pvp else 0):
+            elif re.search(r"Critical Hit on hit|lands as a? ?Critical Hit", t, re.I):
                 tags.append("crit")
-            elif re.search(rf"Multi-Hit on hit|lands as {'a? ?' if pvp else ''}Multi-Hit", t, re.I if pvp else 0) \
-                    and not t.startswith("+"):
+            elif re.search(r"Multi-Hit on hit|lands as a? ?Multi-Hit", t, re.I) and not t.startswith("+"):
                 tags.append("multi")
-            elif m := re.match(rf"\+(\d+)% Multi-Hit {'(?:Chance )?' if pvp else ''}on hit", t, re.I if pvp else 0):
+            elif m := re.match(r"\+(\d+)% Multi-Hit (?:Chance )?on hit", t, re.I):
                 tags.append(f"mh{m.group(1)}")
-            # the PvP option audit's readings (0.2.536); the boss kits' generic fallback keeps the reading it was
-            # validated with
-            elif pvp and pairs and (m := re.fullmatch(r"\+(\d+)% Multi-Hit Chance", t, re.I)):
+            # the option audit's readings (0.2.536 in PvP, the boss kits' generic fallback too since 0.2.537)
+            elif pairs and (m := re.fullmatch(r"\+(\d+)% Multi-Hit Chance", t, re.I)):
                 tags.append(f"mh{m.group(1)}")        # Season 2's wording on a damage skill, "on hit" left out
-            elif pvp and (m := re.fullmatch(r"\+(\d+)% skill Critical Hit", t)):
+            elif m := re.fullmatch(r"\+(\d+)% skill Critical Hit", t):
                 crit_share += float(m.group(1)) / 100   # that share more of the Critical Hit stat on its hits
-            elif pvp and (m := re.fullmatch(r"\+(\d+) (?:[Ss]kill|Aura) Critical Hit", t)):
+            elif m := re.fullmatch(r"\+(\d+) (?:[Ss]kill|Aura) Critical Hit", t):
                 crit_flat += float(m.group(1))
-            elif pvp and (m := re.search(r"skill Critical Hit by (\d+)%", t)):
+            elif m := re.search(r"skill Critical Hit by (\d+)%", t):
                 crit_share += float(m.group(1)) / 100
             elif m := re.search(r"Up to \+(\d+)% damage when more targets hit", t):
                 mult *= 1 + float(m.group(1)) / 400   # single target: first quarter
@@ -330,16 +332,14 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 mult *= 1 + EXTRA_FRAC                 # "Extra damage on hit": size not in the client data
             elif m := re.search(r"-(\d+)% MP (?:Cost|consumed)", t):
                 mp *= 1 - float(m.group(1)) / 100
-            elif m := re.search(r"\+(\d+)% Attack for (\d+)s on hit", t):
-                buffs.append(("attack_pct", float(m.group(1)) / 100, float(m.group(2))))
-            elif pvp and (m := re.search(r"\+(\d+)% (?:[Cc]aster(?:'s)? )?(Attack|Critical Damage Boost|Combat Speed|"
-                                         r"Double Chance|Perfect Chance) for (\d+)s", t)):
+            elif m := re.search(r"\+(\d+)% (?:[Cc]aster(?:'s)? )?(Attack|Critical Damage Boost|Combat Speed|Double Chance|"
+                                r"Perfect Chance) for (\d+)s", t):
                 buffs.append((_SELF_BUFF[m.group(2)], float(m.group(1)) / 100, float(m.group(3))))
             elif m := re.search(rf"\+(\d+)% {boost_kind} Damage Boost.*?for (\d+)s", t):
                 buffs.append(("amp", float(m.group(1)) / 100, float(m.group(2))))
-            elif pvp and (m := re.fullmatch(r"x(\d+(?:\.\d+)?) \[(.+?)\] effect(?: for the duration)?", t)):
+            elif m := re.fullmatch(r"x(\d+(?:\.\d+)?) \[(.+?)\] effect(?: for the duration)?", t):
                 amplify.append((m.group(2), float(m.group(1))))
-            elif pvp and (opt := option_stats(t, pvp=pvp)):
+            elif opt := option_stats(t, pvp=pvp):
                 for field, value in opt.items():
                     opt_stats[field] = opt_stats.get(field, 0.0) + value
         # buff skills: "Increases ... Attack by {0}% ... for {n}"
@@ -358,13 +358,13 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             if m and md:
                 buff_stats["crit"] = v[int(m.group(1))]
                 dur_buff = _ms(v[int(md.group(1))])
-            for pat, field, scale in (_BUFF_TOOLTIP_STATS if pvp else ()):
+            for pat, field, scale in _BUFF_TOOLTIP_STATS:
                 m = re.search(pat, tip)
                 if m and md and int(m.group(1)) < len(v) and isinstance(v[int(m.group(1))], (int, float)):
                     buff_stats[field] = buff_stats.get(field, 0.0) + v[int(m.group(1))] * scale
                     dur_buff = _ms(v[int(md.group(1))])
             aura = re.search(rf"{boost_kind} Damage Boost and {boost_kind} Damage Tolerance by \{{(\d+)\}}%", tip)
-            if pvp and aura and not md and int(aura.group(1)) < len(v):
+            if aura and not md and int(aura.group(1)) < len(v):
                 # a toggled party aura without a duration (Light of Protection, Undefeated Mantra): on the whole
                 # fight with its options, as the boss kits take it (0.2.536)
                 amp_field = "amp_pvp" if pvp else "amp_pve"
@@ -387,12 +387,15 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 continue      # utility skill: not part of a DPS rotation
             cast = BUFF_CAST
         effect = None
-        mde = re.search(r"for \{(\d+)\}", tip) if pairs and amplify else None
+        mde = re.search(r"for \{(\d+)\}", tip) if pairs and (amplify or opt_stats) else None
         if mde and int(mde.group(1)) < len(v) and isinstance(v[int(mde.group(1))], dict):
-            # a damage skill's "xN [passive] effect for the duration" (Wave Armor's Murderous Burst): while its effect
-            # lasts, the tooltip's "for {n}"
+            # a damage skill's options for as long as its effect lasts, the tooltip's "for {n}": its "xN [passive]
+            # effect for the duration" (Wave Armor's Murderous Burst), and since 0.2.537 its stat options (Flame
+            # Blessing's "+100 Critical Hit")
             raised, any_raised = amplified(amplify, f"{key}_effect")
-            if any_raised:
+            for field, value in opt_stats.items():
+                raised[field] = raised.get(field, 0.0) + value
+            if any_raised or raised:
                 effect = (f"{key}_effect", _ms(v[int(mde.group(1))]), raised)
         hits = cd.hits(sid, 1)
         is_filler = s["kind"] == "active" and cdv <= 0 and bool(pairs)
@@ -490,9 +493,14 @@ def passive_stats(cd: ClassData, sid: int, level: int, *, pvp: bool = False) -> 
     first_sentence = re.sub(r"<[^>]+>", "", cd.skills[sid].get("tip", "")).split(".")[0]
     out = []
     if not CONDITIONAL_PASSIVE.search(first_sentence):
-        for pat, field, sc in PASSIVE_STATS:
+        # boss mode: a Front or Back Attack Damage Boost is its own bucket, as the boss kits take it (0.2.537); PvP
+        # keeps it a Damage Boost, the player proxy's position not modeled
+        rules = PASSIVE_STATS if pvp else _POSITIONAL_STATS + PASSIVE_STATS
+        for pat, field, sc in rules:
             if pvp and field == "amp_pve":
                 pat, field = pat.replace("PvE", "PvP"), "amp_pvp"
+            if not pvp and field == "amp_all":
+                pat = r"(?<!Front Attack )(?<!Back Attack )" + pat
             for m in re.finditer(pat, first_sentence):
                 idx = int(m.group(1))
                 if idx < len(v) and isinstance(v[idx], (int, float)):

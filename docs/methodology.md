@@ -2351,8 +2351,9 @@ party auras without a duration, are on the whole fight with their options, as th
 Damage Boost at level 20. Prayer of Amplification's options, the PvP kit's own code in 0.2.535, are this reading
 now, with the same stats.
 
-The boss kits' generic fallback, the reading a hand-written kit takes for a skill it doesn't model, keeps the rules
-it was validated with: every class's typical and bundled boss builds simulate to the same DPS as before. Still not
+The boss kits' generic fallback, the reading a hand-written kit takes for a skill it doesn't model, kept the rules it
+was validated with in 0.2.536, and reads these since 0.2.537 ([below](#the-boss-kits-fallback-reads-the-options-too-02537)).
+Still not
 read in PvP (596 of the 896): Accuracy (the model takes a hit's from the character only), effects on the enemy (its
 Attack, Combat Speed, Stamina, MP), options that need a state the generic kit doesn't keep (Furor stacks, Stealth,
 Inspiration, Impact-type statuses, Damage over Time ticks, back attacks, a cooldown reset on a Critical Hit),
@@ -2375,6 +2376,40 @@ the new readings, its own priority list unchanged:
 | Spiritmaster | 49,039.0 | 49,039.0 | 49,287.2 |
 | Cleric | 9,257.5 | 9,347.0 | 11,599.2 |
 | Chanter | 23,662.8 | 25,069.0 | 38,353.8 |
+
+### The boss kits' fallback reads the options too (0.2.537)
+
+A hand-written boss kit takes a skill it doesn't model from the generic tooltip reading
+(`kit.common.fallback_to_generic`), and since 0.2.537 that reading has the option audit's rules in boss mode too.
+With every stigma equipped and every option chosen, five fallback skills carry options they read:
+
+| Class | Fallback skill | Its options, read since 0.2.537 |
+|---|---|---|
+| Gladiator | Wave Armor | "x1.5 [Experienced Counterstrike]" and "x1.5 [Murderous Burst] effect for the duration" (levels 10 and 15), for its Damage over Time's time |
+| Gladiator | Tenaciousness | "+20% Attack" (15), for its tooltip's first duration; its own immunity and Damage Tolerance aren't modeled |
+| Spiritmaster | Flame Blessing | "+100 Critical Hit" and "+10% Critical Damage Boost" (10 and 15), for its tooltip's "for {3}" |
+| Cleric | Noble Aura | "+200 Aura Critical Hit" (5), on its hits |
+| Chanter | Guardian Blessing | "x1.5 [Wind's Promise] effect for the duration" (15), for its 120 s on a 120 s cooldown |
+
+A passive a fallback buff raises is raised as the boss kit models it. Boss mode reads a Front or Back Attack Damage
+Boost into its own bucket (`front_amp`, `back_amp`, as `kit.gladiator` takes Experienced Counterstrike), where the PvP
+mode keeps it a Damage Boost. A passive the boss kit hooks itself takes the fallback buff's factor from the scales
+`fallback_to_generic` returns: the Gladiator's Murderous Burst under Wave Armor, the Chanter's Wind's Promise under
+Guardian Blessing. A damage skill's stat options count for its tooltip's duration as its "x1.5" options did, so in PvP
+too Marking Shot's "+10% Perfect Chance for the duration" (level 8) lasts its 10 s.
+
+Fallback skills keep their place just before the filler, so the default priority presses a fallback buff only when
+nothing else is ready; the optimizer's priority search moves it up where it pays. Every class's typical build at its
+default levels and its bundled boss build as stored simulate to the same DPS as before: their fallback skills are below
+their options' levels, or never pressed in their priority. Still misread by the generic reading: Flame Blessing, a chance of extra Fire damage on
+every attack for 17 s, is one hit a cast, and Noble Aura, an aura that attacks every 2 s for 300 s, one hit a cast.
+
+The bundled builds of the classes these options reach, searched again: the Chanter's boss build takes Guardian
+Blessing at level 15 in Barrier Spell's place and presses it first, Wind's Promise 10.1 % of its damage against
+6.8 %: 45,258 boss DPS against 42,510, and its typical top build at the reported budgets 33,439 against 31,919. The
+Gladiator's, the Cleric's and the Spiritmaster's searches found nothing better that these options make, and their
+builds are kept. The Ranger's PvP build, with Marking Shot's option, reads 12,957.7 weighted PvP DPS against
+12,949.4.
 
 ### Personal multi-scenario optimization
 

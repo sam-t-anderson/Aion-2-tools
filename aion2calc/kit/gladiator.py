@@ -32,6 +32,7 @@ from ..model.stats import MULTIHIT_FULL
 from ..sim.engine import Action
 from .base import Build, ClassData
 from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401 (spec_options is the module API)
+from .generic import scale_of
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -193,6 +194,9 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
         di = cd.vals(SID["DESTIMP"], lv("DESTIMP"))
         di_f, di_c = float(di[0][0]), float(di[0][1]) / 100.0
     mb_f = mb_c = mb_cd = 0.0
+    # Wave Armor, a skill this kit takes from the generic reading: its level-15 "x1.5 [Murderous Burst] effect for the
+    # duration" (0.2.537), filled in by fallback_to_generic below
+    fallback_scales: dict = {}
     if lv("MURDER") > 0:
         mv = cd.vals(SID["MURDER"], lv("MURDER"))
         mb_f, mb_c, mb_cd = float(mv[1][0]), float(mv[1][1]) / 100.0, mv[3] / 100.0
@@ -215,8 +219,9 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
             if state["menace"] >= ASSUME["murderous_stacks"] and t - state.get("mb_last", -1e9) >= ASSUME["murderous_icd"]:
                 state["menace"] = 0
                 state["mb_last"] = t
-                sim.hit("Murderous Burst", mb_f, mb_c, tags=("proc",))
-                sim.buff("murderous_burst", 3.0, {"crit_dmg": mb_cd})
+                k = scale_of(fallback_scales, "Murderous Burst", sim, t)
+                sim.hit("Murderous Burst", mb_f * k, mb_c * k, tags=("proc",))
+                sim.buff("murderous_burst", 3.0, {"crit_dmg": mb_cd * k})
 
     # ------------------------------------------------------------------ Furor
     # Season 2: Mocking Blade, Rush Strike, Ruinous Blow and Rage Burst grant Furor (PvE Damage Boost and Front
@@ -409,7 +414,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "keen_strike") -> Kit:
                       hit=ASSUME["sword_aura_rampage_hit"], cast=TIMING["sword_aura_rampage"])
 
     policy = _policy(A, filler)
-    fallback_to_generic(A, policy, build, cd, notes, timing=TIMING)
+    fallback_scales.update(fallback_to_generic(A, policy, build, cd, notes, timing=TIMING))
     # Upward Strike is folded into Overhead Slam, so the steps woven after it are too.
     weave = dict(WEAVE, after=dict(WEAVE["after"]))
     if has("OVER", 3):

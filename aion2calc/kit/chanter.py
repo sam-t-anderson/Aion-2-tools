@@ -32,6 +32,7 @@ from ..sim.engine import Action
 from .base import Build, ClassData
 from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
 from .common import stigma_spec_stats
+from .generic import scale_of
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -180,6 +181,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
         rv = cd.vals(SID["RAGING"], lv("RAGING"))
         rg_f, rg_c = float(rv[0][0]), float(rv[0][1]) / 100.0
     wp = None
+    # Guardian Blessing, a skill this kit takes from the generic reading: its level-15 "x1.5 [Wind's Promise] effect
+    # for the duration" (0.2.537): the Critical Damage Boost through its buff, the hit here; filled in by
+    # fallback_to_generic below
+    fallback_scales: dict = {}
     if lv("WINDPROM") > 0:
         wv = cd.vals(SID["WINDPROM"], lv("WINDPROM"))
         if len(wv) > 2 and isinstance(wv[2], list):
@@ -201,7 +206,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
         # Wind's Promise: its chance on each critical hit, so at the hit's own crit chance (a flat 60% before
         # 0.2.319, three times the uploaded Chanters' ~20%).
         if wp and sim.proc("winds_promise", wp[0] * hit_crit(sim, t, info["tags"]), wp[3], t):
-            sim.hit("Wind's Promise", wp[1], wp[2], tags=("proc",))
+            k = scale_of(fallback_scales, "Wind's Promise", sim, t)
+            sim.hit("Wind's Promise", wp[1] * k, wp[2] * k, tags=("proc",))
 
     # ----------------------------------------------------------------- actives
     on_f, on_c = dmg("ONS")
@@ -341,7 +347,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "onslaught") -> Kit:
                       hit=ASSUME["gust_rampage_hit"], cast=TIMING["gust_rampage"])
 
     policy = _policy(A, filler)
-    fallback_to_generic(A, policy, build, cd, notes)
+    fallback_scales.update(fallback_to_generic(A, policy, build, cd, notes))
     # Piercing Strike is folded into Dark Crush when the chain is taken, so the steps woven after it are too.
     weave = dict(WEAVE, after=dict(WEAVE["after"]))
     if has("DCRUSH", 4):
