@@ -159,10 +159,10 @@
  },
  "daevanion_budget": 417,
  "dps": {
-  "pvp": 14763.329604930606,
-  "pvp_burst": 19079.16033695424
+  "pvp": 22279.180988753542,
+  "pvp_burst": 25318.1729309872
  },
- "score": 16921.24497094242,
+ "score": 23798.67695987037,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -218,23 +218,23 @@
    "Revitalization Contract": 10
   },
   "stigmas": {
-   "Glacial Smite": 20,
-   "Assault Bombardment": 15,
-   "Lumiel's Space": 20,
-   "Delayed Explosion": 3
+   "Assault Bombardment": 20,
+   "Element Enhancement": 20,
+   "Lumiel's Space": 11,
+   "Delayed Explosion": 11
   },
   "specs": {
    "Flame Arrow": [
     "+20% MP restored",
-    "Absorbs 100, 100% HP",
+    "+50% Multi-Hit Chance on hit",
     "Reset [Blaze] cooldown on landing [Pyroclasm]"
    ],
    "Ice Chain": [],
    "Firestorm": [],
    "Bittercold Wind": [
     "Up to +20% damage when less targets are hit",
-    "Ignores Block and Evasion and lands as a Critical Hit",
-    "-20s [Frost] cooldown on use"
+    "Changes to mobile skill",
+    "Ignores Block and Evasion and lands as a Critical Hit"
    ],
    "Blaze": [
     "Absorbs 300, 300% HP",
@@ -253,7 +253,8 @@
     "Changes to mobile skill"
    ],
    "Wish of Concentration": [
-    "-10% MP Cost",
+    "+10% additional Attack",
+    "+10% Combat Speed",
     "-10s all skill cooldowns"
    ],
    "Hellfire": [
@@ -262,17 +263,16 @@
     "-15s cooldown"
    ],
    "Defiance": [
-    "Adds [Curse: Old Tree] Chain Skill"
+    "Adds [Curse: Old Tree] Chain Skill",
+    "Restores 1,000 Stamina on using [Defiance]"
    ]
   },
   "daevanion_nodes": [
    610033,
    610034,
    610035,
-   610037,
    610038,
    610039,
-   610041,
    610042,
    610043,
    610048,
@@ -287,7 +287,6 @@
    610064,
    610065,
    610067,
-   610068,
    610069,
    610071,
    610072,
@@ -296,8 +295,6 @@
    610082,
    610084,
    610086,
-   610088,
-   610093,
    610094,
    610095,
    610096,
@@ -307,11 +304,7 @@
    610100,
    610101,
    610102,
-   610103,
-   610108,
-   610111,
    610115,
-   610118,
    610123,
    610124,
    610125,
@@ -322,28 +315,21 @@
    610130,
    610131,
    610132,
-   610133,
    610138,
    610140,
    610142,
    610144,
    610147,
-   610153,
-   610154,
    610155,
    610157,
    610158,
    610159,
-   610161,
    610162,
    610163,
-   610168,
    610170,
    610171,
    610172,
    610174,
-   610175,
-   610176,
    610178,
    610183,
    610184,
@@ -354,10 +340,11 @@
    610191,
    610192,
    610193,
+   620033,
    620034,
    620035,
    620036,
-   620038,
+   620037,
    620039,
    620040,
    620041,
@@ -369,7 +356,6 @@
    620058,
    620063,
    620064,
-   620065,
    620067,
    620068,
    620069,
@@ -378,18 +364,12 @@
    620072,
    620073,
    620078,
-   620080,
-   620081,
    620082,
    620084,
    620086,
-   620088,
-   620093,
    620094,
    620095,
    620097,
-   620099,
-   620101,
    620102,
    620109,
    620112,
@@ -398,25 +378,21 @@
    620123,
    620124,
    620125,
+   620126,
    620127,
    620129,
+   620131,
    620132,
    620133,
    620138,
-   620140,
-   620142,
    620144,
    620145,
    620146,
-   620148,
-   620153,
-   620155,
    620156,
+   620157,
    620158,
    620159,
    620161,
-   620162,
-   620168,
    620171,
    620174,
    620176,
@@ -425,9 +401,8 @@
    620186,
    620187,
    620188,
+   620189,
    620190,
-   620191,
-   620192,
    630033,
    630034,
    630035,
@@ -439,9 +414,8 @@
    630051,
    630052,
    630054,
-   630063,
+   630067,
    630068,
-   630069,
    630072,
    630082,
    630084,
@@ -467,30 +441,33 @@
    630130,
    630131,
    630132,
+   630133,
    630139,
    630144,
    630147,
-   630157,
    630158,
    630159,
-   630161,
    630162,
    630163,
    630170,
    630172,
    630174,
-   630176,
+   630178,
    630185,
    630186,
    630187,
+   630188,
    630189,
-   630191,
    630192,
    630193,
+   640017,
    640018,
    640019,
    640022,
    640023,
+   640024,
+   640027,
+   640032,
    640034,
    640035,
    640036,
@@ -503,65 +480,74 @@
    640052,
    640057,
    640059,
-   640062,
-   640063,
    640064,
    640067,
+   640069,
+   640070,
    640071,
    640072,
    640073,
    640074,
    640079,
    640081,
-   640088,
+   640085,
    640093,
    640094,
    640095,
    640096,
-   640097,
    640098,
+   640100,
    640101,
    640102,
    640103,
    640104,
+   640107,
    640109,
+   640111,
    640115,
    640117,
    640119,
+   640122,
    640123,
    640124,
+   640126,
    640127,
    640128,
    640129,
    640130,
-   640131,
-   640132,
    640134,
    640138,
+   640141,
+   640145,
    640147,
+   640152,
+   640153,
+   640156,
    640157,
-   640159,
    640160,
    640161,
    640162,
    640163,
+   640164,
    640167,
    640172,
-   640173,
    640174,
-   640177,
+   640179,
    640182,
-   640184,
    640185,
    640186,
    640187,
+   640189,
+   640190,
+   640191,
    640192,
+   640194,
    640197,
    640198,
    640199,
    640202,
-   640207,
-   640208,
+   640203,
+   640204,
    640209
   ],
   "sp_spent": 383,
@@ -573,38 +559,38 @@
    "Flame Arrow": 6,
    "Bittercold Wind": 6,
    "Wish of Concentration": 6,
-   "Fire Mark": 4,
+   "Fire Mark": 2,
    "Robe of Flame": 6,
-   "Grace of Enhancement": 4,
+   "Grace of Enhancement": 6,
    "Vitality Evaporation": 6
   },
   "effective_levels": {
    "Flame Arrow": 20,
    "Ice Chain": 3,
-   "Firestorm": 4,
+   "Firestorm": 2,
    "Bittercold Wind": 20,
    "Blaze": 20,
-   "Flame Scattershot": 4,
+   "Flame Scattershot": 3,
    "Frost": 11,
    "Winter's Shackles": 8,
-   "Frost Burst": 12,
-   "Wish of Concentration": 17,
+   "Frost Burst": 14,
+   "Wish of Concentration": 20,
    "Hellfire": 20,
-   "Defiance": 11,
-   "Fire Mark": 18,
-   "Robe of Earth": 13,
+   "Defiance": 13,
+   "Fire Mark": 16,
+   "Robe of Earth": 11,
    "Cold Snap": 12,
    "Robe of Flame": 20,
-   "Absorb Essence": 13,
+   "Absorb Essence": 12,
    "Grace of Resistance": 12,
    "Robe of Cold": 11,
-   "Grace of Enhancement": 18,
-   "Revitalization Contract": 12,
+   "Grace of Enhancement": 20,
+   "Revitalization Contract": 14,
    "Vitality Evaporation": 20,
-   "Glacial Smite": 20,
-   "Assault Bombardment": 15,
-   "Lumiel's Space": 20,
-   "Delayed Explosion": 3
+   "Assault Bombardment": 20,
+   "Element Enhancement": 20,
+   "Lumiel's Space": 11,
+   "Delayed Explosion": 11
   },
   "specialties": [
    {
@@ -630,7 +616,7 @@
       "text": "Changes to mobile skill",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -657,7 +643,7 @@
       "text": "-20s [Frost] cooldown on use",
       "unlock": 16,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      }
     ],
@@ -746,7 +732,7 @@
       "text": "Absorbs 100, 100% HP",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -755,7 +741,7 @@
       "text": "+50% Multi-Hit Chance on hit",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -843,8 +829,8 @@
     "id": 15310000,
     "skill": "Wish of Concentration",
     "kind": "active",
-    "level": 17,
-    "slots": 2,
+    "level": 20,
+    "slots": 3,
     "automatic": false,
     "effects": [
      {
@@ -853,7 +839,7 @@
       "text": "-10% MP Cost",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -862,7 +848,7 @@
       "text": "+10% additional Attack",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -880,7 +866,7 @@
       "text": "+10% Combat Speed",
       "unlock": 12,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -894,14 +880,14 @@
      }
     ],
     "next_effect_level": null,
-    "next_slot_level": 20,
+    "next_slot_level": null,
     "free": 0
    },
    {
     "id": 15220000,
     "skill": "Frost Burst",
     "kind": "active",
-    "level": 12,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -959,8 +945,8 @@
     "id": 15240000,
     "skill": "Defiance",
     "kind": "active",
-    "level": 11,
-    "slots": 1,
+    "level": 13,
+    "slots": 2,
     "automatic": false,
     "effects": [
      {
@@ -978,7 +964,7 @@
       "text": "Restores 1,000 Stamina on using [Defiance]",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -995,7 +981,7 @@
       "number": 4,
       "text": "+2s Tenacity duration",
       "unlock": 12,
-      "available": false,
+      "available": true,
       "selected": false,
       "free": false
      },
@@ -1009,8 +995,8 @@
       "free": false
      }
     ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
+    "next_effect_level": 16,
+    "next_slot_level": 20,
     "free": 0
    },
    {
@@ -1130,68 +1116,10 @@
     "free": 0
    },
    {
-    "id": 15040000,
-    "skill": "Firestorm",
-    "kind": "active",
-    "level": 4,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 15040010,
-      "number": 1,
-      "text": "-50% MP Cost",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15040020,
-      "number": 2,
-      "text": "+20% skill speed",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15040030,
-      "number": 3,
-      "text": "-75% Incoming Heal and HP Potion Recovery, -37.5% HP absorption for 5s on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15040040,
-      "number": 4,
-      "text": "-2s [Hellfire] cooldown per fireball",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 15040050,
-      "number": 5,
-      "text": "+15% damage per fireball, up to +75%",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
     "id": 15010000,
     "skill": "Flame Scattershot",
     "kind": "active",
-    "level": 4,
+    "level": 3,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1304,108 +1232,68 @@
     "free": 0
    },
    {
-    "id": 15120000,
-    "skill": "Glacial Smite",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
+    "id": 15040000,
+    "skill": "Firestorm",
+    "kind": "active",
+    "level": 2,
+    "slots": 0,
+    "automatic": false,
     "effects": [
      {
-      "id": 15120010,
+      "id": 15040010,
       "number": 1,
-      "text": "Up to +20% damage when more targets are hit",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
+      "text": "-50% MP Cost",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
-      "id": 15120020,
+      "id": 15040020,
       "number": 2,
-      "text": "-30s cooldown",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
+      "text": "+20% skill speed",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
-      "id": 15120030,
+      "id": 15040030,
       "number": 3,
-      "text": "50% chance to inflict Frost for 3s",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
+      "text": "-75% Incoming Heal and HP Potion Recovery, -37.5% HP absorption for 5s on hit",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
-      "id": 15120040,
+      "id": 15040040,
       "number": 4,
-      "text": "Ignores Block and Evasion and lands as Multi-Hit",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
+      "text": "-2s [Hellfire] cooldown per fireball",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 15040050,
+      "number": 5,
+      "text": "+15% damage per fireball, up to +75%",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 15300000,
-    "skill": "Lumiel's Space",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 15300010,
-      "number": 1,
-      "text": "Up to +20% damage when more targets are hit",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15300020,
-      "number": 2,
-      "text": "Adds [The Depths] Chain Skill",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15300030,
-      "number": 3,
-      "text": "+1s [The Depths] Knockdown duration",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 15300040,
-      "number": 4,
-      "text": "-30s [Lumiel's Space] cooldown",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
+    "next_effect_level": 8,
+    "next_slot_level": 8,
     "free": 0
    },
    {
     "id": 15700000,
     "skill": "Assault Bombardment",
     "kind": "stigma",
-    "level": 15,
+    "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1441,12 +1329,61 @@
       "number": 4,
       "text": "+20% Frost Chance",
       "unlock": 20,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      }
     ],
-    "next_effect_level": 20,
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 15400000,
+    "skill": "Element Enhancement",
+    "kind": "stigma",
+    "level": 20,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 15400010,
+      "number": 1,
+      "text": "+200 Accuracy",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15400020,
+      "number": 2,
+      "text": "x1.5 [Robe of Flame] effect",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15400030,
+      "number": 3,
+      "text": "x1.5 [Grace of Enhancement] effect",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15400040,
+      "number": 4,
+      "text": "+10% additional Fire and Water Boost",
+      "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
     "next_slot_level": null,
     "free": 0
    },
@@ -1454,7 +1391,7 @@
     "id": 15320000,
     "skill": "Delayed Explosion",
     "kind": "stigma",
-    "level": 3,
+    "level": 11,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1463,8 +1400,8 @@
       "number": 1,
       "text": "Restores 200 MP",
       "unlock": 5,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      },
      {
@@ -1472,8 +1409,8 @@
       "number": 2,
       "text": "-10s [Delayed Explosion] cooldown",
       "unlock": 10,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      },
      {
@@ -1495,35 +1432,80 @@
       "free": false
      }
     ],
-    "next_effect_level": 5,
+    "next_effect_level": 15,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 15300000,
+    "skill": "Lumiel's Space",
+    "kind": "stigma",
+    "level": 11,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 15300010,
+      "number": 1,
+      "text": "Up to +20% damage when more targets are hit",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15300020,
+      "number": 2,
+      "text": "Adds [The Depths] Chain Skill",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 15300030,
+      "number": 3,
+      "text": "+1s [The Depths] Knockdown duration",
+      "unlock": 15,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 15300040,
+      "number": 4,
+      "text": "-30s [Lumiel's Space] cooldown",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 15,
     "next_slot_level": null,
     "free": 0
    }
   ]
  },
  "policy": [
-  "frost_burst",
   "assault_bombardment",
-  "bittercold_wind",
-  "blaze",
-  "wish_of_concentration",
   "hellfire",
-  "lumiel_s_space",
-  "glacial_smite",
+  "element_enhancement",
+  "bittercold_wind",
+  "wish_of_concentration",
+  "frost_burst",
+  "blaze [in_ee]",
   "flame_arrow"
  ],
  "shares": {
-  "Bittercold Wind": 0.36350941075772325,
-  "Blaze": 0.30803973279369135,
-  "Flame Arrow": 0.08030012866039199,
-  "Vitality Evaporation": 0.07662800648292238,
-  "Hellfire": 0.05534189618227131,
-  "Grace of Enhancement": 0.037558433312092895,
-  "Fire Mark": 0.024848279531781006,
-  "Glacial Smite": 0.022782359539254053,
-  "Lumiel's Space (chain)": 0.014622181466349455,
-  "Lumiel's Space": 0.009834588889119542,
-  "Assault Bombardment": 0.006534982384401711
+  "Bittercold Wind": 0.4488866159849406,
+  "Blaze": 0.2623818860112992,
+  "Flame Arrow": 0.0820272750260712,
+  "Vitality Evaporation": 0.07079103842915577,
+  "Hellfire": 0.06534447650531908,
+  "Grace of Enhancement": 0.0443937373178883,
+  "Fire Mark": 0.02140462880666381,
+  "Assault Bombardment": 0.00477034191865889
  },
  "opener": [
   [
@@ -1532,143 +1514,159 @@
   ],
   [
    0.91,
-   "bittercold_wind"
-  ],
-  [
-   1.82,
-   "wish_of_concentration"
-  ],
-  [
-   2.4,
    "hellfire"
+  ],
+  [
+   1.63,
+   "element_enhancement"
+  ],
+  [
+   2.21,
+   "bittercold_wind"
   ],
   [
    3.12,
-   "blaze"
-  ],
-  [
-   4.03,
-   "lumiel_s_space"
-  ],
-  [
-   4.94,
-   "glacial_smite"
-  ],
-  [
-   5.84,
-   "flame_arrow"
-  ],
-  [
-   6.61,
-   "blaze"
-  ],
-  [
-   7.52,
-   "flame_arrow"
-  ],
-  [
-   8.29,
-   "blaze"
-  ],
-  [
-   9.2,
-   "flame_arrow"
-  ],
-  [
-   9.97,
-   "bittercold_wind"
-  ],
-  [
-   10.88,
-   "blaze"
-  ],
-  [
-   11.79,
-   "flame_arrow"
-  ],
-  [
-   12.55,
-   "blaze"
-  ],
-  [
-   13.46,
-   "flame_arrow"
-  ],
-  [
-   14.23,
-   "blaze"
-  ],
-  [
-   15.14,
-   "flame_arrow"
-  ],
-  [
-   15.91,
-   "blaze"
-  ],
-  [
-   16.82,
-   "flame_arrow"
-  ],
-  [
-   17.59,
-   "blaze"
-  ],
-  [
-   18.5,
-   "flame_arrow"
-  ],
-  [
-   19.27,
-   "blaze"
-  ],
-  [
-   20.17,
-   "flame_arrow"
-  ],
-  [
-   20.94,
-   "blaze"
-  ],
-  [
-   21.85,
    "wish_of_concentration"
   ],
   [
-   22.44,
+   3.7,
+   "blaze"
+  ],
+  [
+   4.54,
+   "flame_arrow"
+  ],
+  [
+   5.24,
+   "blaze"
+  ],
+  [
+   6.08,
+   "flame_arrow"
+  ],
+  [
+   6.79,
+   "blaze"
+  ],
+  [
+   7.62,
+   "flame_arrow"
+  ],
+  [
+   8.33,
+   "blaze"
+  ],
+  [
+   9.16,
+   "flame_arrow"
+  ],
+  [
+   9.87,
+   "blaze"
+  ],
+  [
+   10.7,
+   "flame_arrow"
+  ],
+  [
+   11.41,
    "bittercold_wind"
   ],
   [
-   23.35,
+   12.24,
    "blaze"
   ],
   [
-   24.25,
+   13.08,
+   "flame_arrow"
+  ],
+  [
+   13.78,
+   "blaze"
+  ],
+  [
+   14.62,
+   "flame_arrow"
+  ],
+  [
+   15.32,
+   "blaze"
+  ],
+  [
+   16.16,
+   "flame_arrow"
+  ],
+  [
+   16.86,
+   "blaze"
+  ],
+  [
+   17.7,
+   "flame_arrow"
+  ],
+  [
+   18.41,
+   "blaze"
+  ],
+  [
+   19.24,
    "hellfire"
   ],
   [
-   24.97,
-   "flame_arrow"
+   19.91,
+   "wish_of_concentration"
   ],
   [
-   25.74,
+   20.45,
+   "bittercold_wind"
+  ],
+  [
+   21.28,
    "blaze"
   ],
   [
-   26.65,
+   22.12,
    "flame_arrow"
   ],
   [
-   27.42,
+   22.82,
    "blaze"
   ],
   [
-   28.33,
+   23.66,
    "flame_arrow"
   ],
   [
-   29.1,
+   24.36,
    "blaze"
+  ],
+  [
+   25.2,
+   "flame_arrow"
+  ],
+  [
+   25.91,
+   "blaze"
+  ],
+  [
+   26.74,
+   "flame_arrow"
+  ],
+  [
+   27.45,
+   "blaze"
+  ],
+  [
+   28.28,
+   "flame_arrow"
+  ],
+  [
+   28.99,
+   "blaze"
+  ],
+  [
+   29.82,
+   "flame_arrow"
   ]
  ],
  "stats": {
@@ -1698,26 +1696,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 14988.898075337478,
+     "score": 23602.17593426189,
      "dps": {
-      "pvp": 14155.94071527843,
-      "pvp_burst": 15821.855435396528
+      "pvp": 22297.234960164456,
+      "pvp_burst": 24907.116908359327
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 14569.595456203664,
+     "score": 19218.45943323473,
      "dps": {
-      "pvp": 10732.665777345495,
-      "pvp_burst": 18406.52513506183
+      "pvp": 14110.994730266659,
+      "pvp_burst": 24325.9241362028
      }
     },
     {
      "objective": "weighted",
-     "score": 16921.24497094242,
+     "score": 23798.67695987037,
      "dps": {
-      "pvp": 14763.329604930606,
-      "pvp_burst": 19079.16033695424
+      "pvp": 22279.180988753542,
+      "pvp_burst": 25318.1729309872
      }
     }
    ]

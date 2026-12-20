@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 415,
  "dps": {
-  "pvp": 10085.121146560516,
-  "pvp_burst": 11619.339122460751
+  "pvp": 11671.838607568545,
+  "pvp_burst": 14226.90119838378
  },
- "score": 10852.230134510633,
+ "score": 12949.369902976163,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -198,6 +198,7 @@
   "sp": {
    "Snipe": 10,
    "Marking Shot": 10,
+   "Drill Dart": 10,
    "Gale Arrow": 10,
    "Burst Arrow": 10,
    "Suppressing Arrow": 10,
@@ -208,8 +209,7 @@
    "Rooting Eye": 10,
    "Melee Fire": 10,
    "Hunter's Soul": 10,
-   "Defiance": 5,
-   "Arrow Scattershot": 10,
+   "Arrow Scattershot": 5,
    "Tempest Shot": 10,
    "Vigilant Eye": 10,
    "Wind Vigor": 10,
@@ -217,15 +217,14 @@
    "Revitalization Contract": 10
   },
   "stigmas": {
-   "Explosive Arrow": 20,
-   "Assault Smite": 10,
+   "Explosive Arrow": 17,
    "Vaizel's Authority": 20,
-   "Bow of Blessing": 15,
+   "Bow of Blessing": 20,
    "Ensnaring Trap": 20
   },
   "specs": {
    "Snipe": [
-    "+20% MP restored",
+    "+50% Multi-Hit Chance on hit",
     "-1s [Deadshot] cooldown on hit",
     "Adds [Tempest Arrow] Chain Skill"
    ],
@@ -238,10 +237,12 @@
     "+1 consecutive use",
     "Ignores Block and Evasion and lands as a Critical Hit"
    ],
-   "Drill Dart": [],
-   "Arrow Scattershot": [
-    "Absorbs 150, 150% HP"
+   "Drill Dart": [
+    "Absorbs 300, 300% HP",
+    "+20% skill speed",
+    "Multi-Hit on hit"
    ],
+   "Arrow Scattershot": [],
    "Gale Arrow": [
     "+5s duration",
     "50% chance to inflict Knock Back on hit",
@@ -259,7 +260,7 @@
    ],
    "Suppressing Arrow": [
     "+50% Multi-Hit Chance on hit",
-    "+1s Stun duration"
+    "+20% skill speed"
    ]
   },
   "daevanion_nodes": [
@@ -337,10 +338,10 @@
    310178,
    310183,
    310184,
-   310185,
    310187,
    310188,
    310191,
+   310192,
    310193,
    320034,
    320035,
@@ -429,6 +430,7 @@
    330094,
    330095,
    330096,
+   330097,
    330098,
    330099,
    330100,
@@ -463,7 +465,6 @@
    330172,
    330174,
    330176,
-   330178,
    330184,
    330185,
    330186,
@@ -504,6 +505,7 @@
    340081,
    340085,
    340088,
+   340092,
    340093,
    340094,
    340095,
@@ -519,7 +521,6 @@
    340115,
    340117,
    340119,
-   340122,
    340123,
    340124,
    340125,
@@ -534,10 +535,11 @@
    340141,
    340145,
    340147,
+   340153,
    340154,
-   340155,
    340156,
    340157,
+   340159,
    340160,
    340162,
    340163,
@@ -562,50 +564,166 @@
    340209
   ],
   "sp_spent": 383,
-  "stigma_spent": 275,
+  "stigma_spent": 276,
   "daevanion_cost": 415,
   "bonus": {
    "Deadshot": 6,
    "Snipe": 7,
+   "Drill Dart": 7,
    "Suppressing Arrow": 1,
-   "Burst Arrow": 6,
+   "Burst Arrow": 7,
    "Marking Shot": 7,
    "Gale Arrow": 6,
-   "Concentrated Fire": 6,
+   "Concentrated Fire": 2,
    "Focused Eye": 7,
    "Hunter's Resolve": 7,
-   "Rooting Eye": 6
+   "Rooting Eye": 2
   },
   "effective_levels": {
    "Snipe": 21,
    "Tempest Shot": 10,
    "Snare Shot": 2,
    "Marking Shot": 21,
-   "Drill Dart": 5,
-   "Arrow Scattershot": 10,
+   "Drill Dart": 21,
+   "Arrow Scattershot": 5,
    "Gale Arrow": 20,
    "Explosion Trap": 1,
-   "Burst Arrow": 20,
+   "Burst Arrow": 21,
    "Suppressing Arrow": 15,
    "Deadshot": 20,
-   "Defiance": 5,
+   "Defiance": 1,
    "Vigilant Eye": 11,
-   "Concentrated Fire": 20,
-   "Wind Vigor": 11,
+   "Concentrated Fire": 16,
+   "Wind Vigor": 10,
    "Focused Eye": 21,
    "Hunter's Resolve": 21,
    "Unyielding Resolve": 12,
-   "Rooting Eye": 20,
+   "Rooting Eye": 16,
    "Melee Fire": 14,
    "Revitalization Contract": 12,
    "Hunter's Soul": 14,
-   "Explosive Arrow": 20,
-   "Assault Smite": 10,
+   "Explosive Arrow": 17,
    "Vaizel's Authority": 20,
-   "Bow of Blessing": 15,
+   "Bow of Blessing": 20,
    "Ensnaring Trap": 20
   },
   "specialties": [
+   {
+    "id": 14080000,
+    "skill": "Burst Arrow",
+    "kind": "active",
+    "level": 21,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 14080010,
+      "number": 1,
+      "text": "Absorbs 1000, 1000% HP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14080020,
+      "number": 2,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14080030,
+      "number": 3,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14080040,
+      "number": 4,
+      "text": "Extra damage on hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14080050,
+      "number": 5,
+      "text": "+2s Inspiration duration",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 14050000,
+    "skill": "Drill Dart",
+    "kind": "active",
+    "level": 21,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 14050010,
+      "number": 1,
+      "text": "Absorbs 300, 300% HP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14050020,
+      "number": 2,
+      "text": "+2s Bleed duration",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14050030,
+      "number": 3,
+      "text": "+20% skill speed",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14050040,
+      "number": 4,
+      "text": "Multi-Hit on hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14050050,
+      "number": 5,
+      "text": "Activates [Drill Dart] 1 extra time",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
    {
     "id": 14090000,
     "skill": "Marking Shot",
@@ -678,7 +796,7 @@
       "text": "+20% MP restored",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -696,7 +814,7 @@
       "text": "+50% Multi-Hit Chance on hit",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -715,64 +833,6 @@
       "unlock": 16,
       "available": true,
       "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 14080000,
-    "skill": "Burst Arrow",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 14080010,
-      "number": 1,
-      "text": "Absorbs 1000, 1000% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14080020,
-      "number": 2,
-      "text": "+50% Multi-Hit Chance on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14080030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14080040,
-      "number": 4,
-      "text": "Extra damage on hit",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14080050,
-      "number": 5,
-      "text": "+2s Inspiration duration",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
       "free": false
      }
     ],
@@ -919,7 +979,7 @@
       "text": "+1s Stun duration",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -928,7 +988,7 @@
       "text": "+20% skill speed",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -952,64 +1012,6 @@
     ],
     "next_effect_level": 16,
     "next_slot_level": 20,
-    "free": 0
-   },
-   {
-    "id": 14330000,
-    "skill": "Arrow Scattershot",
-    "kind": "active",
-    "level": 10,
-    "slots": 1,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 14330010,
-      "number": 1,
-      "text": "Absorbs 150, 150% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14330020,
-      "number": 2,
-      "text": "Restores 120 MP on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14330030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14330040,
-      "number": 4,
-      "text": "Multi-Hit on hit",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14330050,
-      "number": 5,
-      "text": "-0.5s Mastery skill cooldowns on hit",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
     "free": 0
    },
    {
@@ -1071,100 +1073,42 @@
     "free": 0
    },
    {
-    "id": 14260000,
-    "skill": "Defiance",
+    "id": 14330000,
+    "skill": "Arrow Scattershot",
     "kind": "active",
     "level": 5,
     "slots": 0,
     "automatic": false,
     "effects": [
      {
-      "id": 14260010,
+      "id": 14330010,
       "number": 1,
-      "text": "Adds [Lightning Arrow] Chain Skill",
+      "text": "Absorbs 150, 150% HP",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14260020,
+      "id": 14330020,
       "number": 2,
-      "text": "Restores 1,000 Stamina on using [Defiance]",
+      "text": "Restores 120 MP on hit",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14260030,
+      "id": 14330030,
       "number": 3,
-      "text": "Restores 20% HP on using [Defiance]",
+      "text": "Changes to mobile skill",
       "unlock": 8,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 14260040,
-      "number": 4,
-      "text": "+2s Tenacity duration",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14260050,
-      "number": 5,
-      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 14050000,
-    "skill": "Drill Dart",
-    "kind": "active",
-    "level": 5,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 14050010,
-      "number": 1,
-      "text": "Absorbs 300, 300% HP",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14050020,
-      "number": 2,
-      "text": "+2s Bleed duration",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14050030,
-      "number": 3,
-      "text": "+20% skill speed",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14050040,
+      "id": 14330040,
       "number": 4,
       "text": "Multi-Hit on hit",
       "unlock": 12,
@@ -1173,9 +1117,9 @@
       "free": false
      },
      {
-      "id": 14050050,
+      "id": 14330050,
       "number": 5,
-      "text": "Activates [Drill Dart] 1 extra time",
+      "text": "-0.5s Mastery skill cooldowns on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1245,6 +1189,64 @@
     "free": 0
    },
    {
+    "id": 14260000,
+    "skill": "Defiance",
+    "kind": "active",
+    "level": 1,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 14260010,
+      "number": 1,
+      "text": "Adds [Lightning Arrow] Chain Skill",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14260020,
+      "number": 2,
+      "text": "Restores 1,000 Stamina on using [Defiance]",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14260030,
+      "number": 3,
+      "text": "Restores 20% HP on using [Defiance]",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14260040,
+      "number": 4,
+      "text": "+2s Tenacity duration",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 14260050,
+      "number": 5,
+      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
     "id": 14170000,
     "skill": "Explosion Trap",
     "kind": "active",
@@ -1303,6 +1305,55 @@
     "free": 0
    },
    {
+    "id": 14220000,
+    "skill": "Bow of Blessing",
+    "kind": "stigma",
+    "level": 20,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 14220010,
+      "number": 1,
+      "text": "+50% Multi-Hit Chance for duration",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14220020,
+      "number": 2,
+      "text": "Increases Attack proportional to Critical Hit for the duration",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14220030,
+      "number": 3,
+      "text": "+20% Critical Damage Boost for the duration",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 14220040,
+      "number": 4,
+      "text": "+7% Double Chance for the duration",
+      "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 14180000,
     "skill": "Ensnaring Trap",
     "kind": "stigma",
@@ -1341,55 +1392,6 @@
       "id": 14180040,
       "number": 4,
       "text": "-30s cooldown",
-      "unlock": 20,
-      "available": true,
-      "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 14360000,
-    "skill": "Explosive Arrow",
-    "kind": "stigma",
-    "level": 20,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 14360010,
-      "number": 1,
-      "text": "-20s cooldown",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14360020,
-      "number": 2,
-      "text": "+50% additional damage while Inspiration is active",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14360030,
-      "number": 3,
-      "text": "Critical Hit on hit",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14360040,
-      "number": 4,
-      "text": "-50% [Explosive Arrow] cooldown on hit while Inspiration is active",
       "unlock": 20,
       "available": true,
       "selected": true,
@@ -1450,44 +1452,44 @@
     "free": 0
    },
    {
-    "id": 14220000,
-    "skill": "Bow of Blessing",
+    "id": 14360000,
+    "skill": "Explosive Arrow",
     "kind": "stigma",
-    "level": 15,
+    "level": 17,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 14220010,
+      "id": 14360010,
       "number": 1,
-      "text": "+50% Multi-Hit Chance for duration",
+      "text": "-20s cooldown",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 14220020,
+      "id": 14360020,
       "number": 2,
-      "text": "Increases Attack proportional to Critical Hit for the duration",
+      "text": "+50% additional damage while Inspiration is active",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 14220030,
+      "id": 14360030,
       "number": 3,
-      "text": "+20% Critical Damage Boost for the duration",
+      "text": "Critical Hit on hit",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 14220040,
+      "id": 14360040,
       "number": 4,
-      "text": "+7% Double Chance for the duration",
+      "text": "-50% [Explosive Arrow] cooldown on hit while Inspiration is active",
       "unlock": 20,
       "available": false,
       "selected": false,
@@ -1497,236 +1499,191 @@
     "next_effect_level": 20,
     "next_slot_level": null,
     "free": 0
-   },
-   {
-    "id": 14700000,
-    "skill": "Assault Smite",
-    "kind": "stigma",
-    "level": 10,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 14700010,
-      "number": 1,
-      "text": "+20% Attack for 5s on hit",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14700020,
-      "number": 2,
-      "text": "500 MP damage on hit",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 14700030,
-      "number": 3,
-      "text": "+10m range",
-      "unlock": 15,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 14700040,
-      "number": 4,
-      "text": "+20% Stun Chance",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 15,
-    "next_slot_level": null,
-    "free": 0
    }
   ]
  },
  "policy": [
+  "bow_of_blessing",
   "burst_arrow",
-  "explosive_arrow",
   "deadshot",
   "marking_shot",
-  "bow_of_blessing",
   "vaizel_s_authority",
-  "assault_smite",
-  "ensnaring_trap",
-  "gale_arrow",
+  "explosive_arrow",
+  "drill_dart",
   "suppressing_arrow",
+  "gale_arrow",
+  "ensnaring_trap",
   "snipe"
  ],
  "shares": {
-  "Marking Shot": 0.1737296147662563,
-  "Snipe (chain)": 0.16398364315957756,
-  "Snipe": 0.11410748280507389,
-  "Burst Arrow": 0.10541892500934277,
-  "Explosive Arrow": 0.07855644229870168,
-  "Gale Arrow": 0.053845642999639426,
-  "Rooting Eye": 0.05334572499596637,
-  "Deadshot": 0.04925683463493882,
-  "Concentrated Fire": 0.046548418956651974,
-  "Melee Fire": 0.0399217281982932,
-  "Ensnaring Trap (chain)": 0.03394321014501753,
-  "Hunter's Soul": 0.02959303755578844,
-  "Suppressing Arrow": 0.027845267252680224,
-  "Ensnaring Trap": 0.022782395434369985,
-  "Assault Smite": 0.007121631787703761
+  "Marking Shot": 0.1735759742562412,
+  "Burst Arrow": 0.11448614507361077,
+  "Snipe (chain)": 0.1116238811879617,
+  "Drill Dart": 0.10772625714591068,
+  "Snipe": 0.08271524296077103,
+  "Explosive Arrow": 0.07429338966447477,
+  "Gale Arrow": 0.05109857925646711,
+  "Rooting Eye": 0.04599056090673793,
+  "Deadshot": 0.04568153714061333,
+  "Concentrated Fire": 0.04011491947108881,
+  "Ensnaring Trap (chain)": 0.036363276865007677,
+  "Melee Fire": 0.0361574503220819,
+  "Suppressing Arrow": 0.028095199824960858,
+  "Hunter's Soul": 0.027664162100049496,
+  "Ensnaring Trap": 0.0244134238240217
  },
  "opener": [
   [
    0.0,
-   "burst_arrow"
-  ],
-  [
-   0.91,
-   "explosive_arrow"
-  ],
-  [
-   1.82,
-   "deadshot"
-  ],
-  [
-   2.53,
-   "marking_shot"
-  ],
-  [
-   3.44,
-   "marking_shot"
-  ],
-  [
-   4.35,
    "bow_of_blessing"
   ],
   [
-   4.93,
+   0.58,
+   "burst_arrow"
+  ],
+  [
+   1.49,
+   "deadshot"
+  ],
+  [
+   2.21,
+   "marking_shot"
+  ],
+  [
+   3.12,
+   "marking_shot"
+  ],
+  [
+   4.03,
    "vaizel_s_authority"
   ],
   [
-   5.52,
-   "assault_smite"
-  ],
-  [
-   6.43,
-   "ensnaring_trap"
-  ],
-  [
-   7.33,
-   "gale_arrow"
-  ],
-  [
-   8.24,
-   "suppressing_arrow"
-  ],
-  [
-   9.15,
-   "snipe"
-  ],
-  [
-   9.92,
-   "snipe"
-  ],
-  [
-   10.69,
-   "snipe"
-  ],
-  [
-   11.46,
-   "snipe"
-  ],
-  [
-   12.23,
-   "marking_shot"
-  ],
-  [
-   13.13,
-   "marking_shot"
-  ],
-  [
-   14.04,
-   "burst_arrow"
-  ],
-  [
-   14.95,
-   "snipe"
-  ],
-  [
-   15.72,
-   "deadshot"
-  ],
-  [
-   16.44,
-   "snipe"
-  ],
-  [
-   17.21,
-   "gale_arrow"
-  ],
-  [
-   18.11,
-   "snipe"
-  ],
-  [
-   18.88,
-   "snipe"
-  ],
-  [
-   19.65,
-   "snipe"
-  ],
-  [
-   20.42,
-   "snipe"
-  ],
-  [
-   21.19,
-   "snipe"
-  ],
-  [
-   21.96,
-   "marking_shot"
-  ],
-  [
-   22.87,
-   "marking_shot"
-  ],
-  [
-   23.78,
-   "snipe"
-  ],
-  [
-   24.55,
+   4.61,
    "explosive_arrow"
   ],
   [
-   25.45,
-   "snipe"
+   5.52,
+   "drill_dart"
   ],
   [
-   26.22,
-   "snipe"
+   6.29,
+   "suppressing_arrow"
   ],
   [
-   26.99,
-   "deadshot"
-  ],
-  [
-   27.71,
+   7.06,
    "gale_arrow"
   ],
   [
-   28.62,
+   7.97,
+   "ensnaring_trap"
+  ],
+  [
+   8.88,
+   "snipe"
+  ],
+  [
+   9.65,
+   "drill_dart"
+  ],
+  [
+   10.42,
+   "snipe"
+  ],
+  [
+   11.19,
+   "snipe"
+  ],
+  [
+   11.95,
+   "marking_shot"
+  ],
+  [
+   12.86,
+   "marking_shot"
+  ],
+  [
+   13.77,
+   "drill_dart"
+  ],
+  [
+   14.54,
+   "snipe"
+  ],
+  [
+   15.31,
    "burst_arrow"
   ],
   [
-   29.53,
+   16.22,
+   "deadshot"
+  ],
+  [
+   16.94,
+   "gale_arrow"
+  ],
+  [
+   17.84,
+   "drill_dart"
+  ],
+  [
+   18.61,
+   "snipe"
+  ],
+  [
+   19.38,
+   "snipe"
+  ],
+  [
+   20.15,
+   "snipe"
+  ],
+  [
+   20.92,
+   "snipe"
+  ],
+  [
+   21.69,
+   "marking_shot"
+  ],
+  [
+   22.6,
+   "marking_shot"
+  ],
+  [
+   23.51,
+   "drill_dart"
+  ],
+  [
+   24.28,
+   "snipe"
+  ],
+  [
+   25.05,
    "suppressing_arrow"
+  ],
+  [
+   25.82,
+   "snipe"
+  ],
+  [
+   26.59,
+   "gale_arrow"
+  ],
+  [
+   27.5,
+   "drill_dart"
+  ],
+  [
+   28.27,
+   "explosive_arrow"
+  ],
+  [
+   29.18,
+   "deadshot"
+  ],
+  [
+   29.89,
+   "burst_arrow"
   ]
  ],
  "stats": {
@@ -1756,26 +1713,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 10651.126953117788,
+     "score": 12734.771677047618,
      "dps": {
-      "pvp": 10084.951232366686,
-      "pvp_burst": 11217.30267386889
+      "pvp": 11794.941068839471,
+      "pvp_burst": 13674.602285255765
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 9456.258025228693,
+     "score": 11235.855285768732,
      "dps": {
-      "pvp": 7213.8990046281315,
-      "pvp_burst": 11698.617045829254
+      "pvp": 7910.700468618943,
+      "pvp_burst": 14561.01010291852
      }
     },
     {
      "objective": "weighted",
-     "score": 10852.230134510633,
+     "score": 12949.369902976163,
      "dps": {
-      "pvp": 10085.121146560516,
-      "pvp_burst": 11619.339122460751
+      "pvp": 11671.838607568545,
+      "pvp_burst": 14226.90119838378
      }
     }
    ]

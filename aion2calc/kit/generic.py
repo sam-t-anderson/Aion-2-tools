@@ -14,6 +14,8 @@ import re
 from ..sim.engine import Action
 from .base import Build, ClassData, spec_slots
 from .game_patches import pvp_damage
+from ..model.stats import MULTIHIT_FULL
+from .common import STIGMA_SPEC_STATS
 from .sorcerer import Kit
 
 DEFAULT_CAST = 0.95
@@ -39,6 +41,42 @@ _PROC_CHANCE = re.compile(r"\{(\d+)\}% chance to (?:deal|inflict) \{(\d+)\}-\{\d
 _PROC_CERTAIN = re.compile(r"\bDeals " + _PROC_DAMAGE
                            + r"|\bdeals " + _PROC_DAMAGE + r" on (?:landing an attack|hit)\b")
 _PROC_COOLDOWN = re.compile(_COOLDOWN)
+
+#: A buff skill's option that adds a stat while the buff lasts (``option_stats``, 0.2.536): the boss kits' stigma reading
+#: (``kit.common.STIGMA_SPEC_STATS``) and the wordings it doesn't take; "for (the) duration" may follow any of them.
+_OPTION_DURATION = re.compile(r"\s+for (?:the )?duration$")
+_OPTION_STATS = (
+    (re.compile(r"\+(\d+(?:\.\d+)?)% (?:additional )?Combat Speed"), "combat_speed", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% Multi-Hit [Cc]hance"), "multihit", 0.01),
+    (re.compile(r"\+(\d+(?:\.\d+)?)% [Cc]aster(?:'s)? Attack(?: and \+\d+% party member Attack)?"), "attack_pct", 0.01),
+)
+#: A buff skill's own stat beyond Attack, Damage Boost and Critical Hit, "for {n}" (0.2.536): Lunge Stance's and Swift
+#: Contract's Combat Speed, Power of the Storm's, Element Enhancement's Fire and Water Boost.
+_BUFF_TOOLTIP_STATS = ((r"Combat Speed by \{(\d+)\}%", "combat_speed", 0.01), (r"Fire Boost by \{(\d+)\}%", "fire_amp", 0.01),
+                       (r"Water Boost by \{(\d+)\}%", "water_amp", 0.01))
+#: The passives the PvP kit models with its own hooks (``kit.pvp``): a buff's "x1.5 [passive] effect" raises them too.
+PVP_HOOKED_PASSIVES = frozenset({"Murderous Burst", "Exploit Weakness", "Fire Mark"})
+#: A skill option's buff on the caster for a number of seconds: "+20% caster Critical Damage Boost for 10s on hit".
+_SELF_BUFF = {"Attack": "attack_pct", "Critical Damage Boost": "crit_dmg", "Combat Speed": "combat_speed",
+              "Double Chance": "double", "Perfect Chance": "perfect"}
+
+
+def option_stats(text: str, *, pvp: bool = False) -> dict[str, float]:
+    """The stats a buff skill's option gives while the buff lasts, from its text (0.2.536); {} for one that gives none
+    the damage model has (Accuracy, Move Speed, healing, crowd control). "+50% Multi-Hit chance" also lands every
+    Multi-Hit whole, as Zikel's Blessing's and Bow of Blessing's did in the recordings (0.2.382)."""
+    text = _OPTION_DURATION.sub("", text.strip())
+    if m := re.fullmatch(r"\+(\d+(?:\.\d+)?)% PvE Damage Boost and \+(\d+(?:\.\d+)?)% PvP Damage Boost", text):
+        return {"amp": float(m.group(2 if pvp else 1)) / 100}
+    if m := re.fullmatch(r"\+(\d+(?:\.\d+)?)% additional Fire and Water Boost", text):
+        return {"fire_amp": float(m.group(1)) / 100, "water_amp": float(m.group(1)) / 100}
+    for pattern, stat, scale in STIGMA_SPEC_STATS + _OPTION_STATS:
+        if m := pattern.fullmatch(text):
+            out = {stat: float(m.group(1)) * scale}
+            if stat == "multihit" and float(m.group(1)) == 50:
+                out[MULTIHIT_FULL] = 1.0
+            return out
+    return {}
 
 
 def _ms(v) -> float:
@@ -143,12 +181,11 @@ def _target_bonus(more: float, less: float, k: int) -> float:
     return ((1 + more * (0.25 + 0.75 * frac)) / (1 + more * 0.25)) * ((1 + less * (1 - frac)) / (1 + less))
 
 
-def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bool = False,
-              proc_scale: dict | None = None) -> Kit:
-    """``proc_scale`` maps a passive's name to ``(sim, t) -> factor`` for its proc's damage at the time: the PvP kit's
-    Prayer of Amplification raises Empyrean Lord's Grace's hit by half while it lasts (``kit.pvp``, 0.2.535)."""
+def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bool = False) -> Kit:
+    """The kit read from the class's tooltips. Its ``scales`` map a passive's name to the buffs that raise its effect
+    while they last ("x1.5 [Empyrean Lord's Grace] effect for the duration"): (the buff's key, the factor) each, for
+    the passive's hit here and for the PvP kit's own passive hooks (``kit.pvp``), 0.2.536."""
     boost_kind = "PvP" if pvp else "PvE"
-    proc_scale = proc_scale or {}
 
     def boost_match(text):
         return (re.search(rf"{boost_kind} Damage Boost by \{{(\d+)\}}%", text)
@@ -160,6 +197,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     A: dict[str, Action] = {}
     static: dict[str, float] = {}
     procs = []
+    scales: dict[str, list[tuple[str, float]]] = {}
     notes = []
 
     def chosen(sid):
@@ -190,6 +228,24 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             icd = _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0
             procs.append((s["name"], 1.0, [x * k for x in pair], icd, cond, cd.damage_element(sid)))
 
+    def amplified(amplify, buff_key):
+        """A buff's "xN [passive] effect" options while it lasts (0.2.536): the passive's stats N - 1 times over (a
+        Damage Boost as the buff's), and its hit or PvP hook N times as large (``scales``), for a passive with
+        something modeled to raise. Returns the stats and whether any passive was raised."""
+        stats, raised_any = {}, False
+        for passive, factor in amplify:
+            psid = (cd.by_name.get(passive) or {}).get("id")
+            if psid is None or cd.skills[psid]["kind"] != "passive":
+                continue
+            raised = passive_stats(cd, psid, L.get(psid, 1), pvp=pvp)
+            for field, value in raised:
+                field = "amp" if field in ("amp_all", "amp_pvp", "amp_pve") else field
+                stats[field] = stats.get(field, 0.0) + (factor - 1) * value
+            if raised or any(p[0] == passive for p in procs) or (pvp and passive in PVP_HOOKED_PASSIVES):
+                scales.setdefault(passive, []).append((buff_key, factor))
+                raised_any = True
+        return stats, raised_any
+
     # ----------------------------------------------------------------- actives
     fillers = []
     utility: set = set()
@@ -216,6 +272,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         chain = False
         uses = 1                              # "+N consecutive use(s)": presses one cooldown allows
         more = less = 0.0
+        crit_share = crit_flat = 0.0          # "+30% skill Critical Hit", "+300 skill Critical Hit" (0.2.536)
+        amplify, opt_stats, timed = [], {}, False
         if s["kind"] == "stigma":
             active_specs = [x["text"] for x in s.get("specs", []) if x["unlock"] <= lvl]
         else:
@@ -235,14 +293,25 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 (on_hit_cd if "on hit" in m.group(2) else on_cast_cd).append(("all", float(m.group(1))))
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
                 resets.append(name_to_key.get(m.group(1), _key(m.group(1))))
-            elif m := re.search(r"\+(\d+)% Skill Speed", t):
+            elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I if pvp else 0):
                 skill_speed += float(m.group(1)) / 100
-            elif re.search(r"Critical Hit on hit|lands as a? ?Critical Hit", t):
+            elif re.search(r"Critical Hit on hit|lands as a? ?Critical Hit", t, re.I if pvp else 0):
                 tags.append("crit")
-            elif re.search(r"Multi-Hit on hit|lands as Multi-Hit", t) and not t.startswith("+"):
+            elif re.search(rf"Multi-Hit on hit|lands as {'a? ?' if pvp else ''}Multi-Hit", t, re.I if pvp else 0) \
+                    and not t.startswith("+"):
                 tags.append("multi")
-            elif m := re.match(r"\+(\d+)% Multi-Hit on hit", t):
+            elif m := re.match(rf"\+(\d+)% Multi-Hit {'(?:Chance )?' if pvp else ''}on hit", t, re.I if pvp else 0):
                 tags.append(f"mh{m.group(1)}")
+            # the PvP option audit's readings (0.2.536); the boss kits' generic fallback keeps the reading it was
+            # validated with
+            elif pvp and pairs and (m := re.fullmatch(r"\+(\d+)% Multi-Hit Chance", t, re.I)):
+                tags.append(f"mh{m.group(1)}")        # Season 2's wording on a damage skill, "on hit" left out
+            elif pvp and (m := re.fullmatch(r"\+(\d+)% skill Critical Hit", t)):
+                crit_share += float(m.group(1)) / 100   # that share more of the Critical Hit stat on its hits
+            elif pvp and (m := re.fullmatch(r"\+(\d+) (?:[Ss]kill|Aura) Critical Hit", t)):
+                crit_flat += float(m.group(1))
+            elif pvp and (m := re.search(r"skill Critical Hit by (\d+)%", t)):
+                crit_share += float(m.group(1)) / 100
             elif m := re.search(r"Up to \+(\d+)% damage when more targets hit", t):
                 mult *= 1 + float(m.group(1)) / 400   # single target: first quarter
                 more += float(m.group(1)) / 100
@@ -263,8 +332,16 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 mp *= 1 - float(m.group(1)) / 100
             elif m := re.search(r"\+(\d+)% Attack for (\d+)s on hit", t):
                 buffs.append(("attack_pct", float(m.group(1)) / 100, float(m.group(2))))
+            elif pvp and (m := re.search(r"\+(\d+)% (?:[Cc]aster(?:'s)? )?(Attack|Critical Damage Boost|Combat Speed|"
+                                         r"Double Chance|Perfect Chance) for (\d+)s", t)):
+                buffs.append((_SELF_BUFF[m.group(2)], float(m.group(1)) / 100, float(m.group(3))))
             elif m := re.search(rf"\+(\d+)% {boost_kind} Damage Boost.*?for (\d+)s", t):
                 buffs.append(("amp", float(m.group(1)) / 100, float(m.group(2))))
+            elif pvp and (m := re.fullmatch(r"x(\d+(?:\.\d+)?) \[(.+?)\] effect(?: for the duration)?", t)):
+                amplify.append((m.group(2), float(m.group(1))))
+            elif pvp and (opt := option_stats(t, pvp=pvp)):
+                for field, value in opt.items():
+                    opt_stats[field] = opt_stats.get(field, 0.0) + value
         # buff skills: "Increases ... Attack by {0}% ... for {n}"
         buff_stats = {}
         if not pairs:
@@ -281,9 +358,42 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             if m and md:
                 buff_stats["crit"] = v[int(m.group(1))]
                 dur_buff = _ms(v[int(md.group(1))])
-            if not buff_stats and not control_of(s["name"], tip, v, active_specs):
+            for pat, field, scale in (_BUFF_TOOLTIP_STATS if pvp else ()):
+                m = re.search(pat, tip)
+                if m and md and int(m.group(1)) < len(v) and isinstance(v[int(m.group(1))], (int, float)):
+                    buff_stats[field] = buff_stats.get(field, 0.0) + v[int(m.group(1))] * scale
+                    dur_buff = _ms(v[int(md.group(1))])
+            aura = re.search(rf"{boost_kind} Damage Boost and {boost_kind} Damage Tolerance by \{{(\d+)\}}%", tip)
+            if pvp and aura and not md and int(aura.group(1)) < len(v):
+                # a toggled party aura without a duration (Light of Protection, Undefeated Mantra): on the whole
+                # fight with its options, as the boss kits take it (0.2.536)
+                amp_field = "amp_pvp" if pvp else "amp_pve"
+                static[amp_field] = static.get(amp_field, 0.0) + v[int(aura.group(1))] / 100
+                for field, value in opt_stats.items():
+                    field = amp_field if field == "amp" else field
+                    static[field] = static.get(field, 0.0) + value
+                continue
+            if md and int(md.group(1)) < len(v) and (buff_stats or opt_stats or amplify):
+                # its options for as long as it lasts, and each "xN [passive] effect" while it lasts: the passive's
+                # stats N times over and its hit N times as large (``scales``), 0.2.536
+                dur_buff = _ms(v[int(md.group(1))])
+                for field, value in opt_stats.items():
+                    buff_stats[field] = buff_stats.get(field, 0.0) + value
+                raised, timed = amplified(amplify, key)
+                for field, value in raised.items():
+                    buff_stats[field] = buff_stats.get(field, 0.0) + value
+                timed = timed or bool(buff_stats)
+            if not buff_stats and not timed and not control_of(s["name"], tip, v, active_specs):
                 continue      # utility skill: not part of a DPS rotation
             cast = BUFF_CAST
+        effect = None
+        mde = re.search(r"for \{(\d+)\}", tip) if pairs and amplify else None
+        if mde and int(mde.group(1)) < len(v) and isinstance(v[int(mde.group(1))], dict):
+            # a damage skill's "xN [passive] effect for the duration" (Wave Armor's Murderous Burst): while its effect
+            # lasts, the tooltip's "for {n}"
+            raised, any_raised = amplified(amplify, f"{key}_effect")
+            if any_raised:
+                effect = (f"{key}_effect", _ms(v[int(mde.group(1))]), raised)
         hits = cd.hits(sid, 1)
         is_filler = s["kind"] == "active" and cdv <= 0 and bool(pairs)
         if is_filler:
@@ -306,7 +416,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
 
         def on_cast(sim, a, dmg=dmg, hits=hits, mult=mult, tags=tuple(tags), on_hit_cd=tuple(on_hit_cd),
                     resets=tuple(resets), buffs=tuple(buffs), buff_stats=buff_stats, dur_buff=dur_buff,
-                    on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid)):
+                    on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid),
+                    crit_share=crit_share, crit_flat=crit_flat, timed=timed, effect=effect):
             # World PvP: an area skill lands on every enemy it reaches (the scenario's count, at most the
             # tooltip's); damage and crowd control count once per enemy hit
             k = min(a.targets, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1
@@ -322,6 +433,9 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             for t in tags:
                 if t.startswith("mh"):
                     mods = {"multihit": float(t[2:]) / 100}
+            if crit_share or crit_flat:
+                mods = dict(mods or {})
+                mods["crit"] = crit_flat + crit_share * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))
             if dmg:
                 def each(sim, t, i):
                     for g, sec in on_hit_cd:
@@ -337,8 +451,10 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             sim.debuff(a.key, apply_dur_by.get(a.key, 10.0))
             for field, val, dur in buffs:
                 sim.buff(f"{a.key}_{field}", dur, {field: val})
-            if buff_stats and dur_buff:
+            if (buff_stats or timed) and dur_buff:
                 sim.buff(a.key, dur_buff, buff_stats)
+            if effect:
+                sim.buff(effect[0], effect[1], dict(effect[2]))
         apply_dur_by[key] = apply_dur
         A[key] = Action(key, s["name"], sid, cast, cooldown=cdv, mp=mp, requires=requires,
                         skill_speed=skill_speed, on_cast=on_cast, is_filler=is_filler,
@@ -346,7 +462,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                                              or any("Changes to Charge Skill" in t for t in active_specs)),
                         targets=targets_of(tip, v), reach=reach_of(tip), uses=uses,
                         control=control_of(s["name"], tip, v, active_specs))
-        if not pairs and not buff_stats:
+        if not pairs and not buff_stats and not timed:
             utility.add(key)                  # crowd control only: offered to the rotation search, not the default
 
     def hook(sim, t, info):
@@ -355,7 +471,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         for name, chance, (f, c), icd, cond, el in procs:
             p = chance * _cond_factor(sim, t, info, cond)
             if p > 0 and sim.proc(name, p, icd, t):
-                m = proc_scale[name](sim, t) if name in proc_scale else 1.0
+                m = scale_of(scales, name, sim, t)
                 sim.hit(name, f * m, c / 100.0 * m, tags=("proc",), element=el)
 
     order = sorted((k for k, a in A.items() if not a.is_filler and k not in utility),
@@ -363,7 +479,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     filler_key = filler if filler in A else (fillers[0] if fillers else None)
     policy = order + ([filler_key] if filler_key else [])
     notes.append("generic kit: tooltip/spec text parsed automatically; verify class-specific interactions")
-    return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
+    return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy, scales=scales,
                filler=filler_key, notes=notes, levels=L)
 
 
@@ -382,6 +498,15 @@ def passive_stats(cd: ClassData, sid: int, level: int, *, pvp: bool = False) -> 
                 if idx < len(v) and isinstance(v[idx], (int, float)):
                     out.append((field, v[idx] * sc))
     return out
+
+
+def scale_of(scales: dict, name: str, sim, t: float) -> float:
+    """The factor the buffs up at ``t`` put on passive ``name``'s effect (a kit's ``scales``), 1 without one."""
+    factor = 1.0
+    for key, k in scales.get(name, ()):
+        if sim.has_buff(key, t):
+            factor *= k
+    return factor
 
 
 def _proc_cooldown(index, seconds, v) -> float:

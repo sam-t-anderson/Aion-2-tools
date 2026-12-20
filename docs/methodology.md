@@ -2310,7 +2310,7 @@ compared in both modes. Boss fights didn't use these readings.
 Damage Boost and +5% PvP Damage Boost" (level 10), Illusive Clone's "+20% Critical Damage Boost for the duration" (10)
 and "x1.5 [Exploit Weakness] effect for the duration" (15), Bow of Blessing's "+20% Critical Damage Boost for the
 duration" (15), Tenaciousness's "+20% Attack" (15). A build that equips those stigmas reads lower in PvP than it
-plays.
+plays. 0.2.536 reads those ([the PvP option audit](#the-pvp-option-audit-02536)).
 
 The six classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Gladiator
 gains Murderous Burst (7.2 % of its PvP damage, the search taking it from level 13 to 20) and its Critical Damage
@@ -2326,6 +2326,55 @@ clones are 0.4 %, and it, the Ranger and the Chanter lose their false Damage Boo
 | Sorcerer | 14,764.8 | 16,921.2 |
 | Cleric | 9,301.6 | 9,257.5 |
 | Chanter | 27,444.1 | 23,662.8 |
+
+### The PvP option audit (0.2.536)
+
+The PvP mode reads each skill's options by a list of wordings (`kit.generic`), and 698 of the eight classes' 896
+option texts matched none. Most are defensive or crowd control; the audit went through the ones that change damage
+and reads them now, in PvP:
+
+| Wording | Read as | For example |
+|---|---|---|
+| "+50% Multi-Hit Chance on hit", or "+50% Multi-Hit Chance" on a damage skill | +50 % Multi-Hit chance on its hits, as "+50% Multi-Hit on hit" was | Keen Strike, Annihilate, Burst Arrow, Earth's Retribution (level 8) |
+| "Lands as a Critical Hit", "Lands as a Multi-Hit" | a certain Critical Hit, a certain Multi-Hit (the rules took the lower-case "lands as" only) | Power Burst (10), Bolt (16), Fracturing Blow (15) |
+| "+20% skill speed" | +20 % Skill Speed (the rule took "Skill Speed" only) | Savage Roar, Ruinous Blow, Siphon, Power Burst |
+| "+30% skill Critical Hit", "+300 skill Critical Hit", "+200 Aura Critical Hit", "skill Critical Hit by 30%" | that share of the Critical Hit stat, or that much, more on the skill's hits, as the boss kits' `skill_crit` | Overhead Slam, Judgment, Quick Slice (12), Condemnation (12), Savage Roar (16), Noble Aura (5) |
+| "+20% caster Critical Damage Boost for 10s on hit", "+20% caster's Attack for 5s" | the caster's buff for that time (Attack, Critical Damage Boost, Combat Speed, Double Chance, Perfect Chance; Attack "on hit" only before) | Shadowstrike (8), Assault Terror (5) |
+| a buff's "+10% PvE Damage Boost and +5% PvP Damage Boost", "+50% Multi-Hit chance", "+5% Double Chance for the duration", "+20% Critical Damage Boost", "+10% Perfect Chance", "+10% Weapon Damage Boost", "+10% additional Combat Speed", "+15% additional Attack", "+200 Critical Hit", "+10% additional Fire and Water Boost" | that stat while the buff lasts (`kit.generic.option_stats`, on the boss kits' `STIGMA_SPEC_STATS`); "+50% Multi-Hit chance" also lands every Multi-Hit whole, as the recorded Zikel's Blessing and Bow of Blessing did (0.2.382) | Zikel's Blessing (10, 15), Bow of Blessing (5, 15, 20), Vaizel's Authority (5), Tempest's Call (10, 15, 20), Prayer of Amplification (5, 20) |
+| a buff's "x1.5 [passive] effect (for the duration)" | while it lasts, the passive's stats half again and its hit, or the PvP kit's hook for it, half as large again (`Kit.scales`); a damage skill's lasts its tooltip's "for {n}"; a passive with nothing modeled to raise makes no buff | Prayer of Amplification (10, 15), Guardian Blessing (15), Swift Contract (10, 15), Element Enhancement (10, 15), Wave Armor (15, Murderous Burst), Illusive Clone (15, Exploit Weakness) |
+
+Some buffs weren't modeled at all, as the tooltip rules took a buff's Attack, Damage Boost and Critical Hit only: Lunge
+Stance's and Swift Contract's Combat Speed, Power of the Storm's (its "reduces skill cooldowns" isn't modeled), and
+Element Enhancement's Fire and Water Boost are buffs now, with their options; Battlefield Banner's options are its
+buff, as its own "Attack proportional to Defense" isn't modeled. Light of Protection and Undefeated Mantra, toggled
+party auras without a duration, are on the whole fight with their options, as the boss kits take them: +7.5 % PvP
+Damage Boost at level 20. Prayer of Amplification's options, the PvP kit's own code in 0.2.535, are this reading
+now, with the same stats.
+
+The boss kits' generic fallback, the reading a hand-written kit takes for a skill it doesn't model, keeps the rules
+it was validated with: every class's typical and bundled boss builds simulate to the same DPS as before. Still not
+read in PvP (596 of the 896): Accuracy (the model takes a hit's from the character only), effects on the enemy (its
+Attack, Combat Speed, Stamina, MP), options that need a state the generic kit doesn't keep (Furor stacks, Stealth,
+Inspiration, Impact-type statuses, Damage over Time ticks, back attacks, a cooldown reset on a Critical Hit),
+"Remove cooldown", extra strikes and area changes, and the summons' options.
+
+The eight classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The searches
+equip the buffs the PvP mode reads for the first time: Lunge Stance and Wave Armor (Gladiator), Battlefield Banner
+(Templar), Swift Contract (Assassin), Bow of Blessing at level 20 (Ranger), Element Enhancement (Sorcerer), Light of
+Protection (Cleric), Undefeated Mantra, Guardian Blessing and Power of the Storm at 20 (Chanter: Guardian Blessing's
+120 s on its 120 s cooldown keeps Wind's Promise half again all fight). The middle column is the old build under
+the new readings, its own priority list unchanged:
+
+| Class | Before | Old build, new readings | Searched again |
+|---|---:|---:|---:|
+| Gladiator | 20,879.2 | 21,813.9 | 26,182.3 |
+| Templar | 14,563.3 | 14,703.0 | 15,375.7 |
+| Assassin | 14,930.1 | 14,930.1 | 18,724.3 |
+| Ranger | 10,852.2 | 12,108.9 | 12,949.4 |
+| Sorcerer | 16,921.2 | 16,921.2 | 23,798.7 |
+| Spiritmaster | 49,039.0 | 49,039.0 | 49,287.2 |
+| Cleric | 9,257.5 | 9,347.0 | 11,599.2 |
+| Chanter | 23,662.8 | 25,069.0 | 38,353.8 |
 
 ### Personal multi-scenario optimization
 
