@@ -2553,10 +2553,11 @@ hit "to a target taking Damage over Time". The PvP mode took that as half the at
 target, so a rotation that applies none gets neither.
 
 **Not read.** Wave Armor's "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no
-interval and stays one hit. Options with no number aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and
-"Inflicts Damage over Time to target on hit" (Punishment), which the boss kits model by hand. Nor are the burns'
-riders: "Damage over Time amount increases when targets move", and Enhanced Crimson Flames' extra damage. A burn's
-ticks don't crit or Multi-Hit, as the simulation's damage over time never does.
+interval and stays one hit (until 0.2.545, [below](#burns-and-options-with-no-number-02545)). Options with no number
+aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and "Inflicts Damage over Time to target on hit"
+(Punishment), which the boss kits model by hand. Nor are the burns' riders: "Damage over Time amount increases when
+targets move", and Enhanced Crimson Flames' extra damage (modelled from the recordings in 0.2.545). A burn's ticks
+don't crit or Multi-Hit, as the simulation's damage over time never does.
 
 **What it changes.**
 
@@ -2782,6 +2783,47 @@ reads it, the class comparison's typical column included (the Ranger's 29,725, a
 Ranger's builds find nothing better: its boss build 41,091 against the stored build's 41,778, its PvP build 16,515.9
 against 16,564.7.
 The Sorcerer example (`results/sorcerer_l45`) follows the class comparison's Sorcerer build again (78,043).
+
+### Burns and options with no number (0.2.545)
+
+The tooltip reading skipped three damage effects because their tooltips give no number or no interval:
+
+* *Wave Armor* (Gladiator): "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}". With no
+  interval, the reading took its value for one hit on the cast. It's now a burn of that total over its time (10 s,
+  20 s at level 20). It ticks once a second (`kit.generic.DOT_DEFAULT_EVERY`), as all twelve burns the tooltips do time
+  tick. No recorded Gladiator pressed it. Its ticks ignore the boss's Defense, as every burn's do, where the hit's
+  small flat value lost much of itself to it. Pressed before the typical build's core, it deals 0.91 % of the damage at
+  level 1 (0.49 % as a hit) and 1.46 % at level 20 (0.65 %). Its options for its time (Experienced Counterstrike's and
+  Murderous Burst's x1.5) and its press stay as they were: a skill whose only damage is its burn is a damage skill.
+* *Enhanced Crimson Flames*, Griffon Arrow's level 15 (Ranger): "Extra damage when hit while afflicted with Crimson
+  Flames". One recorded Ranger had it, over 10 of its burns. While the burn lasted, each of the Ranger's hits landed
+  an extra Griffon Arrow hit: 242 in all, a median 0.64 s apart (tenth percentile 0.51 s). A median one was 6.84 of the
+  burn's ticks, a tick a tenth of the burn's tooltip value, and 3 of the 242 multi-hit. The reading now lands one on
+  each of the caster's hits while its burn lasts: 0.68 of the burn's tooltip value, at most one every 0.64 s, as a
+  proc (`ENHANCED_DOT_FRAC`, `ENHANCED_DOT_ICD`). The arrow's own hit, which lays the burn, doesn't set one off. In the
+  recorded Ranger's fights the extra hits were 14.1 % of its damage in the 21 s after each arrow, about 6 to 7 % over
+  a fight with an arrow every 45 s. The typical Ranger's, with the arrow at level 15, read 7.7 % of its damage.
+* *Deadshot*'s level 16 (Ranger): "Extra damage on landing [Deadshot]". The kits value an "extra damage" option with
+  no number at 30 % (Burst Arrow's, Ruinous Blow's, Pummel's). Deadshot's had been left out of the Ranger kit, and of
+  the PvP mode's reading, whose rule read "Extra damage on hit" only.
+
+Three other options read as extra damage but aren't. The Brawler's Time Bomb (level 15) and Discharge Energy (level
+20) change where the hit lands: at the caster, or around the target. Judgment's and Dark Crush's need an Impact-type
+status, which a boss doesn't take.
+
+**What it changes.**
+
+* *The typical builds* don't change: none carries Griffon Arrow at 15 or Deadshot's level-16 option, or presses Wave
+  Armor in its default priority. With the arrow at 15 or 20, the typical Ranger reads 15,959 and 16,256 boss DPS,
+  against 14,730 and 14,943 on the code before. Its Enhanced Crimson Flames are then 7.7 and 8.1 % of its damage.
+* *The Ranger's bundled builds*, searched again, take Griffon Arrow at 20. The boss build reads 42,954 DPS (41,778
+  before) and the PvP build 18,486.3 (16,564.7). The same builds read 38,714 and 16,262.3 on the code before, below the
+  old builds, so their gains are this change's. The class comparison's typical Ranger takes the new build's bonus
+  skill levels: 37,406 with its rotation optimized (29,725 before), so the bundled build leads it by 14.8 % (40.5 %).
+* *The Gladiator's builds* are re-evaluated as they stand. Its searches found better builds (boss 33,207, PvP
+  26,416.6), but those also read higher on the code before (33,109 and 26,334.8, against the stored 32,734 and
+  26,069.8), so those gains are the search's. The boss build reads as before: its priority doesn't reach Wave Armor.
+  The PvP build, which presses it, reads 26,093.0 (26,069.8).
 
 ### Personal multi-scenario optimization
 

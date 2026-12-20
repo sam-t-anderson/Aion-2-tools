@@ -292,8 +292,11 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
     ds_idx = 1 if ASSUME["deadshot_charge"] >= 3 else 0
     ds_f, ds_c = float(dv[ds_idx][0]), float(dv[ds_idx][1]) / 100.0
 
+    # its level 16, "Extra damage on landing [Deadshot]", as the kit takes the options that give no number (0.2.545)
+    ds_extra = 1.0 + ASSUME["extra_damage_frac"] if has("DEADSHOT", 5) else 1.0
+
     def deadshot_cast(sim, a):
-        mult = 1.35 if sim.has_buff("precision") else 1.0
+        mult = (1.35 if sim.has_buff("precision") else 1.0) * ds_extra
         tags = ("multi",) if has("DEADSHOT", 4) else ()
         sim.hit("Deadshot", ds_f, ds_c, mult=mult, tags=tags, element=el("DEADSHOT"))
     A["deadshot"] = Action("deadshot", "Deadshot", SID["DEADSHOT"], TIMING["deadshot"],

@@ -28,6 +28,16 @@ CHAIN_FRAC = 1.5           # a chain follow-up ("Adds [X] Chain Skill") vs the b
                            # Gladiator chain 2.1x — mean ~1.7. 1.5 is a conservative class-agnostic
                            # value (the old 0.60/0.85 placeholders dropped most of a chain's damage).
 EXTRA_FRAC = 0.30          # an "Extra damage on hit" spec that gives no number
+#: Griffon Arrow's level-15 "Enhanced Crimson Flames - Extra damage when hit while afflicted with Crimson Flames"
+#: (0.2.545), as one recorded Ranger with it shows (242 extra hits over 10 of its burns): while the burn lasts, a hit of
+#: the caster's lands an extra hit of 0.68 of the burn's tooltip value (the median, 6.84 of its ticks, a tick a tenth of
+#: the value), at most one every 0.64 s (the median gap between them; tenth percentile 0.51 s), never a Multi-Hit
+#: (3 of 242).
+ENHANCED_DOT_FRAC = 0.68
+ENHANCED_DOT_ICD = 0.64
+#: A burn whose tooltip names no interval (Wave Armor's "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of
+#: the caster for {2}") ticks once a second, as every burn the tooltips time does (0.2.545).
+DOT_DEFAULT_EVERY = 1.0
 
 #: A passive's damage proc as its tooltip words it: a chance ("Has a {0}% chance to deal {1}-{2} extra Wind damage ...
 #: Cooldown: {3}") or a certain hit ("Deals {0}-{1} Fire damage on hit ...", "... and deals {2}-{3} Earth damage on
@@ -80,6 +90,7 @@ _SUMMON = re.compile(r"[Ss]ummons .*? that lasts for \{(\d+)\}.*?Attack Cooldown
 #: (Apply Poison). The tooltip reading had none before.
 _DOT = re.compile(r"\{(\d+)\}(?:[-~]\{\d+\})? (?:(Fire|Water|Wind|Earth) )?(?:Damage over Time|damage) every "
                   r"(?:\{(\d+)\}|(\d+(?:\.\d+)?)s)")
+_DOT_UNTIMED = re.compile(r"\{(\d+)\}(?:[-~]\{\d+\})? (?:(Fire|Water|Wind|Earth) )?Damage over Time\b(?! every)")
 _DOT_FOR = re.compile(r"\bfor \{(\d+)\}")
 _DOT_INFLICT = re.compile(r"\b[Ii]nflict(?:s|ing)? ([A-Z][\w' ]*?) for \{(\d+)\}")
 _DOT_STATUS = re.compile(r"(?:^|[.|]\s*)([A-Z][\w' ]*?): (?:Deals|Takes|Increases)")
@@ -220,14 +231,16 @@ def dot_of(tip: str, v) -> dict | None:
     "for {d}", else that of the status it inflicts ("Inflicts Crimson Flames for {2}"). Returns ``{"tick": [flat,
     coef %], "every": s, "lasts": s, "element", "status", "index"}``; its options change "every" and "lasts" with the
     tick kept (``dot_option``)."""
-    m = _DOT.search(tip)
+    m = _DOT.search(tip) or _DOT_UNTIMED.search(tip)
     if not m:
         return None
     ai = int(m.group(1))
     pair = v[ai] if ai < len(v) else None
     if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, (int, float)) for x in pair)):
         return None
-    if m.group(3) is not None:
+    if m.re is _DOT_UNTIMED:
+        every = DOT_DEFAULT_EVERY                     # no interval in the tooltip (0.2.545)
+    elif m.group(3) is not None:
         iv = v[int(m.group(3))] if int(m.group(3)) < len(v) else None
         if not (isinstance(iv, dict) and "ms" in iv):
             return None
@@ -247,7 +260,8 @@ def dot_of(tip: str, v) -> dict | None:
     status = named[-1].group(1) if named else "DoT"
     share = every / lasts
     return {"tick": [pair[0] * share, pair[1] * share], "every": every, "lasts": lasts,
-            "element": m.group(2).lower() if m.group(2) else None, "status": status, "index": ai}
+            "element": m.group(2).lower() if m.group(2) else None, "status": status, "index": ai,
+            "total": [float(pair[0]), float(pair[1])]}
 
 
 def dot_option(dot: dict, text: str, name: str = "") -> bool:
@@ -366,12 +380,13 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         if dot:
             if pvp:
                 dot["tick"] = [x * pvp_damage(cd, sid) for x in dot["tick"]]
+                dot["total"] = [x * pvp_damage(cd, sid) for x in dot["total"]]
             dot["element"] = dot["element"] or cd.damage_element(sid)
             if dot["index"] == next(i for i, x in enumerate(v) if isinstance(x, list) and len(x) == 2):
                 pairs = []
         # 0.2.538: a buff whose effect is an extra hit on each attack (Flame Blessing), and a summon that attacks on its
         # own (Noble Aura): no hit of their own on the cast, which the reading took them for before
-        timed_proc = summon = None
+        timed_proc = summon = enhanced = None
         if pairs and (mtp := _TIMED_PROC.search(tip)) and int(mtp.group(1)) < len(v):
             m2 = _PROC_COOLDOWN.search(tip, mtp.end())
             timed_proc = {"chance": float(v[int(mtp.group(1))]) / 100, "dmg": pairs[0],
@@ -423,6 +438,9 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 summon["chance"] += float(m.group(1)) / 100                  # Supporting Fire's level 5
             elif summon and "chance" in summon and (m := re.fullmatch(r"\+(\d+)s duration", t)):
                 summon["lasts"] += float(m.group(1))                           # Supporting Fire's level 10
+            elif dot and (me := re.fullmatch(r"Enhanced (.+?) - Extra damage when hit while afflicted with (.+)", t)) \
+                    and me.group(1) == me.group(2) == dot["status"]:
+                enhanced = {"frac": ENHANCED_DOT_FRAC, "icd": ENHANCED_DOT_ICD}   # Griffon Arrow's level 15 (0.2.545)
             elif dot and dot_option(dot, t, s["name"]):
                 pass                                   # its damage over time's time and interval (0.2.540)
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
@@ -458,8 +476,9 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 uses += int(m.group(1))               # Flash Slice's level-12 "+1": two presses a cooldown
             elif re.search(r"[Aa]dds \[.+?\] Chain Skill", t):
                 chain = True                          # a follow-up hit the generic model otherwise drops
-            elif re.search(r"[Ee]xtra damage on hit", t):
-                mult *= 1 + EXTRA_FRAC                 # "Extra damage on hit": size not in the client data
+            elif re.search(r"[Ee]xtra damage on hit", t) or t == f"Extra damage on landing [{s['name']}]":
+                mult *= 1 + EXTRA_FRAC                 # "Extra damage on hit": size not in the client data (Deadshot's
+                #                                        "Extra damage on landing [Deadshot]" too, 0.2.545)
             elif m := re.search(r"-(\d+)% MP (?:Cost|consumed)", t):
                 mp *= 1 - float(m.group(1)) / 100
             elif m := re.search(r"\+(\d+)% (?:[Cc]aster(?:'s)? )?(Attack|Critical Damage Boost|Combat Speed|Double Chance|"
@@ -476,7 +495,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             summon["every"] = summon["icd"] + 1 / (ORB_TRIGGERS_PER_S * summon["chance"])
         # buff skills: "Increases ... Attack by {0}% ... for {n}"
         buff_stats = {}
-        if not pairs:
+        if not pairs and not dot:              # a burn of its own (Wave Armor's, 0.2.545) makes a damage skill
             m = re.search(r"Attack by \{(\d+)\}%", tip)
             md = re.search(r"for \{(\d+)\}", tip)
             if m and md:
@@ -519,7 +538,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 continue      # utility skill: not part of a DPS rotation
             cast = BUFF_CAST
         effect = None
-        mde = re.search(r"for \{(\d+)\}", tip) if pairs and (amplify or opt_stats) else None
+        mde = re.search(r"for \{(\d+)\}", tip) if (pairs or dot) and (amplify or opt_stats) else None
         if mde and int(mde.group(1)) < len(v) and isinstance(v[int(mde.group(1))], dict):
             # a damage skill's options for as long as its effect lasts, the tooltip's "for {n}": its "xN [passive]
             # effect for the duration" (Wave Armor's Murderous Burst), and since 0.2.537 its stat options (Flame
@@ -555,7 +574,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     resets=tuple(resets), buffs=tuple(buffs), buff_stats=buff_stats, dur_buff=dur_buff,
                     on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid),
                     crit_share=crit_share, crit_flat=crit_flat, timed=timed, effect=effect, timed_proc=timed_proc,
-                    summon=summon, dot=dot):
+                    summon=summon, dot=dot, enhanced=enhanced):
             # World PvP: an area skill lands on every enemy it reaches (the scenario's count, at most the
             # tooltip's); damage and crowd control count once per enemy hit
             k = min(a.targets, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1
@@ -587,6 +606,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             if dot:
                 sim.dot(f"{a.key}_dot", f"{a.name} ({dot['status']})", dot["tick"][0] * k, dot["tick"][1] / 100.0 * k,
                         dot["every"], dot["lasts"], element=dot["element"])
+                if enhanced:
+                    _hook_enhanced_dot(sim, a.key, a.name, dot, enhanced)
             for g in resets:
                 sim.reset_cd(g)
             sim.debuff(a.key, apply_dur_by.get(a.key, 10.0))
@@ -672,6 +693,27 @@ def _hook_timed_proc(sim, key: str, name: str, proc: dict, element) -> None:
         if sim.proc(flag, proc["chance"], proc["icd"], t):
             flat, coef = proc["dmg"]
             sim.hit(name, flat, coef / 100.0, element=element, tags=("proc",))
+    sim.hooks = list(sim.hooks) + [hook]
+
+
+def _hook_enhanced_dot(sim, key: str, name: str, dot: dict, enhanced: dict) -> None:
+    """A burn's "Enhanced <burn> - Extra damage when hit while afflicted with <burn>" (Griffon Arrow's level 15,
+    0.2.545), hooked into this simulation once: while the burn is on the target, a hit of the caster's lands an extra
+    hit of ``ENHANCED_DOT_FRAC`` of the burn's tooltip value, at most one every ``ENHANCED_DOT_ICD`` seconds. It is a
+    proc: no Multi-Hit, and no other proc or burn sets it off."""
+    flag = f"{key}_enhanced_dot"
+    if sim.kit_state.get(flag):
+        return
+    sim.kit_state[flag] = True
+    burn, (flat, coef) = f"{key}_dot", dot["total"]
+    source = f"{name} (Enhanced {dot['status']})"
+
+    def hook(sim, t, info):
+        if {"proc", "dot", "pet"} & set(info["tags"]) or not sim.has_debuff(burn, t):
+            return
+        if sim.proc(flag, 1.0, enhanced["icd"], t):
+            sim.hit(source, flat * enhanced["frac"], coef / 100.0 * enhanced["frac"], element=dot["element"],
+                    tags=("proc",))
     sim.hooks = list(sim.hooks) + [hook]
 
 

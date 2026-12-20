@@ -88,7 +88,8 @@ def test_a_summons_longer_time_is_not_its_burns():
 
 def test_every_damage_over_time_in_the_data_is_read():
     """Every tooltip with damage every so many seconds, in every class, has its reading. Wave Armor's "Deals {0}-{1}
-    Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no interval, and stays a hit."""
+    Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no interval: it stayed a hit until
+    0.2.545, and now ticks once a second as the others (tests/test_numberless_options.py)."""
     read, unread = set(), set()
     for cls in CLASSES:
         cd = ClassData(cls)
@@ -100,9 +101,12 @@ def test_every_damage_over_time_in_the_data_is_read():
     assert read == {"Apply Poison", "Debilitating Mark", "Chain of Torment", "Earth Punishment", "Voice of Doom",
                     "Drill Dart", "Griffon Arrow", "Cold Storm", "Fire Wall", "Jointstrike: Curse", "Cursed Cloud",
                     "Jointstrike: Corrode"}
+    assert {generic.dot_of(_tip(cd, sid), cd.vals(sid, 1))["every"] for cd, sid in (
+        (c, s) for cls in CLASSES for c in (ClassData(cls),) for s, sk in c.skills.items()
+        if sk["name"] in read)} == {generic.DOT_DEFAULT_EVERY}            # every timed burn ticks once a second
     cd = ClassData("gladiator")
     sid = cd.by_name["Wave Armor"]["id"]
-    assert generic.dot_of(_tip(cd, sid), cd.vals(sid, 20)) is None
+    assert generic.dot_of(_tip(cd, sid), cd.vals(sid, 20))["every"] == generic.DOT_DEFAULT_EVERY
 
 
 def test_a_casts_burn_ticks_in_pvp():
