@@ -73,6 +73,17 @@ ORB_TRIGGERS_PER_S = 5.7
 #: A summon that attacks on its own while it lasts (0.2.538): "Summons a Noble Aura near the caster that lasts for {0}.
 #: ... Deals {1}-{2} Earth damage to a target within 20m. Aura Attack Cooldown: {3}" (Noble Aura).
 _SUMMON = re.compile(r"[Ss]ummons .*? that lasts for \{(\d+)\}.*?Attack Cooldown: \{(\d+)\}", re.S)
+#: Damage over time (0.2.540): "deals {a}-{b} Fire Damage over Time every {i} for {d}" and its other wordings, "{a}
+#: damage every {i} for {d}" (Earth Punishment, Voice of Doom), "Inflicts Bleed on targets, dealing {a}-{b} Fire damage
+#: every 1s and ... for {d}" (Drill Dart), "Inflicts Crimson Flames for {d}. Crimson Flames: Takes {a}-{b} Fire Damage
+#: over Time every 1s" (Griffon Arrow) and "inflict Poison for {d} ... Poison deals {a}~{b} Damage over Time every 1s"
+#: (Apply Poison). The tooltip reading had none before.
+_DOT = re.compile(r"\{(\d+)\}(?:[-~]\{\d+\})? (?:(Fire|Water|Wind|Earth) )?(?:Damage over Time|damage) every "
+                  r"(?:\{(\d+)\}|(\d+(?:\.\d+)?)s)")
+_DOT_FOR = re.compile(r"\bfor \{(\d+)\}")
+_DOT_INFLICT = re.compile(r"\b[Ii]nflict(?:s|ing)? ([A-Z][\w' ]*?) for \{(\d+)\}")
+_DOT_STATUS = re.compile(r"(?:^|[.|]\s*)([A-Z][\w' ]*?): (?:Deals|Takes|Increases)")
+_DOT_NAMED = re.compile(r"\b[Ii]nflict(?:s|ing)? ([A-Z][\w']*(?: [A-Z][\w']*)*)")
 #: A skill option's buff on the caster for a number of seconds: "+20% caster Critical Damage Boost for 10s on hit".
 _SELF_BUFF = {"Attack": "attack_pct", "Critical Damage Boost": "crit_dmg", "Combat Speed": "combat_speed",
               "Double Chance": "double", "Perfect Chance": "perfect"}
@@ -201,6 +212,65 @@ def _target_bonus(more: float, less: float, k: int) -> float:
     return ((1 + more * (0.25 + 0.75 * frac)) / (1 + more * 0.25)) * ((1 + less * (1 - frac)) / (1 + less))
 
 
+def dot_of(tip: str, v) -> dict | None:
+    """A skill's damage over time from its tooltip (0.2.540), or None. The tooltip's value is the total over the
+    tooltip's time (``SkillUIMinDmgsum``), spread evenly over its ticks, as the hand-written kits read it (Drill Dart's
+    Bleed, Chain of Torment's, Curse, Apply Poison) and as the recorded ticks show: a tenth of the total a second for a
+    10 s burn (Griffon Arrow's Crimson Flames, Fire Wall's Embers, Earth Punishment). Its time is the clause's own
+    "for {d}", else that of the status it inflicts ("Inflicts Crimson Flames for {2}"). Returns ``{"tick": [flat,
+    coef %], "every": s, "lasts": s, "element", "status", "index"}``; its options change "every" and "lasts" with the
+    tick kept (``dot_option``)."""
+    m = _DOT.search(tip)
+    if not m:
+        return None
+    ai = int(m.group(1))
+    pair = v[ai] if ai < len(v) else None
+    if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, (int, float)) for x in pair)):
+        return None
+    if m.group(3) is not None:
+        iv = v[int(m.group(3))] if int(m.group(3)) < len(v) else None
+        if not (isinstance(iv, dict) and "ms" in iv):
+            return None
+        every = _ms(iv)
+    else:
+        every = float(m.group(4))
+    end = tip.find(".", m.end())
+    mf = _DOT_FOR.search(tip[m.end(): end if end >= 0 else len(tip)])
+    inflicted = list(_DOT_INFLICT.finditer(tip[:m.start()]))
+    di = int(mf.group(1)) if mf else int(inflicted[-1].group(2)) if inflicted else None
+    if di is None or di >= len(v) or not (isinstance(v[di], dict) and "ms" in v[di]):
+        return None
+    lasts = _ms(v[di])
+    if lasts <= 0 or every <= 0:
+        return None
+    named = list(_DOT_STATUS.finditer(tip[:m.start()])) or list(_DOT_NAMED.finditer(tip[:m.start()]))
+    status = named[-1].group(1) if named else "DoT"
+    share = every / lasts
+    return {"tick": [pair[0] * share, pair[1] * share], "every": every, "lasts": lasts,
+            "element": m.group(2).lower() if m.group(2) else None, "status": status, "index": ai}
+
+
+def dot_option(dot: dict, text: str, name: str = "") -> bool:
+    """A damage-over-time option of skill ``name``, applied to ``dot`` (0.2.540). "+10s Damage over Time duration",
+    "+3s Damage over Time", the status's own ("+2s Bleed duration", "+10s Corrode effect duration", "+10s Frostbite
+    duration") and the skill's ("+10s [Earth Punishment] and [Earth's Blessing] duration", not a summon's "summoning
+    duration") add ticks of the same size. "-50% Damage over Time intervals" and "reduces Damage over Time interval by
+    50%" make them come twice as often, as the recorded ticks of Chain of Torment, Debilitating Mark and Griffon Arrow
+    at those options show (every 0.5 s, of the size they are every 1 s)."""
+    if m := (re.fullmatch(r"\+(\d+(?:\.\d+)?)s (.+?)(?: effect)? duration", text)
+             or re.fullmatch(r"\+(\d+(?:\.\d+)?)s (Damage over Time)", text)):
+        what = m.group(2)
+        if what in ("Damage over Time", dot["status"]) or (f"[{name}]" in what and "summoning" not in what):
+            dot["lasts"] += float(m.group(1))
+            return True
+        return False
+    if m := (re.fullmatch(r"-(\d+)% Damage over Time intervals?", text)
+             or re.search(r"reduces Damage over Time interval by (\d+)%", text)):
+        dot["every"] *= 1 - float(m.group(1)) / 100
+        return True
+    return False
+
+
 def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bool = False) -> Kit:
     """The kit read from the class's tooltips. Its ``scales`` map a passive's name to the buffs that raise its effect
     while they last ("x1.5 [Empyrean Lord's Grace] effect for the duration"): (the buff's key, the factor) each, for
@@ -217,6 +287,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
     A: dict[str, Action] = {}
     static: dict[str, float] = {}
     procs = []
+    dot_procs = []                    # a chance of damage over time on landing an attack (Apply Poison, 0.2.540)
     scales: dict[str, list[tuple[str, float]]] = {}
     notes = []
 
@@ -247,6 +318,13 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
             m2 = _PROC_COOLDOWN.search(tip)
             icd = _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0
             procs.append((s["name"], 1.0, [x * k for x in pair], icd, cond, cd.damage_element(sid)))
+        elif (dot := dot_of(tip, v)) and (mc := re.search(r"\{(\d+)\}% chance to [^.]*?on landing an attack", tip)) \
+                and int(mc.group(1)) < len(v) and isinstance(v[int(mc.group(1))], (int, float)):
+            m2 = _PROC_COOLDOWN.search(tip, mc.end())
+            dot["tick"] = [x * k for x in dot["tick"]]
+            dot["element"] = dot["element"] or cd.damage_element(sid)
+            dot_procs.append((s["name"], v[int(mc.group(1))] / 100.0, dot,
+                              _proc_cooldown(m2.group(1), m2.group(2), v) if m2 else 1.0, cond))
 
     def amplified(amplify, buff_key):
         """A buff's "xN [passive] effect" options while it lasts (0.2.536): the passive's stats N - 1 times over (a
@@ -282,6 +360,15 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
         if pvp and pairs:
             k = pvp_damage(cd, sid)                    # Season 2's one-mode changes (kit.game_patches, 0.2.532)
             pairs = [[f * k, c * k] for f, c in pairs]
+        # its damage over time (0.2.540), with Season 2's PvP factor in PvP as its hit; a skill whose only damage is
+        # its damage over time has no hit of its own
+        dot = dot_of(tip, v) if pairs else None
+        if dot:
+            if pvp:
+                dot["tick"] = [x * pvp_damage(cd, sid) for x in dot["tick"]]
+            dot["element"] = dot["element"] or cd.damage_element(sid)
+            if dot["index"] == next(i for i, x in enumerate(v) if isinstance(x, list) and len(x) == 2):
+                pairs = []
         # 0.2.538: a buff whose effect is an extra hit on each attack (Flame Blessing), and a summon that attacks on its
         # own (Noble Aura): no hit of their own on the cast, which the reading took them for before
         timed_proc = summon = None
@@ -336,6 +423,8 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 summon["chance"] += float(m.group(1)) / 100                  # Supporting Fire's level 5
             elif summon and "chance" in summon and (m := re.fullmatch(r"\+(\d+)s duration", t)):
                 summon["lasts"] += float(m.group(1))                           # Supporting Fire's level 10
+            elif dot and dot_option(dot, t, s["name"]):
+                pass                                   # its damage over time's time and interval (0.2.540)
             elif m := re.search(r"Reset \[(.+?)\] cooldown", t):
                 resets.append(name_to_key.get(m.group(1), _key(m.group(1))))
             elif m := re.search(r"\+(\d+)% Skill Speed", t, re.I):
@@ -466,7 +555,7 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                     resets=tuple(resets), buffs=tuple(buffs), buff_stats=buff_stats, dur_buff=dur_buff,
                     on_cast_cd=tuple(on_cast_cd), chain=chain, more=more, less=less, el=cd.damage_element(sid),
                     crit_share=crit_share, crit_flat=crit_flat, timed=timed, effect=effect, timed_proc=timed_proc,
-                    summon=summon):
+                    summon=summon, dot=dot):
             # World PvP: an area skill lands on every enemy it reaches (the scenario's count, at most the
             # tooltip's); damage and crowd control count once per enemy hit
             k = min(a.targets, sim.target.aoe_targets) if sim.target.aoe_targets > 1 else 1
@@ -495,6 +584,9 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                 if chain:
                     sim.hit(f"{a.name} (chain)", dmg[0] * CHAIN_FRAC, dmg[1] / 100.0 * CHAIN_FRAC, element=el,
                             mult=mult, tags=htags, delay=0.55)
+            if dot:
+                sim.dot(f"{a.key}_dot", f"{a.name} ({dot['status']})", dot["tick"][0] * k, dot["tick"][1] / 100.0 * k,
+                        dot["every"], dot["lasts"], element=dot["element"])
             for g in resets:
                 sim.reset_cd(g)
             sim.debuff(a.key, apply_dur_by.get(a.key, 10.0))
@@ -516,12 +608,17 @@ def build_kit(build: Build, cd: ClassData, filler: str | None = None, *, pvp: bo
                                              or any("Changes to Charge Skill" in t for t in active_specs)),
                         targets=targets_of(tip, v), reach=reach_of(tip), uses=uses,
                         control=control_of(s["name"], tip, v, active_specs))
-        if not pairs and not buff_stats and not timed:
+        if not pairs and not buff_stats and not timed and not dot:
             utility.add(key)                  # crowd control only: offered to the rotation search, not the default
 
     def hook(sim, t, info):
         if "proc" in info["tags"] or "dot" in info["tags"]:
             return
+        for name, chance, dot, icd, cond in dot_procs:
+            p = chance * _cond_factor(sim, t, info, cond)
+            if p > 0 and sim.proc(name, p, icd, t):
+                sim.dot(_key(name), name, dot["tick"][0], dot["tick"][1] / 100.0, dot["every"], dot["lasts"],
+                        element=dot["element"])
         for name, chance, (f, c), icd, cond, el in procs:
             p = chance * _cond_factor(sim, t, info, cond)
             if p > 0 and sim.proc(name, p, icd, t):
@@ -626,7 +723,9 @@ def _proc_condition(tip: str, v) -> tuple:
     m = re.search(r"HP is (?:above|more than) \{(\d+)\}%", tip)
     if m and int(m.group(1)) < len(v):
         return ("hp_above", v[int(m.group(1))])
-    if re.search(r"when using skills that rush|Damage over Time|afflicted with Slow or Root", tip):
+    if re.search(r"target (?:that is )?taking Damage over Time", tip):
+        return ("dot",)                       # since 0.2.540 the reading has the damage over time (half of it before)
+    if re.search(r"when using skills that rush|afflicted with Slow or Root", tip):
         return ("partial", 0.5)
     return ()
 
@@ -649,6 +748,8 @@ def _cond_factor(sim, t, info, cond) -> float:
         return 1.0 if hp > cond[1] else 0.0
     if kind == "partial":
         return cond[1]
+    if kind == "dot":
+        return 1.0 if any(d["until"] > t + 1e-9 for d in sim.dots.values()) else 0.0
     return 1.0
 
 

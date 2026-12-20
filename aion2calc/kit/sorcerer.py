@@ -410,8 +410,12 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
     if stig("FIRE_WALL"):
         fv = cd.vals(SID["FIRE_WALL"], build.stigmas[SID["FIRE_WALL"]])
         wall_f, wall_c = fv[0][0], fv[0][1] / 100
-        tick_f, tick_c = fv[3][0], fv[3][1] / 100
-        fire_wall_tick[:] = [tick_f, tick_c]
+        # Enhanced Embers' extra hit is one Embers value (the recorded hits after the wall, about one a second, are
+        # that size); an Embers tick is a tenth of it, the tooltip's value being the total over its 10 s (0.2.540;
+        # the kit dealt the whole value every second before, ten times the recorded ticks)
+        fire_wall_tick[:] = [fv[3][0], fv[3][1] / 100]
+        share = _ms(fv[5]) / _ms(fv[2])
+        tick_f, tick_c = fv[3][0] * share, fv[3][1] / 100 * share
         wall_dur = 3.0 + (2.0 if st("FIRE_WALL", 15) else 0.0)
         embers = _ms(fv[2]) + (10.0 if st("FIRE_WALL", 20) else 0.0)
         hits = int(round(ASSUME["fire_wall_hits"] * wall_dur / 3.0))
@@ -427,7 +431,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
                                 on_cast=fw_cast, element="fire")
     if stig("COLD_STORM"):
         cv = cd.vals(SID["COLD_STORM"], build.stigmas[SID["COLD_STORM"]])
-        cold_storm_tick[:] = [cv[2][0], cv[2][1] / 100]
+        cold_storm_tick[:] = [cv[2][0], cv[2][1] / 100]      # Enhanced Frostbite's extra hit, as Embers' above
+        bite_share = _ms(cv[4]) / _ms(cv[5])                  # a Frostbite tick: the total over its 10 s (0.2.540)
         summon = 7.0 + (3.0 if st("COLD_STORM", 15) else 0.0)
         bite = _ms(cv[5]) + (10.0 if st("COLD_STORM", 20) else 0.0)
 
@@ -435,8 +440,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
             f, c = cv[0]
             sim.hit("Cold Storm", f, c / 100, element="water")
             sim.debuff("slow", ASSUME["slow_cold_storm"])
-            sim.dot("frostbite", "Cold Storm (Frostbite)", cv[2][0], cv[2][1] / 100, _ms(cv[4]),
-                    summon + bite, element="water")
+            sim.dot("frostbite", "Cold Storm (Frostbite)", cv[2][0] * bite_share, cv[2][1] / 100 * bite_share,
+                    _ms(cv[4]), summon + bite, element="water")
         A["cold_storm"] = Action("cold_storm", "Cold Storm", SID["COLD_STORM"], TIMING["cold_storm"],
                                  cooldown=cd.cd(SID["COLD_STORM"], build.stigmas[SID["COLD_STORM"]]),
                                  mp=cd.mp(SID["COLD_STORM"], build.stigmas[SID["COLD_STORM"]]),
