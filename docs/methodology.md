@@ -2825,6 +2825,23 @@ status, which a boss doesn't take.
   26,069.8), so those gains are the search's. The boss build reads as before: its priority doesn't reach Wave Armor.
   The PvP build, which presses it, reads 26,093.0 (26,069.8).
 
+### Bundled builds searched again (0.2.546)
+
+A model change's search keeps a better build only when the change is what makes it better. A build that also reads
+higher on the code before is the search's own find, and waits for a refresh of its own. 0.2.545's searches found two
+such builds for the Gladiator. This refresh takes them, and searches the Spiritmaster's boss and PvP builds again on
+the same code.
+
+* *Gladiator, boss*: 33,207 DPS (32,734 before). Wave Armor goes to level 20 (15) and is pressed early in the priority,
+  for its burn ([above](#burns-and-options-with-no-number-02545)) and for its x1.5 Experienced Counterstrike and
+  Murderous Burst over its 20 s. Lifestealing Blade goes to level 15 (20). The skill points move to Aerial Snare and
+  Ankle Slice (level 20 each) from Sword Aura Rampage (5). The class comparison's typical Gladiator takes the new
+  build's bonus skill levels and reads 31,939 with its rotation optimized (31,948 before), so the bundled build leads
+  it by 4.0 % (2.5 % before).
+* *Gladiator, PvP*: 26,416.6 (26,093.0 before). Wave Armor at 19 (16), Fracturing Rush at 10 (15).
+* *Spiritmaster*: searched again, its builds find nothing better (boss 26,789 DPS against the stored 27,096, PvP
+  49,912.6 against 50,132.9), so they stay.
+
 ### Personal multi-scenario optimization
 
 Personal character search can use its primary scenario or an equal-weight pair within the same mode. Frozen gear, Genus lines, point budgets and HP/trained-skill reserves are shared across scenarios. Current-build specialties and priority are evaluated with the same selected objective before comparison. Full weighted simulations score specialty/stigma choices, skill curves and priority changes; weighted finite-difference slopes guide approximate board proposals before full-score acceptance. Results preserve both component DPS and combined modeled DPS. Higher combined damage does not guarantee higher primary damage, survivability or PvP win probability. Ancillary skill-share, macro and sensitivity views remain primary-scenario views.

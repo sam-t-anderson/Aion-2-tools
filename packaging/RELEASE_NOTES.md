@@ -1,3 +1,11 @@
+## Better bundled builds for the Gladiator (0.2.546)
+
+**The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.
+
+- **Boss build:** 33,207 DPS, up from 32,734. Wave Armor goes to level 20 and is pressed early, for its burn and its ×1.5 Experienced Counterstrike and Murderous Burst. Lifestealing Blade drops to level 15. In the class comparison, the bundled build now leads the typical Gladiator build by 4.0% (2.5%).
+- **PvP build:** 26,416.6, up from 26,093.0, with Wave Armor at level 19 and Fracturing Rush at level 10.
+- **The Spiritmaster's builds were searched again too;** nothing better turned up, so they stay.
+
 ## Wave Armor's burn, Enhanced Crimson Flames and Deadshot's level 16 (0.2.545)
 
 **Three damage effects the tooltips give no number for now count.**
