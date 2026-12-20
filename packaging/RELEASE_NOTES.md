@@ -5,6 +5,8 @@
 - **Wave Armor (Gladiator)** is a burn over its 10 seconds (20 at level 20), ticking once a second like every other burn in the game data. The calculator took it for a single hit. A burn's ticks ignore the boss's Defense, so it now deals about twice what it did when pressed.
 - **Enhanced Crimson Flames (Griffon Arrow at level 15, Ranger):** while the burn is on the target, each of the Ranger's hits adds an extra hit, sized and timed from a recorded Ranger who had it: 0.68 of the burn's value, at most once every 0.64 seconds. A Ranger with the arrow at level 15 or higher gains about 8% boss DPS.
 - **Deadshot's level 16 (Ranger):** "Extra damage on landing [Deadshot]" now counts at +30%, as the calculator values the other options that give no number.
+- **The Ranger's bundled builds now take Griffon Arrow at level 20:** the boss build reads 42,954 DPS (41,778) and the PvP build 18,486.3 (16,564.7). In the class comparison, the typical Ranger build reads 37,406 (29,725), so the bundled build's lead drops from 40.5% to 14.8%.
+- **The Gladiator's bundled builds are unchanged** apart from their numbers: its PvP build, which presses Wave Armor, reads 26,093.0 (26,069.8).
 
 ## Passive procs no longer multi-hit (0.2.544)
 

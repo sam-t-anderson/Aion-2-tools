@@ -6709,30 +6709,32 @@
   "model_version": 6,
   "steps": [
    [
-    "rush_strike",
+    "mocking_blade",
     "zikel"
    ],
    [
-    "mocking_blade",
+    "wave_armor",
     "rage",
-    "ruinous_blow",
-    "ankle_slice"
+    "rush_strike"
    ],
    [
     "overhead_slam",
-    "crushing_wave",
-    "wave_armor",
-    "leaping_slam"
+    "ruinous_blow",
+    "rending_blow"
    ],
    [
-    "rending_blow",
-    "lifesteal",
+    "leaping_slam",
+    "ankle_slice"
+   ],
+   [
+    "crushing_wave",
     "sword_aura_rampage",
-    "aerial_snare"
+    "aerial_snare",
+    "lifesteal"
    ]
   ],
   "manual": [],
-  "dps_macro": 29417.965642186176,
+  "dps_macro": 29527.427250791174,
   "dps_priority": 32734.180800813752,
   "alt_steps": [
    "zikel",
@@ -6741,18 +6743,18 @@
    "sword_aura_rampage",
    "rush_strike",
    "ruinous_blow",
-   "rending_blow",
    "lifesteal",
+   "rending_blow",
    "mocking_blade",
    "leaping_slam",
    "crushing_wave",
    "wave_armor",
    "ankle_slice",
-   "keen_strike",
-   "aerial_snare"
+   "aerial_snare",
+   "keen_strike"
   ],
   "alt_manual": [],
-  "dps_alt": 25687.30647307778,
+  "dps_alt": 25773.437090354546,
   "auto_attack": "keen_strike",
   "chains": {
    "basic_combo": "rending_blow"
@@ -7307,13 +7309,13 @@
  "sensitivity": [
   {
    "fixed": 29716.979077802433,
-   "reoptimized": 31335.452556136042,
-   "loss_pct": 5.1649915552813175
+   "reoptimized": 31430.05853455868,
+   "loss_pct": 5.450449463441642
   },
   {
    "fixed": 29830.485107225406,
-   "reoptimized": 30246.96929072106,
-   "loss_pct": 1.3769451725645143
+   "reoptimized": 30297.515365115614,
+   "loss_pct": 1.5414803896029894
   },
   {
    "fixed": 32080.079435077132,
@@ -7327,8 +7329,8 @@
   },
   {
    "fixed": 32828.65772858899,
-   "reoptimized": 33734.57861490708,
-   "loss_pct": 2.685437090113141
+   "reoptimized": 34201.01508447731,
+   "loss_pct": 4.0126217087374965
   },
   {
    "fixed": 33784.80868743531,
@@ -7337,13 +7339,13 @@
   },
   {
    "fixed": 33179.00914481769,
-   "reoptimized": 33822.03609929912,
-   "loss_pct": 1.9012071082697313
+   "reoptimized": 33890.83001086193,
+   "loss_pct": 2.1003347094659564
   },
   {
    "fixed": 32764.05044088493,
-   "reoptimized": 33450.07301490933,
-   "loss_pct": 2.050885131756286
+   "reoptimized": 33543.5364871471,
+   "loss_pct": 2.323804010828878
   }
  ],
  "links": {

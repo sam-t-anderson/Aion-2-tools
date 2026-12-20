@@ -55,16 +55,17 @@ Each line is a hotbar key: put its skills on that key in the order listed, the f
 
 | Line | Hotbar key holds (cast in this order) |
 |---:|---|
-| 1 | rush_strike › zikel |
-| 2 | mocking_blade › rage › ruinous_blow › ankle_slice |
-| 3 | overhead_slam › crushing_wave › wave_armor › leaping_slam |
-| 4 | rending_blow › lifesteal › sword_aura_rampage › aerial_snare |
+| 1 | mocking_blade › zikel |
+| 2 | wave_armor › rage › rush_strike |
+| 3 | overhead_slam › ruinous_blow › rending_blow |
+| 4 | leaping_slam › ankle_slice |
+| 5 | crushing_wave › sword_aura_rampage › aerial_snare › lifesteal |
 
 Manual keys (press on cooldown, in this priority): none — hold the macro key for the whole fight
 
-Simulated: this layout reaches **89.9%** of the ideal priority list.
+Simulated: this layout reaches **90.2%** of the ideal priority list.
 
-**Alternative — one skill per macro line**: macro zikel → rage → overhead_slam → sword_aura_rampage → rush_strike → ruinous_blow → rending_blow → lifesteal → mocking_blade → leaping_slam → crushing_wave → wave_armor → ankle_slice → keen_strike → aerial_snare. Simulated: **78.5%** of the ideal priority list.
+**Alternative — one skill per macro line**: macro zikel → rage → overhead_slam → sword_aura_rampage → rush_strike → ruinous_blow → lifesteal → rending_blow → mocking_blade → leaping_slam → crushing_wave → wave_armor → ankle_slice → aerial_snare → keen_strike. Simulated: **78.7%** of the ideal priority list.
 
 ### Opener (first 30 s of the simulated fight)
 
@@ -235,7 +236,7 @@ Biggest single-level jumps (usually a specialization unlocking at Lv 16): Identi
 
 Samples with no modeled damage are excluded from percentage losses.
 
-Every animation time was randomly perturbed by up to ±25% (8 samples) and the rotation re-optimized each time. Playing the recommended priority instead of the re-optimized one lost on average **2.57%** (worst 5.16%).
+Every animation time was randomly perturbed by up to ±25% (8 samples) and the rotation re-optimized each time. Playing the recommended priority instead of the re-optimized one lost on average **2.85%** (worst 5.45%).
 
 **Crit curve.** The crit-chance curve is fitted to tests at Crit 1048–1326 and extrapolated down to launch values: this build sits at **35.8%** crit, and Crit +50 ranks #2 (+2.56%). If launch testing shows more crit — e.g. the curve shifted to a midpoint of 700, giving 80% — Crit +50 becomes #23 (+0.00%). Re-run with `--crit-midpoint` once real numbers exist.
 

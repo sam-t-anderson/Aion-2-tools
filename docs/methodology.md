@@ -2793,7 +2793,8 @@ The tooltip reading skipped three damage effects because their tooltips give no 
   20 s at level 20). It ticks once a second (`kit.generic.DOT_DEFAULT_EVERY`), as all twelve burns the tooltips do time
   tick. No recorded Gladiator pressed it. Its ticks ignore the boss's Defense, as every burn's do, where the hit's
   small flat value lost much of itself to it. Pressed before the typical build's core, it deals 0.91 % of the damage at
-  level 1 (0.49 % as a hit) and 1.43 % at level 20 (0.65 %).
+  level 1 (0.49 % as a hit) and 1.46 % at level 20 (0.65 %). Its options for its time (Experienced Counterstrike's and
+  Murderous Burst's x1.5) and its press stay as they were: a skill whose only damage is its burn is a damage skill.
 * *Enhanced Crimson Flames*, Griffon Arrow's level 15 (Ranger): "Extra damage when hit while afflicted with Crimson
   Flames". One recorded Ranger had it, over 10 of its burns. While the burn lasted, each of the Ranger's hits landed
   an extra Griffon Arrow hit: 242 in all, a median 0.64 s apart (tenth percentile 0.51 s). A median one was 6.84 of the
@@ -2810,7 +2811,19 @@ Three other options read as extra damage but aren't. The Brawler's Time Bomb (le
 20) change where the hit lands: at the caster, or around the target. Judgment's and Dark Crush's need an Impact-type
 status, which a boss doesn't take.
 
-<!-- PENDING-EFFECT -->
+**What it changes.**
+
+* *The typical builds* don't change: none carries Griffon Arrow at 15 or Deadshot's level-16 option, or presses Wave
+  Armor in its default priority. With the arrow at 15 or 20, the typical Ranger reads 15,959 and 16,256 boss DPS,
+  against 14,730 and 14,943 on the code before. Its Enhanced Crimson Flames are then 7.7 and 8.1 % of its damage.
+* *The Ranger's bundled builds*, searched again, take Griffon Arrow at 20. The boss build reads 42,954 DPS (41,778
+  before) and the PvP build 18,486.3 (16,564.7). The same builds read 38,714 and 16,262.3 on the code before, below the
+  old builds, so their gains are this change's. The class comparison's typical Ranger takes the new build's bonus
+  skill levels: 37,406 with its rotation optimized (29,725 before), so the bundled build leads it by 14.8 % (40.5 %).
+* *The Gladiator's builds* are re-evaluated as they stand. Its searches found better builds (boss 33,207, PvP
+  26,416.6), but those also read higher on the code before (33,109 and 26,334.8, against the stored 32,734 and
+  26,069.8), so those gains are the search's. The boss build reads as before: its priority doesn't reach Wave Armor.
+  The PvP build, which presses it, reads 26,093.0 (26,069.8).
 
 ### Personal multi-scenario optimization
 

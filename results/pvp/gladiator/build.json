@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 23993.352601996932,
+  "pvp": 24039.761370024313,
   "pvp_burst": 28146.3118348457
  },
- "score": 26069.832218421318,
+ "score": 26093.036602435008,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -1566,20 +1566,20 @@
   "overhead_slam"
  ],
  "shares": {
-  "Ruinous Blow": 0.21907315806433814,
-  "Overhead Slam (chain)": 0.2180119461965183,
-  "Overhead Slam": 0.1717655950741227,
-  "Murderous Burst": 0.07743454444032011,
-  "Ankle Slice (chain)": 0.07020607523673394,
-  "Ankle Slice": 0.04883541584967713,
-  "Aerial Snare (chain)": 0.0463455696922821,
-  "Rending Blow": 0.035915005360454166,
-  "Aerial Snare": 0.031808082473254735,
-  "Rage Burst": 0.029839029953409396,
-  "Mocking Blade": 0.028502327191036264,
-  "Fracturing Rush (chain)": 0.011275156729109627,
-  "Fracturing Rush": 0.007591265637976577,
-  "Wave Armor": 0.0033968281007680716
+  "Ruinous Blow": 0.21865023725338903,
+  "Overhead Slam (chain)": 0.2175910740554642,
+  "Overhead Slam": 0.17143400153065186,
+  "Murderous Burst": 0.07728505702424626,
+  "Ankle Slice (chain)": 0.07007054238307439,
+  "Ankle Slice": 0.04874113906170059,
+  "Aerial Snare (chain)": 0.046256099553213754,
+  "Rending Blow": 0.03584567142960435,
+  "Aerial Snare": 0.031746676958525386,
+  "Rage Burst": 0.029781425695282422,
+  "Mocking Blade": 0.028447303438075944,
+  "Fracturing Rush (chain)": 0.011253390034962401,
+  "Fracturing Rush": 0.007576610696914377,
+  "Wave Armor (DoT)": 0.00532077088489812
  },
  "opener": [
   [
