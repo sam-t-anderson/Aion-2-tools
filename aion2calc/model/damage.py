@@ -111,6 +111,8 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     vuln = 1.0 + g("vuln", 0.0)
     if el:
         vuln += g(f"vuln_{el}", 0.0)
+    if "pet" in ctx.tags:
+        vuln += g("vuln_pet", 0.0)          # "damage taken from the Spirit" (Jointstrike: Corrode's Corrode, 0.2.543)
     if dot:
         return base_avg * boost * elem * vuln * ctx.mult
 

@@ -1,3 +1,13 @@
+## The Spiritmaster's Jointstrike: Corrode counts what it does for the Spirits (0.2.543)
+
+**Jointstrike: Corrode now counts its effect on the Spirits, and boss fights press it.** Before, the calculator counted only its hit and burn, so pressing it looked like a loss and the default rotation skipped it, though recorded Spiritmasters press it in most boss fights.
+
+- **The Spirits hit harder while Corrode lasts:** 10% more, 25% from level 5, for 20 seconds (30 from level 20). The Spirit's joint attack counts too.
+- **It's pressed just before the summons,** so the Spirits' first skills land inside it. Its press time is now 0.35 seconds, measured from recorded fights, in place of a 1-second estimate.
+- **The typical Spiritmaster** goes from 15,855 to 15,867 boss DPS with Corrode at its level 1, and gains up to 5.0% at level 20.
+- **The bundled boss build** now takes Corrode at level 7: 27,098 DPS, up from 25,125.
+- **The class comparison's typical builds:** the Spiritmaster's reads 19,543 (18,668 before). The Chanter's is corrected to 33,255 (33,439): 0.2.542 changed its default rotation, which that figure's rotation search starts from, but the figure wasn't recomputed. The Spiritmaster's had gone stale the same way since 0.2.538.
+
 ## Boss fights press the cooldown skills players press (0.2.542)
 
 **Some skills were never used in the calculator's default boss rotation, because a skill that's always ready sat above them.** They're now pressed on their cooldowns, where recorded players press them. The default rotation is what the typical builds, a character's current rotation and the class comparison's typical builds use; the optimizer finds its own order.

@@ -4177,8 +4177,8 @@
  },
  "baseline": {
   "community_naive": 28468.525623627338,
-  "community_optimized_rotation": 33439.21048760369,
-  "community_other_scenario": 37707.744036614386
+  "community_optimized_rotation": 33255.222447350636,
+  "community_other_scenario": 37272.111854252405
  },
  "build": {
   "sp": {

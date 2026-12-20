@@ -2610,17 +2610,17 @@ which the log names as casts, count once.
 | Class | Moved above the core | Recorded presses | Left below |
 |---|---|---|---|
 | Gladiator | Its damage stigmas: Lifestealing Blade, Assault Strike, Forced Restraint, Wrath Wave, Fracturing Rush, Blade Toss | Lifestealing Blade in 9 of 60 player-fights, on its cooldown; no recorded Gladiator carried the others | Tenaciousness (32 of 60, see below); Wave Armor (none); Crushing Wave and the other crowd-control skills (5 of 60) |
-| Spiritmaster | Flame Blessing | 7 of 13 | Jointstrike: Corrode (8 of 13, see below); Cursed Cloud, Cry of Terror, Seize Magic (none) |
+| Spiritmaster | Flame Blessing; Jointstrike: Corrode from 0.2.543 ([below](#jointstrike-corrode-02543)) | 7 and 8 of 13 | Cursed Cloud, Cry of Terror, Seize Magic (none) |
 | Chanter | Guardian Blessing (a buff from level 15, its Wind's Promise option) | 4 of 49, on its cooldown | |
 | Ranger | Supporting Fire and Griffon Arrow ([0.2.539](#supporting-fires-orb-02539), [0.2.540](#damage-over-time-in-the-tooltip-reading-02540)) | 18 and 12 of 22 | Ambush Kick, Ensnaring Trap (none) |
 
-Two of the skills recorded players press stay below:
+Two of the skills recorded players press stayed below:
 
 * *Tenaciousness* makes the Gladiator immune to damage for 3 s. Its level-15 +20 % Attack lasts those 3 s and doesn't
   pay for the press (−0.3 % at level 20), so it is pressed for survival, which a DPS rotation doesn't value.
-* *Jointstrike: Corrode*'s reading lacks the Spirit's joint attack and "Increases damage taken from the Spirit by 10%",
-  both of which the Spiritmaster kit would need to model. Without them it costs 1.8 to 2.8 % of the typical build's
-  damage when pressed.
+* *Jointstrike: Corrode*'s reading lacked the Spirit's joint attack and "Increases damage taken from the Spirit by
+  10%", both of which the Spiritmaster kit needed to model. Without them it cost 1.8 to 2.8 % of the typical build's
+  damage when pressed. 0.2.543 models both and presses it ([below](#jointstrike-corrode-02543)).
 
 Each moved skill, pressed, in the typical build with it in place:
 
@@ -2640,7 +2640,70 @@ builds are kept. The Chanter's search found none better (45,221 against 45,258).
 What changes is each class page's typical top build played with the default priority. The class comparison's typical
 column doesn't use it; it takes that build with its rotation optimized. The Gladiator's goes from 30,414 to 30,715, the
 Chanter's from 26,977 to 28,469 (Guardian Blessing on its cooldown), and the Spiritmaster's stays at 18,029. These are
-computed as the report computes them, which reproduces the stored values on the code before.
+computed as the report computes them, which reproduces the stored values on the code before. The optimized rotation's
+search starts from the default priority, so the Chanter's typical column moved too, which 0.2.543 corrects
+([below](#jointstrike-corrode-02543)).
+
+### Jointstrike: Corrode (0.2.543)
+
+Until 0.2.543 the Spiritmaster's kit read Jointstrike: Corrode from its tooltip (`kit.common.fallback_to_generic`). The
+reading took its hit and, from 0.2.540, Corrode's burn, but neither the Spirit's joint attack nor Corrode's "Increases
+damage taken from the Spirit by 10%". Pressed, it cost damage, so the default priority left it below Combustion
+([above](#the-default-priority-presses-what-players-press-02542)), though the recorded Spiritmasters press it in 8 of
+their 13 boss fights.
+
+The kit now models it (`kit.spiritmaster._corrode`):
+
+* *Its hit*, Fire, at the tooltip's value.
+* *Corrode's burn*: the tooltip's total over 20 s, a tick a second. Level 20's "+10s Corrode effect duration" adds ten
+  ticks. The recorded burns tick a second apart for about 20 s.
+* *The Spirits' hits take more*: every hit of a Spirit (its skills and basic attacks, the joint attacks, the Ancient
+  Spirit's) deals 10 % more while Corrode lasts, 25 % from level 5 ("+15% extra damage taken from Spirit during
+  Corrode"). The damage model adds it to the target's damage taken for the Spirits' hits only (`vuln_pet`).
+* *The joint attack* of the Spirit present, valued as Jointstrike: Destructive Attack's, lands on the corroded target,
+  so it takes the bonus too.
+* *A press takes 0.35 s*, measured as the kit's other action times are
+  ([Measured action times](#measured-action-times-02307)): the median time from a press to the player's next press is
+  0.351 s over 27 recorded presses by 8 Spiritmasters in 3 boss fights. Pooled the same way, Jointstrike: Curse's
+  presses give 0.45 s, against the 0.46 s the kit has had since 0.2.307. Before, the press took the 1.00 s the kit
+  estimates for its other stigmas.
+
+The recordings show the bonus, loosely: the Spirits' skill hits that land inside Corrode's 20 s are 1.14 to 1.40 times
+those outside it (median non-critical hits of three Spirits' skills). Other buffs overlap Corrode's windows, so this
+doesn't measure the 10 % or the 25 %.
+
+The default priority presses it on its cooldown just before the summons, after Dimensional Control and Elemental
+Fusion, so the Spirits' skills on arrival land inside it. Pressed there, the typical build (15,855 boss DPS without it)
+gains at every level, where pressing it later in the priority does less:
+
+| Corrode's level | 1 (the typical build's) | 5 | 10 | 20 |
+|---|---|---|---|---|
+| Before the summons (0.2.543) | 15,867 | 16,240 | 16,269 | 16,653 |
+| Before Jointstrike: Curse | 15,849 | 16,203 | 16,228 | 16,598 |
+| Before Combustion | 15,833 | 16,161 | 16,185 | 16,610 |
+
+**What it changes.** Only the Spiritmaster's boss numbers; every other class's typical and bundled boss DPS, and the
+Spiritmaster's PvP build (50,136.7), read as before. The PvP mode reads Corrode from its tooltip as it did.
+
+* *The typical build*: 15,855 to 15,867 boss DPS.
+* *The bundled boss build*, searched again, takes Corrode at level 7 (1 before) and the Ancient Spirit at 15 (16),
+  and presses Corrode after Elemental Fusion, before the Fire Spirit's summon: 27,098 boss DPS against 25,125. Corrode's
+  hit, burn and joint attack are 1.7 % of its damage, and the Spirits' hits 41.0 % (37.8 % in the old build). The same
+  build reads 24,828 on the code before, below the old build, so the gain is this change's.
+* *The class page's typical top build*: 18,667 boss DPS with the default priority (18,029 before) and 19,543 with its
+  rotation optimized, the figure the class comparison shows.
+
+**The class comparison's typical column, corrected.** That column is the typical top build with its rotation
+optimized, a search that starts from the kit's default priority, so it moves when the kit or that priority does. Two
+classes' stored figures weren't recomputed when theirs moved:
+
+* *Spiritmaster*: 18,668 is the 0.2.537 figure. Flame Blessing's timed proc (0.2.538) made it 18,873, and the burns
+  (0.2.540) 18,848, on the code before this change. With Corrode it reads 19,543 (22,518 on the dummy).
+* *Chanter*: 33,439 is the 0.2.541 figure. 0.2.542's default priority, with Guardian Blessing on its cooldown, starts
+  the search elsewhere, and it finds 33,255 (37,272 on the dummy). The Chanter's bundled build is +36.1 % over it
+  (+35.3 % before).
+
+Every other class's stored figures reproduce exactly on this code, as do all eight classes' bundled builds.
 
 ### Personal multi-scenario optimization
 
