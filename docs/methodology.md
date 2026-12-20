@@ -2553,10 +2553,11 @@ hit "to a target taking Damage over Time". The PvP mode took that as half the at
 target, so a rotation that applies none gets neither.
 
 **Not read.** Wave Armor's "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no
-interval and stays one hit. Options with no number aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and
-"Inflicts Damage over Time to target on hit" (Punishment), which the boss kits model by hand. Nor are the burns'
-riders: "Damage over Time amount increases when targets move", and Enhanced Crimson Flames' extra damage. A burn's
-ticks don't crit or Multi-Hit, as the simulation's damage over time never does.
+interval and stays one hit (until 0.2.545, [below](#burns-and-options-with-no-number-02545)). Options with no number
+aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and "Inflicts Damage over Time to target on hit"
+(Punishment), which the boss kits model by hand. Nor are the burns' riders: "Damage over Time amount increases when
+targets move", and Enhanced Crimson Flames' extra damage (modelled from the recordings in 0.2.545). A burn's ticks
+don't crit or Multi-Hit, as the simulation's damage over time never does.
 
 **What it changes.**
 
