@@ -131,7 +131,6 @@ ROADMAP_UNAVAILABLE = "Roadmap diagnostics status unavailable: "
 def roadmap_words(r: dict) -> str:
     """Roadmap diagnostics' status line (meter.js ``roadmapWords``): whether the account may upload, what is queued
     and what was sent."""
-    import datetime as _dt
     if not r.get("enabled"):
         moments = ", ".join(str(v) for v in (r.get("items") or {}).values()).lower()
         return ("Off. Turned on, it records raw TCP in every capture and uploads only the captures holding one of "
@@ -145,7 +144,7 @@ def roadmap_words(r: dict) -> str:
     recent = r.get("recent") or []
     if recent:
         last = recent[0]
-        when = _dt.datetime.fromtimestamp(float(last.get("at") or 0)).strftime("%Y-%m-%d %H:%M")
+        when = moment(float(last.get("at") or 0) * 1000)
         parts.append(f"last sent {when} ({', '.join(last.get('items') or [])})")
     return " · ".join(parts) + "."
 DOWNLOAD_ZIP = "Download diagnostic ZIP"

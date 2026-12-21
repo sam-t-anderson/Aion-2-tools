@@ -15,7 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATIC = ROOT / "aion2calc" / "app" / "static"
 SITE = ROOT / "site"
 DATED = [STATIC / name for name in ("app.js", "combat-review.js", "community.js", "build-workspace.js", "crafting.js", "identity.js",
-                                    "log-ownership.js", "logs-view.js", "saved-logs.js", "news.js", "timers.js", "maps.js")] \
+                                    "log-ownership.js", "logs-view.js", "saved-logs.js", "news.js", "timers.js", "maps.js",
+                                    "pages/meter.js")] \
     + [SITE / "logs.js", SITE / "leaderboard.js"]
 WHEN = re.compile(r"const whenAt = \(x\) => \{.*?\};")
 NODE_ENV = {**os.environ, "TZ": "UTC"}
