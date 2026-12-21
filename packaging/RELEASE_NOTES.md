@@ -1,3 +1,11 @@
+## The field-boss texts fit the Fera bot again (0.2.556)
+
+**0.2.554 made five Abyss bosses' schedule texts too long for the Fera Discord bot.** The bot reads the field-boss reference this app publishes, shows each scheduled boss's text as its timing, and cuts the text at 120 characters. The texts of Watcher Kaira and the three Executors had grown Korean and Taiwanese times, which ran past that limit and don't apply to the bot's Global servers. Argo, the Spirit King's text was 123 characters.
+
+- **The texts are Global-only again,** each 120 characters or fewer: Watcher Kaira and the Executors as before 0.2.554, and Argo's shortened.
+- **Korea's and Taiwan's times are unchanged** on the Timers page's cards, where 0.2.554 put them.
+- **A test now holds the texts to Global-only and 120 characters.**
+
 ## A timer for Argo, the Spirit King, and Korea's group times in the picker (0.2.555)
 
 - **Argo, the Spirit King on the Global servers.** The Timers page and the overlay's event strip now count down to his spawns, daily at 10:30 and 22:30 server time, as the official Global notes of 4 November give them. Before, the times only appeared in the field-boss list. The card shows no window, since the notes say when he spawns but not for how long. Korea and Taiwan get no card, because their notes give no time for him.
