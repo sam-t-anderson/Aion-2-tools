@@ -244,3 +244,116 @@ def test_the_bundled_class_data_holds_no_unresolved_reference_and_every_typical_
             assert path.stem in IMPORT_ONLY_CLASSES, path.name
             continue
         assert len(typical_build(path.stem).daevanion) > 150, path.name
+
+
+# ---------------------------------------------------------------- Season 2's pages (0.2.548)
+
+def _heroic_page(monkeypatch, pools):
+    """An item page as Season 2 shows a Heroic one: the grade word under the name, then the slot."""
+    from aion2calc.scrape import metabot
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Thing", "name": "Test Earrings",
+                     "description": "Test Earrings is a Heroic Earrings in AION 2 with item level 118."})
+    lines = (["Test Earrings", ld, "Test Earrings", "Heroic", "Earrings", "Item Level 118", "Fixed stats",
+              "Attack", "+40", "Random skill options"] + pools + ["Similar items"])
+    monkeypatch.setattr(metabot, "fetch", lambda url, **kw: "")
+    monkeypatch.setattr(metabot, "flight", lambda html: html)
+    monkeypatch.setattr(metabot, "text_lines", lambda data: lines)
+    return metabot
+
+
+BRAWLER_AFTER_CHANTER = ["Chanter", "2 skills · 50% each", " · ", "up to Lv. 4", "Crossguard", "◆", "Impact Hit",
+                         "Brawler", "2 skills · 50% each", " · ", "up to Lv. 4", "Hold the Line", "Dominance",
+                         "Templar", "1 skills · 100% each", " · ", "up to Lv. 4", "Shield Bash"]
+
+
+def test_a_heroic_item_reads_its_grade_and_slot_and_the_brawlers_pool_is_its_own(monkeypatch):
+    """Season 2's Heroic grade read as no grade and no slot, so the item fitted nowhere; the Brawler's skills,
+    a class the parser didn't know, read as the Chanter's, and a separator as a skill."""
+    metabot = _heroic_page(monkeypatch, BRAWLER_AFTER_CHANTER)
+    item = metabot.item_full("test-earrings")
+    assert item["grade"] == "Heroic" and item["category"] == "Earrings" and item["item_level"] == 118
+    pools = item["skill_pools"]
+    assert pools["chanter"]["skills"] == ["Crossguard", "Impact Hit"]
+    assert pools["chanter"]["chances"] == {"Crossguard": 0.5, "Impact Hit": 0.5}
+    assert pools["brawler"] == {"max_level": 4, "chances": {"Hold the Line": 0.5, "Dominance": 0.5},
+                                "skills": ["Hold the Line", "Dominance"]}
+    assert pools["templar"]["skills"] == ["Shield Bash"]
+
+
+def test_a_class_the_parser_does_not_know_still_ends_the_pool_before_it(monkeypatch):
+    """A class metabot.gg adds later ends the section before it instead of joining its skills."""
+    from aion2calc.scrape import metabot
+    lines = ["Random skill options", "Chanter", "1 skills · 100% each", "up to Lv. 4", "Crossguard",
+             "Newclass", "1 skills · 100% each", "up to Lv. 4", "Something New", "Similar items"]
+    assert metabot._skill_pools(lines) == {"chanter": {"max_level": 4, "chances": {"Crossguard": 1.0},
+                                                       "skills": ["Crossguard"]}}
+
+
+def test_the_titles_listing_keeps_its_heroic_titles():
+    from aion2calc.scrape import metabot
+    rows = ROWS + [("Season Champion", "Heroic", "Both factions", "Offensive", "Attack Bonus +50", "HP +200")]
+    got = metabot.parse_titles(["Titles", "Name"] + _title_lines(rows))
+    assert [t["name"] for t in got][-1] == "Season Champion" and got[-1]["grade"] == "Heroic"
+
+
+def test_the_sync_reads_again_what_season_2s_pages_stored_wrong(home, tmp_path, monkeypatch):
+    """Before anything is fetched: a Heroic item stored without a grade and a page whose pools hold the Brawler's
+    section lose their stored date, so the sync reads them again although their pages haven't changed; a pool's
+    separator goes in place, with no fetch; titles without a Heroic one are read again, although read today."""
+    import time
+    from aion2calc.db import store, sync
+    from aion2calc.paths import read_json, write_user_json
+    from aion2calc.scrape import metabot
+    when = "2026-12-16T00:00:00.000Z"
+    heroic = {"slug": "heroic-ring", "name": "Heroic Ring", "grade": None, "category": None, "fixed": {"Attack": "+9"},
+              "description": "Heroic Ring is a Heroic Ring in AION 2 with item level 118."}
+    leaked = {"slug": "leaky-ring", "name": "Leaky Ring", "grade": "Unique", "category": "Ring", "fixed": {"HP": "+9"},
+              "skill_pools": {"chanter": {"max_level": 4, "skills": ["Crossguard", "Brawler", "2 skills · 50% each",
+                                                                     "up to Lv. 4", "Dominance"],
+                                          "chances": {}}}}
+    dotted = {"slug": "chalice-of-vigor", "name": "Chalice of Vigor", "grade": "Unique", "category": "Chalice",
+              "fixed": {"Time [Siel]": "+20"},
+              "skill_pools": {"chanter": {"max_level": 4, "skills": ["Crossguard", "◆", "Impact Hit"],
+                                          "chances": {"Crossguard": 1 / 3, "◆": 1 / 3, "Impact Hit": 1 / 3}}}}
+    db = tmp_path / "s.db"
+    conn = store.connect(db)
+    with conn:
+        for it in (heroic, leaked, dotted):
+            store.upsert_item(conn, it, when)
+    titles_url = f"{metabot.BASE}/titles"
+    pages = {f"{metabot.BASE}/items/{it['slug']}": when for it in (heroic, leaked, dotted)}
+    pages[titles_url] = when
+    with conn:
+        conn.execute("INSERT INTO pages(url, kind, slug, lastmod, fetched_lastmod, fetched_at, status) "
+                     "VALUES (?,?,?,?,?,?,?)", (titles_url, "titles", "", when, when, time.time(), "ok"))
+    write_user_json([{"name": "Old", "grade": "Rare", "faction": "Elyos", "equip": "HP +9", "owned": "HP +1"}],
+                    "global", "titles.json")
+    monkeypatch.setattr(metabot, "sitemap", lambda name: pages)
+    monkeypatch.setattr(metabot, "category_slugs",
+                        lambda cat: ["heroic-ring", "leaky-ring"] if cat == "accessories" else
+                        ["chalice-of-vigor"] if cat == "arcana" else [])
+    read = []
+
+    def page(slug, cache=False):
+        read.append(slug)
+        return {"heroic-ring": dict(heroic, grade="Heroic", category="Ring"),
+                "leaky-ring": dict(leaked, skill_pools={"chanter": {"max_level": 4, "skills": ["Crossguard"],
+                                                                    "chances": {"Crossguard": 1.0}}})}[slug]
+    monkeypatch.setattr(metabot, "item_full", page)
+    listed = [{"name": f"T{i}", "grade": "Rare", "faction": "Elyos", "equip": "HP +9", "owned": "HP +1"}
+              for i in range(59)] + [{"name": "Champion", "grade": "Heroic", "faction": "Elyos",
+                                      "equip": "Attack Bonus +50", "owned": "HP +200"}]
+    monkeypatch.setattr(metabot, "titles", lambda fresh=False: listed)
+    monkeypatch.setattr(sync.Sync, "_classes", lambda self, conn, pages: [])
+    state = sync.Sync(db_path=db).run()
+    assert sorted(read) == ["heroic-ring", "leaky-ring"]
+    assert store.item(conn, "heroic-ring")["grade"] == "Heroic"
+    assert store.item(conn, "leaky-ring")["skill_pools"]["chanter"]["skills"] == ["Crossguard"]
+    assert store.item(conn, "chalice-of-vigor")["skill_pools"]["chanter"] == {
+        "max_level": 4, "skills": ["Crossguard", "Impact Hit"], "chances": {"Crossguard": 0.5, "Impact Hit": 0.5}}
+    assert read_json("global", "arcana_skill_pools.json")["chalice-of-vigor"]["chanter"]["skills"] == \
+        ["Crossguard", "Impact Hit"]
+    assert any(t["grade"] == "Heroic" for t in read_json("global", "titles.json"))
+    assert state.changed["items_read_again"] == 2 and state.changed["item_pools_cleaned"] == 1
+    again = sync.Sync(db_path=db).run()                     # once read right, nothing is read again
+    assert "items_read_again" not in again.changed and "item_pools_cleaned" not in again.changed

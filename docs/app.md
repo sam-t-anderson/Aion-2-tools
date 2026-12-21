@@ -980,6 +980,18 @@ When the app starts, a background sync checks for new and changed data. The sync
   data. Since 0.2.530 the sync reads the Brawler's page too, for imported Brawlers; the class picker leaves the
   Brawler out until metabot.gg tracks Brawler players
   ([method](methodology.md#the-brawler-on-season-2-02530)).
+* **Season 2's item pages (0.2.548).** Season 2 brought a grade above Unique,
+  Heroic, which an item page shows under the item's name. The reader didn't
+  know the word, so every Heroic item (the new level-45 gear, item levels 110
+  to 126) was stored with no grade and no slot, and the gear planners never
+  offered it; the titles listing's Heroic titles were left out. The skill
+  option tables gained the Brawler's section, which the reader took for more of
+  the Chanter's skills, along with its "5 skills · 20% each" line. The reader
+  now knows both, and leaves a separator ("◆") out of a pool. At the first
+  launch of 0.2.548 the sync reads those items' pages again, drops separators
+  from the stored pools in place, and reads the titles listing again. The
+  bundled arcana pools gain the Brawler's and Season 2's new arcana sets
+  (Indomitability, Protection and Punishment).
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit. Since 0.2.537 that
   reading counts the skill's options as the PvP mode does: a buff's stats while it

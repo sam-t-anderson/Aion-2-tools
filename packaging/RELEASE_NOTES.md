@@ -1,3 +1,12 @@
+## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
+
+**The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.
+
+- **Heroic titles** were left out of the title list for the same reason. They're read now.
+- **The Chanter's skill options were mixed with the Brawler's.** metabot.gg's item pages added a Brawler section to their skill-option tables, and the app read it as more of the Chanter's skills. The Brawler now gets its own pools, and a separator ("◆") no longer counts as a skill.
+- **On the first launch of 0.2.548** the database sync reads those item pages and the titles list again, and removes the separators from the skill options it already stored. Your other stored items aren't fetched again.
+- **The bundled arcana skill pools** now include the Brawler and Season 2's three new arcana sets: Indomitability, Protection and Punishment.
+
 ## Better bundled builds for the Gladiator (0.2.546)
 
 **The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.

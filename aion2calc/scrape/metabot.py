@@ -18,6 +18,11 @@ CLASSES = ["gladiator", "templar", "assassin", "ranger",
 #: classes a refresh skips while metabot shows no page for them; none since metabot.gg showed the Brawler's
 #: (December 2026), which a refresh reads with the calculator's eight (``a2log.IMPORT_ONLY_CLASSES``, 0.2.530)
 UPCOMING: list[str] = []
+#: The grade words an item page shows under its name. Season 2 (16 December 2026) brought Heroic, the grade above
+#: Unique: a page that showed it read as no grade and no category until 0.2.548, so its item fitted no slot.
+ITEM_GRADES = frozenset({"Common", "Rare", "Legend", "Unique", "Epic", "Heroic", "Mythic", "Special"})
+#: The grade words of the titles listing; its Heroic titles were left out until 0.2.548.
+TITLE_GRADES = frozenset({"Common", "Rare", "Epic", "Unique", "Heroic", "Legend", "Legendary", "Mythic", "Special"})
 
 
 def class_data(cls: str, fresh: bool = False) -> dict:
@@ -227,8 +232,7 @@ def item_full(slug: str, cache: bool = False) -> dict:
     if name and name in lines:
         i = lines.index(name)
         head = lines[i:i + 8]
-        grades = {"Common", "Rare", "Legend", "Unique", "Epic", "Mythic", "Special"}
-        out["grade"] = next((x for x in head if x in grades), None)
+        out["grade"] = next((x for x in head if x in ITEM_GRADES), None)
         lvl = next((x for x in head if x.startswith("Item Level ")), None)
         out["item_level"] = int(lvl.split()[-1]) if lvl and lvl.split()[-1].isdigit() else None
         if out["grade"]:
@@ -320,7 +324,7 @@ def parse_titles(lines: list[str]) -> list[dict]:
     a dash) between the faction and the bonuses: a reading that took the cells in their old places stored the role
     as the equip bonus and the equip bonus as the owned one, and lost the owned bonus (0.2.371). A page whose rows
     mostly carry a role word there has the column, and its rows are read one cell further on."""
-    grades = {"Common", "Rare", "Epic", "Unique", "Legend", "Legendary", "Mythic", "Special"}
+    grades = TITLE_GRADES
     facs = {"Both factions", "Elyos", "Asmodian"}
     starts = [i for i in range(len(lines) - 4) if lines[i + 1] in grades and lines[i + 2] in facs]
     with_role = 2 * sum(lines[i + 3] in TITLE_ROLE_WORDS for i in starts) > len(starts)
@@ -384,8 +388,15 @@ def _skill_pools(lines: list[str]) -> dict:
         i = lines.index("Random skill options")
     except ValueError:
         return out
-    names = {c.capitalize(): c for c in CLASSES}
+    from ..combat.a2log import IMPORT_ONLY_CLASSES
+    names = {c.capitalize(): c for c in (*CLASSES, *IMPORT_ONLY_CLASSES)}
     names["Spiritmaster"] = "spiritmaster"
+
+    def header(j):
+        """A class's section starts at its name over its "N skills" line. A class this list doesn't know (the
+        Brawler's until 0.2.548) still ends the section before it, rather than reading as that one's skills."""
+        return j + 1 < len(lines) and re.match(r"\d+ skills?\b", lines[j + 1]) is not None and len(lines[j]) < 40
+
     k = i + 1
     while k < len(lines) and not lines[k].startswith(POOL_ENDS):
         if lines[k] in names and k + 1 < len(lines) and "skills" in lines[k + 1]:
@@ -398,11 +409,11 @@ def _skill_pools(lines: list[str]) -> dict:
                 j += 1
             skills, chances = [], {}
             j += 1
-            while j < len(lines) and lines[j] not in names and not lines[j].startswith(POOL_ENDS):
+            while j < len(lines) and lines[j] not in names and not header(j) and not lines[j].startswith(POOL_ENDS):
                 pc = re.fullmatch(r"([\d.]+)%", lines[j])
                 if pc and skills:                      # per-skill chance follows the skill name
                     chances[skills[-1]] = float(pc.group(1)) / 100
-                elif lines[j].strip():
+                elif re.search(r"[A-Za-z]", lines[j]):  # a separator ("◆", " · ") is no skill
                     skills.append(lines[j])
                 j += 1
             even = float(ch.group(1)) / 100 if ch else (1 / len(skills) if skills else None)
@@ -425,8 +436,9 @@ ARCANA_SLOTS = ("chalice", "parchment", "compass", "bell", "mirror")
 
 
 def arcana_skill_pools() -> dict:
-    """{arcana slug: {class: pool}} for every Unique arcana found in the sitemap."""
-    sm = fetch("https://metabot.gg/sitemaps/aion-2-items-1.xml", max_age=86400)
-    slugs = re.findall(r"<loc>https://metabot.gg/en/aion-2/items/([^<]+)</loc>", sm)
+    """{arcana slug: {class: pool}} for every Unique arcana found in the sitemap (the one English sitemap since late
+    October 2026: the one read before lists no pages, so a refresh wrote no pools)."""
+    from ..db.sync import SITEMAPS
+    slugs = [u.rsplit("/items/", 1)[1] for name in SITEMAPS for u in sitemap(name) if "/items/" in u]
     arc = sorted(x for x in slugs if re.fullmatch(r"(%s)-of-[a-z]+" % "|".join(ARCANA_SLOTS), x))
     return {slug: item_skill_pools(slug) for slug in arc}
