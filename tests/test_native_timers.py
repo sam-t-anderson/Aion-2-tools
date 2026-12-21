@@ -114,7 +114,7 @@ def test_an_events_window_its_entry_and_its_next_start():
 
 def test_the_catalogs_events_by_region_and_korean_matching_group():
     europe = timers.prepare(CATALOG, "eu", "", NOW)
-    assert len(europe) == 9 and not any(item["unavailable"] for item in europe)
+    assert len(europe) == 10 and not any(item["unavailable"] for item in europe)       # with Argo, the Spirit King
     rift = europe[0]
     assert timers.schedule_line(rift, "").startswith("Daily · 02:00, 05:00, 08:00") and rift["zone"] == "Europe/Berlin"
     assert timers.forecast_note(rift["event"]).startswith("Conflicting community reports")
@@ -313,7 +313,7 @@ def test_the_page_reads_the_region_and_schedules_once_shown_and_counts_down(qapp
     assert page.loading.isHidden() and all(not section.isHidden() for section in page.sections)
     assert page.region_box.currentData() == "eu" and page.group_box.isHidden()
     assert page.events_note.text() == CATALOG["note"] and timers.source_line(CATALOG) in page.source.text()
-    assert len(page.cards) == 9 and page.event_grid.columns == 3 and page.no_region.isHidden()
+    assert len(page.cards) == 10 and page.event_grid.columns == 3 and page.no_region.isHidden()
     card = page.cards[0]
     assert card.name.text() == "Spacetime Rift" and card.status.text() == "Forecast: entry window"   # 11:05 in Berlin
     first = card.countdown.text()
@@ -336,6 +336,8 @@ def test_choosing_a_region_and_a_korean_group_keeps_them_and_works_the_schedule_
     page.region_box.setCurrentIndex(page.region_box.findData("kr"))
     assert ("POST", "/api/ui", {"event_region": "kr", "event_group": ""}) in app.calls   # the overlay reads it too
     assert not page.group_box.isHidden() and len(page.cards) == 8                # Korea has no Siege Bosses
+    assert [page.group_box.itemText(i) for i in range(page.group_box.count())] == [
+        "Unknown — hide group-specific forecasts", "Group 1 · 22:00", "Group 2 · 22:30", "Group 3 · 23:00"]
     waiting = [card for card in page.cards if card.item["unavailable"]]
     assert len(waiting) == 2 and all(not card.unavailable.isHidden() and card.countdown.isHidden() for card in waiting)
     page.group_box.setCurrentIndex(page.group_box.findData("2"))

@@ -77,3 +77,49 @@ def test_the_field_boss_reference_says_korea_and_taiwan_dropped_the_executors():
         assert schedule.startswith("Global: Thu and Sat 21:30 server time")
         assert schedule.endswith("Korea and Taiwan removed it on 11 November 2026.")
     assert "Korea and Taiwan: 01:00, 09:00, 13:00 and 21:00" in by[("Watcher Kaira", "abyss")]["schedule"]
+
+
+def test_argo_the_spirit_king_is_a_global_card_at_half_past_ten():
+    """The Global notes of 4 November: Argo, the Spirit King spawns daily at 10:30 and 22:30 server time (0.2.555).
+    Korea's and Taiwan's notes give no time for him, so the card is Global only; it counts down to the spawn and,
+    with no window in the notes, never shows him as up."""
+    for region in ("na-east", "na-west", "eu", "sa", "asia"):
+        assert "argo" in _ids(region)
+    for region in ("kr", "tw"):
+        assert "argo" not in _ids(region, "1")
+        assert "argo" not in [item["event"]["id"] for item in timers.prepare(CATALOG, region, "1", NOW)]
+    argo = next(item for item in timers.prepare(CATALOG, "eu", "", NOW) if item["event"]["id"] == "argo")
+    assert timers.schedule_line(argo, "") == "Daily · 10:30, 22:30 · Europe/Berlin"
+    assert _utc(2026, 12, 22, 9, 30) in argo["times"] and _utc(2026, 12, 22, 21, 30) in argo["times"]   # CET is UTC+1
+    assert argo["event"]["duration_minutes"] == 0
+    (state,) = [s for s in events.upcoming(CATALOG, "eu", "", _utc(2026, 12, 22, 9, 31)) if s["id"] == "argo"]
+    assert not state["active"] and state["next"] == _utc(2026, 12, 22, 21, 30)
+    assert "argo" in {s["region"]: s for s in CATALOG["official_sources"]}["global"]["covers"]
+
+
+def test_an_event_limited_to_some_regions_is_left_out_of_the_others():
+    catalog = {"version": 1, "regions": [{"id": "a", "timezone": "UTC"}, {"id": "b", "timezone": "UTC"}],
+               "overrides": {}, "events": [{"id": "x", "name": "X", "hours": [1], "minute": 0, "duration_minutes": 5,
+                                            "regions": ["a"]},
+                                           {"id": "y", "name": "Y", "hours": [2], "minute": 0, "duration_minutes": 5}]}
+    assert [e["id"] for e, _ in events.resolve_events(catalog, "a", "")] == ["x", "y"]
+    assert [e["id"] for e, _ in events.resolve_events(catalog, "b", "")] == ["y"]
+    assert [item["event"]["id"] for item in timers.prepare(catalog, "b", "", NOW)] == ["y"]
+
+
+def test_koreas_group_picker_names_each_groups_time():
+    assert [timers.group_label(CATALOG, n) for n in ("1", "2", "3")] == [
+        "Group 1 · 22:00", "Group 2 · 22:30", "Group 3 · 23:00"]
+    assert timers.group_label({"overrides": {}}, "2") == "Group 2"
+
+
+def test_a_card_from_official_notes_says_so():
+    def note(region, event_id, group="1"):
+        item = next(i for i in timers.prepare(CATALOG, region, group, NOW) if i["event"]["id"] == event_id)
+        return timers.forecast_note(item["event"])
+    for region, event_id in (("eu", "siege"), ("eu", "siege-bosses"), ("eu", "argo"), ("kr", "siege"), ("kr", "nahma"),
+                             ("kr", "kaira"), ("tw", "siege"), ("tw", "kaira")):
+        assert note(region, event_id) == "Official schedule — not live status.", (region, event_id)
+    for region, event_id in (("eu", "kaira"), ("eu", "nahma"), ("eu", "festival"), ("tw", "nahma")):
+        assert note(region, event_id) == "Community forecast — not live status.", (region, event_id)
+    assert note("eu", "rift").startswith("Conflicting community reports")
