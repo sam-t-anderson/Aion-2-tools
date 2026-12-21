@@ -200,7 +200,7 @@ def test_the_skills_and_stigmas_words(view):
     copied = r.skills_copy(view).split("\n")
     assert copied[1] == ("Blaze: train to 10 (Lv 20) — specialties 3: Delayed Damage after 3s (effect Lv 8); 4: Multi-Hit "
                          "on hit (effect Lv 12); 5: -3s [Wish of Concentration] cooldown on hit (effect Lv 16)")
-    assert copied[-1].startswith("Bonus levels from gear rolls and arcana cards: Blaze +6 (Chalice, Parchment), ")
+    assert copied[-1].startswith("Bonus levels from gear rolls and arcana cards: Blaze +6 (Chalice, Parchment, Scales), ")
     assert r.skills_grid(view)[0] == ("Skill points spent", "383 / 383")
     assert r.skills_grid(view)[-1][0].startswith("Bonus levels to chase")
     assert r.skills_grid({**view, "gear_skill_rolls": [{"name": "Blaze", "levels": 2}], "bonus_levels": []})[1:] == [

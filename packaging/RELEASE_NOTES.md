@@ -1,3 +1,13 @@
+## The Scales arcana slot and Season 2's arcana sets (0.2.550)
+
+**The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.
+
+- **Your Scales card** now shows on My Character, in Gear & Advice's paper doll and arcana cards, and in the build workspace. Its skill options count toward your bonus skill levels.
+- **Its two deity stats both count.** A Scales card carries two at +10 each (Punishment: Destruction and Destiny; Protection: Justice and Life; Indomitability: Life and Destruction), where the other slots' cards carry one at +20. The app showed and counted only the first.
+- **The arcana advice** now recommends a variant for all six slots and names Season 2's sets: a Chalice's Time comes in Vigor, Protection or Indomitability, its Space in Magic or Punishment.
+- **The slot text was out of date:** Chalice rolls any skill, not only actives. Scales does too.
+- **Not modelled yet:** the sets' 2- and 4-piece bonuses, such as Primal Vigor's +150 PvE Attack and Punishing Overture's +5% Boss Damage Boost, which apply only while HP is 70% or more.
+
 ## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
 
 **The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.

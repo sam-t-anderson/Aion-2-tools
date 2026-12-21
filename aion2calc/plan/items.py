@@ -20,6 +20,7 @@ SLOTS: dict[str, tuple[str, ...]] = {
     "Amulet": ("Amulet",), "Rune1": ("Rune",), "Rune2": ("Rune",),
     "Arcana Chalice": ("Chalice",), "Arcana Parchment": ("Parchment",), "Arcana Compass": ("Compass",),
     "Arcana Bell": ("Bell",), "Arcana Mirror": ("Mirror",),
+    "Arcana Scales": ("Scales",),            # Season 2's sixth slot (16 December 2026, 0.2.550)
 }
 ARCANA_SLOTS = tuple(s for s in SLOTS if s.startswith("Arcana "))
 ARCANA_CATEGORIES = tuple(SLOTS[s][0] for s in ARCANA_SLOTS)

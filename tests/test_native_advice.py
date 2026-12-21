@@ -158,7 +158,7 @@ def test_the_advice_view(qapp):
     for words in ("gear (upgrade)", "Amulet: replace with Revelation Amulet (+0)", "Flame Arrow · Lv 12", "Black Smoke Murute",
                   "community calibration from your log server: 40 fights", a_.EQUIPMENT_SUB):
         assert any(words in t for t in texts), words
-    assert len(view.tiles) == 25 and view.tiles["MainHand"].isChecked()                 # the first slot with a goal
+    assert len(view.tiles) == 26 and view.tiles["MainHand"].isChecked()                 # the first slot with a goal
     assert "MAIN HAND" in texts and any("Courage Spellbook" in t for t in texts)
     view.tiles["Amulet"].click()
     assert view.tiles["Amulet"].isChecked() and not view.tiles["MainHand"].isChecked() and "AMULET" in _texts(view)

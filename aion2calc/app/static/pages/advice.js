@@ -54,7 +54,7 @@ function advDoll(a) {
       ${up ? `<span class="badge up" title="better item in your inventory">▲ ${sp(up)}</span>` : goal ? `<span class="badge goal" title="next goal">◆ ${sp(x.next.gain)}</span>` : ""}
       ${x.steps.length ? `<span class="badge step" title="upgrade path step">#${x.steps[0]}</span>` : ""}</button>`;
   };
-  const arc = ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror"];
+  const arc = ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror", "Arcana Scales"];
   return win(
     "Equipment",
     "click a slot: what you wear → better from your inventory → next goal → best in slot",
@@ -171,7 +171,14 @@ function arcanaOwnedText(o) {
 }
 
 function advArcana(a) {
-  const order = ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror"];
+  const order = [
+    "Arcana Chalice",
+    "Arcana Parchment",
+    "Arcana Compass",
+    "Arcana Bell",
+    "Arcana Mirror",
+    "Arcana Scales",
+  ];
   const cards = order
     .filter((s) => a.arcana.slots[s])
     .map((slot) => {

@@ -15,7 +15,8 @@ from .results import (GENERA, _dict, _entries, _list, _number, _truthy, _whole_n
 
 DOLL_LEFT = ("MainHand", "SubHand", "Helmet", "Shoulder", "Torso", "Pants", "Gloves", "Boots", "Cape", "Belt")
 DOLL_RIGHT = ("Necklace", "Earring1", "Earring2", "Ring1", "Ring2", "Bracelet1", "Bracelet2", "Amulet", "Rune1", "Rune2")
-ARCANA_SLOTS = ("Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror")
+ARCANA_SLOTS = ("Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror",
+                "Arcana Scales")
 SLOT_NAME = {"MainHand": "Main hand", "SubHand": "Off-hand", "Torso": "Chest", "Pants": "Legs", "Cape": "Cloak",
              "Earring1": "Earring", "Earring2": "Earring", "Ring1": "Ring", "Ring2": "Ring", "Bracelet1": "Bracelet",
              "Bracelet2": "Bracelet", "Rune1": "Rune", "Rune2": "Rune"}
