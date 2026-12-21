@@ -6,8 +6,8 @@ Numbers that the client does not expose (animation lengths, the size of a few
 "extra damage" effects) are collected in :data:`TIMING` and :data:`ASSUME` so
 they are easy to audit and to override.
 
-Season 2 (the 16 December 2026 update, 0.2.527): Hellfire grants Overheated and
-deals 150 % more in it; Bittercold Wind is a 1 s summon of 20 hits that together
+Season 2 (the 16 December 2026 update, 0.2.527): Hellfire grants Overheated, and
+a Hellfire pressed while it is up deals 150 % more and removes it; Bittercold Wind is a 1 s summon of 20 hits that together
 deal its tooltip's value; Winter's Shackles' level-8 option grants Winter's
 Fragments and Winter's Illusion deals 150 % more to a target with Frost; Glacial
 Smite deals extra Water damage to a target with Frost; Cold Snap also strikes a
@@ -62,9 +62,9 @@ ASSUME = {
     "bw_hits": 20,                         # Bittercold Wind's hits since Season 2, whatever the Combat Speed (the notes)
     "fire_wall_hits": 5, "firestorm_balls": 5,
     # Season 2, from the 16 December patch notes:
-    "hellfire_heat": 2.5,                  # Hellfire's 150 % more while Overheated, which its own use grants: every
-                                           #   press lands in it (a reading: the Korean logs' Hellfire share, 2.5 times
-                                           #   the kit's before Season 2, fits it; docs/methodology.md)
+    "hellfire_heat": 2.5,                  # Hellfire's 150 % more while Overheated: only a press while the Overheated
+                                           #   an earlier press granted is still up, which removes it (a Season 2
+                                           #   recording: 2.6 times; docs/methodology.md)
     "winters_fragment": {"amp": 0.07, "water_amp": 0.07},   # Winter's Fragments, 10 s: +7 % PvE Damage Boost and
                                            #   Water Element Boost (and 3.5 % PvP), the notes' numbers
     "illusion_vs_frost": 2.5,              # Winter's Illusion's 150 % more to a target with Frost
@@ -369,13 +369,13 @@ def build_kit(build: Build, cd: ClassData, filler: str = "flame_arrow") -> Kit:
 
         def hf_cast(sim, a, fk=fk, ck=ck, k=k):
             tags = ("multi", "noparry") if has("HF", 4) else ()
-            # Season 2: its use grants Overheated, in which it deals 150 % more, so its hit lands in it; a press while
-            # Overheated is still up removes it (its cooldown hardly allows one)
-            hot = bool(heat)
+            # Season 2: a press without Overheated grants it (7 s) and lands at its base; a press while it is up deals
+            # 150 % more and removes it (a Season 2 recording: every press within 7 s of a granting one, and only those)
+            hot = bool(heat) and sim.has_buff("overheated")
             sim.hit("Hellfire", fk, ck, element="fire", tags=tags, n=2 if k == 3 else 1,
                     mult=ASSUME["hellfire_heat"] if hot else 1.0)
-            if hot:
-                sim.buff("overheated", 0.0 if sim.has_buff("overheated") else heat)
+            if heat:
+                sim.buff("overheated", 0.0 if hot else heat)
             if has("HF", 2):
                 frac = ASSUME["hellfire_dot_frac"]
                 sim.dot("hellfire_dot", "Hellfire (DoT)", fk * frac / 10, ck * frac / 10, 1.0, 10.0,

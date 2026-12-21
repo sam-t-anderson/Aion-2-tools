@@ -4,7 +4,7 @@ Each class is optimized on its own median global loadout with the highest skill,
 
 | Class | Optimized DPS | Typical top build DPS | Gain | KR share overlap | Skill / stigma / Daevanion points | Bonus levels (most on one skill) | Report |
 |---|---:|---:|---:|---:|---:|---:|---|
-| sorcerer | 78,043 | 54,113 | +44.2% | 68% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
+| sorcerer | 63,316 | 41,888 | +51.2% | 74% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
 | chanter | 45,230 | 33,239 | +36.1% | 40% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
 | templar | 44,002 | 40,418 | +8.9% | 66% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
 | ranger | 42,954 | 37,406 | +14.8% | 71% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
