@@ -121,6 +121,13 @@ def _call(server: str, method: str, path: str, body=None, token: str | None = No
         raise ValueError(f"Could not reach the log server ({getattr(exc, 'reason', exc)})") from None
 
 
+def signed_in_account() -> tuple[str, str] | None:
+    """This app's account as ``(server, credential)``, or None when it is not signed in (roadmap diagnostics,
+    0.2.559). The credential never leaves the app but in the ``X-Account-Token`` of its own server's requests."""
+    row = _load()
+    return (row["server"], row["token"]) if row else None
+
+
 def _signed_in() -> dict:
     row = _load()
     if not row:

@@ -971,6 +971,12 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as exc:
                 current.record_status_failure(exc)
                 raise
+        if path == "/api/roadmap-diagnostics":
+            # Roadmap diagnostics (0.2.559): on or off, whether the account may upload, the queue and recent uploads
+            if self.client_address[0] not in ("127.0.0.1", "::1"):
+                raise PermissionError("Diagnostic uploads are managed on this computer")
+            from .roadmap_diagnostics import status
+            return self._json(status(ui_settings().get("roadmap_diagnostics") is True))
         if path == "/api/meter/marks":
             # the marks and candidates of this capture, and whether marking is on (diagnostic recording enabled, 0.2.366)
             from .meter_runner import runner
@@ -1181,6 +1187,19 @@ class Handler(BaseHTTPRequestHandler):
                 raise PermissionError("Decoder files can only be imported on this computer")
             from ..meter.decoder import import_decoder
             return self._json(import_decoder(body.get("name", ""), body.get("source", "")))
+        if path == "/api/roadmap-diagnostics":
+            # Roadmap diagnostics (0.2.559): check the account again, or send the queued captures now
+            if self.client_address[0] not in ("127.0.0.1", "::1"):
+                raise PermissionError("Diagnostic uploads are managed on this computer")
+            from . import roadmap_diagnostics as RD
+            enabled = ui_settings().get("roadmap_diagnostics") is True
+            if body.get("action") == "check":
+                RD.eligibility(refresh=True)
+            elif body.get("action") == "send":
+                RD.process_in_background()
+            else:
+                raise ValueError("action is check or send")
+            return self._json(RD.status(enabled))
         if path == "/api/meter":
             from .meter_runner import runner
             r = runner()
@@ -1435,7 +1454,8 @@ class Handler(BaseHTTPRequestHandler):
                               "overlay_hover_interact", "overlay_close_on_stop",
                               "overlay_text_outline", "overlay_bar_rounded", "overlay_class_color_names",
                               "overlay_color_cycle", "overlay_text_halo", "overlay_text_retro", "overlay_show_community_rank", "overlay_show_events", "overlay_show_field_bosses", "overlay_events_sound", "community_heartbeat", "overlay_row_stripes", "overlay_class_swatch", "overlay_compact_rows", "overlay_rank_numbers", "overlay_highlight_me", "overlay_dps_graph", "overlay_open_on_app_start", "overlay_plan_autoplay", "meter_auto_upload", "meter_catch_up_uploads", "meter_upload_per_fight", "meter_upload_before_prune", "meter_report_boss_kills", "meter_report_enemy_hp", "share_gathering", "meter_autostart", "community_contribute_character", "meter_show_server_name", "overlay_live_community_rank", "meter_report_diagnostics", "meter_record_packets", "rtss_enabled", "radar_enabled",
-                              "pettracker_enabled", "pettracker_overlay", "update_on_close", "performance_mode")
+                              "pettracker_enabled", "pettracker_overlay", "update_on_close", "performance_mode",
+                              "roadmap_diagnostics")
             for flag in _ui_bool_flags:
                 if flag in body and type(body[flag]) is not bool:
                     raise ValueError(f"{flag} must be true or false")
@@ -2121,6 +2141,9 @@ def ui_settings() -> dict:
                 # Record TCP payloads (Live Meter page): every capture records raw TCP while it is on,
                 # however it was started. Off by default, and kept out of settings backups.
                 "meter_record_packets": False,
+                # Roadmap diagnostics (0.2.559): record raw TCP and upload the captures holding a roadmap moment,
+                # privately, to the account's server (approved testers). Off by default, kept out of backups.
+                "roadmap_diagnostics": False,
                 "meter_show_server_name": False,
                 "overlay_name_mode": "name",
                 "overlay_dps_interpolate": True, "overlay_interpolate_ms": 200, "overlay_show_fps": False,

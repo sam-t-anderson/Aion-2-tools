@@ -1,3 +1,13 @@
+## Roadmap diagnostics: captures the roadmap waits on, recorded and sent for you (0.2.559)
+
+**A new opt-in under Live Meter → Advanced capture → Capture diagnostics records the situations the roadmap still waits on and sends those captures to the log server, privately.** Several open items need a raw capture of a particular situation, and remembering to record at the right moment is the hard part.
+
+- **Off until you tick it, and kept on this computer only.** It records the game's raw traffic, which holds other players' character names.
+- **While it is on, every capture records raw TCP** and the app notes, as they happen: an instance entered from the open world, an Abyss Corridor run, an arena or battlefield match, a party in the open world and an open-world teleport.
+- **When the capture stops, one holding any of them is uploaded** to the log server you're signed in to, with your account. A capture holding none isn't uploaded, and its ZIP is deleted unless Record TCP payloads is on too.
+- **Only accounts the server's operator approved can upload.** The page says whether yours is. On the server, captures are never published, only the operator reads them, and they are deleted after 60 days.
+- **Captures waiting to upload are capped** at 10, or 2 GB, the oldest dropped first.
+
 ## The community comparisons' model version catches up (0.2.558)
 
 **The community build comparisons now say which model scored them.** Each comparison names the model version it was scored with. That stayed 0.3.13, from 0.2.355, though the model has changed a lot since: the stagger skills, Multi-Hit, Illusive Clone and the boss parries, Season 2's data and kits for every class with its element damage, the PvP values, the tooltip options and damage over time, and now the boss kits' extra presses. It's 0.3.14 now.

@@ -184,6 +184,8 @@ def export(status: dict, recorder: Recorder | None):
     capture = metadata.get("capture") or {}
     marks = [m for m in (status.get("marks") or []) if isinstance(m, dict)]
     metadata["marks"] = marks
+    # The roadmap moments Roadmap diagnostics noted (0.2.559): why the capture was uploaded, and where to look.
+    metadata["roadmap"] = [r for r in (status.get("roadmap") or []) if isinstance(r, dict)]
     summary = (f"Aion 2 Calc {__version__} capture diagnostics\n"
                f"Source: {metadata['source']}\nRunning: {metadata['running']}\n"
                f"Capture state: {capture.get('state', 'unavailable')}\n"
