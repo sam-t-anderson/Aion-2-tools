@@ -4019,8 +4019,10 @@ Cold Snap's cooldown, which Season 2's tooltip puts after Chill's time, and Bitt
 now follows the 16 December patch notes and the Season 2 tooltips:
 
 * *Hellfire*: its use grants Overheated for 7 s, and it deals 150 % more while Overheated is active; a press while
-  Overheated is still up removes it. The kit takes it that every press lands in the Overheated its own use grants:
-  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. The other reading, only a
+  Overheated is still up removes it. The kit took it that every press lands in the Overheated its own use grants:
+  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. A Season 2 recording
+  showed it wrong in 0.2.547: only a press within an earlier press's Overheated gains it
+  ([below](#hellfires-overheated-from-a-season-2-recording-02547)). The other reading, only a
   second press within 7 s gaining it, which a 30 to 45 s cooldown hardly allows, would leave Hellfire about 20 % weaker
   than before Season 2, a cut the notes don't announce. The archived fidelity comparison with the top Korean dummy
   logs (the Korean client got Season 2 in January 2026) had Hellfire at 21.4 % of the damage against 8.6 % in the kit
@@ -4064,6 +4066,38 @@ also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,52
 38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
 Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
 train, the basic chain, Winter's Illusion's share) are from the recordings before it.
+
+### Hellfire's Overheated, from a Season 2 recording (0.2.547)
+
+The first public upload with a Sorcerer since Season 2 (a party of seven in one of its new dungeons: five boss fights
+and two others) settles how Overheated works. The Sorcerer pressed Hellfire 73 times, each a charged press of two hits.
+Read by the notes' rule, where a press without Overheated grants it for 7 s and a press while it is up removes it,
+17 presses came while it was up. Their plain hits (no Critical Hit, Perfect or Double) are 2.61 times the other
+presses' by median (250,076 against 95,854 damage; 13 and 43 hits), and the two groups don't overlap: the smallest
+boosted plain hit (159,357) is above the largest other one (140,477). So the press that grants Overheated lands at its
+base, the next press within 7 s deals 150 % more and grants none, and the press after that lands at its base again
+(one came 6.6 s after a boosted press, at its base). The kit took every press to land in its own Overheated; it now
+boosts a press only while an earlier press's Overheated is up, and removes it then (`kit.sorcerer`,
+`ASSUME["hellfire_heat"]` stays 2.5). Overheated raises Hellfire alone: the player's other skills hit as hard inside
+it as outside (by median, Firestorm 1.10 times, Blaze 1.17, Fire Wall 1.00, Cold Storm 0.93).
+
+Presses within 7 s of each other are common because Firestorm's level-12 option takes 2 s off Hellfire's 45 s
+cooldown for each fireball: the recorded Sorcerer pressed Hellfire every 8.7 s by median, 19 of 68 gaps under 7 s.
+Hellfire's base looks right: its recorded hits at their base are 6.3 times the same player's Blaze hits, against about
+5.8 from the kit's values at levels 16 to 20. The recording's Hellfire is 37 to 45 % of the player's damage in its five
+boss fights, a fire build (Blaze 15 to 20 %, Fire Wall 6 to 10 %) unlike the bundled build, which also leans on
+Bittercold Wind. The Korean dummy logs' Hellfire share (21.4 %), which 0.2.527 read as every press boosted, comes from
+other builds pressing faster (24 hits a minute). This is one player's fight; more Season 2 Sorcerer fights should
+confirm it ([roadmap](COMBAT_ROADMAP.md#-outstanding--still-to-build-or-verify)).
+
+**What it gives.** Hellfire is now a quarter of the bundled boss build's damage, not two fifths: the build (the class
+comparison's, also the Sorcerer's example in `results/sorcerer_l45`) reads 63,316 boss DPS against 78,043, with Hellfire
+25 % of it (39 %) in 20 charged presses, 3 of them in Overheated. A new search found nothing better (56,793), so the
+build stays, re-evaluated. The class comparison's typical top build reads 41,888 (54,113), and the typical build's
+default priority 12,936 (13,692). The PvP mode doesn't read Overheated, so the PvP numbers don't change. Against the
+Korean dummy logs the typical build's shares overlap less (58 % against 67 %: Hellfire 9.5 % against their 21.4 %), as
+expected of a build that presses Hellfire far less often than those players (uncharged, 5 times in its three-minute boss
+fight, where they land 24 Hellfire hits a minute).
 
 ## The Spiritmaster on Season 2 (0.2.528)
 
