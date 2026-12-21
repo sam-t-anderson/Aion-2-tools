@@ -140,9 +140,12 @@ def from_profile(ch: dict) -> ImportedCharacter:
     cd = ClassData(cls)
     warnings = []
     if cls in IMPORT_ONLY_CLASSES:
-        # the Brawler since 0.2.530: its kit reads the Season 2 tooltips and the Korean training-dummy runs
+        # the Brawler since 0.2.530: its kit reads the Season 2 tooltips and the Korean training-dummy runs, and it has
+        # a typical top build to compare with once metabot.gg lists its top players (0.2.551)
+        from ..scenarios import has_typical_build
         warnings.append("No global Brawler fight has been recorded yet: its scores come from the Season 2 tooltips and "
-                        "the top Korean training-dummy runs, and have no typical top build to compare with.")
+                        "the top Korean training-dummy runs"
+                        + ("." if has_typical_build(cls) else ", and have no typical top build to compare with."))
     if cd.raw.get("base_stats_source") == "bundled fallback":
         warnings.append("Synced base stats were incomplete; scoring uses the bundled class base-stat table.")
     comps, systems = [], {"equipment": [], "arcana": [], "manastones": [], "titles": [], "skills": [],
