@@ -15,7 +15,7 @@ import re
 import time
 from dataclasses import dataclass, field, replace
 
-from ..kit.base import ARIEL, Build, ClassData, sp_to_reach, spec_slots, stigma_points_to_reach, trainable_level
+from ..kit.base import ARIEL, MARCHUTAN, Build, ClassData, sp_to_reach, spec_slots, stigma_points_to_reach, trainable_level
 from ..run import Scenario, kit_module, prepare
 from ..sim.engine import Sim
 from . import daevanion as daev_opt
@@ -714,9 +714,20 @@ class Optimizer:
     def _other_boards(self, nodes, node_value: dict | None = None) -> set:
         """The nodes the crystal-board program does not allocate, kept as they are: Azphel's, and Ariel's without an
         Ariel budget. With ``node_value`` and an Ariel budget the Ariel board is solved again on that budget alone
-        (its nodes raise no skill, so it shares nothing with the crystal boards' program but the stat weights)."""
+        (its nodes raise no skill, so it shares nothing with the crystal boards' program but the stat weights).
+        With ``node_value`` the Marchutan board is solved again on the points the build holds there (0.2.549)."""
         other = {n for n in nodes if n in self.cd.node_index and self.cd.node_index[n][0]["name"] not in self.boards}
-        if node_value is None or self.ariel_budget is None:
+        if node_value is None:
+            return other
+        marchutan = {n for n in other if self.cd.node_index[n][0]["name"] == MARCHUTAN}
+        points = sum(self.cd.node_index[n][1]["cost"] for n in marchutan)
+        if points > 0:
+            self.log(f"Marchutan board: placing the {points} points the build holds there")
+            sol = daev_opt.solve(self.cd, {}, node_value, daev_budget=points, sp_budget=0,
+                                 time_limit=ARIEL_SOLVER_TIME_LIMIT, boards=(MARCHUTAN,), start=(marchutan, {}),
+                                 spend_all=True)
+            other = (other - marchutan) | sol["nodes"]
+        if self.ariel_budget is None:
             return other
         ariel = {n for n in other if self.cd.node_index[n][0]["name"] == ARIEL}
         other -= ariel
