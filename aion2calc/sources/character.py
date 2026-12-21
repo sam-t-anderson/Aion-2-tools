@@ -200,6 +200,11 @@ def from_profile(ch: dict) -> ImportedCharacter:
                       "item_id": e.get("id"), "item_region": ch.get("region"), "slot_pos": e.get("slotPos"), "icon": e.get("icon"),
                       "grade": e.get("grade"), "enchant": e.get("enchantLevel"),
                       "visual_source": "Official imported equipment"})
+    # the arcana cards' set bonuses (0.2.552): a component of their own, which the planner rebuilds as cards change
+    from ..model.arcana_sets import component as set_component
+    sets = set_component(row["name"] for row in systems["arcana"])
+    if sets:
+        comps.append(sets)
 
     # titles (equipped bonus) + an estimate for the collection bonus of owned titles
     for t in (ch.get("title") or {}).get("titleList", []):

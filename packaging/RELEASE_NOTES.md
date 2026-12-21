@@ -1,3 +1,12 @@
+## Arcana set bonuses count (0.2.552)
+
+**Your arcana set bonuses now count toward your damage.** Wearing two or four cards of one set gives that set's bonuses, which the app had ignored.
+
+- **What counts:** Primal Vigor (+60 PvE Attack at 2 cards, +150 at 4) and Punishing Overture (+100 PvE Attack and +5% Boss Damage Boost at 4), each "while HP is 70% or more". The app treats that condition as met for a whole boss fight. The other sets' bonuses are defensive, so they don't change damage.
+- **Gear & Advice** counts the sets too. Swapping a card that breaks a four-card set loses its bonus, and the arcana advice weighs that against the card's deity stat.
+- **Only your own character's numbers change.** The bundled builds and the class comparison carry no arcana cards.
+- **Not yet confirmed:** whether the 4-card bonus adds to the 2-card one. The app assumes it replaces it, so four Vigor cards give +150 PvE Attack rather than +210. If your character window shows otherwise, tell us and it's a one-line change.
+
 ## The Scales arcana slot and Season 2's arcana sets (0.2.550)
 
 **The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.
