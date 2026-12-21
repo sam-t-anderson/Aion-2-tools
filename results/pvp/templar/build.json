@@ -164,7 +164,7 @@
  "score": 15367.811371942247,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "templar",
   "mode": "pvp",
   "budgets": {
@@ -191,7 +191,7 @@
    "per_skill": 9
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "10ff1426d2291afee1125d6d0e6cebffcd1ebd43416aa163f3174363df6a9c7c"
+  "scope": "e3d012a0a221c008dea47c47f5ae37e657ceb9cfe77d5610a2471d06a8e31d2b"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1729,8 +1729,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "10ff1426d2291afee1125d6d0e6cebffcd1ebd43416aa163f3174363df6a9c7c",
+  "model": "0.3.14",
+  "scope": "e3d012a0a221c008dea47c47f5ae37e657ceb9cfe77d5610a2471d06a8e31d2b",
   "policy_version": 2
  },
  "candidate_generation": {

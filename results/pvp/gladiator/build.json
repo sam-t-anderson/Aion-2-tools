@@ -164,7 +164,7 @@
  "score": 26416.566662916826,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "gladiator",
   "mode": "pvp",
   "budgets": {
@@ -191,7 +191,7 @@
    "per_skill": 14
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "c38972c805526ddb931424abc69dbc2455f4de31d35ab0180af85fc43068c795"
+  "scope": "74aacf8d85990bcfdb3ebd89651faf65b4297d158a150f6280e10b9ba458bb11"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1755,8 +1755,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "c38972c805526ddb931424abc69dbc2455f4de31d35ab0180af85fc43068c795",
+  "model": "0.3.14",
+  "scope": "74aacf8d85990bcfdb3ebd89651faf65b4297d158a150f6280e10b9ba458bb11",
   "policy_version": 2
  },
  "candidate_generation": {

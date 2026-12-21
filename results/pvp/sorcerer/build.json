@@ -165,7 +165,7 @@
  "score": 24240.291388934027,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "sorcerer",
   "mode": "pvp",
   "budgets": {
@@ -192,7 +192,7 @@
    "per_skill": 6
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "63468ed855931b70826638b4380ac937f9f2526717fabe9d1511eb2f92190085"
+  "scope": "e80c30bdec535d0b15ff5df615e7e06d9e9a43bda5c775ae6f9eb9a87f48f3bc"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1690,8 +1690,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "63468ed855931b70826638b4380ac937f9f2526717fabe9d1511eb2f92190085",
+  "model": "0.3.14",
+  "scope": "e80c30bdec535d0b15ff5df615e7e06d9e9a43bda5c775ae6f9eb9a87f48f3bc",
   "policy_version": 2
  },
  "candidate_generation": {

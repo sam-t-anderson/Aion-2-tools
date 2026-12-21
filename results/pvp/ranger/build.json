@@ -164,7 +164,7 @@
  "score": 18486.322288316114,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "ranger",
   "mode": "pvp",
   "budgets": {
@@ -191,7 +191,7 @@
    "per_skill": 7
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "ab798173c46fee3fcc2886077cd1a957bdd99fca271118e61c888a0029096def"
+  "scope": "4559a3a579ebb746c5e8564d5bb086c2d4444aada0c76ea5c76c23a43308f6e4"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1746,8 +1746,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "ab798173c46fee3fcc2886077cd1a957bdd99fca271118e61c888a0029096def",
+  "model": "0.3.14",
+  "scope": "4559a3a579ebb746c5e8564d5bb086c2d4444aada0c76ea5c76c23a43308f6e4",
   "policy_version": 2
  },
  "candidate_generation": {

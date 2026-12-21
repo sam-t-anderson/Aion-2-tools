@@ -164,7 +164,7 @@
  "score": 16297.067742701398,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "cleric",
   "mode": "pvp",
   "budgets": {
@@ -191,7 +191,7 @@
    "per_skill": 5
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "83656e34b791903b72283ec60a3535d8feee4cce5bac12cfe79f2d2d85dc6590"
+  "scope": "dddc81b1f2be1581e1fa33d1785697a454997cfeea55ef602c611c880db70270"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1724,8 +1724,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "83656e34b791903b72283ec60a3535d8feee4cce5bac12cfe79f2d2d85dc6590",
+  "model": "0.3.14",
+  "scope": "dddc81b1f2be1581e1fa33d1785697a454997cfeea55ef602c611c880db70270",
   "policy_version": 2
  },
  "candidate_generation": {
