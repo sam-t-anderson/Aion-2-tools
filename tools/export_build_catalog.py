@@ -12,7 +12,10 @@ from aion2calc.kit.game_patches import apply as apply_game_patches
 from aion2calc.combat.a2log import IMPORT_ONLY_CLASSES
 classes={}
 for p in sorted((root/'aion2calc/data/global/classes').glob('*.json')):
- if p.stem in IMPORT_ONLY_CLASSES:      # scored for imported characters only: no planner drafts (the Brawler, 0.2.530)
+ # a class scored for imported characters only (the Brawler, 0.2.530) gets planner drafts once its bundled data lists
+ # its top players' picks (0.2.551)
+ tops=json.loads(p.read_text(encoding='utf-8')).get('top_players') or {}
+ if p.stem in IMPORT_ONLY_CLASSES and not (tops.get('skills') or tops.get('passives') or tops.get('stigmas')):
   continue
  # the class loader's reading: Season 2's data keeps the four stigma slot levels from before the 25 November patch,
  # whose fifth the patch layer adds (0.2.518)

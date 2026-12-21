@@ -75,7 +75,9 @@ What the profile does not show, and how it is handled:
 from its Season 2 skill values and the top Korean training-dummy runs, as no global Brawler fight has been recorded
 yet; the page says so. metabot.gg tracks no Brawler players yet, so there is no typical top build to compare it with,
 and the class picker, the bundled builds and the class comparison leave the Brawler out
-([method](methodology.md#the-brawler-on-season-2-02530)).
+([method](methodology.md#the-brawler-on-season-2-02530)). Since 0.2.551 the class picker and the typical build follow
+the data: once metabot.gg lists the Brawler's top players and the launch sync has read them, the Brawler is in the class
+picker and its reports compare with a typical top build, without an update; its bundled builds follow in a release.
 
 **Imported before** lists the newest eight imports. Click one to fetch its current official profile again. This refresh is separate from reopening a saved optimization snapshot.
 
@@ -978,8 +980,8 @@ When the app starts, a background sync checks for new and changed data. The sync
   ([method](methodology.md#the-spiritmaster-on-season-2-02528)) and the Cleric since 0.2.529
   ([method](methodology.md#the-cleric-on-season-2-02529)), so every class the calculator models now syncs Season 2's
   data. Since 0.2.530 the sync reads the Brawler's page too, for imported Brawlers; the class picker leaves the
-  Brawler out until metabot.gg tracks Brawler players
-  ([method](methodology.md#the-brawler-on-season-2-02530)).
+  Brawler out until metabot.gg tracks Brawler players, and since 0.2.551 lists it as soon as the sync has read them
+  and made its median loadout ([method](methodology.md#the-brawler-on-season-2-02530)).
 * **Season 2's item pages (0.2.548).** Season 2 brought a grade above Unique,
   Heroic, which an item page shows under the item's name. The reader didn't
   know the word, so every Heroic item (the new level-45 gear, item levels 110

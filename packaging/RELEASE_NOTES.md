@@ -1,3 +1,13 @@
+## The Brawler joins the planner as soon as its top players are tracked (0.2.551)
+
+**The Brawler no longer waits for an app update to join the planner.** It was left out of the class picker whatever the data said. Now, as soon as metabot.gg lists top Brawler players and the app's launch sync has read them:
+
+- **The Brawler appears in the class picker,** planned from its median gear and its top players' typical build.
+- **An imported Brawler's report** compares with that typical build too.
+- **Its bundled builds and its row in the class comparison** still come in a release, once they've been searched.
+
+On 21 December, metabot.gg had indexed only two level-45 Brawlers in NA East. No other public source lists the skill levels, Daevanion nodes and gear the typical build needs, so this is how the app will pick them up when they appear.
+
 ## The Scales arcana slot and Season 2's arcana sets (0.2.550)
 
 **The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.

@@ -4245,6 +4245,16 @@ build. The class picker, the planner's build drafts, the bundled builds and the 
 build to compare with (`scenarios.has_typical_build`). The import says that its numbers rest on the tooltips and the
 Korean runs.
 
+*Since 0.2.551* the data decides instead (`scenarios.import_only`): once the launch sync reads top-player picks on the
+Brawler's page and makes its median loadout from them, the class picker lists it, the planner plans it from that
+loadout and its typical build, and an imported Brawler's report compares with that build, with no new release. Its
+bundled builds and its row in the class comparison come with a release that searches them, at the point budgets the
+server reports for Brawlers by then; until that release the planner's build drafts (the build workspace's catalog, made
+from the bundled class data) still leave it out. On 21 December metabot.gg's leaderboards had indexed two level-45
+Brawlers in NA East, and no other public source lists the picks the typical build needs (skill and stigma levels,
+Daevanion nodes, gear by slot): a published analysis of the 26 strongest gives their stigmas and arcana but no skill
+levels or boards.
+
 **What the kit rests on.** No global Brawler fight has been recorded. Its values are the Season 2 tooltips'; its rhythm
 comes from the top ten Korean training-dummy runs on A2DIL (a minute each, read 19 December 2026), whose per-hit
 timelines give:
