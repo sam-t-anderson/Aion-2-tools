@@ -1,3 +1,11 @@
+## A timer for Argo, the Spirit King, and Korea's group times in the picker (0.2.555)
+
+- **Argo, the Spirit King on the Global servers.** The Timers page and the overlay's event strip now count down to his spawns, daily at 10:30 and 22:30 server time, as the official Global notes of 4 November give them. Before, the times only appeared in the field-boss list. The card shows no window, since the notes say when he spawns but not for how long. Korea and Taiwan get no card, because their notes give no time for him.
+- **Korea's group picker names each group's time:** "Group 1 · 22:00", "Group 2 · 22:30", "Group 3 · 23:00". It's then easier to match the time the update notes' table gives your server.
+- **Official or community.** A card whose times come from official notes now says *Official schedule*, the rest *Community forecast*.
+  - Official: the Global siege and its bosses, and Argo; Korea's and Taiwan's siege and Watcher Kaira; Korea's Guardian General Nahma.
+  - Community: the rifts, the Shugo Festival, Dimensional Invasion, the Global Watcher Kaira and Nahma, and Taiwan's Nahma, whose days the notes don't give.
+
 ## Korea's and Taiwan's siege and Watcher Kaira times follow the official notes (0.2.554)
 
 **The Timers page and the overlay's event strip now show Korea's and Taiwan's Abyss schedule as their official update notes of 11 November give it.** The bundled schedule still had the times from before that update.

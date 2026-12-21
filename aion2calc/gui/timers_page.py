@@ -593,6 +593,8 @@ class TimersPage(QWidget):
         if found < 0:
             self.region = ""
         self.group_box.blockSignals(True)
+        for number in ("1", "2", "3"):                                    # "Group 2 · 22:30" (0.2.555)
+            self.group_box.setItemText(self.group_box.findData(number), timers.group_label(catalog, number))
         self.group_box.setCurrentIndex(max(0, self.group_box.findData(self.group)))
         self.group_box.blockSignals(False)
         accent = theme.COLORS["accent"]

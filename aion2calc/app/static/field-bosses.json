@@ -67,6 +67,6 @@
     {"name": "Executor Argo", "faction": "abyss", "zone": "Archipelago of Siel's Wings · Siel's Heart", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update). Korea and Taiwan removed it on 11 November 2026.", "checked_in_game": false},
     {"name": "Executor Kaira", "faction": "abyss", "zone": "Sulfur Tree Island · Branding Island", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update). Korea and Taiwan removed it on 11 November 2026.", "checked_in_game": false},
     {"name": "Guardian Lord Nahma", "faction": "abyss", "zone": "Chaotic Lower Reshanta (three spawn points)", "level": 65, "respawn_minutes": null, "schedule": "Global: Fri and Sun 21:00 server time. See Regional event timers above.", "checked_in_game": false},
-    {"name": "Argo, the Spirit King", "faction": "abyss", "zone": "Chaotic Lower Reshanta", "level": 65, "respawn_minutes": null, "schedule": "Global: daily at 10:30 and 22:30 server time (official, since the 4 November 2026 update).", "checked_in_game": false}
+    {"name": "Argo, the Spirit King", "faction": "abyss", "zone": "Chaotic Lower Reshanta", "level": 65, "respawn_minutes": null, "schedule": "Global: daily at 10:30 and 22:30 server time (official, since the 4 November 2026 update). See Regional event timers above.", "checked_in_game": false}
   ]
 }
