@@ -987,11 +987,16 @@ When the app starts, a background sync checks for new and changed data. The sync
   offered it; the titles listing's Heroic titles were left out. The skill
   option tables gained the Brawler's section, which the reader took for more of
   the Chanter's skills, along with its "5 skills · 20% each" line. The reader
-  now knows both, and leaves a separator ("◆") out of a pool. At the first
-  launch of 0.2.548 the sync reads those items' pages again, drops separators
-  from the stored pools in place, and reads the titles listing again. The
-  bundled arcana pools gain the Brawler's and Season 2's new arcana sets
-  (Indomitability, Protection and Punishment).
+  now knows both, and leaves a separator ("◆") out of a pool. The pages also
+  dropped the facts table (category, item level, enhance cap), so every item
+  read since had none and the planners offered it at +0 only; the reader now
+  takes them from the page's description, which gives the same facts (they
+  match the table on all 2,024 items that had both). At the first launch of
+  0.2.548 the sync reads those Heroic items' pages again, fills in stored
+  items' facts from their descriptions and drops separators from the stored
+  pools in place, and reads the titles listing again. The bundled arcana pools
+  gain the Brawler's and Season 2's new arcana sets (Indomitability, Protection
+  and Punishment), and the bundled item catalog Season 2's items.
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit. Since 0.2.537 that
   reading counts the skill's options as the PvP mode does: a buff's stats while it

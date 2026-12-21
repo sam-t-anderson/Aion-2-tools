@@ -214,26 +214,35 @@ class Sync:
     def _repair_season_2(self, conn) -> None:
         """What syncs stored while metabot's Season 2 pages read wrong (fixed in 0.2.548): Heroic items without a grade
         or a category and skill pools holding the Brawler's section are fetched again; separators in a pool go in
-        place; titles without a Heroic one are read again, as the listing's Heroic titles were left out."""
+        place, and an item stored without its facts (category, levels, enhance cap) takes them from its description;
+        titles without a Heroic one are read again, as the listing's Heroic titles were left out."""
         import json
         from ..paths import user_data
         again, cleaned = [], []
-        for slug, data in conn.execute("SELECT slug, data FROM items").fetchall():
+        for slug, data, lastmod in conn.execute("SELECT slug, data, lastmod FROM items").fetchall():
             item = json.loads(data)
             if heroic_unread(item) or misread_pools(item):
                 again.append(slug)
-            elif clean_pools(item):
-                cleaned.append((slug, item))
+                continue
+            changed = clean_pools(item)
+            if not item.get("meta") and metabot.description_facts(item):
+                # the facts table Season 2's pages dropped, from the stored description: no fetch
+                item["meta"] = metabot.description_facts(item)
+                item["category"] = item.get("category") or item["meta"]["Category"]
+                item["item_level"] = item.get("item_level") or int(item["meta"]["Item Level"])
+                changed = True
+            if changed:
+                cleaned.append((slug, item, lastmod))
         if again:
             with conn:
                 conn.executemany("UPDATE items SET lastmod=NULL WHERE slug=?", [(s,) for s in again])
             self.state.changed["items_read_again"] = len(again)
         if cleaned:
             with conn:
-                conn.executemany("UPDATE items SET data=? WHERE slug=?",
-                                 [(json.dumps(item, ensure_ascii=False), slug) for slug, item in cleaned])
-            self.repaired_items = [slug for slug, _ in cleaned]
-            self.state.changed["item_pools_cleaned"] = len(cleaned)
+                for _slug, item, lastmod in cleaned:
+                    store.upsert_item(conn, item, lastmod)
+            self.repaired_items = [slug for slug, _, _ in cleaned]
+            self.state.changed["items_repaired_in_place"] = len(cleaned)
         if (user_data() / "global" / "titles.json").exists():
             if not any(t.get("grade") == "Heroic" for t in read_json("global", "titles.json")):
                 with conn:

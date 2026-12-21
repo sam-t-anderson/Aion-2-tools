@@ -198,10 +198,55 @@ def parse_top_players(lines: list[str], cls: str) -> dict:
     return out
 
 
+#: An item page's facts as its structured description gives them: "<Name> is a <Grade> <Category> in AION 2 with item
+#: level N, usable from character level M. It can be enhanced to +K". Season 2's pages (December 2026) dropped the
+#: facts table the reader took them from: until 0.2.548 an item read since then had no category, no levels and no
+#: enhance cap, so a planner offered it at +0 only.
+_FACTS = re.compile(r" is an? (\w+) (.+?) in AION 2 with item level (\d+), usable from character level (\d+)\."
+                    r"(?: It can be enhanced to \+(\d+))?")
+#: the class a weapon category belongs to, which the facts table named
+_WEAPON_CLASS = {"Greatsword": "Gladiator", "Longsword": "Templar", "Dagger": "Assassin", "Bow": "Ranger",
+                 "Spellbook": "Sorcerer", "Orb": "Spiritmaster", "Mace": "Cleric", "Staff": "Chanter"}
+
+
+def description_facts(item: dict) -> dict:
+    """The facts table an item page no longer has, from its description: Category, Item Level, Required Level, Max
+    enhance (the description's cap, then in brackets the enhancement table's last step where Amplified Enhancement
+    goes past it: "+15 (+20)", as the table read) and a weapon's Class. Empty when the description has none (a
+    material, a theostone)."""
+    m = _FACTS.search(item.get("description") or "")
+    if not m:
+        return {}
+    _grade, category, level, required, cap = m.groups()
+    meta = {"Category": category, "Item Level": level, "Required Level": required}
+    if cap and int(cap):                     # an arcana card's "+0": the table gave none, and the planners take +5
+        steps = len(item.get("enchant") or [])
+        meta["Max enhance"] = f"+{cap}" + (f" (+{steps})" if steps > int(cap) else "")
+    if category in _WEAPON_CLASS:
+        meta["Class"] = _WEAPON_CLASS[category]
+    return meta
+
+
+def _described(lines: list[str]) -> dict:
+    """The page's name, icon and description, from its structured data."""
+    ld = next((x for x in lines if x.startswith('{"@context"') and '"Thing"' in x), None)
+    if ld:
+        import json as _json
+        try:
+            j = _json.loads(ld)
+            return {"name": j.get("name"), "icon": j.get("image"), "description": j.get("description")}
+        except ValueError:
+            pass
+    return {}
+
+
 def item(slug: str, cache: bool = True) -> dict:
     """Fixed stats, random stat pool and enchant table of a global item."""
     lines = text_lines(flight(fetch(f"{BASE}/items/{slug}", cache=cache)))
-    return _parse_item(lines, slug)
+    out = _parse_item(lines, slug)
+    if not out["meta"]:
+        out["meta"] = description_facts({**out, **_described(lines)})
+    return out
 
 
 def item_full(slug: str, cache: bool = False) -> dict:
@@ -218,16 +263,9 @@ def item_full(slug: str, cache: bool = False) -> dict:
             if m:
                 bonuses[int(m.group(1))] = lines[k + 1]
         out["set"] = {"name": lines[sb][: -len(" set bonus")], "bonuses": bonuses}
-    ld = next((x for x in lines if x.startswith('{"@context"') and '"Thing"' in x), None)
-    if ld:
-        import json as _json
-        try:
-            j = _json.loads(ld)
-            out["name"] = j.get("name")
-            out["icon"] = j.get("image")
-            out["description"] = j.get("description")
-        except ValueError:
-            pass
+    out.update(_described(lines))
+    if not out["meta"]:
+        out["meta"] = description_facts(out)
     name = out.get("name")
     if name and name in lines:
         i = lines.index(name)
@@ -239,7 +277,8 @@ def item_full(slug: str, cache: bool = False) -> dict:
             gi = head.index(out["grade"])
             out["category"] = head[gi + 1] if gi + 1 < len(head) and not head[gi + 1].startswith("Item Level") \
                 else out["meta"].get("Category")
-    out.setdefault("category", out["meta"].get("Category"))
+    if not out.get("category"):
+        out["category"] = out["meta"].get("Category")
     return out
 
 

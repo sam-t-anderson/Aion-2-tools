@@ -252,7 +252,8 @@ def _heroic_page(monkeypatch, pools):
     """An item page as Season 2 shows a Heroic one: the grade word under the name, then the slot."""
     from aion2calc.scrape import metabot
     ld = json.dumps({"@context": "https://schema.org", "@type": "Thing", "name": "Test Earrings",
-                     "description": "Test Earrings is a Heroic Earrings in AION 2 with item level 118."})
+                     "description": "Test Earrings is a Heroic Earrings in AION 2 with item level 118, usable from "
+                                    "character level 45. It can be enhanced to +20 and rolls 6 random stats."})
     lines = (["Test Earrings", ld, "Test Earrings", "Heroic", "Earrings", "Item Level 118", "Fixed stats",
               "Attack", "+40", "Random skill options"] + pools + ["Similar items"])
     monkeypatch.setattr(metabot, "fetch", lambda url, **kw: "")
@@ -272,6 +273,8 @@ def test_a_heroic_item_reads_its_grade_and_slot_and_the_brawlers_pool_is_its_own
     metabot = _heroic_page(monkeypatch, BRAWLER_AFTER_CHANTER)
     item = metabot.item_full("test-earrings")
     assert item["grade"] == "Heroic" and item["category"] == "Earrings" and item["item_level"] == 118
+    # the page has no facts table, as none has since Season 2's: they come from the description
+    assert item["meta"] == {"Category": "Earrings", "Item Level": "118", "Required Level": "45", "Max enhance": "+20"}
     pools = item["skill_pools"]
     assert pools["chanter"]["skills"] == ["Crossguard", "Impact Hit"]
     assert pools["chanter"]["chances"] == {"Crossguard": 0.5, "Impact Hit": 0.5}
@@ -354,6 +357,51 @@ def test_the_sync_reads_again_what_season_2s_pages_stored_wrong(home, tmp_path, 
     assert read_json("global", "arcana_skill_pools.json")["chalice-of-vigor"]["chanter"]["skills"] == \
         ["Crossguard", "Impact Hit"]
     assert any(t["grade"] == "Heroic" for t in read_json("global", "titles.json"))
-    assert state.changed["items_read_again"] == 2 and state.changed["item_pools_cleaned"] == 1
+    assert state.changed["items_read_again"] == 2 and state.changed["items_repaired_in_place"] == 1
     again = sync.Sync(db_path=db).run()                     # once read right, nothing is read again
-    assert "items_read_again" not in again.changed and "item_pools_cleaned" not in again.changed
+    assert "items_read_again" not in again.changed and "items_repaired_in_place" not in again.changed
+
+
+DESCRIBED = ("Abyssal Claymore is a Unique Greatsword in AION 2 with item level 86, usable from character level 45. It "
+             "can be enhanced to +15 and rolls 4 random stats on top of its fixed stats.")
+
+
+def test_an_items_facts_come_from_its_description_as_the_table_gave_them():
+    """Season 2's pages have no facts table: every item read since had no category, levels or enhance cap, so the
+    planners offered it at +0. The description holds them; Amplified Enhancement's steps past the cap come from the
+    enhancement table's length ("+15 (+20)", as the table read them); an arcana card's "+0" is no cap."""
+    from aion2calc.plan import items as I
+    from aion2calc.scrape import metabot
+    claymore = {"description": DESCRIBED, "enchant": [{}] * 20}
+    facts = metabot.description_facts(claymore)
+    assert facts == {"Category": "Greatsword", "Item Level": "86", "Required Level": "45", "Max enhance": "+15 (+20)",
+                     "Class": "Gladiator"}
+    assert I.max_enchant({"meta": facts}) == 20
+    assert metabot.description_facts({"description": DESCRIBED, "enchant": [{}] * 15})["Max enhance"] == "+15"
+    card = {"description": "Chalice of Vigor is a Unique Chalice in AION 2 with item level 80, usable from character "
+                           "level 45. It can be enhanced to +0."}
+    assert "Max enhance" not in metabot.description_facts(card)
+    assert metabot.description_facts({"description": "Lesser Training Arcana is a Common Materials in AION 2."}) == {}
+
+
+def test_the_sync_puts_back_an_items_facts_from_its_description(home, tmp_path, monkeypatch):
+    """An item stored without its facts takes them from its stored description at launch, with no fetch."""
+    from aion2calc.db import store, sync
+    from aion2calc.scrape import metabot
+    bare = {"slug": "abyssal-claymore", "name": "Abyssal Claymore", "grade": "Unique", "category": None,
+            "item_level": None, "meta": {}, "fixed": {"Accuracy": "+100"}, "enchant": [{"step": "x", "stats": "y"}] * 20,
+            "description": DESCRIBED}
+    db = tmp_path / "s.db"
+    conn = store.connect(db)
+    with conn:
+        store.upsert_item(conn, bare, "2026-12-16T00:00:00.000Z")
+    monkeypatch.setattr(metabot, "sitemap", lambda name: {})
+    monkeypatch.setattr(metabot, "category_slugs", lambda cat: [])
+    monkeypatch.setattr(metabot, "titles", lambda fresh=False: [])
+    monkeypatch.setattr(sync.Sync, "_classes", lambda self, conn, pages: [])
+    state = sync.Sync(db_path=db).run()
+    got = store.item(conn, "abyssal-claymore")
+    assert got["meta"]["Max enhance"] == "+15 (+20)" and got["category"] == "Greatsword" and got["item_level"] == 86
+    row = conn.execute("SELECT category, item_level, class_name, lastmod FROM items WHERE slug='abyssal-claymore'").fetchone()
+    assert tuple(row) == ("Greatsword", 86, "Gladiator", "2026-12-16T00:00:00.000Z")
+    assert state.changed["items_repaired_in_place"] == 1
