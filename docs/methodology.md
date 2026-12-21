@@ -60,6 +60,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Stigma slots | 5 (Lv 22/27/32/37, and 45: the fifth since the 25 November 2026 patch, whose notes do not give its level) | client data; [the patch notes](#the-25-november-2026-patch-02510) |
 | Daevanion Crystal points | **360** is the example PvE budget, including level, dungeon, quest and other progression sources; it is configurable and is not a verified maximum | metabot board guide; the global top-player "most common" board spends 351 |
 | Daevanion boards | Nezekan (134), Zikel (134), Vaizel (134), Triniel (168) share the crystal pool; Ariel (232, PvE) and Azphel (232, PvP) open at level 45 and each use their own currency, Daevanion Crystal: Ariel and Daevanion Crystal: Azphel | client data |
+| Daevanion boards since Season 2 | Marchutan (232) after Azphel, at level 45, on a crystal of its own; no budget is reported for it, so the search re-places the points a build holds there ([below](#character-budgets-and-legal-allocations)) | client data |
 | Daevanion Crystal: Ariel | The character's own total (its profile's spend, or the total entered); class optimizations take the highest total the server reports, else none. Its own budget (`--ariel-points`) | official profiles, server progression |
 
 **The Ariel board (0.2.381).** The global client's 4 November 2026 data adds a sixth board to every class, board x5 between
@@ -81,6 +82,21 @@ My Character; a class optimization in the planner takes the field's value, else 
 for the class (servers before aion2logs 0.2.166 report none, and then none is spent). Community comparisons keep their
 skill, stigma and Daevanion budgets and the four crystal boards: a submitted build leaves its Ariel and Azphel nodes,
 and clients before 0.2.381 would refuse a scope with a fourth budget.
+
+**The Marchutan board and the Azphel board's PvP damage (0.2.549).** Season 2 (16 December 2026) adds a seventh board to
+every class, after Azphel: Marchutan, at level 45 and on a crystal of its own, 152 nodes for 232 points like Ariel's and
+Azphel's. Its stats serve PvE and PvP alike. Filled, it gives Attack +66, Critical Hit +105, Accuracy +105 and Weapon
+Damage Boost +6 % (four +1.5 % nodes), with Block +105, Critical Hit Resist +105, Defense +660, HP +1,600 and Weapon
+Damage Tolerance +6 %, and four kinds of node the model has nothing for (Iron Wall, Restoration and the two that ignore
+them, and a share of maximum HP). An imported character's Marchutan nodes were already counted, but only their Attack
+and Critical Hit: the node map (`model.character.DAEV_MAP`) had no Accuracy, Weapon Damage Boost or Block. It has them
+now, and the whole board raises a typical Sorcerer's boss DPS by about 10 %. The Azphel board's PvP Attack (+72), PvP
+Damage Boost (+6 %) and PvP Evasion (+72) weren't mapped either, though its PvP Accuracy has been since 0.2.387; they
+count now, against players only (+11 % PvP DPS for the whole board); its PvP Critical Hit (+120) has no field in the
+model yet. No source reports how much Marchutan crystal players have, so the board has no budget of its own: the
+search re-places the points a build already holds there (an imported character's), on the build's stat weights, as it
+does an Ariel budget (`Optimizer._other_boards`), and a build without Marchutan nodes gets none. The bundled builds
+hold no Marchutan or Azphel nodes, so their numbers don't change.
 
 **Season 2's arcana: Scales and three new sets (0.2.550).** Season 2 (16 December 2026) adds a sixth arcana slot,
 Scales, and three sets beside Vigor and Magic: Punishment, Protection and Indomitability, each with a card for every
@@ -4032,8 +4048,10 @@ Cold Snap's cooldown, which Season 2's tooltip puts after Chill's time, and Bitt
 now follows the 16 December patch notes and the Season 2 tooltips:
 
 * *Hellfire*: its use grants Overheated for 7 s, and it deals 150 % more while Overheated is active; a press while
-  Overheated is still up removes it. The kit takes it that every press lands in the Overheated its own use grants:
-  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. The other reading, only a
+  Overheated is still up removes it. The kit took it that every press lands in the Overheated its own use grants:
+  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. A Season 2 recording
+  showed it wrong in 0.2.547: only a press within an earlier press's Overheated gains it
+  ([below](#hellfires-overheated-from-a-season-2-recording-02547)). The other reading, only a
   second press within 7 s gaining it, which a 30 to 45 s cooldown hardly allows, would leave Hellfire about 20 % weaker
   than before Season 2, a cut the notes don't announce. The archived fidelity comparison with the top Korean dummy
   logs (the Korean client got Season 2 in January 2026) had Hellfire at 21.4 % of the damage against 8.6 % in the kit
@@ -4077,6 +4095,38 @@ also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,52
 38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
 Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
 train, the basic chain, Winter's Illusion's share) are from the recordings before it.
+
+### Hellfire's Overheated, from a Season 2 recording (0.2.547)
+
+The first public upload with a Sorcerer since Season 2 (a party of seven in one of its new dungeons: five boss fights
+and two others) settles how Overheated works. The Sorcerer pressed Hellfire 73 times, each a charged press of two hits.
+Read by the notes' rule, where a press without Overheated grants it for 7 s and a press while it is up removes it,
+17 presses came while it was up. Their plain hits (no Critical Hit, Perfect or Double) are 2.61 times the other
+presses' by median (250,076 against 95,854 damage; 13 and 43 hits), and the two groups don't overlap: the smallest
+boosted plain hit (159,357) is above the largest other one (140,477). So the press that grants Overheated lands at its
+base, the next press within 7 s deals 150 % more and grants none, and the press after that lands at its base again
+(one came 6.6 s after a boosted press, at its base). The kit took every press to land in its own Overheated; it now
+boosts a press only while an earlier press's Overheated is up, and removes it then (`kit.sorcerer`,
+`ASSUME["hellfire_heat"]` stays 2.5). Overheated raises Hellfire alone: the player's other skills hit as hard inside
+it as outside (by median, Firestorm 1.10 times, Blaze 1.17, Fire Wall 1.00, Cold Storm 0.93).
+
+Presses within 7 s of each other are common because Firestorm's level-12 option takes 2 s off Hellfire's 45 s
+cooldown for each fireball: the recorded Sorcerer pressed Hellfire every 8.7 s by median, 19 of 68 gaps under 7 s.
+Hellfire's base looks right: its recorded hits at their base are 6.3 times the same player's Blaze hits, against about
+5.8 from the kit's values at levels 16 to 20. The recording's Hellfire is 37 to 45 % of the player's damage in its five
+boss fights, a fire build (Blaze 15 to 20 %, Fire Wall 6 to 10 %) unlike the bundled build, which also leans on
+Bittercold Wind. The Korean dummy logs' Hellfire share (21.4 %), which 0.2.527 read as every press boosted, comes from
+other builds pressing faster (24 hits a minute). This is one player's fight; more Season 2 Sorcerer fights should
+confirm it ([roadmap](COMBAT_ROADMAP.md#-outstanding--still-to-build-or-verify)).
+
+**What it gives.** Hellfire is now a quarter of the bundled boss build's damage, not two fifths: the build (the class
+comparison's, also the Sorcerer's example in `results/sorcerer_l45`) reads 63,316 boss DPS against 78,043, with Hellfire
+25 % of it (39 %) in 20 charged presses, 3 of them in Overheated. A new search found nothing better (56,793), so the
+build stays, re-evaluated. The class comparison's typical top build reads 41,888 (54,113), and the typical build's
+default priority 12,936 (13,692). The PvP mode doesn't read Overheated, so the PvP numbers don't change. Against the
+Korean dummy logs the typical build's shares overlap less (58 % against 67 %: Hellfire 9.5 % against their 21.4 %), as
+expected of a build that presses Hellfire far less often than those players (uncharged, 5 times in its three-minute boss
+fight, where they land 24 Hellfire hits a minute).
 
 ## The Spiritmaster on Season 2 (0.2.528)
 

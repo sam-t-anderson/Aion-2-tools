@@ -8,6 +8,15 @@
 - **The slot text was out of date:** Chalice rolls any skill, not only actives. Scales does too.
 - **Not modelled yet:** the sets' 2- and 4-piece bonuses, such as Primal Vigor's +150 PvE Attack and Punishing Overture's +5% Boss Damage Boost, which apply only while HP is 70% or more.
 
+## The Marchutan board counts in full, and the Azphel board's PvP damage (0.2.549)
+
+**An imported character's Marchutan board now counts in full.** Season 2 added a seventh Daevanion board, Marchutan, which opens at level 45 and takes a crystal of its own. The app counted only its Attack and Critical Hit and dropped its Accuracy, Weapon Damage Boost and Block.
+
+- **The whole board** raises a typical Sorcerer's boss DPS by about 10%. Weapon Damage Boost is the biggest part: four +1.5% nodes.
+- **The optimizer now places your Marchutan points too.** Nothing reports how many Marchutan crystals players have, so it spends the points your character already has on that board, in the best places for your build, instead of leaving those nodes where they are. A build with no Marchutan nodes gets none.
+- **The Azphel board's PvP damage counts too:** its PvP Attack, PvP Damage Boost and PvP Evasion count against players. The whole board adds about 11% to PvP DPS. Its PvP Critical Hit doesn't count yet.
+- **The bundled builds don't change.** None of them has Marchutan or Azphel nodes.
+
 ## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
 
 **The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.
@@ -18,6 +27,23 @@
 - **On the first launch of 0.2.548** the database sync reads those Heroic item pages and the titles list again. It fills in the missing facts and removes the separators from the skill options it already stored, without fetching anything. Your other stored items aren't fetched again.
 - **The bundled item catalog** (what a new install starts from, and the web build workspace's items) now includes Season 2's items: 2,374 items, 293 of them new, 95 of those Heroic.
 - **The bundled arcana skill pools** now include the Brawler and Season 2's three new arcana sets: Indomitability, Protection and Punishment.
+
+## Hellfire's Overheated as a Season 2 recording shows it (0.2.547)
+
+**Only a Hellfire pressed while an earlier one's Overheated is up deals 150% more, and that press uses up the Overheated.** The app had boosted every Hellfire, which overstated the Sorcerer. The first public Season 2 Sorcerer fight settles it.
+
+- **What the recording shows:** of 73 Hellfire presses, the 17 made while an earlier press's Overheated was up (it lasts 7 seconds) hit 2.6 times harder. The press that grants Overheated lands at its base, and so does the press after a boosted one. Other skills don't hit harder during Overheated.
+- **The Sorcerer reads lower:**
+
+  | Build | Before | Now |
+  |---|---:|---:|
+  | Bundled boss build (also the Sorcerer example) | 78,043 | 63,316 |
+  | Class comparison's typical top build | 54,113 | 41,888 |
+  | Typical build, default priority | 13,692 | 12,936 |
+
+  Hellfire drops from 39% to 25% of the bundled build's damage. A new search found no better build, so the bundled build stays with its numbers updated. PvP numbers don't change.
+- **The example's macro is re-planned:** key 2 holds Fire Wall, Element Enhancement and Bittercold Wind; key 3 Frost, Winter's Shackles, Cold Storm and Wish of Concentration; key 4 Blaze and Firestorm; key 5 Delayed Explosion, Frost Burst and Flame Scattershot.
+- **The roadmap** now lists what to re-measure once more Season 2 fights are recorded: the Spiritmaster's Spirits' basic attacks, Hellfire's Overheated with more players, and the Brawler's kit. It also lists the arcana set bonuses, which wait on an in-game check.
 
 ## Better bundled builds for the Gladiator (0.2.546)
 

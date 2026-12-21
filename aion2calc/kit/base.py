@@ -23,6 +23,10 @@ STIGMA_SPEC_LEVELS = (5, 10, 15, 20)
 #: Azphel), so their points are budgets of their own.
 CRYSTAL_BOARDS = ("Nezekan", "Zikel", "Vaizel", "Triniel")
 ARIEL = "Ariel"
+#: Season 2's level-45 board (16 December 2026), on a crystal of its own like Ariel's and Azphel's: Attack, Critical
+#: Hit, Accuracy and Weapon Damage Boost for PvE and PvP alike, and defences. No budget is reported for it, so the
+#: search re-places the points a build already holds there (0.2.549).
+MARCHUTAN = "Marchutan"
 
 
 def sp_to_reach(level: int) -> int:

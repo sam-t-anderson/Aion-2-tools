@@ -139,7 +139,8 @@ def _board_images(cd, build, comm, out: Path, daev_budget: int) -> None:
     for k, v in sorted(raw.items(), key=lambda kv: -kv[1]):
         rule_pct = k in ("CombatSpeed", "CoolTimeDecrease", "AmplifyAllDamage", "AmplifyCriticalDamage",
                          "AdditionalHitRate", "DecreaseDamage", "DecreaseCriticalDamage", "AdditionalHitResistRate",
-                         "PvEAmplifyDamage", "BossNpcAmplifyDamage", "PvEDecreaseDamage", "BossNpcDecreaseDamage")
+                         "PvEAmplifyDamage", "BossNpcAmplifyDamage", "PvEDecreaseDamage", "BossNpcDecreaseDamage",
+                         "PvPAmplifyDamage", "PvPDecreaseDamage", "AmplifyWeaponDamage", "DecreaseWeaponDamage")
         board_lines.append(f"{labels.get(k, k)}: +{v / 100:.1f}%" if rule_pct else f"{labels.get(k, k)}: +{v:g}")
     render_boards(cd, build.daevanion, str(out / "images" / "daevanion_optimized.png"),
                   f"{cls.capitalize()} L45 (global) — optimized Daevanion ({build.daevanion_cost(cd)}/{daev_budget} pts)",
