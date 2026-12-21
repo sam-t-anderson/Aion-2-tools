@@ -17,7 +17,7 @@ from .opt.bonus import trim, valid_pool
 from .paths import list_names, bundled_model_data
 from .presets import BUDGETS, InvalidPreset, candidate as legacy_candidate, parse
 
-MODEL_VERSION = "0.3.13"  # Bump for evaluator/model changes, not capture/UI releases.
+MODEL_VERSION = "0.3.14"  # Bump for evaluator/model changes, not capture/UI releases.
 # 0.3.0: hand-written kits for all eight classes (was sorcerer only) — see aion2calc/kit/.
 # Changes every class's modeled rotation, so the server re-scores all presets under it.
 # 0.3.3: kit action times measured from recorded casts (0.2.307) and each class's recorded
@@ -51,6 +51,11 @@ MODEL_VERSION = "0.3.13"  # Bump for evaluator/model changes, not capture/UI rel
 # fifth supporting effect (16) and the third slot (20). A build's own levels are still trained with points.
 # 0.3.13: the Templar's Poach action time measured again from 72 recorded Templars (0.2.355): 0.43 s,
 # was 0.50. The bundled Templar build never presses it, so it is unchanged.
+# 0.3.14 (0.2.558): the evaluator changes since 0.2.355, which kept 0.3.13: the stagger skills, Multi-Hit (and none
+# on procs and summon hits, 0.2.544), Illusive Clone and the boss parries; Season 2's data and kits for every class
+# (0.2.518-0.2.530), its element damage (0.2.523), its PvE-only changes kept out of PvP (0.2.532), the options and
+# damage over time read from tooltips (0.2.535-0.2.545), and the boss kits' consecutive uses (0.2.557). Each
+# class's data fingerprint changed with Season 2 too, so a scope opened since then is opened again once.
 VERSION = 2
 POLICY_VERSION = 1
 MODES = {"pve": ("boss", "dummy"), "pvp": ("pvp", "pvp_burst")}

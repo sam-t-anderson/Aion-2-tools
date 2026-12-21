@@ -1,3 +1,10 @@
+## The community comparisons' model version catches up (0.2.558)
+
+**The community build comparisons now say which model scored them.** Each comparison names the model version it was scored with. That stayed 0.3.13, from 0.2.355, though the model has changed a lot since: the stagger skills, Multi-Hit, Illusive Clone and the boss parries, Season 2's data and kits for every class with its element damage, the PvP values, the tooltip options and damage over time, and now the boss kits' extra presses. It's 0.3.14 now.
+
+- **The comparisons start fresh once,** with their winners scored under today's model. They would have anyway: the log server's move to a Season 2 analyzer changes every class's data fingerprint. With the version moved before that deploy, the reset happens once, not twice.
+- **The bundled PvP builds are the same builds with the same scores,** now labelled with the new model.
+
 ## Ambush, Marking Shot and Explosion Trap's extra presses count in boss fights (0.2.557)
 
 **Three skill options that let you press a skill again before its cooldown starts now count in boss fights.** The PvP mode already counted them, but the boss calculations pressed these skills once a cooldown whatever the option said.

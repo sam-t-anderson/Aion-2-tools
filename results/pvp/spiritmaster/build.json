@@ -164,7 +164,7 @@
  "score": 50132.91164629022,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "spiritmaster",
   "mode": "pvp",
   "budgets": {
@@ -187,7 +187,7 @@
   "calibration": "disabled",
   "note": "Common-loadout comparison using the highest server-reported resources for this class, pooled across available region/build contexts. Reports and allocated lower bounds are not verified game caps. Each scenario contributes 50% of modeled DPS. Scores compare only the same class, mode and scope. Personal gear, Genus and survival constraints are excluded. Best evaluated eligible candidate, not proof of a global optimum.",
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "97dba537f4393d838bc51eb60c387b51fd79252ba6d6949f8ba18660352424b4"
+  "scope": "3bc0c92ec80244a840b2760255084a4ab546cf8f3bc051f5514d7a4d92d15599"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1583,8 +1583,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "97dba537f4393d838bc51eb60c387b51fd79252ba6d6949f8ba18660352424b4",
+  "model": "0.3.14",
+  "scope": "3bc0c92ec80244a840b2760255084a4ab546cf8f3bc051f5514d7a4d92d15599",
   "policy_version": 2
  },
  "candidate_generation": {

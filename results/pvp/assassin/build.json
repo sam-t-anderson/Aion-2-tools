@@ -164,7 +164,7 @@
  "score": 19317.386182282906,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.13",
+  "model": "0.3.14",
   "class": "assassin",
   "mode": "pvp",
   "budgets": {
@@ -191,7 +191,7 @@
    "per_skill": 6
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "a284f6dd98c8c103596cdd3eab4145de0b0075c4d371c5d5b0a6e89b45766168"
+  "scope": "7de9a75483394fd6c217081e6e161e9030dcc7e904fa6ad3e91458ab705bfaee"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1795,8 +1795,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.13",
-  "scope": "a284f6dd98c8c103596cdd3eab4145de0b0075c4d371c5d5b0a6e89b45766168",
+  "model": "0.3.14",
+  "scope": "7de9a75483394fd6c217081e6e161e9030dcc7e904fa6ad3e91458ab705bfaee",
   "policy_version": 2
  },
  "candidate_generation": {
