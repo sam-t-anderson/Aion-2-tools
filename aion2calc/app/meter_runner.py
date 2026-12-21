@@ -203,6 +203,8 @@ class Runner:
         self.diagnostic_export = None
         self.marks = []           # labelled moments of this capture (0.2.365)
         self.candidates = None    # the candidate-mark scanner while raw TCP is recorded (0.2.366)
+        self.roadmap = None       # the roadmap-moment scanner while Roadmap diagnostics records (0.2.559)
+        self.roadmap_rows = []    # the roadmap moments this capture held
         self._mark_seq = 0
         self._exported_recorder = None
         self._capture_generation = 0
@@ -273,6 +275,7 @@ class Runner:
         self._capture_generation += 1
         self.diagnostic_export = None
         self.marks = []
+        self.roadmap_rows = []
         self._mark_seq = 0
         from ..meter.diagnostics import Recorder, RecordingSwitch
         if self.recorder is not None:
@@ -291,6 +294,8 @@ class Runner:
         # Candidate marks (0.2.366) are offered only while raw TCP is recorded: without the payloads a mark points at nothing.
         from .candidate_marks import CandidateScanner
         self.candidates = CandidateScanner() if self.recorder is not None else None
+        from .roadmap_diagnostics import RoadmapScanner
+        self.roadmap = RoadmapScanner() if self.recorder is not None and self._roadmap_setting() else None
         if self._continuing:
             self._spawn_flush()               # write the stopped part as the closed part it is
         self._last_packet_at = self._last_combat_at = None
@@ -543,6 +548,8 @@ class Runner:
                 self.session.observe(engine, events, timestamp_ms=timestamp_ms)
                 if self.candidates is not None:
                     self._scan_candidates(engine, events, timestamp_ms)
+                if self.roadmap is not None:
+                    self._scan_roadmap(engine, events, timestamp_ms)
             else:
                 events = list(decoder.feed(payload))
                 for event in events:
@@ -992,6 +999,28 @@ class Runner:
                 self.export_diagnostics()
             except (OSError, ValueError, TypeError) as exc:
                 self.diagnostics["archive_error"] = f"{type(exc).__name__}: {exc}"
+            else:
+                self._roadmap_after_capture()
+
+    def _roadmap_after_capture(self) -> None:
+        """Roadmap diagnostics on: the ended capture's ZIP goes in the private upload queue when it held a roadmap
+        moment (it is deleted otherwise, unless Record TCP payloads keeps every ZIP), and the queue is sent in the
+        background. Nothing here may cost the capture."""
+        if not self._roadmap_setting() or not self.diagnostic_export:
+            return
+        if getattr(self, "_roadmap_generation", None) == self._capture_generation:
+            return                        # a stop archives from two places: the capture is handled once
+        self._roadmap_generation = self._capture_generation
+        try:
+            from .. import __version__
+            from . import roadmap_diagnostics
+            done = roadmap_diagnostics.after_capture(self.diagnostic_export, list(self.roadmap_rows),
+                                                     keep_local=self._record_packets_only(), app_version=__version__)
+            self.diagnostic_export = {**self.diagnostic_export, "roadmap": done}
+            if done.get("queued"):
+                roadmap_diagnostics.process_in_background()
+        except Exception as exc:
+            self.diagnostics["roadmap_upload_error"] = f"{type(exc).__name__}: {exc}"[:300]
 
     # Labelled moments (0.2.365): what the player saw happen, stamped on the capture's clock, so a recording's
     # raw TCP and its saved log can be read against it: a shield soaking a hit, an interrupted cast, a miss, a
@@ -1044,6 +1073,17 @@ class Runner:
         except Exception as exc:                      # a detector's slip must never cost a capture
             self.diagnostics.setdefault("candidate_scan_error", f"{type(exc).__name__}: {exc}"[:300])
             self.candidates = None
+
+    def _scan_roadmap(self, engine, events, timestamp_ms) -> None:
+        """Note this packet's roadmap moments (roadmap_diagnostics.py); a scanner failure is noted once and never
+        touches the capture."""
+        try:
+            rows = self.roadmap.observe(self.session, engine, events, timestamp_ms)
+            if rows:
+                self.roadmap_rows.extend(rows)
+        except Exception as exc:
+            self.diagnostics.setdefault("roadmap_scan_error", f"{type(exc).__name__}: {exc}"[:300])
+            self.roadmap = None
 
     def decide_mark(self, mark_id: int, accept: bool, label=None, note=None) -> list:
         """Confirm a candidate (it becomes an ordinary mark, with the label and note the player chose) or dismiss
@@ -1136,6 +1176,7 @@ class Runner:
             diagnostic["display_context_cached_at"] = cached.get("at")
             result = {"source": self.source_name, "running": self.running,
                       "error": self.error, "diagnostics": diagnostic, "marks": [dict(m) for m in self.marks],
+                      "roadmap": [dict(r) for r in self.roadmap_rows],
                       "automatic_context": cached.get("automatic_context"),
                       "catalog_coverage": cached.get("catalog_coverage")}
         finally:
@@ -1751,15 +1792,44 @@ class Runner:
         self.save_records = bool(ui.get("meter_save_records", True))
         self.overlay_targets = target_filter(name for name, key in (("boss", "overlay_boss_only"), ("player", "overlay_pvp_only"))
                                              if ui.get(key) is True)
-        self._apply_packet_recording(ui.get("meter_record_packets") is True)
+        self._apply_packet_recording(ui.get("meter_record_packets") is True or ui.get("roadmap_diagnostics") is True)
+        self._apply_roadmap(ui.get("roadmap_diagnostics") is True)
 
     @staticmethod
     def _record_packets_setting() -> bool:
+        """Every capture records raw TCP: Record TCP payloads, or Roadmap diagnostics (0.2.559), is on."""
+        try:
+            from .server import ui_settings
+            ui = ui_settings()
+            return ui.get("meter_record_packets") is True or ui.get("roadmap_diagnostics") is True
+        except Exception:
+            return False
+
+    @staticmethod
+    def _record_packets_only() -> bool:
+        """Record TCP payloads itself is on (it keeps every diagnostic ZIP)."""
         try:
             from .server import ui_settings
             return ui_settings().get("meter_record_packets") is True
         except Exception:
             return False
+
+    @staticmethod
+    def _roadmap_setting() -> bool:
+        try:
+            from .server import ui_settings
+            return ui_settings().get("roadmap_diagnostics") is True
+        except Exception:
+            return False
+
+    def _apply_roadmap(self, enabled: bool) -> None:
+        """Roadmap diagnostics ticked or unticked while a capture records: its moments are noted from now on, or
+        no longer (the moments noted so far stay with the capture)."""
+        if not enabled:
+            self.roadmap = None
+        elif self.roadmap is None and self.running and self.recorder is not None:
+            from .roadmap_diagnostics import RoadmapScanner
+            self.roadmap = RoadmapScanner()
 
     def _apply_packet_recording(self, enabled: bool) -> None:
         """Record TCP payloads ticked or unticked while a live capture runs: its segments are

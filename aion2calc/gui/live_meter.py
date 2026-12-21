@@ -118,6 +118,36 @@ CONFIRMED = "Candidate confirmed as a mark."
 DISMISSED = "Candidate dismissed."
 RECORDING_ON = "TCP recording on: every capture records raw TCP from now on"
 RECORDING_OFF = "TCP recording off"
+#: Roadmap diagnostics (0.2.559, meter.js ``#mroadmap``): record raw TCP, and privately upload the captures holding a
+#: moment the roadmap waits on.
+ROADMAP = ("Roadmap diagnostics: record, and privately upload to your log server, the captures that hold a moment the "
+           "roadmap waits on (approved testers; off by default)")
+ROADMAP_ON = ("Roadmap diagnostics on: captures record raw TCP, and those holding a roadmap moment are uploaded "
+              "privately")
+ROADMAP_OFF = "Roadmap diagnostics off"
+ROADMAP_UNAVAILABLE = "Roadmap diagnostics status unavailable: "
+
+
+def roadmap_words(r: dict) -> str:
+    """Roadmap diagnostics' status line (meter.js ``roadmapWords``): whether the account may upload, what is queued
+    and what was sent."""
+    import datetime as _dt
+    if not r.get("enabled"):
+        moments = ", ".join(str(v) for v in (r.get("items") or {}).values()).lower()
+        return ("Off. Turned on, it records raw TCP in every capture and uploads only the captures holding one of "
+                f"these: {moments}.")
+    e = r.get("eligibility") or {}
+    parts = [f"Uploading to {e.get('server')} as {e.get('role') or 'tester'}" if e.get("allowed")
+             else "Not uploading: " + (e.get("reason") or "this account isn't approved")]
+    pending = int(r.get("pending") or 0)
+    if pending:
+        parts.append(f"{pending} capture{'' if pending == 1 else 's'} waiting to upload")
+    recent = r.get("recent") or []
+    if recent:
+        last = recent[0]
+        when = _dt.datetime.fromtimestamp(float(last.get("at") or 0)).strftime("%Y-%m-%d %H:%M")
+        parts.append(f"last sent {when} ({', '.join(last.get('items') or [])})")
+    return " · ".join(parts) + "."
 DOWNLOAD_ZIP = "Download diagnostic ZIP"
 #: The actions whose button says what it is doing until it is done (``actionLabels``), each with its button's words.
 ACTIONS = {

@@ -136,6 +136,8 @@ async function pageMeter() {
         <p class="small faint">Live Capture uses the included A2Tools protocol engine. It needs Npcap in WinPcap-compatible mode, Scapy, and capture permission. <span id="npcapinfo"></span> Export writes an open a2log file; Upload uses the log server configured in Settings.</p>
         <details class="note" style="margin-top:10px"><summary><b>Capture diagnostics</b> <span class="small muted">capture counters, TCP recording for diagnostics, diagnostics export</span></summary><div id="mdriverstats" class="small muted" role="status"></div>
         <div class="row"><label><input id="mrecord" type="checkbox"> Record TCP payloads for diagnostics (optional; remembered, and every capture records while it is ticked)</label><button class="btn small" id="mdiag">Export capture diagnostics</button><button class="btn small" id="mdiagfolder">Open diagnostics folder</button><span id="mrecordstatus" class="small muted"></span></div>
+        <div class="row"><label><input id="mroadmap" type="checkbox"> Roadmap diagnostics: record, and privately upload to your log server, the captures that hold a moment the roadmap waits on (approved testers; off by default)</label></div>
+        <p id="mroadmapstatus" class="small faint" role="status"></p>
         <p class="small faint">Diagnostic ZIPs include capture counters, status errors and a readable summary even with TCP recording off. Open diagnostics folder to find saved ZIPs. Ticked, TCP recording additionally writes raw payloads without a record or size limit, even when no combat events are decoded: for every capture however it starts (here, the overlay's Start, the Start/Stop hotkey or the start at launch), and from the moment you tick it during a capture. Available disk space limits recording. Saves a diagnostic ZIP automatically when capture stops; long recordings take longer to compress. Raw traffic may contain character names, IP addresses and other traffic; review before sharing.</p><div id="mmarkbox" hidden><div class="row"><label class="small">Mark this moment <select id="mmarklabel" aria-label="What happened"><option value="shield">A shield absorbed a hit</option><option value="interrupt">A cast was interrupted</option><option value="miss">An attack missed or was evaded</option><option value="mitigation">Damage was reduced (block, resist)</option><option value="hot">A heal over time ticked</option><option value="pvp">PvP team or round changed</option><option value="mechanic">Boss mechanic (describe it)</option><option value="other">Other</option></select></label><input id="mmarknote" type="text" maxlength="200" placeholder="What you saw (optional)" aria-label="Note" style="width:220px"><button class="btn small" id="mmark">Mark</button><button class="btn small" id="mrelabel" title="Give the latest mark this label and note (a hotkey press is labelled afterwards)">Label the latest</button></div><p class="small faint">A mark stamps the capture's clock with what you saw, so the recording can be read against it: a shield soaking a hit, an interrupted cast, a miss, reduced damage, a heal over time, a PvP team or round, a boss mechanic. Marks ride in the diagnostic ZIP (marks.jsonl) and in the saved log. The <em>Mark this moment</em> hotkey (Settings → Overlay → Hotkeys) adds one from inside the game; label it here afterwards.</p><div id="mmarks" class="small" role="status"></div><div id="mcands" class="small"></div></div><div id="mdiagresult" class="small" role="status"></div><div id="mdiagerror" class="small" role="alert"></div></details></details>
     </div></section><div id="mview"></div><div id="mlog-review"></div>`;
   // Advanced capture opens as the player last left it (closed at first).
@@ -828,8 +830,61 @@ async function pageMeter() {
       box.disabled = !!st.finalizing;
     }
   };
+  // Roadmap diagnostics (0.2.559): records raw TCP and uploads, privately, the captures holding a roadmap moment.
+  $("#mroadmap").checked = ui.roadmap_diagnostics === true;
+  $("#mroadmap").onchange = async () => {
+    const box = $("#mroadmap"),
+      on = box.checked;
+    box.disabled = true;
+    try {
+      await api("/api/ui", { roadmap_diagnostics: on });
+      toast(
+        on
+          ? "Roadmap diagnostics on: captures record raw TCP, and those holding a roadmap moment are uploaded privately"
+          : "Roadmap diagnostics off",
+      );
+      renderMeter(await meterStatus());
+    } catch (e) {
+      box.checked = !on;
+      $("#mnotice").textContent = "Could not change Roadmap diagnostics: " + e.message;
+    } finally {
+      box.disabled = false;
+      loadRoadmap();
+    }
+  };
+  loadRoadmap();
   renderMeter(initial);
   poll();
+}
+// Roadmap diagnostics' status line: whether the account may upload, what is queued and what was sent.
+async function loadRoadmap() {
+  const line = $("#mroadmapstatus");
+  if (!line) return;
+  try {
+    line.textContent = roadmapWords(await api("/api/roadmap-diagnostics"));
+  } catch (e) {
+    line.textContent = "Roadmap diagnostics status unavailable: " + e.message;
+  }
+}
+function roadmapWords(r) {
+  if (!r.enabled)
+    return (
+      "Off. Turned on, it records raw TCP in every capture and uploads only the captures holding one of these: " +
+      Object.values(r.items || {})
+        .join(", ")
+        .toLowerCase() +
+      "."
+    );
+  const e = r.eligibility || {},
+    parts = [
+      e.allowed
+        ? `Uploading to ${e.server} as ${e.role || "tester"}`
+        : `Not uploading: ${e.reason || "this account isn't approved"}`,
+    ];
+  if (r.pending) parts.push(`${r.pending} capture${r.pending === 1 ? "" : "s"} waiting to upload`);
+  const last = (r.recent || [])[0];
+  if (last) parts.push(`last sent ${new Date(last.at * 1000).toLocaleString()} (${(last.items || []).join(", ")})`);
+  return parts.join(" · ") + ".";
 }
 function renderDiagnosticExport(r) {
   const target = $("#mdiagresult");

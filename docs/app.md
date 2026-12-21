@@ -387,6 +387,21 @@ What to record for each item, with **Record TCP payloads** on and the capture st
 
 Mark within a few seconds of what you saw; when you are late, say so in the note. Several marks of the same kind in one capture are worth more than one. Keep the diagnostic ZIP with the ordinary saved combat log, note the app version, character and server, and share both as the roadmap's [Waiting on the owner](COMBAT_ROADMAP.md#-waiting-on-the-owner) section describes. The raw payloads can contain character names and network addresses: review before sharing.
 
+### Roadmap diagnostics: recording and sending the captures automatically (0.2.559)
+
+Several roadmap items wait on a capture of a particular situation rather than a moment someone marks: entering an instance from the open world, an Abyss Corridor run, an arena or battlefield match, a party in the open world and teleports in the open world ([Waiting on the owner](COMBAT_ROADMAP.md#-waiting-on-the-owner)). **Roadmap diagnostics**, under **Advanced capture → Capture diagnostics** on the Live Meter page (and the native app's Live Meter page), collects them without anyone having to remember:
+
+- **It is off until you tick it,** and it is kept on this computer only (a settings backup doesn't carry it), because it records the game's raw traffic.
+- **While it is on, every capture records raw TCP,** as **Record TCP payloads** does, and the app notes each of those situations as it happens, beside the marks: an instance entered from the open world, an Abyss Corridor map, an arena or battlefield match, a party seen in the open world (once every 30 minutes), and an open-world zone load (a teleport, once a minute). At most 200 a capture.
+- **When the capture stops,** a capture that holds one of them is uploaded, privately, to the log server the app is signed in to (Account page), with the account's credential. One that holds none is not uploaded, and its ZIP is deleted unless **Record TCP payloads** is ticked too, which keeps every ZIP as before. An uploaded ZIP is deleted from this computer unless **Record TCP payloads** keeps it.
+- **Only accounts the log server's operator approved can upload** (server 0.2.185). The page says whether yours is, and why not when it isn't: not signed in, the sign-in expired, or not approved. Captures wait for upload while it isn't, at most 10 of them or 2 GB, the oldest dropped first.
+- **On the server, a capture is never published or analysed for rankings.** Only the operator reads it, it is deleted after 60 days, and deleting the account deletes its captures.
+- **The status line** under the checkbox says what is waiting and what was sent lately, by situation.
+
+A raw capture holds other players' character names and the game's traffic, the same as a diagnostic ZIP with **Record TCP payloads** on. Turn the option on only for an account the operator asked to collect these captures.
+
+**For the operator:** approve an account on the log server's host with `python -m aion2logs captures approve <account id> --note "…"` (add `--owner` for your own), list what arrived with `captures list`, copy one into a folder with `captures export <id> <folder>` and delete one with `captures delete <id>`; the [server repository](https://github.com/sam-t-anderson/Aion-2-tools-server)'s operations guide has the rest (server 0.2.185).
+
 ## Overlay
 
 ### Show the overlay when starting

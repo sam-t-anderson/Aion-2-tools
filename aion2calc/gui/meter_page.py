@@ -618,6 +618,11 @@ class MeterPage(QWidget):
             line.addWidget(self.actions[key])
         self.record_words = InlineLabel()                                        # ``#mrecordstatus``
         line.addWidget(self.record_words)
+        self.roadmap = QCheckBox(lm.ROADMAP)                                     # ``#mroadmap`` (0.2.559)
+        self.roadmap.clicked.connect(self._roadmap_chosen)
+        inner.addWidget(self.roadmap)
+        self.roadmap_words = _label("", "faintSmall")                            # ``#mroadmapstatus``
+        inner.addWidget(self.roadmap_words)
         inner.addWidget(_label(lm.DIAGNOSTICS_NOTE, "faintSmall"))
         self.mark_box = QWidget()                                                # ``#mmarkbox``: while recording
         self.mark_box.setObjectName("plain")
@@ -758,6 +763,7 @@ class MeterPage(QWidget):
         self.parts.clear()                            # drawn afresh (``st.lastMeterRender = null``)
         self.mark_tick = 0
         self.requests.get("ui", "/api/ui")
+        self.read_roadmap()
         self.read_installations()
         self.read_npcap()
         self.requests.get("interfaces", "/api/meter/interfaces")
@@ -1061,6 +1067,18 @@ class MeterPage(QWidget):
         self.record.setEnabled(False)
         self.requests.post(f"record:{int(on)}", "/api/ui", {"meter_record_packets": on})
 
+    def _roadmap_chosen(self, on: bool) -> None:
+        """Roadmap diagnostics (``#mroadmap``): a setting the app keeps; on, captures record raw TCP and those holding a
+        roadmap moment are uploaded privately."""
+        if self.requests is None:
+            return
+        self.roadmap.setEnabled(False)
+        self.requests.post(f"roadmap-set:{int(on)}", "/api/ui", {"roadmap_diagnostics": on})
+
+    def read_roadmap(self) -> None:
+        if self.requests is not None:
+            self.requests.get("roadmap", "/api/roadmap-diagnostics")
+
     def _record_done(self) -> None:
         self.record_busy = False
         self.record.setEnabled(not _truthy(self.answer.get("finalizing")))
@@ -1362,6 +1380,13 @@ class MeterPage(QWidget):
             self.light = a.get("performance_mode") is True
             self.record.setChecked(a.get("meter_record_packets") is True)
             self.mark_box.setVisible(a.get("meter_record_packets") is True)
+            self.roadmap.setChecked(a.get("roadmap_diagnostics") is True)
+        elif kind == "roadmap":
+            self.roadmap_words.setText(lm.roadmap_words(a))
+        elif kind == "roadmap-set":
+            self._toast(lm.ROADMAP_ON if rest == "1" else lm.ROADMAP_OFF)
+            self.roadmap.setEnabled(True)
+            self.read_roadmap()
         elif kind == "installations":
             self._installations_shown(a)
             if self.install_refusal is not None:
@@ -1521,6 +1546,14 @@ class MeterPage(QWidget):
             return
         if kind == "install-path":
             self.install_path_words.setText(why)
+            return
+        if kind == "roadmap":
+            self.roadmap_words.setText(lm.ROADMAP_UNAVAILABLE + why)
+            return
+        if kind == "roadmap-set":
+            self.roadmap.setChecked(rest != "1")
+            self.roadmap.setEnabled(True)
+            self._say(f"Could not change Roadmap diagnostics: {why}")
             return
         if kind in ("record", "record-status"):
             self.record.setChecked(rest != "1")
