@@ -113,13 +113,17 @@ def summarize(doc):
             reasons.append("A configured final-boss completion was not observed.")
         if elapsed is None or elapsed <= 0:
             reasons.append("Complete, consistent start/end timestamps are unavailable.")
-        contexts = {(s.get("encounter_type") or doc.get("meta", {}).get("encounter_type") or "unknown",
+        contexts = [(s.get("encounter_type") or doc.get("meta", {}).get("encounter_type") or "unknown",
                      s.get("game_patch") or doc.get("meta", {}).get("game_patch") or "",
                      s.get("difficulty") or doc.get("meta", {}).get("difficulty") or "",
-                     s.get("instance_id") or 0) for s in segments}
-        if len(contexts) != 1:
+                     s.get("instance_id") or 0) for s in segments]
+        if len(set(contexts)) != 1:
             reasons.append("Run contains different encounter categories or rulesets.")
-        kind, patch, difficulty, instance = next(iter(contexts))
+        # A run that mixes contexts is unranked, but it is still filed under one: the one most of its
+        # fights share, the earliest on a tie. Taking the first of a set instead (as before 0.2.553)
+        # filed it by the set's order, which changes with Python's hash seed, so the log server moved
+        # such a run between PvP and PvE open world (or Nightmare and unverified) on each restart.
+        kind, patch, difficulty, instance = max(dict.fromkeys(contexts), key=contexts.count)
         if kind not in ("transcendence", "daily", "expedition", "ascension", "nightmare", "sanctuary") or not patch or not difficulty or not instance:
             reasons.append("An identified PvE instance, build and difficulty are required.")
         attempts, open_attempts = [], {}
