@@ -380,7 +380,7 @@ def test_a_moment_can_be_marked_and_the_latest_mark_labelled_afterwards(app_page
     page = app_page
     go(page, app_url, "#/meter")
     page.locator("#madvanced").evaluate("d => d.open = true")
-    page.locator("#madvanced details").last.evaluate("d => d.open = true")
+    page.locator("#mdiagbox").evaluate("d => d.open = true")     # Capture diagnostics (its forms fold inside it)
     # the marking controls show only with Record TCP payloads enabled (0.2.366): a mark is only useful with the payloads
     assert page.locator("#mmarkbox").is_hidden() and not page.is_checked("#mrecord")
     try:
