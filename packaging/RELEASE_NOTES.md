@@ -1,3 +1,14 @@
+## Korea's and Taiwan's siege and Watcher Kaira times follow the official notes (0.2.554)
+
+**The Timers page and the overlay's event strip now show Korea's and Taiwan's Abyss schedule as their official update notes of 11 November give it.** The bundled schedule still had the times from before that update.
+
+- **Artifact Siege:** it starts at Guardian General Nahma's time on Wednesdays and Saturdays. That's 22:00 in Taiwan (was 21:30). In Korea it's 22:00, 22:30 or 23:00 by matching group (was 21:20, 21:50 or 22:20).
+- **Siege Bosses:** gone in Korea and Taiwan. The Executors and the middle layer's bosses that came after the siege were removed, so their card no longer shows there.
+- **Watcher Kaira:** spawns at 01:00, 09:00, 13:00 and 21:00 in Korea and Taiwan. The app had every four hours from 00:00, an hour off even before the update.
+- **Korea's matching group:** groups 1, 2 and 3 in the app are the three times. The official tables number 21 groups, which take turns at these times and change with each server re-match, so choose the time that week's update notes list for your server.
+- **The Global servers are unchanged.** Their siege runs Thursdays and Saturdays at 21:00, with its bosses at 21:30, as in the Global notes of 4 November. The 16 December Abyss Corridor rework, in every region, changes how the corridor is entered and used, not when.
+- **The field-boss reference** notes that Korea and Taiwan removed the Executors, and gives Watcher Kaira's Korean and Taiwanese times.
+
 ## Mixed runs keep one encounter type (0.2.553)
 
 **A run whose fights have different encounter types is now always filed under the same one.** Such a run is, for example, an open-world stretch with both PvP and PvE fights, or a Nightmare run with a fight the app couldn't verify. These runs are never ranked, but each is still filed under one type, and that type was picked at random. The log server could move a run between PvP and PvE open world, or between Nightmare and unverified, every time it restarted.

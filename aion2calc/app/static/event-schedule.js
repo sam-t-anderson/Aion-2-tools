@@ -55,6 +55,7 @@
     const out = [];
     for (const raw of catalog.events || []) {
       const event = { ...raw, ...(((catalog.overrides || {})[region] || {})[raw.id] || {}) };
+      if (event.removed) continue; // the region dropped it (Korea's and Taiwan's Siege Bosses since 11 November 2026)
       const unavailable = !!event.group_times && !['1', '2', '3'].includes(String(group));
       if (unavailable) continue;
       if (event.group_times) { const [h, m] = event.group_times[Number(group) - 1].split(':').map(Number); event.hours = [h]; event.minute = m; }
