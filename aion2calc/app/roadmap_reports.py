@@ -107,6 +107,10 @@ TESTS = {
 }
 
 
+#: Each test's own name for its report file, so a file name holds only the app's words, never the request's.
+_FILE_STEMS = {"rtss": "rtss", "cube-radar": "cube-radar", "overlay": "overlay", "arcana-sets": "arcana-sets"}
+
+
 def definitions() -> dict:
     """What both pages build their forms from."""
     return {"prompts": PROMPTS, "tests": {k: {key: v for key, v in t.items() if key != "settings"}
@@ -191,7 +195,8 @@ def _screenshot(data) -> tuple[str, bytes] | None:
 def build_report(test: str, values, screenshot=None, app_version: str = "", settings: dict | None = None) -> Path:
     """Write a test report's ZIP into the diagnostics folder and return its path."""
     spec = TESTS.get(test)
-    if spec is None:
+    stem = _FILE_STEMS.get(test)
+    if spec is None or stem is None:
         raise ValueError("test is " + ", ".join(TESTS))
     clean = clean_values(spec["fields"], values)
     shot = _screenshot(screenshot)
@@ -206,12 +211,13 @@ def build_report(test: str, values, screenshot=None, app_version: str = "", sett
     folder = home() / "diagnostics"
     folder.mkdir(parents=True, exist_ok=True)
     now = time.time()
-    path = folder / f"aion2calc-report-{test}-{time.strftime('%Y%m%d-%H%M%S', time.localtime(now))}.zip"
+    stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
+    path = folder / f"aion2calc-report-{stem}-{stamp}.zip"
     n = 1
     while path.exists():
         n += 1
-        path = path.with_name(f"aion2calc-report-{test}-{time.strftime('%Y%m%d-%H%M%S', time.localtime(now))}-{n}.zip")
-    document = {"format": "aion2calc-roadmap-report", "version": 1, "test": test, "title": spec["title"],
+        path = folder / f"aion2calc-report-{stem}-{stamp}-{n}.zip"
+    document = {"format": "aion2calc-roadmap-report", "version": 1, "test": stem, "title": spec["title"],
                 "values": clean, "app_version": app_version,
                 "platform": f"{platform.system()} {platform.release()}".strip(),
                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),

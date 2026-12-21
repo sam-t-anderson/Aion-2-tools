@@ -34,6 +34,7 @@ def test_the_forms_are_defined_once_with_ids_the_server_takes():
     forms = RR.definitions()
     assert set(forms["prompts"]) <= set(RD.ITEMS)                        # each note answers a moment the capture notes
     assert set(forms["tests"]) == {"rtss", "cube-radar", "overlay", "arcana-sets"}
+    assert set(RR._FILE_STEMS) == set(RR.TESTS) and all(k == v for k, v in RR._FILE_STEMS.items())
     assert all("settings" not in t for t in forms["tests"].values())     # which settings go is the app's business
     import re
     item = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")                         # the server's id rule (server 0.2.185)
