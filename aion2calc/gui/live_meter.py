@@ -140,13 +140,29 @@ def roadmap_words(r: dict) -> str:
              else "Not uploading: " + (e.get("reason") or "this account isn't approved")]
     pending = int(r.get("pending") or 0)
     if pending:
-        parts.append(f"{pending} capture{'' if pending == 1 else 's'} waiting to upload")
+        parts.append(f"{pending} upload{'' if pending == 1 else 's'} waiting")
     recent = r.get("recent") or []
     if recent:
         last = recent[0]
         when = moment(float(last.get("at") or 0) * 1000)
         parts.append(f"last sent {when} ({', '.join(last.get('items') or [])})")
     return " · ".join(parts) + "."
+#: Roadmap reports (0.2.560): meter.js's note and report forms.
+NOTE_HEAD = "Note what the game shows"
+NOTE_SUB = "during a capture: the Artifact UI's numbers, a Kibelisk's name"
+NOTE_SAVE = "Save note"
+NOTE_SAVING = "Saving…"
+NOTE_SAVED = "Note saved with the capture"
+NOTE_HELP = "A note is a mark with what you saw, on the capture's clock; it goes with the capture's upload."
+REPORT_HEAD = "Report a hands-on test"
+REPORT_SUB = "RTSS, Hidden Cube radar, an overlay screenshot, the arcana sets"
+REPORT_SHOT = "Choose screenshot…"
+REPORT_SHOT_REQUIRED = "This report needs a screenshot."
+REPORT_SEND = "Send report"
+REPORT_SENDING = "Sending…"
+REPORT_QUEUED = "Report queued for upload"
+REPORT_HELP = ("A report goes, privately, to your log server like a capture, with the settings the test concerns "
+               "(no folders or account details).")
 DOWNLOAD_ZIP = "Download diagnostic ZIP"
 #: The actions whose button says what it is doing until it is done (``actionLabels``), each with its button's words.
 ACTIONS = {

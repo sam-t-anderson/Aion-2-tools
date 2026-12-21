@@ -134,10 +134,11 @@ async function pageMeter() {
         <details class="note small"><summary id="mautometa-sum">Installed game version and capture context</summary><div id="mautometa" role="status"></div></details>
         <div class="row"><label class="small"><input id="mautofinish" type="checkbox" checked> Finish on configured final-boss death</label><label class="small">Final-boss NPC type IDs <input id="mfinalboss" placeholder="Comma-separated verified NPC IDs"></label></div><p class="small muted">Final-boss order and PvP match-end packets are not yet verified. Configure the final boss before Start, or use Finish run. Map/instance changes create separate runs without claiming completion. Capture keeps running.</p>
         <p class="small faint">Live Capture uses the included A2Tools protocol engine. It needs Npcap in WinPcap-compatible mode, Scapy, and capture permission. <span id="npcapinfo"></span> Export writes an open a2log file; Upload uses the log server configured in Settings.</p>
-        <details class="note" style="margin-top:10px"><summary><b>Capture diagnostics</b> <span class="small muted">capture counters, TCP recording for diagnostics, diagnostics export</span></summary><div id="mdriverstats" class="small muted" role="status"></div>
+        <details class="note" id="mdiagbox" style="margin-top:10px"><summary><b>Capture diagnostics</b> <span class="small muted">capture counters, TCP recording for diagnostics, diagnostics export</span></summary><div id="mdriverstats" class="small muted" role="status"></div>
         <div class="row"><label><input id="mrecord" type="checkbox"> Record TCP payloads for diagnostics (optional; remembered, and every capture records while it is ticked)</label><button class="btn small" id="mdiag">Export capture diagnostics</button><button class="btn small" id="mdiagfolder">Open diagnostics folder</button><span id="mrecordstatus" class="small muted"></span></div>
         <div class="row"><label><input id="mroadmap" type="checkbox"> Roadmap diagnostics: record, and privately upload to your log server, the captures that hold a moment the roadmap waits on (approved testers; off by default)</label></div>
         <p id="mroadmapstatus" class="small faint" role="status"></p>
+        <div id="mroadmapforms" hidden><p id="mroadmapdue" class="small" role="alert"></p><details class="note small"><summary>Note what the game shows <span class="muted">during a capture: the Artifact UI's numbers, a Kibelisk's name</span></summary><div class="row"><label class="small">Note <select id="mnoteitem" aria-label="What to note" style="max-width:calc(100vw - 64px)"></select></label></div><div id="mnotefields"></div><div class="row"><button class="btn small" id="mnotesave">Save note</button><span id="mnotestatus" class="small muted" role="status"></span></div><p class="small faint">A note is a mark with what you saw, on the capture's clock; it goes with the capture's upload.</p></details><details class="note small"><summary>Report a hands-on test <span class="muted">RTSS, Hidden Cube radar, an overlay screenshot, the arcana sets</span></summary><div class="row"><label class="small">Test <select id="mreporttest" aria-label="Which test" style="max-width:calc(100vw - 64px)"></select></label></div><div id="mreportfields"></div><div class="row" id="mreportshotrow"><label class="small">Screenshot <input id="mreportshot" type="file" accept="image/png,image/jpeg"></label></div><div class="row"><button class="btn small" id="mreportsend">Send report</button><span id="mreportstatus" class="small muted" role="status"></span></div><p class="small faint">A report goes, privately, to your log server like a capture, with the settings the test concerns (no folders or account details).</p></details></div>
         <p class="small faint">Diagnostic ZIPs include capture counters, status errors and a readable summary even with TCP recording off. Open diagnostics folder to find saved ZIPs. Ticked, TCP recording additionally writes raw payloads without a record or size limit, even when no combat events are decoded: for every capture however it starts (here, the overlay's Start, the Start/Stop hotkey or the start at launch), and from the moment you tick it during a capture. Available disk space limits recording. Saves a diagnostic ZIP automatically when capture stops; long recordings take longer to compress. Raw traffic may contain character names, IP addresses and other traffic; review before sharing.</p><div id="mmarkbox" hidden><div class="row"><label class="small">Mark this moment <select id="mmarklabel" aria-label="What happened"><option value="shield">A shield absorbed a hit</option><option value="interrupt">A cast was interrupted</option><option value="miss">An attack missed or was evaded</option><option value="mitigation">Damage was reduced (block, resist)</option><option value="hot">A heal over time ticked</option><option value="pvp">PvP team or round changed</option><option value="mechanic">Boss mechanic (describe it)</option><option value="other">Other</option></select></label><input id="mmarknote" type="text" maxlength="200" placeholder="What you saw (optional)" aria-label="Note" style="width:220px"><button class="btn small" id="mmark">Mark</button><button class="btn small" id="mrelabel" title="Give the latest mark this label and note (a hotkey press is labelled afterwards)">Label the latest</button></div><p class="small faint">A mark stamps the capture's clock with what you saw, so the recording can be read against it: a shield soaking a hit, an interrupted cast, a miss, reduced damage, a heal over time, a PvP team or round, a boss mechanic. Marks ride in the diagnostic ZIP (marks.jsonl) and in the saved log. The <em>Mark this moment</em> hotkey (Settings → Overlay → Hotkeys) adds one from inside the game; label it here afterwards.</p><div id="mmarks" class="small" role="status"></div><div id="mcands" class="small"></div></div><div id="mdiagresult" class="small" role="status"></div><div id="mdiagerror" class="small" role="alert"></div></details></details>
     </div></section><div id="mview"></div><div id="mlog-review"></div>`;
   // Advanced capture opens as the player last left it (closed at first).
@@ -655,6 +656,7 @@ async function pageMeter() {
     }
   };
   st.markTick = 0;
+  st.roadmapTick = 0;
   $("#mmark").onclick = async () => {
     try {
       const r = await api("/api/meter", { action: "mark", label: $("#mmarklabel").value, note: $("#mmarknote").value });
@@ -785,6 +787,8 @@ async function pageMeter() {
       const result = await meterStatus();
       // the marks and candidates every third poll while a capture records raw TCP (0.2.366)
       if (result && result.running && $("#mrecord").checked && ++st.markTick % 3 === 0) loadMarks();
+      // Roadmap diagnostics' status and the notes the capture asks for, every third poll while it records (0.2.560)
+      if (result && result.running && $("#mroadmap").checked && ++st.roadmapTick % 3 === 0) loadRoadmap();
       if (onMeterPage()) renderMeter(result);
     } catch (e) {
       if ($("#mmsg"))
@@ -856,12 +860,131 @@ async function pageMeter() {
   renderMeter(initial);
   poll();
 }
+// Roadmap reports (0.2.560): a form's fields, built from the definitions the app serves (roadmap_reports.py).
+function roadmapFields(fields, prefix) {
+  return (fields || [])
+    .map((f) => {
+      const id = `${prefix}-${f.id}`,
+        label = esc(f.label) + (f.required ? " *" : "");
+      const input =
+        f.type === "choice"
+          ? `<select id="${id}" style="max-width:calc(100vw - 64px)"><option value="">—</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`
+          : `<input id="${id}" type="${f.type === "number" ? "number" : "text"}" maxlength="300"${f.type === "number" ? ' step="any"' : ' style="width:260px;max-width:calc(100vw - 64px)"'}>`;
+      return `<div class="row"><label class="small">${label} ${input}</label></div>`;
+    })
+    .join("");
+}
+function roadmapValues(fields, prefix) {
+  const out = {};
+  for (const f of fields || []) {
+    const el = $(`#${prefix}-${f.id}`);
+    if (el && el.value.trim() !== "") out[f.id] = el.value.trim();
+  }
+  return out;
+}
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("the screenshot didn't read"));
+    reader.readAsDataURL(file);
+  });
+}
+function setupRoadmapForms(r) {
+  const box = $("#mroadmapforms");
+  if (!box) return;
+  box.hidden = !r.enabled;
+  const forms = r.forms || {},
+    prompts = forms.prompts || {},
+    tests = forms.tests || {};
+  const due = r.due || [];
+  $("#mroadmapdue").textContent = due.length ? "Asked: " + due.map((d) => d.ask).join(" ") : "";
+  if (box.dataset.built === "1") {
+    if (due.length && $("#mnoteitem").dataset.touched !== "1" && $("#mnoteitem").value !== due[0].item) {
+      $("#mnoteitem").value = due[0].item;
+      $("#mnoteitem").onchange();
+      $("#mnoteitem").dataset.touched = "";
+    }
+    return;
+  }
+  if (!Object.keys(prompts).length) return;
+  box.dataset.built = "1";
+  const noteItem = $("#mnoteitem"),
+    test = $("#mreporttest");
+  noteItem.innerHTML = Object.entries(prompts)
+    .map(([k, p]) => `<option value="${esc(k)}">${esc(p.title)}</option>`)
+    .join("");
+  test.innerHTML = Object.entries(tests)
+    .map(([k, t]) => `<option value="${esc(k)}">${esc(t.title)}</option>`)
+    .join("");
+  noteItem.onchange = () => {
+    noteItem.dataset.touched = "1";
+    $("#mnotefields").innerHTML = roadmapFields((prompts[noteItem.value] || {}).fields, "mnote");
+  };
+  test.onchange = () => {
+    const t = tests[test.value] || {};
+    $("#mreportfields").innerHTML = roadmapFields(t.fields, "mreport");
+    $("#mreportshotrow").hidden = !t.screenshot;
+    $("#mreportshot").previousSibling.textContent = t.screenshot === "required" ? "Screenshot * " : "Screenshot ";
+  };
+  if (due.length) noteItem.value = due[0].item;
+  noteItem.onchange();
+  noteItem.dataset.touched = "";
+  test.onchange();
+  $("#mnotesave").onclick = async () => {
+    const btn = $("#mnotesave"),
+      item = noteItem.value;
+    btn.disabled = true;
+    try {
+      setupRoadmapForms(
+        await api("/api/roadmap-diagnostics", {
+          action: "note",
+          item,
+          values: roadmapValues((prompts[item] || {}).fields, "mnote"),
+        }),
+      );
+      $("#mnotestatus").textContent = "Saved with the capture.";
+      $("#mnotefields").innerHTML = roadmapFields((prompts[item] || {}).fields, "mnote");
+      toast("Note saved with the capture");
+    } catch (e) {
+      $("#mnotestatus").textContent = "Not saved: " + e.message.replace(/^ValueError: /, "");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  $("#mreportsend").onclick = async () => {
+    const btn = $("#mreportsend"),
+      name = test.value,
+      file = $("#mreportshot").files[0];
+    btn.disabled = true;
+    try {
+      const screenshot = file ? await readImage(file) : null;
+      const out = await api("/api/roadmap-diagnostics", {
+        action: "report",
+        test: name,
+        values: roadmapValues((tests[name] || {}).fields, "mreport"),
+        screenshot,
+      });
+      $("#mreportstatus").textContent = "Queued for upload.";
+      $("#mroadmapstatus").textContent = roadmapWords(out);
+      test.onchange();
+      $("#mreportshot").value = "";
+      toast("Report queued for upload");
+    } catch (e) {
+      $("#mreportstatus").textContent = "Not sent: " + e.message.replace(/^ValueError: /, "");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
 // Roadmap diagnostics' status line: whether the account may upload, what is queued and what was sent.
 async function loadRoadmap() {
   const line = $("#mroadmapstatus");
   if (!line) return;
   try {
-    line.textContent = roadmapWords(await api("/api/roadmap-diagnostics"));
+    const r = await api("/api/roadmap-diagnostics");
+    line.textContent = roadmapWords(r);
+    setupRoadmapForms(r);
   } catch (e) {
     line.textContent = "Roadmap diagnostics status unavailable: " + e.message;
   }
@@ -881,7 +1004,7 @@ function roadmapWords(r) {
         ? `Uploading to ${e.server} as ${e.role || "tester"}`
         : `Not uploading: ${e.reason || "this account isn't approved"}`,
     ];
-  if (r.pending) parts.push(`${r.pending} capture${r.pending === 1 ? "" : "s"} waiting to upload`);
+  if (r.pending) parts.push(`${r.pending} upload${r.pending === 1 ? "" : "s"} waiting`);
   const last = (r.recent || [])[0];
   if (last) parts.push(`last sent ${whenAt(last.at * 1000)} (${(last.items || []).join(", ")})`);
   return parts.join(" · ") + ".";

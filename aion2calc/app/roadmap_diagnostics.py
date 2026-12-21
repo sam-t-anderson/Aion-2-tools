@@ -190,6 +190,18 @@ def after_capture(export: dict | None, rows: list[dict], keep_local: bool, app_v
     return {"queued": True, "items": items, "dropped": dropped}
 
 
+def queue_report(path: Path, items: list, app_version: str = "") -> dict:
+    """A test report's ZIP (roadmap_reports.py) joins the upload queue as the server's ``report`` kind, and is
+    deleted once it is sent."""
+    with _LOCK:
+        data = _read_queue()
+        data["pending"].append({"file": str(path), "items": list(items), "keep_local": False, "kind": "report",
+                                "app_version": app_version, "added": time.time(), "tries": 0})
+        dropped = _trim(data)
+        _write_queue(data)
+    return {"queued": True, "items": list(items), "dropped": dropped}
+
+
 def _size(entry: dict) -> int:
     try:
         return Path(entry["file"]).stat().st_size
@@ -212,14 +224,15 @@ def _trim(data: dict) -> int:
     return dropped
 
 
-def _upload(server: str, token: str, path: Path, items: list, app_version: str) -> dict:
+def _upload(server: str, token: str, path: Path, items: list, app_version: str, kind: str = "capture") -> dict:
     from ..combat.share import discover
     try:
         known = (discover(server) or {}).get("diagnostics") or {}
     except Exception:
         known = {}
     url = known.get("upload_url") or server.rstrip("/") + "/api/v1/diagnostics/captures"
-    info = json.dumps({"kind": "capture", "items": items, "app_version": app_version or ""})
+    info = json.dumps({"kind": kind if kind in ("capture", "report") else "capture", "items": items,
+                       "app_version": app_version or ""})
     headers = {"User-Agent": "aion2calc", "Accept": "application/json", "Content-Type": "application/zip",
                "Content-Length": str(path.stat().st_size), "X-Account-Token": token, "X-Capture-Info": info}
 
@@ -254,7 +267,8 @@ def process(upload=None) -> dict:
         if not path.is_file():
             continue                                  # deleted meanwhile: nothing to send
         try:
-            out = upload(server, token, path, entry.get("items") or [], entry.get("app_version") or "")
+            out = upload(server, token, path, entry.get("items") or [], entry.get("app_version") or "",
+                         entry.get("kind") or "capture")
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 413):
                 failed.append({**entry, "error": f"refused ({exc.code})", "at": time.time()})
@@ -265,7 +279,8 @@ def process(upload=None) -> dict:
             kept.append({**entry, "tries": int(entry.get("tries") or 0) + 1, "error": str(exc)[:200]})
             continue
         uploaded += 1
-        data["done"].append({"id": out.get("id"), "items": entry.get("items") or [], "size": out.get("size"),
+        data["done"].append({"id": out.get("id"), "kind": entry.get("kind") or "capture",
+                             "items": entry.get("items") or [], "size": out.get("size"),
                              "duplicate": bool(out.get("duplicate")), "at": time.time()})
         if not entry.get("keep_local"):
             path.unlink(missing_ok=True)

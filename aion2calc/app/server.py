@@ -645,6 +645,9 @@ class Handler(BaseHTTPRequestHandler):
         # the two requests that carry a picture: an app screenshot, a game screenshot to read (screenread)
         if self.path.split("?", 1)[0] in ("/api/screenshot", "/api/screen-read") and not 0 <= n <= 28 * 1024 * 1024:
             raise ValueError("The request exceeds 28 MiB.")
+        # a roadmap test report can carry a screenshot of up to 8 MB (roadmap_reports.py)
+        if self.path.split("?", 1)[0] == "/api/roadmap-diagnostics" and not 0 <= n <= 12 * 1024 * 1024:
+            raise ValueError("The request exceeds 12 MiB.")
         return json.loads(self.rfile.read(n) or b"{}") if n else {}
 
     def _refusal(self) -> str | None:
@@ -975,8 +978,7 @@ class Handler(BaseHTTPRequestHandler):
             # Roadmap diagnostics (0.2.559): on or off, whether the account may upload, the queue and recent uploads
             if self.client_address[0] not in ("127.0.0.1", "::1"):
                 raise PermissionError("Diagnostic uploads are managed on this computer")
-            from .roadmap_diagnostics import status
-            return self._json(status(ui_settings().get("roadmap_diagnostics") is True))
+            return self._json(_roadmap_status())
         if path == "/api/meter/marks":
             # the marks and candidates of this capture, and whether marking is on (diagnostic recording enabled, 0.2.366)
             from .meter_runner import runner
@@ -1192,14 +1194,26 @@ class Handler(BaseHTTPRequestHandler):
             if self.client_address[0] not in ("127.0.0.1", "::1"):
                 raise PermissionError("Diagnostic uploads are managed on this computer")
             from . import roadmap_diagnostics as RD
-            enabled = ui_settings().get("roadmap_diagnostics") is True
-            if body.get("action") == "check":
+            action = body.get("action")
+            if action == "check":
                 RD.eligibility(refresh=True)
-            elif body.get("action") == "send":
+            elif action == "send":
+                RD.process_in_background()
+            elif action == "note":
+                # Roadmap reports (0.2.560): what the game showed for a moment this capture noted
+                from .meter_runner import runner
+                runner().note_value(str(body.get("item") or ""), body.get("values"))
+            elif action == "report":
+                # Roadmap reports (0.2.560): a hands-on test's result, queued for the private upload
+                from .. import __version__
+                from .roadmap_reports import build_report
+                test = str(body.get("test") or "")
+                path = build_report(test, body.get("values"), body.get("screenshot"), app_version=__version__)
+                RD.queue_report(path, [test], app_version=__version__)
                 RD.process_in_background()
             else:
-                raise ValueError("action is check or send")
-            return self._json(RD.status(enabled))
+                raise ValueError("action is check, send, note or report")
+            return self._json(_roadmap_status())
         if path == "/api/meter":
             from .meter_runner import runner
             r = runner()
@@ -2065,6 +2079,20 @@ def save_plans(plans) -> dict:
     updated = time.time()
     write_user_json({"plans": plans, "updated": updated}, SAVED_PLANS_FILE)
     return {"ok": True, "count": len(plans), "updated": updated}
+
+
+def _roadmap_status() -> dict:
+    """Roadmap diagnostics' status (0.2.559) with the report forms and the notes this capture waits on (0.2.560)."""
+    from .meter_runner import runner
+    from .roadmap_diagnostics import status
+    from .roadmap_reports import definitions
+    enabled = ui_settings().get("roadmap_diagnostics") is True
+    r = runner()
+    out = status(enabled)
+    out["forms"] = definitions()
+    out["capturing"] = bool(enabled and r.recording_active())
+    out["due"] = r.roadmap_due() if enabled else []
+    return out
 
 
 def ui_settings() -> dict:

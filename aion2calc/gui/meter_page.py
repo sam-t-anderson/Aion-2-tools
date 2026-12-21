@@ -62,6 +62,7 @@ from .pictures import ODYLE_ICON, Pictures
 from .planner_page import interface_store
 from .result_windows import STYLE as RESULT_STYLE, GridTable
 from .results import _dict, _list, _truthy, js_text
+from .roadmap_forms import FieldForm, due_words
 
 C = theme.COLORS
 TOAST_MS = 6000                          # ``toast(…, 6000)``: an action's words at the page's foot
@@ -276,6 +277,8 @@ class MeterPage(QWidget):
         self.ask = ask or (lambda question: QMessageBox.question(self, "Live Meter", question) == QMessageBox.Yes)
         self.choose_file = choose_file or (lambda: QFileDialog.getOpenFileName(self, "Decoder file", "",
                                                                                 "Python decoder (*.py)")[0])
+        # a roadmap test report's screenshot (0.2.560)
+        self.choose_screenshot = lambda: QFileDialog.getOpenFileName(self, "Screenshot", "", "Images (*.png *.jpg *.jpeg)")[0]
         self.pictures = pictures if pictures is not None else (Pictures(api, self) if api is not None else None)
         self.answer: dict = {}                   # the last reading (``renderMeter``'s ``s``)
         self.first = True                        # a visit's first reading sets the source (``initial.source``)
@@ -296,6 +299,7 @@ class MeterPage(QWidget):
         self.shot_scaled = False
         self.record_busy = False                 # Record TCP payloads being changed (``st.recordBusy``)
         self.mark_tick = 0                       # the readings counted, the marks read every third (``st.markTick``)
+        self.roadmap_tick = 0                    # the same for Roadmap diagnostics' status (``st.roadmapTick``)
         self.diag_export: dict | None = None     # the diagnostic ZIP saved last (``st.diagnosticExport``)
         self.diag_file = None                    # the one shown
         self.install_refusal: str | None = None  # why an installation was not chosen, said once the list is read again
@@ -623,6 +627,7 @@ class MeterPage(QWidget):
         inner.addWidget(self.roadmap)
         self.roadmap_words = _label("", "faintSmall")                            # ``#mroadmapstatus``
         inner.addWidget(self.roadmap_words)
+        self._roadmap_forms(inner)
         inner.addWidget(_label(lm.DIAGNOSTICS_NOTE, "faintSmall"))
         self.mark_box = QWidget()                                                # ``#mmarkbox``: while recording
         self.mark_box.setObjectName("plain")
@@ -810,6 +815,10 @@ class MeterPage(QWidget):
             self.mark_tick += 1
             if self.mark_tick % 3 == 0:
                 self.read_marks()
+        if _truthy(answer.get("running")) and self.roadmap.isChecked():  # the notes a capture asks for (0.2.560)
+            self.roadmap_tick += 1
+            if self.roadmap_tick % 3 == 0:
+                self.read_roadmap()
         self.render(answer)
         if self.poller is not None:
             self.poller.set_interval(self._pace())
@@ -1074,6 +1083,119 @@ class MeterPage(QWidget):
             return
         self.roadmap.setEnabled(False)
         self.requests.post(f"roadmap-set:{int(on)}", "/api/ui", {"roadmap_diagnostics": on})
+
+    def _roadmap_forms(self, inner) -> None:
+        """Roadmap reports (``#mroadmapforms``, 0.2.560): the notes a capture asks for, and a hands-on test's report.
+        Built from the app's definitions on the first status read."""
+        self.roadmap_box = QWidget()
+        self.roadmap_box.setObjectName("plain")
+        self.roadmap_box.setVisible(False)
+        column = QVBoxLayout(self.roadmap_box)
+        column.setContentsMargins(0, 0, 0, 0)
+        self.roadmap_due = _label("", "small")                                   # ``#mroadmapdue``
+        column.addWidget(self.roadmap_due)
+        self.roadmap_definitions: dict = {}
+        self.note_touched = False
+        self.screenshot_path = ""
+        note = Details(lm.NOTE_HEAD, lm.NOTE_SUB)
+        self.note_item = QComboBox()                                             # ``#mnoteitem``
+        self.note_item.setAccessibleName("What to note")
+        self.note_item.activated.connect(lambda _i: self._note_item_chosen(True))
+        note.body.addWidget(self.note_item)
+        self.note_form = FieldForm()                                             # ``#mnotefields``
+        note.body.addWidget(self.note_form)
+        line = self._row(note.body)
+        line.addWidget(_button(lm.NOTE_SAVE, self.save_note))                     # ``#mnotesave``
+        self.note_words = InlineLabel()                                          # ``#mnotestatus``
+        line.addWidget(self.note_words)
+        note.body.addWidget(_label(lm.NOTE_HELP, "faintSmall"))
+        column.addWidget(note)
+        report = Details(lm.REPORT_HEAD, lm.REPORT_SUB)
+        self.report_test = QComboBox()                                           # ``#mreporttest``
+        self.report_test.setAccessibleName("Which test")
+        self.report_test.activated.connect(lambda _i: self._report_test_chosen())
+        report.body.addWidget(self.report_test)
+        self.report_form = FieldForm()                                           # ``#mreportfields``
+        report.body.addWidget(self.report_form)
+        self.shot_row = QWidget()                                                # ``#mreportshotrow``
+        self.shot_row.setObjectName("plain")
+        shot = QHBoxLayout(self.shot_row)
+        shot.setContentsMargins(0, 0, 0, 0)
+        shot.addWidget(_button(lm.REPORT_SHOT, self.pick_screenshot))
+        self.shot_words = InlineLabel()
+        shot.addWidget(self.shot_words, 1)
+        report.body.addWidget(self.shot_row)
+        line = self._row(report.body)
+        line.addWidget(_button(lm.REPORT_SEND, self.send_report))                 # ``#mreportsend``
+        self.report_words = InlineLabel()                                        # ``#mreportstatus``
+        line.addWidget(self.report_words)
+        report.body.addWidget(_label(lm.REPORT_HELP, "faintSmall"))
+        column.addWidget(report)
+        inner.addWidget(self.roadmap_box)
+
+    def _roadmap_forms_shown(self, a: dict) -> None:
+        self.roadmap_box.setVisible(a.get("enabled") is True)
+        due = [d for d in _list(a.get("due")) if isinstance(d, dict)]
+        self.roadmap_due.setText(due_words(due))
+        forms = _dict(a.get("forms"))
+        if not self.roadmap_definitions and _dict(forms.get("prompts")):
+            self.roadmap_definitions = forms
+            for key, prompt in _dict(forms.get("prompts")).items():
+                self.note_item.addItem(str(_dict(prompt).get("title") or key), key)
+            for key, test in _dict(forms.get("tests")).items():
+                self.report_test.addItem(str(_dict(test).get("title") or key), key)
+            self._note_item_chosen(False)
+            self._report_test_chosen()
+        if due and not self.note_touched:
+            index = self.note_item.findData(due[0].get("item"))
+            if index >= 0 and index != self.note_item.currentIndex():
+                self.note_item.setCurrentIndex(index)
+                self._note_item_chosen(False)
+
+    def _note_item_chosen(self, by_hand: bool) -> None:
+        self.note_touched = self.note_touched or by_hand
+        prompt = _dict(_dict(self.roadmap_definitions.get("prompts")).get(self.note_item.currentData()))
+        self.note_form.show_fields(_list(prompt.get("fields")))
+
+    def _report_test_chosen(self) -> None:
+        test = _dict(_dict(self.roadmap_definitions.get("tests")).get(self.report_test.currentData()))
+        self.report_form.show_fields(_list(test.get("fields")))
+        self.shot_row.setVisible(bool(test.get("screenshot")))
+        self.screenshot_path = ""
+        self.shot_words.setText(lm.REPORT_SHOT_REQUIRED if test.get("screenshot") == "required" else "")
+
+    def save_note(self) -> None:
+        if self.requests is None or not self.note_item.currentData():
+            return
+        self.note_words.setText(lm.NOTE_SAVING)
+        self.requests.post("roadmap-note", "/api/roadmap-diagnostics",
+                           {"action": "note", "item": self.note_item.currentData(), "values": self.note_form.values()})
+
+    def pick_screenshot(self) -> None:
+        path = self.choose_screenshot()
+        if path:
+            self.screenshot_path = path
+            self.shot_words.setText(os.path.basename(path))
+
+    def send_report(self) -> None:
+        if self.requests is None or not self.report_test.currentData():
+            return
+        screenshot = None
+        if self.screenshot_path:
+            try:
+                with open(self.screenshot_path, "rb") as image:
+                    data = image.read(8 * 1024 * 1024 + 1)
+            except OSError as exc:
+                self.report_words.setText(f"Not sent: the screenshot didn't open ({exc.strerror or exc})")
+                return
+            if len(data) > 8 * 1024 * 1024:
+                self.report_words.setText("Not sent: the screenshot is over 8 MB")
+                return
+            screenshot = base64.b64encode(data).decode("ascii")
+        self.report_words.setText(lm.REPORT_SENDING)
+        self.requests.post("roadmap-report", "/api/roadmap-diagnostics",
+                           {"action": "report", "test": self.report_test.currentData(),
+                            "values": self.report_form.values(), "screenshot": screenshot})
 
     def read_roadmap(self) -> None:
         if self.requests is not None:
@@ -1383,6 +1505,18 @@ class MeterPage(QWidget):
             self.roadmap.setChecked(a.get("roadmap_diagnostics") is True)
         elif kind == "roadmap":
             self.roadmap_words.setText(lm.roadmap_words(a))
+            self._roadmap_forms_shown(a)
+        elif kind == "roadmap-note":
+            self.note_words.setText(lm.NOTE_SAVED)
+            self._toast(lm.NOTE_SAVED)
+            self._note_item_chosen(False)
+            self.roadmap_words.setText(lm.roadmap_words(a))
+            self._roadmap_forms_shown(a)
+        elif kind == "roadmap-report":
+            self.report_words.setText(lm.REPORT_QUEUED)
+            self._toast(lm.REPORT_QUEUED)
+            self._report_test_chosen()
+            self.roadmap_words.setText(lm.roadmap_words(a))
         elif kind == "roadmap-set":
             self._toast(lm.ROADMAP_ON if rest == "1" else lm.ROADMAP_OFF)
             self.roadmap.setEnabled(True)
@@ -1549,6 +1683,12 @@ class MeterPage(QWidget):
             return
         if kind == "roadmap":
             self.roadmap_words.setText(lm.ROADMAP_UNAVAILABLE + why)
+            return
+        if kind == "roadmap-note":
+            self.note_words.setText(f"Not saved: {why.removeprefix('ValueError: ')}")
+            return
+        if kind == "roadmap-report":
+            self.report_words.setText(f"Not sent: {why.removeprefix('ValueError: ')}")
             return
         if kind == "roadmap-set":
             self.roadmap.setChecked(rest != "1")
