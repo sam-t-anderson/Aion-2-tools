@@ -744,10 +744,10 @@ class Handler(BaseHTTPRequestHandler):
             data["desktop_image_proxy"] = image_report()
             return self._json(data)
         if path == "/api/classes":
-            # the class picker: not a class scored only for imported characters (the Brawler, 0.2.530), which has no
-            # median gear or typical build to plan with
-            from ..combat.a2log import IMPORT_ONLY_CLASSES
-            return self._json([c for c in list_names("global", "classes") if c not in IMPORT_ONLY_CLASSES])
+            # the class picker: not a class scored only for imported characters (the Brawler, 0.2.530) while it has
+            # no median gear or typical build to plan with; it joins once the sync brings its top players (0.2.551)
+            from ..scenarios import import_only
+            return self._json([c for c in list_names("global", "classes") if not import_only(c)])
         if path == "/api/history":
             from .history import discover_legacy, recent, path as history_path
             if q.get("id"):

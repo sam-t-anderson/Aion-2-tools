@@ -39,7 +39,8 @@ def combat_mode(doc, segment=None):
 CLASSES = ("gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric", "chanter")
 #: classes a log may name that the calculator scores only for an imported character: the Brawler (the client's
 #: Fighter) has its Season 2 skills and a kit since 0.2.530, but metabot.gg tracks no Brawler players yet, so there is
-#: no median gear, typical build or bundled build for the class picker (docs/methodology.md, "The Brawler on Season 2")
+#: no median gear, typical build or bundled build for the class picker (docs/methodology.md, "The Brawler on Season 2").
+#: Since 0.2.551 the data decides: ``scenarios.import_only`` lets a class here plan once the sync brings its top players
 IMPORT_ONLY_CLASSES = ("brawler",)
 CLASS_ALIASES = {"elementalist": "spiritmaster", "fighter": "brawler"}
 #: optional players[].stats keys (percent values as numbers)
