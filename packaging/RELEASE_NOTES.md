@@ -1,3 +1,20 @@
+## Hellfire's Overheated as a Season 2 recording shows it (0.2.547)
+
+**Only a Hellfire pressed while an earlier one's Overheated is up deals 150% more, and that press uses up the Overheated.** The app had boosted every Hellfire, which overstated the Sorcerer. The first public Season 2 Sorcerer fight settles it.
+
+- **What the recording shows:** of 73 Hellfire presses, the 17 made while an earlier press's Overheated was up (it lasts 7 seconds) hit 2.6 times harder. The press that grants Overheated lands at its base, and so does the press after a boosted one. Other skills don't hit harder during Overheated.
+- **The Sorcerer reads lower:**
+
+  | Build | Before | Now |
+  |---|---:|---:|
+  | Bundled boss build (also the Sorcerer example) | 78,043 | 63,316 |
+  | Class comparison's typical top build | 54,113 | 41,888 |
+  | Typical build, default priority | 13,692 | 12,936 |
+
+  Hellfire drops from 39% to 25% of the bundled build's damage. A new search found no better build, so the bundled build stays with its numbers updated. PvP numbers don't change.
+- **The example's macro is re-planned:** key 2 holds Fire Wall, Element Enhancement and Bittercold Wind; key 3 Frost, Winter's Shackles, Cold Storm and Wish of Concentration; key 4 Blaze and Firestorm; key 5 Delayed Explosion, Frost Burst and Flame Scattershot.
+- **The roadmap** now lists what to re-measure once more Season 2 fights are recorded: the Spiritmaster's Spirits' basic attacks, Hellfire's Overheated with more players, and the Brawler's kit. It also lists the arcana set bonuses, which wait on an in-game check.
+
 ## Better bundled builds for the Gladiator (0.2.546)
 
 **The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.

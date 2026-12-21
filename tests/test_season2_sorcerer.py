@@ -1,7 +1,7 @@
 """The Sorcerer on Season 2 (the 16 December 2026 update, 0.2.527).
 
-Hellfire grants Overheated for 7 s on use and deals 150 % more while it is active, so every press lands in it (a
-reading); Bittercold Wind is a 1 s summon of 20 hits that together deal its tooltip's value; Winter's Shackles' level-8
+Hellfire grants Overheated for 7 s on use, and a Hellfire pressed while it is up deals 150 % more and removes it (a
+Season 2 recording, 0.2.547: every press landed in its own Overheated until then); Bittercold Wind is a 1 s summon of 20 hits that together deal its tooltip's value; Winter's Shackles' level-8
 option grants Winter's Fragments and Winter's Illusion deals 150 % more to a target with Frost; Glacial Smite deals
 extra Water damage to a target with Frost; Cold Snap also strikes a target with Frostbite; Grace of Enhancement,
 Vitality Evaporation, Lumiel's Space and The Depths deal Fire damage; Enhanced Embers deals 20 % more; Assault
@@ -98,14 +98,21 @@ def test_the_bundled_class_data_is_season_2s():
     assert cd.budget(45)["slots"] == 5
 
 
-def test_every_hellfire_lands_in_the_overheated_its_use_grants():
+def test_only_a_hellfire_pressed_in_an_earlier_ones_overheated_deals_more_and_removes_it():
+    """A Season 2 Sorcerer's 73 recorded presses (0.2.547): a press without Overheated grants it for 7 s and lands at
+    its base; one within those 7 s hits 2.6 times as hard and grants none, so the next lands at its base again. The
+    kit took every press to land in the Overheated its own use grants."""
     _cd, kit = _kit()
     assert sorcerer.ASSUME["hellfire_heat"] == 2.5                       # "Increases damage by 150%"
     sim = _Sim()
     hit = _cast(kit, "hellfire_c1", sim)
-    assert (hit.mult, hit.element) == (2.5, "fire") and sim.buffs["overheated"][0] == pytest.approx(7.0)
-    sim.t = 3.0                                                          # a press while Overheated is up removes it
+    assert (hit.mult, hit.element) == (1.0, "fire") and sim.buffs["overheated"][0] == pytest.approx(7.0)
+    sim.t = 6.0                                                          # within the 7 s: boosted, and it goes
     assert _cast(kit, "hellfire_c3", sim).mult == 2.5 and not sim.has_buff("overheated")
+    sim.t = 12.0                                                         # 6 s on, but none is up: base, and a new one
+    assert _cast(kit, "hellfire_c3", sim).mult == 1.0 and sim.buffs["overheated"][0] == pytest.approx(19.0)
+    sim.t = 19.5                                                         # 7.5 s on: it ran out
+    assert _cast(kit, "hellfire_c1", sim).mult == 1.0 and sim.has_buff("overheated")
 
 
 def test_bittercold_wind_is_twenty_hits_in_a_second_dealing_the_tooltip_together():
