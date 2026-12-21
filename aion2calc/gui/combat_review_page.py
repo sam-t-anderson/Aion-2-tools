@@ -182,7 +182,7 @@ def cw_fight() -> dict:
 
 
 #: A card's edge by its grade (``.cr-profile-card[data-grade=…]``).
-GRADE_EDGES = {"Unique": "#f0bf4a", "Legend": "#a46cf0", "Epic": "#a46cf0", "Rare": "#4aa3e6"}
+GRADE_EDGES = {"Heroic": "#ee6c2a", "Unique": "#f0bf4a", "Legend": "#a46cf0", "Epic": "#a46cf0", "Rare": "#4aa3e6"}
 
 
 class AutoGrid(QWidget):
