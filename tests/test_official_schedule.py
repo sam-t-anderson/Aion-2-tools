@@ -70,13 +70,17 @@ def test_the_schedule_names_its_official_sources_and_is_checked():
     assert "Korea and Taiwan follow their official update notes of 11 November 2026" in CATALOG["note"]
 
 
-def test_the_field_boss_reference_says_korea_and_taiwan_dropped_the_executors():
+def test_the_field_boss_schedules_stay_global_and_fit_the_fera_bot():
+    """The Fera Discord bot (Global servers only) shows a scheduled boss's text as its timing, cut at 120 characters
+    (``gamedata.parse``). 0.2.554 added Korea's and Taiwan's times there, which ran past the cut and don't apply to
+    Global servers; those regions' times are on the Timers page's cards instead (0.2.556)."""
+    for boss in FIELD["bosses"]:
+        if boss["faction"] == "abyss" or boss.get("respawn_minutes") is None:
+            assert boss["schedule"].startswith("Global: ") and len(boss["schedule"]) <= 120, boss["name"]
+            assert "Korea" not in boss["schedule"] and "Taiwan" not in boss["schedule"], boss["name"]
     by = {(b["name"], b["faction"]): b for b in FIELD["bosses"]}
     for name in ("Executor Tamasa", "Executor Argo", "Executor Kaira"):
-        schedule = by[(name, "abyss")]["schedule"]
-        assert schedule.startswith("Global: Thu and Sat 21:30 server time")
-        assert schedule.endswith("Korea and Taiwan removed it on 11 November 2026.")
-    assert "Korea and Taiwan: 01:00, 09:00, 13:00 and 21:00" in by[("Watcher Kaira", "abyss")]["schedule"]
+        assert by[(name, "abyss")]["schedule"].startswith("Global: Thu and Sat 21:30 server time")
 
 
 def test_argo_the_spirit_king_is_a_global_card_at_half_past_ten():
