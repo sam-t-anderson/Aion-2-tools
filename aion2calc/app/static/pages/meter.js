@@ -866,10 +866,6 @@ async function loadRoadmap() {
     line.textContent = "Roadmap diagnostics status unavailable: " + e.message;
   }
 }
-// The app's one date-time stamp, copied verbatim (tests/test_date_time_stamps.py).
-// prettier-ignore
-const whenAt = (x) => { if (x == null || x === "") return "—"; const d = new Date(x); if (!Number.isFinite(d.getTime())) return "—"; const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
-
 function roadmapWords(r) {
   if (!r.enabled)
     return (
