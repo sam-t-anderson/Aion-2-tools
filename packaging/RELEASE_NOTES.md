@@ -1,3 +1,11 @@
+## Mixed runs keep one encounter type (0.2.553)
+
+**A run whose fights have different encounter types is now always filed under the same one.** Such a run is, for example, an open-world stretch with both PvP and PvE fights, or a Nightmare run with a fight the app couldn't verify. These runs are never ranked, but each is still filed under one type, and that type was picked at random. The log server could move a run between PvP and PvE open world, or between Nightmare and unverified, every time it restarted.
+
+- **Now:** the run takes the type most of its fights share, or its earliest fight's on a tie.
+- **Rankings don't change:** these runs stay unranked, as before.
+- **Checked on 100 recent public uploads:** before the fix, 13 of them filed at least one run differently depending on the restart. After it, every restart files them the same.
+
 ## Arcana set bonuses count (0.2.552)
 
 **Your arcana set bonuses now count toward your damage.** Wearing two or four cards of one set gives that set's bonuses, which the app had ignored.
