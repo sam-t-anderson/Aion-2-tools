@@ -106,10 +106,20 @@ two at +10 each: Destruction and Destiny (Punishment), Justice and Life (Protect
 (Indomitability). Scales rolls any of the class's skills, as Chalice does. The app now has the slot everywhere it
 listed five: an imported sixth card, which the official page names "Arcana6", goes to it; its skill pool and its
 deity stats count in the arcana advice (`opt.gear.ARCANA`, `plan.arcana`); the paper doll, the advice's arcana
-cards and the build workspace show it. The sets' 2- and 4-piece bonuses aren't modelled: Primal Vigor's +60 and +150
-PvE Attack and Punishing Overture's +100 PvE Attack and +5 % Boss Damage Boost, each "when HP is 70 % or more", and
-the others' defences. Whether the 4-piece bonus adds to the 2-piece one, and how much of a fight a player spends
-above 70 % HP, are both unverified.
+cards and the build workspace show it. The sets' 2- and 4-piece bonuses weren't modelled in 0.2.550 (below).
+
+**Arcana set bonuses (0.2.552).** Two and four cards of one set (named by the word after "of": "Chalice of Vigor")
+give its bonuses. The damage ones now count (`model.arcana_sets`): Primal Vigor's +60 PvE Attack at 2 pieces and +150
+at 4, and Punishing Overture's +100 PvE Attack and +5 % Boss Damage Boost at 4, each "when HP is 70 % or more", which
+the model takes as all of a boss fight (it takes no damage). Magic Armor's, Protected Soul's and Indomitable
+Dedication's bonuses (MP restores, defences, Restoration, a shield, PvP Damage Tolerance, Critical Hit Resist) and
+Punishing Overture's 2-piece PvE Damage Tolerance change nothing the model simulates. No guide says whether a 4-piece
+bonus adds to the 2-piece one (21 December 2026: NC's Purple Lounge guide and three community ones list the two tiers,
+one guide gives +210 and then says it isn't a sum), so the model takes the 4-piece one in place of the 2-piece one
+(`TIERS_ADD`, False), at most 60 PvE Attack short of the other reading; an in-game check settles it (the roadmap). An
+imported character's loadout carries them as a component of their own; the gear planner rebuilds it whenever it swaps
+a card, and the arcana advice adds to each variant what it does to the sets (`plan.arcana.set_value`: a card that
+breaks a 4-piece set loses its bonus, one that completes it gains it).
 
 **A character below level 45 (0.2.322).** The optimizer holds a character to what its level
 gives: the stigma slots its level opens (22/27/32/37), filled only as far as the stigma points go

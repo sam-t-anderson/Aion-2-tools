@@ -146,6 +146,19 @@ def deity_value(ctx: PlanContext, field: str | None, points: float) -> float:
     return ctx.dps(loadout=lo) / ctx.dps(ctx.equipped) - 1
 
 
+def set_value(ctx: PlanContext, slot: str, name: str) -> float:
+    """DPS gain (fraction) of the arcana set bonuses a card named ``name`` in ``slot`` would make, against the cards
+    worn now (0.2.552): four Vigor cards with a Magic one, the Magic one swapped for Vigor, keep Primal Vigor at 4
+    pieces and gain nothing; a Vigor one swapped for Magic drops it to 2. None worn (a median loadout): nothing."""
+    from ..model.arcana_sets import with_component
+    worn = {s: e.get("name") for s, e in ctx.equipped.items() if s in I.ARCANA_SLOTS}
+    if not worn:
+        return 0.0
+    lo = ctx.assemble(ctx.equipped)
+    lo["components"] = with_component(lo["components"], {**worn, slot: name}.values())
+    return ctx.dps(loadout=lo) / ctx.dps(ctx.equipped) - 1
+
+
 def pool_slots(cls: str) -> dict[str, list[str]]:
     """Which arcana cards can roll each skill: ``{skill name: ["Chalice", "Bell", …]}`` from the bundled
     option pools, so a preset's bonus levels can say where to look for them."""
@@ -248,6 +261,8 @@ def plan_arcana(ctx: PlanContext, inv: dict | None = None, enhance: int = ARCANA
         uniques = [v for v in _variants(cat) if v["grade"] == "Unique"] or _variants(cat)
         for v in uniques:
             v["dps"] = sum(deity_value(ctx, d.get("field"), d.get("points", 0)) for d in v.get("deities") or [])
+            v["set_gain"] = set_value(ctx, slot, v["name"])
+            v["dps"] += v["set_gain"]
         variant = max(uniques, key=lambda v: v["dps"]) if uniques else None
         rolls = BASE_ROLLS["Unique"] + enhance
         ideal, ideal_gain = _ideal(chances, values, rolls, cap)
@@ -279,6 +294,7 @@ def plan_arcana(ctx: PlanContext, inv: dict | None = None, enhance: int = ARCANA
                      "variant": variant and {"name": variant["name"], "deity": variant["deity"].get("label"),
                                              "icon": variant.get("icon"), "grade": variant.get("grade"),
                                              "points": variant["deity"].get("points"), "gain": variant["dps"],
+                                             "set_gain": variant.get("set_gain", 0.0),
                                              "other": [{"name": v["name"], "deity": v["deity"].get("label"),
                                                         "gain": v["dps"]} for v in uniques if v is not variant]},
                      "chase": [{"skill": s, "gain_per_level": g} for s, g in ranked[:4]],
