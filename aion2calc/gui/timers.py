@@ -123,6 +123,8 @@ def prepare(catalog: dict, region: str, group, now: float) -> list[dict] | None:
     prepared = []
     for raw in catalog.get("events") or []:
         event = {**raw, **((catalog.get("overrides") or {}).get(region) or {}).get(raw.get("id"), {})}
+        if event.get("removed"):
+            continue        # the region dropped it (Korea's and Taiwan's Siege Bosses since 11 November 2026)
         unavailable = bool(event.get("group_times")) and str(group) not in ("1", "2", "3")
         if event.get("group_times") and not unavailable:
             hour, minute = (int(part) for part in event["group_times"][int(group) - 1].split(":"))

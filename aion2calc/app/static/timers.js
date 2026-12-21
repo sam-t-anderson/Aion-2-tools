@@ -65,7 +65,7 @@
       const r=catalog.regions.find(r=>r.id===region),now=Date.now(),cache=new Map();
       preparedDay=new Date(now).toISOString().slice(0,10);
       if(!r){prepared=[];$('[data-schedule]').textContent='Select the region you play. Your device time zone is not used to guess the game region.';tick();return;}
-      prepared=catalog.events.map(raw=>{
+      prepared=catalog.events.filter(raw=>!catalog.overrides[region]?.[raw.id]?.removed).map(raw=>{
         const event={...raw,...(catalog.overrides[region]?.[raw.id]||{})};
         const unavailable=!!event.group_times&&!['1','2','3'].includes(group);
         if(event.group_times&&!unavailable){const [h,m]=event.group_times[Number(group)-1].split(':').map(Number);event.hours=[h];event.minute=m;}
