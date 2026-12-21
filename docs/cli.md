@@ -179,8 +179,12 @@ Rebuilds `aion2calc/app/static/farming-routes.json`, the catalog the Maps page (
 python -m pytest -q
 ```
 
-Every push runs the tests and builds the app on Windows, macOS and Linux
-([CI](../.github/workflows/ci.yml)); raising the version on `main` publishes a release.
+Every push runs the tests and the app in a browser and builds the app on Linux
+([CI](../.github/workflows/ci.yml)). A push to a branch builds it on Windows and macOS too only when it changes the
+packaging, and runs the Windows desktop check and the site check only when it changes what they look at; a push to
+`main` builds on all three, and raising the version there publishes a release. To run every check on a branch, run
+the workflow by hand on it (Actions → CI → Run workflow). A run keeps its builds for 3 days (Actions → the run →
+Artifacts); a release keeps its own in the GitHub release.
 
 ## Building the desktop app locally
 

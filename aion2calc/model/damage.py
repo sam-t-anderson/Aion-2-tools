@@ -6,13 +6,14 @@ Formula (community-verified pieces, see docs/methodology.md)::
     base        = Attack x coefficient + skill flat + PvE/Boss Attack + Pen/10 - Defense/10
     boost       = 1 + (Damage Boost + PvE Boost + Boss Boost + buffs) - target Damage Tolerance
                   (less Damage Tolerance reductions on the target, never below 0)
-    element     = 1 + Fire/Water Attack%           (multiplicative)
+    element     = 1 + the hit's element's Boost + All Element Damage Boost   (multiplicative; elemental hits only)
     vulnerable  = 1 + "damage taken from caster" debuffs (multiplicative)
     weapon      = 1 + 0.66 x max(Weapon Damage Boost - target tolerance, 0)
     crit        = 1 + P(crit) x (0.5 + Crit Damage Boost)   [+ Critical Attack flat on crit]
     double      = Double (Smite) doubles damage; Perfect uses max weapon roll; they are exclusive
     multi-hit   = 1 + P(multi) x 0.11; a certain Multi-Hit ("multi" tag) x 1.20, as is every Multi-Hit
-                  while a buff lands them whole ("multihit_full")
+                  while a buff lands them whole ("multihit_full"); none on a proc ("proc" tag: passives,
+                  on-hit extra hits, a stigma summon's attacks) but the ones tagged "multihits"
 
 A direct hit lands from the front, from behind or from the side, in the target's shares (each
 class's recorded mix on bosses). Front / Back Attack add flat damage, Front / Back Attack Damage
@@ -20,6 +21,7 @@ Boost is its own multiplier and Front / Back Attack Critical Hit adds Critical H
 from its side only; a hit from behind is never parried. The expected hit is the share-weighted sum.
 
 Damage-over-time ticks ignore defense and position and never crit / double / perfect / multi-hit.
+A proc's hit never multi-hits (0.2.544, model.stats.MULTIHIT_PROCS), a summon's own attacks (the Spirits') do.
 """
 from __future__ import annotations
 
@@ -95,19 +97,24 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     base_avg = a_avg * ctx.coef + ctx.flat + add
     base_max = a_max * ctx.coef + ctx.flat + add
 
+    el = ctx.element
     boost_add = d.amp + g("amp", 0.0)
-    if ctx.element == "fire":
-        boost_add += g("amp_fire", 0.0)
+    if el:
+        boost_add += g(f"amp_{el}", 0.0)           # one element's Damage Boost (Pyroclasm's "+5% Fire Damage Boost")
     tolerance = max(0.0, target.tolerance - g("tol_red", 0.0))
     boost = max(0.1, 1.0 + boost_add - tolerance)
+    # An elemental hit (Fire, Water, Wind or Earth) takes its own element's Boost (Element Enhancement's Fire and
+    # Water Boost, Winter's Fragment's Water Element Boost) and, since Season 2, the All Element Damage Boost the
+    # Ranger's, the Spiritmaster's and the Cleric's buffs give, in the one element multiplier; a hit of no element
+    # takes neither (0.2.524).
     elem = 1.0
-    if ctx.element == "fire":
-        elem += d.fire_amp + g("fire_amp", 0.0)
-    elif ctx.element == "water":
-        elem += d.water_amp + g("water_amp", 0.0)
+    if el:
+        elem += getattr(d, f"{el}_amp", 0.0) + g(f"{el}_amp", 0.0) + getattr(d, "elem_amp", 0.0) + g("elem_amp", 0.0)
     vuln = 1.0 + g("vuln", 0.0)
-    if ctx.element == "fire":
-        vuln += g("vuln_fire", 0.0)
+    if el:
+        vuln += g(f"vuln_{el}", 0.0)
+    if "pet" in ctx.tags:
+        vuln += g("vuln_pet", 0.0)          # "damage taken from the Spirit" (Jointstrike: Corrode's Corrode, 0.2.543)
     if dot:
         return base_avg * boost * elem * vuln * ctx.mult
 
@@ -122,8 +129,14 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     p_d = min(1.0, max(0.0, d.double + g("double", 0.0) - target.double_resist))
     p_p = min(1.0, max(0.0, d.perfect + g("perfect", 0.0)))
     # a certain Multi-Hit lands four extra hits (+20 %); one from the Multi-Hit chance one to four (+11 % on
-    # average), four while a buff makes them whole
-    p_m = 1.0 if "multi" in ctx.tags else min(1.0, d.multihit + g("multihit", 0.0))
+    # average), four while a buff makes them whole. A proc never multi-hits in the recordings, Empyrean Lord's
+    # Grace aside ("multihits"; 0.2.544)
+    if "multi" in ctx.tags:
+        p_m = 1.0
+    elif "proc" in ctx.tags and "multihits" not in ctx.tags:
+        p_m = 0.0
+    else:
+        p_m = min(1.0, d.multihit + g("multihit", 0.0))
     m_bonus = MULTI_HIT_ON_HIT if "multi" in ctx.tags or g(MULTIHIT_FULL, 0.0) > 0.0 else MULTIHIT_BONUS
     w_avg_roll = (1 - p_d) * (1 - p_p) + 2.0 * p_d     # Double doubles the average roll
     w_max_roll = (1 - p_d) * p_p                        # Perfect uses the maximum roll

@@ -852,8 +852,8 @@ def compare_markdown(rows, scenario: str, iterations: int, budgets: dict | None 
                   f"{'—' if fid is None else f'{100 * fid:.0f}%'} | {extra}[{cls}]({cls}/README.md) |")
     if any(r[0] == "cleric" for r in rows):
         md.append("\nThe Cleric's boss number includes its heals at the recorded Clerics' rate (4.6 a minute, about "
-                  "3.4 % of the fight). Recorded Clerics still fit about a third as many Condemnations into each "
-                  "Earth Punishment window: they press Judgment Thunder there as well.")
+                  "3.4 % of the fight), recorded before Season 2. Since Season 2 Condemnation comes in the windows "
+                  "Chain of Torment and Debilitating Mark open (0.2.529); no recorded Season 2 fight checks it yet.")
     if any(r[0] == "chanter" for r in rows):
         md.append("\nThe Chanter's boss number includes its heals at the recorded Chanters' rate (1.2 a minute, about "
                   "1 % of the fight).")

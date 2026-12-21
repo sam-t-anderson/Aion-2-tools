@@ -1,3 +1,429 @@
+## Mixed runs keep one encounter type (0.2.553)
+
+**A run whose fights have different encounter types is now always filed under the same one.** Such a run is, for example, an open-world stretch with both PvP and PvE fights, or a Nightmare run with a fight the app couldn't verify. These runs are never ranked, but each is still filed under one type, and that type was picked at random. The log server could move a run between PvP and PvE open world, or between Nightmare and unverified, every time it restarted.
+
+- **Now:** the run takes the type most of its fights share, or its earliest fight's on a tie.
+- **Rankings don't change:** these runs stay unranked, as before.
+- **Checked on 100 recent public uploads:** before the fix, 13 of them filed at least one run differently depending on the restart. After it, every restart files them the same.
+
+## Arcana set bonuses count (0.2.552)
+
+**Your arcana set bonuses now count toward your damage.** Wearing two or four cards of one set gives that set's bonuses, which the app had ignored.
+
+- **What counts:** Primal Vigor (+60 PvE Attack at 2 cards, +150 at 4) and Punishing Overture (+100 PvE Attack and +5% Boss Damage Boost at 4), each "while HP is 70% or more". The app treats that condition as met for a whole boss fight. The other sets' bonuses are defensive, so they don't change damage.
+- **Gear & Advice** counts the sets too. Swapping a card that breaks a four-card set loses its bonus, and the arcana advice weighs that against the card's deity stat.
+- **Only your own character's numbers change.** The bundled builds and the class comparison carry no arcana cards.
+- **Not yet confirmed:** whether the 4-card bonus adds to the 2-card one. The app assumes it replaces it, so four Vigor cards give +150 PvE Attack rather than +210. If your character window shows otherwise, tell us and it's a one-line change.
+
+## The Brawler joins the planner as soon as its top players are tracked (0.2.551)
+
+**The Brawler no longer waits for an app update to join the planner.** It was left out of the class picker whatever the data said. Now, as soon as metabot.gg lists top Brawler players and the app's launch sync has read them:
+
+- **The Brawler appears in the class picker,** planned from its median gear and its top players' typical build.
+- **An imported Brawler's report** compares with that typical build too.
+- **Its bundled builds and its row in the class comparison** still come in a release, once they've been searched.
+
+On 21 December, metabot.gg had indexed only two level-45 Brawlers in NA East. No other public source lists the skill levels, Daevanion nodes and gear the typical build needs, so this is how the app will pick them up when they appear.
+
+## The Scales arcana slot and Season 2's arcana sets (0.2.550)
+
+**The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.
+
+- **Your Scales card** now shows on My Character, in Gear & Advice's paper doll and arcana cards, and in the build workspace. Its skill options count toward your bonus skill levels.
+- **Its two deity stats both count.** A Scales card carries two at +10 each (Punishment: Destruction and Destiny; Protection: Justice and Life; Indomitability: Life and Destruction), where the other slots' cards carry one at +20. The app showed and counted only the first.
+- **The arcana advice** now recommends a variant for all six slots and names Season 2's sets: a Chalice's Time comes in Vigor, Protection or Indomitability, its Space in Magic or Punishment.
+- **The slot text was out of date:** Chalice rolls any skill, not only actives. Scales does too.
+- **Not modelled yet:** the sets' 2- and 4-piece bonuses, such as Primal Vigor's +150 PvE Attack and Punishing Overture's +5% Boss Damage Boost, which apply only while HP is 70% or more.
+
+## The Marchutan board counts in full, and the Azphel board's PvP damage (0.2.549)
+
+**An imported character's Marchutan board now counts in full.** Season 2 added a seventh Daevanion board, Marchutan, which opens at level 45 and takes a crystal of its own. The app counted only its Attack and Critical Hit and dropped its Accuracy, Weapon Damage Boost and Block.
+
+- **The whole board** raises a typical Sorcerer's boss DPS by about 10%. Weapon Damage Boost is the biggest part: four +1.5% nodes.
+- **The optimizer now places your Marchutan points too.** Nothing reports how many Marchutan crystals players have, so it spends the points your character already has on that board, in the best places for your build, instead of leaving those nodes where they are. A build with no Marchutan nodes gets none.
+- **The Azphel board's PvP damage counts too:** its PvP Attack, PvP Damage Boost and PvP Evasion count against players. The whole board adds about 11% to PvP DPS. Its PvP Critical Hit doesn't count yet.
+- **The bundled builds don't change.** None of them has Marchutan or Azphel nodes.
+
+## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
+
+**The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.
+
+- **Heroic titles** were left out of the title list for the same reason. They're read now.
+- **The Chanter's skill options were mixed with the Brawler's.** metabot.gg's item pages added a Brawler section to their skill-option tables, and the app read it as more of the Chanter's skills. The Brawler now gets its own pools, and a separator ("◆") no longer counts as a skill.
+- **Items read since Season 2 had no category, item level or enhance cap.** metabot.gg's item pages dropped the facts table these came from, so the planners offered such an item at +0 only. They now come from each page's description, which gives the same facts: checked against all 2,024 items that had both, they match exactly.
+- **On the first launch of 0.2.548** the database sync reads those Heroic item pages and the titles list again. It fills in the missing facts and removes the separators from the skill options it already stored, without fetching anything. Your other stored items aren't fetched again.
+- **The bundled item catalog** (what a new install starts from, and the web build workspace's items) now includes Season 2's items: 2,374 items, 293 of them new, 95 of those Heroic.
+- **The bundled arcana skill pools** now include the Brawler and Season 2's three new arcana sets: Indomitability, Protection and Punishment.
+
+## Hellfire's Overheated as a Season 2 recording shows it (0.2.547)
+
+**Only a Hellfire pressed while an earlier one's Overheated is up deals 150% more, and that press uses up the Overheated.** The app had boosted every Hellfire, which overstated the Sorcerer. The first public Season 2 Sorcerer fight settles it.
+
+- **What the recording shows:** of 73 Hellfire presses, the 17 made while an earlier press's Overheated was up (it lasts 7 seconds) hit 2.6 times harder. The press that grants Overheated lands at its base, and so does the press after a boosted one. Other skills don't hit harder during Overheated.
+- **The Sorcerer reads lower:**
+
+  | Build | Before | Now |
+  |---|---:|---:|
+  | Bundled boss build (also the Sorcerer example) | 78,043 | 63,316 |
+  | Class comparison's typical top build | 54,113 | 41,888 |
+  | Typical build, default priority | 13,692 | 12,936 |
+
+  Hellfire drops from 39% to 25% of the bundled build's damage. A new search found no better build, so the bundled build stays with its numbers updated. PvP numbers don't change.
+- **The example's macro is re-planned:** key 2 holds Fire Wall, Element Enhancement and Bittercold Wind; key 3 Frost, Winter's Shackles, Cold Storm and Wish of Concentration; key 4 Blaze and Firestorm; key 5 Delayed Explosion, Frost Burst and Flame Scattershot.
+- **The roadmap** now lists what to re-measure once more Season 2 fights are recorded: the Spiritmaster's Spirits' basic attacks, Hellfire's Overheated with more players, and the Brawler's kit. It also lists the arcana set bonuses, which wait on an in-game check.
+
+## Better bundled builds for the Gladiator (0.2.546)
+
+**The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.
+
+- **Boss build:** 33,207 DPS, up from 32,734. Wave Armor goes to level 20 and is pressed early, for its burn and its ×1.5 Experienced Counterstrike and Murderous Burst. Lifestealing Blade drops to level 15. In the class comparison, the bundled build now leads the typical Gladiator build by 4.0% (2.5%).
+- **PvP build:** 26,416.6, up from 26,093.0, with Wave Armor at level 19 and Fracturing Rush at level 10.
+- **The Spiritmaster's builds were searched again too;** nothing better turned up, so they stay.
+
+## Wave Armor's burn, Enhanced Crimson Flames and Deadshot's level 16 (0.2.545)
+
+**Three damage effects the tooltips give no number for now count.**
+
+- **Wave Armor (Gladiator)** is a burn over its 10 seconds (20 at level 20), ticking once a second like every other burn in the game data. The calculator took it for a single hit. A burn's ticks ignore the boss's Defense, so it now deals about twice what it did when pressed.
+- **Enhanced Crimson Flames (Griffon Arrow at level 15, Ranger):** while the burn is on the target, each of the Ranger's hits adds an extra hit, sized and timed from a recorded Ranger who had it: 0.68 of the burn's value, at most once every 0.64 seconds. A Ranger with the arrow at level 15 or higher gains about 8% boss DPS.
+- **Deadshot's level 16 (Ranger):** "Extra damage on landing [Deadshot]" now counts at +30%, as the calculator values the other options that give no number.
+- **The Ranger's bundled builds now take Griffon Arrow at level 20:** the boss build reads 42,954 DPS (41,778) and the PvP build 18,486.3 (16,564.7). In the class comparison, the typical Ranger build reads 37,406 (29,725), so the bundled build's lead drops from 40.5% to 14.8%.
+- **The Gladiator's bundled builds are unchanged** apart from their numbers: its PvP build, which presses Wave Armor, reads 26,093.0 (26,069.8).
+
+## Passive procs no longer multi-hit (0.2.544)
+
+**Procs no longer get the Multi-Hit chance.** In recorded fights, passives' hits and on-hit extra hits never multi-hit, and neither do the attacks of the stigma summons Noble Aura and Supporting Fire's orb. The calculator still gave them all the Multi-Hit chance, so it counted them slightly high.
+
+- **Still multi-hit:** the Cleric's Empyrean Lord's Grace (26% of its recorded hits, like the Clerics' own skills), and the Spiritmaster's Spirits, whose skills and basic attacks multi-hit as often as pressed skills.
+- **Every class reads a little lower.** The Ranger drops most: its bundled boss build goes from 42,303 to 41,778 DPS (−1.2%) and its PvP build from 17,006.7 to 16,564.7 (−2.6%), because Supporting Fire's orb and its passives had Bow of Blessing's Multi-Hits too. The Gladiator's builds drop 0.3–0.4%, every other class's under 0.2%.
+- **The bundled builds are the same builds,** with their numbers recomputed. New searches for the Ranger's boss and PvP builds found nothing better.
+- **Correction to 0.2.543:** with Jointstrike: Corrode the typical Spiritmaster read 15,875 boss DPS, not 15,867, and up to +5.2% at level 20, not +5.0%. Those two figures were measured before Corrode's last change, which lands the Spirit's joint attack after Corrode takes hold.
+
+## The Spiritmaster's Jointstrike: Corrode counts what it does for the Spirits (0.2.543)
+
+**Jointstrike: Corrode now counts its effect on the Spirits, and boss fights press it.** Before, the calculator counted only its hit and burn, so pressing it looked like a loss and the default rotation skipped it, though recorded Spiritmasters press it in most boss fights.
+
+- **The Spirits hit harder while Corrode lasts:** 10% more, 25% from level 5, for 20 seconds (30 from level 20). The Spirit's joint attack counts too.
+- **It's pressed just before the summons,** so the Spirits' first skills land inside it. Its press time is now 0.35 seconds, measured from recorded fights, in place of a 1-second estimate.
+- **The typical Spiritmaster** goes from 15,855 to 15,867 boss DPS with Corrode at its level 1, and gains up to 5.0% at level 20.
+- **The bundled boss build** now takes Corrode at level 7: 27,098 DPS, up from 25,125.
+- **The class comparison's typical builds:** the Spiritmaster's reads 19,543 (18,668 before). The Chanter's is corrected to 33,255 (33,439): 0.2.542 changed its default rotation, which that figure's rotation search starts from, but the figure wasn't recomputed. The Spiritmaster's had gone stale the same way since 0.2.538.
+
+## Boss fights press the cooldown skills players press (0.2.542)
+
+**Some skills were never used in the calculator's default boss rotation, because a skill that's always ready sat above them.** They're now pressed on their cooldowns, where recorded players press them. The default rotation is what the typical builds, a character's current rotation and the class comparison's typical builds use; the optimizer finds its own order.
+
+- **Gladiator:** its damage stigmas, such as Lifestealing Blade. The typical Gladiator's boss DPS goes from 11,976 to 12,176.
+- **Spiritmaster:** Flame Blessing, from +0.2% at level 1 to +6.1% at level 20.
+- **Chanter:** Guardian Blessing, every 120 seconds instead of once a fight (+3.0%).
+- **The bundled builds don't change:** the optimizer's own rotations already pressed these skills. In each class page's default rotation, the typical builds read higher: the Gladiator's 30,715 (30,414) and the Chanter's 28,469 (26,977).
+- **Still left out:** Tenaciousness, which players press for its invincibility, something a damage rotation doesn't value; and Jointstrike: Corrode, whose Spirit attack and Spirit damage bonus aren't modelled yet.
+
+## The Sorcerer example matches the class comparison again (0.2.541)
+
+**The Sorcerer example the planner and the log review show before you import a character now uses the class comparison's current boss build.** It still had the build from before 0.2.540, with numbers that counted Fire Wall's and Cold Storm's burns ten times over.
+
+- **Its numbers:** 78,108 boss DPS (78,525 before), with Soul Freeze in place of Assault Bombardment.
+- **Its rotation:** Hellfire is the one manual key, held to a level-3 charge, and four macro keys hold the rest.
+
+## Burns, bleeds and poisons count everywhere (0.2.540)
+
+**Damage over time now counts in PvP, and the Sorcerer's Fire Wall and Cold Storm burns are fixed in boss fights.**
+
+- **What was missing:** the PvP mode reads every skill from its tooltip, and boss fights read some skills the same way. That reading counted no damage over time at all. It now counts the burns of 12 skills: Drill Dart's Bleed and Griffon Arrow's Crimson Flames (Ranger), Fire Wall and Cold Storm (Sorcerer), Jointstrike: Curse, Cursed Cloud and Jointstrike: Corrode (Spiritmaster), Chain of Torment, Debilitating Mark, Earth Punishment and Voice of Doom (Cleric), and Apply Poison (Assassin).
+- **How a burn counts:** the tooltip's number is the burn's total, spread over its ticks. A 10-second burn deals a tenth of it every second, which is what recorded fights show. Options that lengthen a burn add ticks; options that halve its interval make it tick twice as often.
+- **Passives that need a burning target,** Concentrated Fire (Ranger) and Consecutive Countercurrent (Spiritmaster), now fire only while a burn is on the target. PvP used to count them on half your attacks.
+- **The Sorcerer's Fire Wall and Cold Storm burns were ten times too strong in boss fights:** each tick dealt the burn's whole total. The typical Sorcerer's boss DPS goes from 14,887 to 13,703. Enhanced Embers' and Enhanced Frostbite's extra hits don't change; recorded fights show them at the size the calculator already used.
+- **Boss fights now press Griffon Arrow,** as recorded Rangers do, now that its burn counts.
+- **The bundled builds:**
+  - **Sorcerer, boss:** searched again, 78,108 DPS (78,525 before; the old build reads 74,000 with the fix).
+  - **Ranger, boss:** 42,303 DPS, with the same stigmas as before (41,946).
+  - **PvP, weighted DPS:** Assassin 19,322.9 (18,724.3), Ranger 17,006.7 (16,422.1), Sorcerer 24,261.1 (23,798.7), Spiritmaster 50,136.7 (50,410.5), Cleric 16,322.9 (14,642.8). The Cleric's PvP build now uses Earth Punishment and Voice of Doom, and the Sorcerer's Fire Wall.
+- **Still not counted:** Wave Armor's damage over time (its tooltip gives no interval), and options without a number, such as Griffon Arrow's Enhanced Crimson Flames.
+
+## Supporting Fire fires its orb's shots (0.2.539)
+
+**The Ranger's Supporting Fire now works as its tooltip says, and boss fights use it.** It was counted as a single hit per use, and boss fights never used it at all.
+
+- **The orb:** for its 15 seconds (30 from level 10), it fires Wind shots at the rate recorded Rangers' orbs did: about 0.8 shots a second at its 25% chance, and 1.2 at 50% (level 5 and up). From level 20 every shot is a Critical Hit. Its shots don't set off your on-hit passives. This applies in boss fights and in PvP.
+- **Boss fights now press it.** It sat behind Tempest Shot, which is always ready, so it never came up. Recorded Rangers press it in most boss fights.
+- **The typical Ranger** carries it at level 1: boss DPS goes from 14,505 to 14,733.
+- **The Ranger's bundled builds now use Supporting Fire at level 20:** 41,946 boss DPS, up from 39,535, and 16,422.1 weighted PvP DPS, up from 12,957.7. The class comparison's typical Ranger build reads 29,707, up from 26,806.
+- **Not yet counted: Griffon Arrow's burn.** The calculator doesn't read damage over time from tooltips yet, so only Griffon Arrow's first hit counts, and boss fights still don't press it by default.
+
+## Flame Blessing and Noble Aura work as their tooltips say (0.2.538)
+
+**Two stigmas were counted as a single hit per use, and now work as their tooltips describe.** Both changes apply in boss fights and PvP.
+
+- **Flame Blessing (Spiritmaster):** a buff that, for its duration, gives each of your attacks a chance to deal extra Fire damage. Its level-20 option halves the time between those hits. Its Critical Hit options count while the buff lasts.
+- **Noble Aura (Cleric):** a summon that attacks your target every 2 seconds for 5 minutes, or every second from level 20. Its "+200 Aura Critical Hit" applies to each attack. Its attacks don't set off your on-hit passives, and it isn't summoned again while it's out.
+- **The typical Cleric** carries Noble Aura, as top players do: boss DPS goes from 9,623 to 10,702.
+
+- **The Cleric's bundled builds now use Noble Aura:** 30,755 boss DPS, up from 29,050, and 14,642.8 weighted PvP DPS, up from 11,599.2. The class comparison's typical Cleric build reads 26,872, up from 24,996.
+- **The Spiritmaster's bundled PvP build now uses Flame Blessing:** 50,410.5 weighted PvP DPS, up from 49,287.2. Part of that gain comes from the re-optimization rather than from Flame Blessing.
+
+## Boss fights read the skill options the PvP mode learned (0.2.537)
+
+**Skills a class's boss calculation doesn't model by hand now count their options too.** Those skills are read from their tooltips, the same way the PvP mode reads every skill, and that reading now takes the options 0.2.536 taught the PvP mode.
+
+- **Skills affected:** Wave Armor's ×1.5 Experienced Counterstrike and Murderous Burst (Gladiator), Tenaciousness's +20 % Attack, Flame Blessing's Critical Hit options (Spiritmaster), Noble Aura's +200 Critical Hit (Cleric), and Guardian Blessing's ×1.5 Wind's Promise (Chanter).
+- **Raised the way the boss calculation models them:** Experienced Counterstrike as a Front Attack Damage Boost, and Murderous Burst's and Wind's Promise's hits through their own code.
+- **Most numbers unchanged:** the bundled boss builds as saved, and each class's typical build at its default levels, give the same DPS. Those builds have these skills below their options' levels or never use them.
+- **The Chanter:** re-optimized, its bundled boss build now uses Guardian Blessing: 45,258 boss DPS, up from 42,510. The class comparison's typical Chanter build, at the reported skill budgets, has Guardian Blessing at level 15 and reads 33,439, up from 31,919. Re-optimizing the Gladiator's, Cleric's and Spiritmaster's boss builds found nothing better from these options.
+- **In PvP,** Marking Shot's "+10% Perfect Chance for the duration" now counts for its 10 seconds. The Ranger's PvP build reads 12,957.7 weighted PvP DPS, up from 12,949.4.
+
+## PvP reads the skill options it missed (0.2.536)
+
+**The PvP mode now counts the skill options and buffs that change damage which it didn't read before.** It reads options from their wording, and Season 2's wording often didn't match. Boss numbers don't change.
+
+- **Skill options:** "+50% Multi-Hit Chance on hit", "Lands as a Critical Hit", "+20% skill speed", "+30% skill Critical Hit" and "+300 skill Critical Hit", and timed buffs such as Shadowstrike's "+20% caster Critical Damage Boost for 10s".
+- **Buff options, while the buff lasts:** for example Zikel's Blessing's +5 % PvP Damage Boost and full Multi-Hits, Bow of Blessing's, Illusive Clone's and Tempest's Call's, and every "x1.5 [passive] effect", such as Guardian Blessing's Wind's Promise or Wave Armor's Murderous Burst.
+- **Buffs PvP left out entirely:** Lunge Stance, Swift Contract, Power of the Storm and Element Enhancement. Light of Protection and Undefeated Mantra now count as always-on auras (+7.5 % PvP Damage Boost at level 20).
+- **Still not counted in PvP:** options that need something the PvP mode doesn't track, such as Furor stacks, Stealth, Inspiration, Impact-type statuses, damage over time and back attacks. Also "Remove cooldown", extra strikes, area changes, the summons' options, Accuracy, and effects on the enemy.
+- **The eight classes' bundled PvP builds are searched again** (weighted PvP DPS below). Most of the gain comes from the buffs they can now use: for example, the Chanter's PvP build now takes Undefeated Mantra, Guardian Blessing and Power of the Storm, and the Sorcerer's takes Element Enhancement.
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,879.2 | 26,182.3 |
+| Templar | 14,563.3 | 15,375.7 |
+| Assassin | 14,930.1 | 18,724.3 |
+| Ranger | 10,852.2 | 12,949.4 |
+| Sorcerer | 16,921.2 | 23,798.7 |
+| Spiritmaster | 49,039.0 | 49,287.2 |
+| Cleric | 9,257.5 | 11,599.2 |
+| Chanter | 23,662.8 | 38,353.8 |
+
+## PvP models four more passives, and stops overcounting Critical Damage Boost (0.2.535)
+
+**The PvP mode now models four class effects it had left out.** The boss fights already modelled them.
+
+- **Cleric, Prayer of Amplification's options:** for the prayer's duration, +10 % PvP Damage Boost (level 5), Empyrean Lord's Grace half again, its hit included (level 10), Earth's Grace half again (level 15) and +15 % Attack (level 20).
+- **Gladiator, Murderous Burst:** its hit and Critical Damage Boost at five Menace stacks.
+- **Assassin, Exploit Weakness:** its chance of +Attack and its clones on a Critical Hit.
+- **Sorcerer, Fire Mark:** Fire attacks mark the target, and Fire damage on a marked target can deal extra Fire damage. **Blaze can now be used in PvP:** it needs a marked target, and nothing marked one before.
+
+**PvP numbers were too high for four classes.** Four passives' Critical Damage Boost also counted as a general Damage Boost of the same size: the Assassin's Assault Stance, the Ranger's Hunter's Resolve, the Cleric's Earth's Grace and the Chanter's Wind's Promise (15 to 19 % at typical levels). Boss numbers were not affected.
+
+- **Still missing from PvP:** some stigma options that add damage, such as Zikel's Blessing's +5 % PvP Damage Boost and Illusive Clone's +20 % Critical Damage Boost. The PvP mode doesn't read them yet.
+- **The six classes' bundled PvP builds are searched again** (weighted PvP DPS below).
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 18,315.6 | 20,879.2 |
+| Assassin | 17,187.7 | 14,930.1 |
+| Ranger | 13,412.8 | 10,852.2 |
+| Sorcerer | 14,764.8 | 16,921.2 |
+| Cleric | 9,301.6 | 9,257.5 |
+| Chanter | 27,444.1 | 23,662.8 |
+
+## PvP counts four passives' hits it had missed (0.2.534)
+
+**The PvP numbers now count the hits of four passives they had always left out:** the Cleric's Empyrean Lord's Grace, the Sorcerer's Vitality Evaporation, and the Spiritmaster's Corrode and Consecutive Countercurrent. Their tooltips are worded in ways the PvP mode didn't recognise.
+
+- **Boss numbers don't change:** the boss fights already counted all four.
+- **Empyrean Lord's Grace in PvP:** an Earth hit on every attack, once a second, at two-thirds of its tooltip, since Season 2 raised only its PvE damage.
+- **Vitality Evaporation in PvP:** it counts while the target's HP is above its threshold (70 % at level 1, down to 51 % at level 20), and the PvP mode's stand-in target always is, as the training dummy is. In a real fight it stops once your opponent drops below that.
+- **Not counted in PvP yet:** Prayer of Amplification's level-10 option, which raises Empyrean Lord's Grace by half while it lasts.
+- **The three classes' bundled PvP builds are searched again** (weighted PvP DPS below).
+
+| Class | Before | Now |
+|---|---:|---:|
+| Sorcerer | 12,283.6 | 14,764.8 |
+| Spiritmaster | 48,473.8 | 49,039.0 |
+| Cleric | 8,047.0 | 9,301.6 |
+
+## Zikel's Blessing and Lunge Stance last their tooltip's time (0.2.533)
+
+**The Gladiator's Zikel's Blessing and Lunge Stance now last as long as their tooltips say.** The app gave both a fixed 20 seconds at any stigma level. Their tooltips give 10 seconds at level 1, rising to 20 seconds at level 20.
+
+- **A build with either stigma below level 20 reads lower:** the typical Gladiator, with Zikel's Blessing at level 12 (15.5 seconds), goes from 12,175 to 11,976 boss DPS.
+- **The bundled builds don't change:** they have Zikel's Blessing at level 20 already.
+
+## PvP numbers use PvP damage again (0.2.532)
+
+**The PvP mode now uses each skill's PvP damage.** Season 2 changed many skills' damage in PvE only, and a tooltip shows the PvE value. Since each class moved to Season 2, the app's PvP mode had read those PvE values, so PvP numbers were off: the Spiritmaster's Elemental Fusion counted 35 % low, and the Cleric's main skills up to 60 % high.
+
+- **What changed:** for every skill the 16 December notes changed in one mode only, the PvP mode now takes its value from before Season 2, or the notes' own PvP change where they give one. Judgment, Burst Arrow and Winter's Shackles have their own PvP changes; Arrow Scattershot and Frost Burst changed in PvP only.
+- **Which skills:** 31 skills across the eight classes; the methodology lists each with its factor.
+- **The bundled PvP builds are searched again:** the Spiritmaster's is back to its level before Season 2, and the Cleric's close to its own (weighted PvP DPS below).
+- **PvE numbers don't change.**
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,470.6 | 18,315.6 |
+| Templar | 16,504.8 | 14,563.3 |
+| Assassin | 17,211.6 | 17,187.7 |
+| Ranger | 15,905.1 | 13,412.8 |
+| Sorcerer | 14,256.9 | 12,283.6 |
+| Spiritmaster | 30,902.8 | 48,473.8 |
+| Cleric | 11,416.7 | 8,047.0 |
+| Chanter | 30,483.5 | 27,444.1 |
+
+## Windows releases are no longer code-signed (0.2.531)
+
+**The Windows installer and the app are no longer code-signed.** The code-signing service was stopped, so releases go out unsigned. No release had gone out since 0.2.515, because signing failed; this one carries everything merged since then.
+
+- **Installing:** Windows SmartScreen may say "Windows protected your PC". Choose **More info**, then **Run anyway**.
+- **Smart App Control:** with Windows 11's Smart App Control on, Windows blocks the app outright, so it can't be installed.
+- **Checking a download:** compare its SHA-256 with the one in these notes or in `SHA256SUMS.txt`. The app's own updates check this for you, as before.
+
+**Also in this release** (the notes of each are in the app's release notes):
+- **Season 2 for every class:** the Chanter, Assassin, Gladiator, Templar, Ranger, Sorcerer, Spiritmaster and Cleric now use Season 2's values (0.2.518–0.2.529), with Season 2's elements in the damage model (0.2.524).
+- **Imported Brawlers are scored** on My Character (0.2.530).
+- **Season 2's dungeons:** their last bosses and Frenzy timers (0.2.517).
+- **The database sync reads metabot.gg again** (0.2.516), and the bundled builds load again (0.2.520).
+- **No more links to a Discord server** (0.2.526).
+
+## Imported Brawlers are scored (0.2.530)
+
+**You can now import a Brawler on My Character.** Its current build is scored, and the optimizer finds the best build for its gear and points, as for the other classes. Until now, importing a Brawler only said the class wasn't modelled.
+
+- **What the model is built from:** the Brawler's Season 2 skill values from metabot.gg, and the top ten Korean training-dummy runs for how the class plays. Rampage stays up the whole fight, the Roundhouse and Flurry chains fill in, Chain Fist comes round after Roundhouse's hits, and Ascending Blow is saved for Martial Spirit.
+- **Not yet checked against the global game:** no global Brawler fight has been recorded, and the page says so.
+- **No typical build to compare with:** metabot.gg tracks no Brawler players yet. An imported Brawler's results have no typical top build beside them, and the class picker, the bundled builds and the class comparison still leave the Brawler out.
+- **Not modelled yet:** Sweeping Kick and Focused Block, which need the boss's attacks to Block; Shoulder Tackle, which hits after a Dodge; Rage itself, so Full Force counts at its lowest damage; and the class's defences and healing.
+- **Kept up to date:** the launch sync now updates the Brawler's class data.
+
+## The Cleric on Season 2 (0.2.529)
+
+**The Cleric's calculations now use Season 2's values**, the eighth and last class the calculator models. The model follows the 16 December patch notes:
+
+- **Condemnation** is usable for 3 seconds after Chain of Torment and 2 seconds after Debilitating Mark, no longer while Chain of Torment's damage lasts. Its level-12 option is +300 skill Critical Hit, and its level-16 option removes its cooldown, so with it Condemnation is pressed back to back while a window lasts.
+- **Without the level-16 option**, Condemnation's 3-second cooldown allows one press a window. The app then holds Debilitating Mark until Condemnation will be back before that skill's window closes. That's what a player does by hand; a macro, which presses each skill as soon as it's ready, doesn't.
+- **Earth Punishment** no longer makes Condemnation crit. Its level-5 option makes its damage over time tick twice as often.
+- **Radiant Benediction** adds All Element Damage Boost (0.3 % a level) for 10 seconds on landing an attack, so it's up almost all the time.
+- **Damage:** Earth's Retribution and its chain, Condemnation and Empyrean Lord's Grace deal about 50 % more, Divine Aura 60 %, Bolt 30 %, Judgment Thunder and Divine Punishment 20 % and Noble Aura 10 %, all from the data. Light of Protection gives 5 points less PvE Damage Boost.
+- **Elements and smaller changes:** the attacks deal the Earth or Wind damage their tooltips name. Debilitating Mark's animation is 30 % faster, and Assault Mark takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 17,328 DPS, about the same as before Season 2 (17,078). Condemnation falls from 46 % of it to 12 %, and the other skills' higher damage makes up for it. That loadout's Condemnation is level 14, short of the no-cooldown option at 16; at 16 with that option, the typical build reads about 30 % higher. No recorded Season 2 Cleric fight is available yet to check these numbers against.
+
+The Cleric's bundled builds in the planner are searched again on Season 2's data: 29,050 boss DPS (29,700 before) and 11,416.7 PvP (8,062.8). With the bonus skill levels players have reported, the boss build reaches Condemnation's no-cooldown option. The PvP number rises because the app's PvP model reads the skills' PvE values, and Season 2 raised only the Cleric's PvE damage; a fix to the PvP model for every class is still to come.
+
+Every class the calculator models now reads Season 2's data, so the launch sync keeps all of their class data up to date from metabot.gg again.
+
+## The Spiritmaster on Season 2 (0.2.528)
+
+**The Spiritmaster's calculations now use Season 2's values**, the seventh class. The model follows the 16 December patch notes:
+
+- **Summons** come back every 10 seconds instead of 15.
+- **Dimensional Control** no longer waits for a Spirit's skill: it has a 30-second cooldown, and using it doubles your Spirits' Combat Speed for 7 seconds (9 with its level-8 option). The app counts what a Spirit does in that time twice.
+- **Spirit's Descent** is now All Element Damage Boost (5.3 % at level 1, up to 11 %) for 10 seconds after any summon, so it is up almost all the time. While it lasts, Elemental Fusion deals double damage and Element Unification's Critical Damage Boost counts 1.5 times.
+- **Elemental Fusion** deals about 35 % less on its own, as the data has it, before that doubling.
+- **Spirit Revitalization** now shortens only the Ancient Spirit's cooldown, and the Ancient Spirit's level-10 option takes 30 seconds off it.
+- **Joint attacks** (Jointstrike: Curse, Jointstrike: Destructive Attack) now use the values of the Spirit actually present. The app used to take a fixed one, and for Destructive Attack it was the Fire Spirit's value counted as the Water Spirit's.
+- **Elements and smaller changes:** the skills deal the Fire, Wind, Earth or Water damage their tooltips name. Assault Terror takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 23,815 DPS, 44 % above the same search before Season 2 (16,550). Elemental Fusion makes up 29 % of it. No Season 2 Spiritmaster fight has been uploaded yet to check it against.
+
+The Spiritmaster's bundled builds in the planner are searched again on Season 2's data: 25,125 boss DPS (17,205 before) and 30,902.8 PvP (48,410.1). The PvP number falls because the app's PvP model reads the skills' PvE values, and Season 2 cut Elemental Fusion's PvE damage only; a fix to the PvP model for every class is still to come.
+
+## The Sorcerer on Season 2 (0.2.527)
+
+**The Sorcerer's calculations now use Season 2's values**, the sixth class. The model follows the 16 December patch notes:
+
+- **Hellfire** grants Overheated for 7 seconds and deals 150 % more while it lasts. The app takes it that every Hellfire lands in the Overheated its own use grants, on a base about 20 % lower than before. The game doesn't say so outright; Korean players' logs fit it.
+- **Bittercold Wind** is a 1-second summon of 20 hits that together deal its tooltip's damage. Its level-8 option adds 20 % damage on a single target, and its level-16 option takes 20 seconds off Frost's cooldown.
+- **Winter's Shackles** has a 45-second cooldown, and its level-8 option grants Winter's Fragments: +7 % PvE Damage Boost and +7 % Water Element Boost for 10 seconds. Winter's Illusion deals 150 % more to a target with Frost.
+- **Glacial Smite** deals extra Water damage to a target with Frost, and **Cold Snap** also triggers on Frostbite.
+- **Elements:** Grace of Enhancement, Vitality Evaporation, Lumiel's Space and The Depths deal Fire damage.
+- **Smaller changes:** Firestorm, Blaze and Grace of Enhancement deal more, from the data. Enhanced Embers deals 20 % more. Assault Bombardment takes no cooldown reduction and casts 50 % faster.
+- **A fix from before Season 2:** the app counted Bittercold Wind at about a fifth of its damage. Recorded fights show each hit dealing about what the new tooltip gives it.
+
+The optimizer's best boss build for the median level-45 loadout reads 34,719 DPS, against 20,544 before Season 2. Hellfire makes up a third of it, so most of the rise depends on the Overheated reading; with the other reading the build would read about a fifth lower. No Season 2 Sorcerer fight has been uploaded yet to check it against.
+
+The Sorcerer's bundled builds in the planner are searched again on Season 2's data: 78,525 boss DPS (49,658 before) and 14,256.9 PvP (10,485.9).
+
+## No more links to a Discord server (0.2.526)
+
+**The app and the website no longer link to the Discord server.** Gone from the app, in both the native window and the web interface: the Discord button in the header, the welcome card's "Join the Discord" link and Settings → Community. The website's pages no longer have a Discord link in their menu or the home page's footer, and the README, the contributing guide, the code of conduct and the accessibility page point to GitHub instead. The security policy keeps GitHub's private vulnerability reports as the way to reach the maintainers.
+
+Signing in with Discord, the Fera Discord bot and streaming the overlay to Discord work as before.
+
+## The Ranger on Season 2 (0.2.525)
+
+**The Ranger's calculations now use Season 2's values**, the fifth class and the first whose damage has an element. The model follows the 16 December patch notes:
+
+- **Elements:** the Ranger's arrows deal the Wind, Fire or Earth damage their tooltips name, so All Element Damage Boost now raises them.
+- **Precision** (Marking Shot) adds +5 % All Element Damage Boost. **Burst Arrow** is used while Precision is up, no longer on a Slowed target, and grants **Inspiration**: +20 % All Element Damage Boost for 5 seconds, 7 with its level-16 option.
+- **Explosive Arrow** waits for Inspiration. In it, it deals 50 % more (100 % from stigma level 10) and opens Arrow Scattershot for 3 seconds even without a stagger, and the app presses it then.
+- **Barrage:** each Arrow Scattershot hit adds +1 % All Element Damage Boost for 5 seconds, up to 10 stacks.
+- **Smaller changes:** Bow of Blessing has a 60-second cooldown. Vaizel's Authority at stigma level 15 multiplies Hunter's Resolve's Critical Damage Boost. Assault Smite takes no cooldown reduction and casts 50 % faster. Snare Shot's Slow lasts 3 seconds. Ambush Kick's stigma-level-10 option grants Stealth instead of a shield.
+- **A fix from before Season 2:** Vaizel's Authority and Bow of Blessing lasted 20 seconds at every stigma level. They now last their tooltip's time: 10 seconds at level 1, up to 20 at level 20.
+
+The optimizer's best boss build for the median level-45 loadout reads 17,924 DPS, 37 % above the same search before Season 2 (13,099). Deadshot, Tempest Shot and Burst Arrow make up 41 % of it. No Season 2 Ranger fight has been uploaded yet to check it against.
+
+The Ranger's bundled builds in the planner are searched again on Season 2's data: 39,535 boss DPS (21,779 before) and 15,905.1 PvP (13,197.7). The boss build's jump comes from its high stigma levels: Explosive Arrow at level 20 is pressed 13 times in a 3-minute fight, and each of its Arrow Scattershot windows, with Arrow Scattershot's level-16 option, takes about 9 seconds off every active skill. That option's "Mastery skills" are taken to be the active skills, which the game doesn't confirm.
+
+## Season 2's elements in the damage model (0.2.524)
+
+**The damage model now handles all four elements, ready for the elemental classes' Season 2 updates.** Season 2 gives more of the Sorcerer's, Spiritmaster's and Cleric's skills an element, and gives the Ranger, Spiritmaster and Cleric buffs that raise All Element Damage Boost:
+
+- **Skill elements** are now read from the tooltips: Fire, Water, Wind or Earth.
+- **The damage multiplier:** an elemental hit gets its own element's boost plus All Element Damage Boost. A hit with no element, such as the melee classes', gets neither.
+
+No class's numbers change yet. The Ranger, Sorcerer, Spiritmaster and Cleric switch this on with their own Season 2 updates.
+
+## Fewer GitHub Actions minutes (0.2.523)
+
+**The repository's automated checks use far fewer GitHub Actions minutes.** Nothing in the app changes.
+
+- **Branch pushes** build the app on Linux only. They build on Windows and macOS too only when they change the packaging (a macOS minute counts ten times, a Windows one twice). The Windows desktop check and the site check run only when a push changes what they look at.
+- **Pushes to main** build on all three systems for the release, and no longer repeat the desktop and site checks their branch ran.
+- **The asset refresh** runs weekly, on Thursdays, instead of daily and after every data change. It no longer stops on a conflict between its own collections.
+
+## The Templar on Season 2 (0.2.522)
+
+**The Templar's calculations now use Season 2's values.** The model follows the 16 December patch notes:
+
+- **Judgment** can be pressed three times per cooldown, on a 7-second cooldown, and does about 30 % more damage. Shield Smite and Doom Shield open it for 5 seconds and reset its cooldown. Warding Strike and Shield Rush no longer open it.
+- **Judgment's options:** the level-8 option adds damage to each consecutive press. The notes give 25–100 %, which the app takes as 25 % more per press after the first. The level-12 option is +30 % skill Critical Hit (no longer a certain Critical Hit). The level-16 option adds two presses, and Power of Judgment after three in a row: +20 % Attack and +10 % Front Attack Damage Boost for 10 seconds.
+- **Doom Shield** waits until a Judgment window's presses are spent, so its reset gives a fresh set instead of wasting the rest. That is about 2.4 % more damage.
+- **Punishment** is an instant press now, no longer charged. Its level-8 option gives +50 % Multi-Hit Chance.
+- **Smaller changes:** Shield Smite has a 7-second cooldown and Warding Strike a 45-second one. Punishing Strike does about 10 % less. Vicious Strike's option takes 1 second off Warding Strike's cooldown. Assault Fury takes no cooldown reduction and casts 50 % faster.
+
+The optimizer's best boss build for the median level-45 loadout reads 21,053 DPS, 4 % above the same search before Season 2 (20,263). Judgment makes up 37 % of it. No Season 2 Templar fight has been uploaded yet to check it against.
+
+The Templar's bundled builds in the planner are searched again on Season 2's data: 44,018 boss DPS (35,686 before), with Judgment's level-16 option, and 16,504.8 PvP (15,427.2).
+
+## The Gladiator on Season 2 (0.2.521)
+
+**The Gladiator's calculations now use Season 2's values**, the third class after the Chanter and the Assassin. The model follows the 16 December patch notes:
+
+- **Furor** (the patch notes' Frenzy): Mocking Blade, Rush Strike and Rage Burst grant it for 5 seconds on hit, and Ruinous Blow for 10 seconds in place of Prepare for Battle. Each stack gives +20 % PvE Damage Boost and +3 % Front Attack Damage Boost, up to two stacks.
+- **Overhead Slam** has no cooldown now and deals about half its damage before. On a boss you can press it only while Furor lasts, so the app does the same. Rush Strike and Mocking Blade wait for Furor's last second to renew it, as a player keeping it up would.
+- **Overhead Slam's options:** the level-12 option gives +30 % skill Critical Hit, no longer a certain Critical Hit. The level-16 option adds damage while you have two Furor stacks; the game gives no number, so the app takes 30 %.
+- **Ruinous Blow** has a 40-second cooldown and costs 100 MP. Its level-8 option gives a second press per cooldown, and Rending Blow's level-16 option takes 1 second off its cooldown on hit.
+- **MP:** Mocking Blade restores 100 MP and Aerial Snare 150, where both cost MP before. Rending Blow and Smashing Blow cost 50.
+- **Rage Burst's** level-20 option now cuts the boss's PvE Damage Tolerance by 10 % for Wounded's 20 seconds. Assault Strike takes no cooldown reduction and casts 50 % faster.
+- **Damage changes** come with the data: Keen Strike's chain does about 30 % more, Rending Blow and Ruinous Blow about 20 % more, and Rush Strike double. Zikel's Blessing has a 60-second cooldown.
+- **The live meter** no longer counts Mocking Blade's and Aerial Snare's MP restores as healing. Rending Blow's and Heart Gore's old MP restores are still left out of fights recorded before Season 2.
+
+The optimizer's best boss build for the median level-45 loadout reads 18,683 DPS, 34 % above the same search before Season 2 (13,949). Overhead Slam and Upward Strike make up 36 % of it. No Season 2 Gladiator fight has been uploaded yet to check it against.
+
+The Gladiator's bundled builds in the planner are searched again on Season 2's data, since their option wording changed: 32,824 boss DPS (31,875 before) and 20,470.6 PvP (17,486.5).
+
+## The bundled builds load again, and the typical builds keep their Daevanion nodes (0.2.520)
+
+**The planner's bundled builds for the Chanter, Ranger and Assassin load again.** These are the builds offered before you import a character, and they name each skill option by its wording. The 25 November patch reworded some of the Chanter's and the Ranger's options, and Season 2 the Assassin's, so loading one stopped with "Unknown specialty" (since 0.2.510, and 0.2.519 for the Assassin). Each class's boss and PvP builds are searched again on the current data, with the same point budgets as before:
+
+- **Chanter:** 42,510 boss DPS (37,594 before) and 30,483.5 PvP.
+- **Ranger:** 21,779 boss DPS (20,048 before) and 13,197.7 PvP.
+- **Assassin:** 33,496 boss DPS (26,845 before) and 17,211.6 PvP.
+
+**The typical top build of a Season 2 class had no Daevanion nodes.** metabot.gg's pages now give the most common build's Daevanion nodes by reference, and the app stored the reference instead of the nodes. The Chanter's and the Assassin's typical builds therefore read about a third low on a boss (8,311 DPS for the Chanter where 12,998 is right). That is the build reports and the class comparison compare yours with, and the combat logs' buff credit uses it too. The app now reads the nodes for every class, and the Chanter's and the Assassin's data are read again.
+
+## The Assassin on Season 2 (0.2.519)
+
+**The Assassin's calculations now use Season 2's values**, the second class after the Chanter. They had stopped with an error on them, so the app had kept the data from before Season 2. The model follows the 16 December patch notes:
+
+- **Insignias are your own now.** Savage Back Kick (Savage Roar's chain) gains one, Savage Fang five, each Exploit Weakness clone one, and Shadowstep's level-10 option one, up to five for 15 seconds. Insignia Explosion, on a 5-second cooldown, spends them and hits for the count it spends (110 % of its base for one, 250 % for five). Five at once reset Heart Gore's cooldown.
+- **Bloodlust**, the patch notes' Killing Intent: Ambush (15-second cooldown) gives it for 7 seconds, up to three stacks of +2 % Double Chance, and so does Savage Fang's level-5 option. Heart Gore deals 80 % more while it lasts.
+- **Heart Gore** can be cast three times in a row (five with its level-16 option, which used to reset it on a crit). Illusive Clone no longer removes its cooldown. The app keeps its 5-second cooldown: Season 2's data gives none for a skill cast several times in a row, and the patch notes change only its casts.
+- **The options:** Quick Slice gives +30 % skill Critical Hit and ignores Block and Evasion (no certain Critical Hit any more); Savage Roar's last option gives +30 % skill Critical Hit; Ambush and Triniel's Dagger add 20 % to their Back Attack bonus; Heart Gore gains 30 % on a Back Attack; Triniel's Dagger's level-15 option takes 15 seconds off its cooldown; Swift Contract gives +10 % Weapon Damage Boost; Assault Ambush takes no cooldown reduction and casts 50 % faster.
+- **Savage Smash is gone** from Savage Roar's chain.
+
+The optimizer's best boss build for the median level-45 loadout reads 16,730 DPS, 36 % above the same search before Season 2 (12,334). Heart Gore is 41 % of it and Insignia Explosion 15 %. No Season 2 Assassin fight has been uploaded yet to check it against.
+
 ## The Chanter on Season 2 (0.2.518)
 
 **The Chanter's calculations now use Season 2's values**, the first class to. The app ships the class's data as metabot.gg shows it since the 16 December update, and the database sync keeps it up to date again (since 0.2.516 it had kept the data from before Season 2). The model follows the patch notes:

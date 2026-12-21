@@ -37,10 +37,11 @@ def combat_mode(doc, segment=None):
     kind = (segment or {}).get("encounter_type") or doc.get("meta", {}).get("encounter_type")
     return "pvp" if kind in PVP_TYPES else "pve"
 CLASSES = ("gladiator", "templar", "assassin", "ranger", "sorcerer", "spiritmaster", "cleric", "chanter")
-#: classes a log may name that the calculator does not model yet: the Brawler (the client's Fighter) is out in
-#: Korea and Taiwan, and the global client has its skills without their names or values (docs/methodology.md
-#: "The Brawler")
-UNMODELLED_CLASSES = ("brawler",)
+#: classes a log may name that the calculator scores only for an imported character: the Brawler (the client's
+#: Fighter) has its Season 2 skills and a kit since 0.2.530, but metabot.gg tracks no Brawler players yet, so there is
+#: no median gear, typical build or bundled build for the class picker (docs/methodology.md, "The Brawler on Season 2").
+#: Since 0.2.551 the data decides: ``scenarios.import_only`` lets a class here plan once the sync brings its top players
+IMPORT_ONLY_CLASSES = ("brawler",)
 CLASS_ALIASES = {"elementalist": "spiritmaster", "fighter": "brawler"}
 #: optional players[].stats keys (percent values as numbers)
 PLAYER_STATS = ("critical_hit", "attack", "double_pct", "perfect_pct", "multihit_pct", "combat_speed_pct",
@@ -195,7 +196,7 @@ def class_key(c) -> str | None:
         return None
     k = re.sub(r"[^a-z]", "", str(c).lower())
     k = CLASS_ALIASES.get(k, k)
-    return k if k in CLASSES or k in UNMODELLED_CLASSES else None
+    return k if k in CLASSES or k in IMPORT_ONLY_CLASSES else None
 
 
 def _int(value, low=0, high=2**53 - 1) -> bool:

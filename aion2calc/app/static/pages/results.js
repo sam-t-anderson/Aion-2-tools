@@ -265,7 +265,7 @@ function winArcana(v) {
   return (
     win(
       "Arcana",
-      "Chalice, Parchment, Compass roll active skills · Bell, Mirror roll passives",
+      "Chalice, Scales roll any skill · Parchment, Compass active skills · Bell, Mirror passives",
       body || '<div class="empty">No arcana data</div>',
       {
         key: "arcana",

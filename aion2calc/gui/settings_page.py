@@ -490,7 +490,7 @@ class SettingsPage(QWidget):
                   "Page at launch": self._launch, "My Character at launch": self._character,
                   "Collapse to tray": self._tray, "Your data": self._data, "Game database": self._database,
                   "Storage maintenance": self._maintenance, "Updates": self._updates, "Version": self._version,
-                  "Patch notes": self._patch_notes, "Community": self._community, "Stop the app": self._quit,
+                  "Patch notes": self._patch_notes, "Stop the app": self._quit,
                   "Author": self._author}
         drawn = {("system", title): build for title, build in system.items()}
         drawn.update({("meter", "Combat records"): self._records, ("server", "Log server"): self._log_server,
@@ -858,10 +858,6 @@ class SettingsPage(QWidget):
         row.body.addWidget(_flow(_button(sw.WHATS_NEW, self.whats_new), _link(sw.ALL_NOTES, sw.PATCH_NOTES_URL, self.open_link),
                                  self.notes_message, gap=(14, 10)))
         row.body.addWidget(_note(sw.PATCH_NOTE))
-
-    def _community(self, row: SetRow) -> None:
-        row.body.addWidget(_flow(_link(sw.DISCORD, sw.DISCORD_URL, self.open_link), _words(sw.DISCORD_REST.strip()),
-                                 gap=(4, 4)))
 
     def _quit(self, row: SetRow) -> None:
         row.body.addWidget(_flow(_button(sw.QUIT, self.quit)))

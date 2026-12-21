@@ -10,23 +10,28 @@ from __future__ import annotations
 import re
 
 from .http import fetch
-from .rsc import find_object, flight, text_lines
+from .rsc import find_object, flight, resolve_text_refs, text_lines
 
 BASE = "https://metabot.gg/en/aion-2"
 CLASSES = ["gladiator", "templar", "assassin", "ranger",
            "sorcerer", "spiritmaster", "cleric", "chanter"]
-#: classes a refresh skips while metabot shows no page for them: the Brawler (the client's Fighter), whose page
-#: metabot has shown since December 2026 (read 18 December). ``python -m aion2calc refresh --only brawler`` reads it;
-#: the launch sync leaves it out while the calculator does not model it (``a2log.UNMODELLED_CLASSES``).
-UPCOMING = ["brawler"]
+#: classes a refresh skips while metabot shows no page for them; none since metabot.gg showed the Brawler's
+#: (December 2026), which a refresh reads with the calculator's eight (``a2log.IMPORT_ONLY_CLASSES``, 0.2.530)
+UPCOMING: list[str] = []
+#: The grade words an item page shows under its name. Season 2 (16 December 2026) brought Heroic, the grade above
+#: Unique: a page that showed it read as no grade and no category until 0.2.548, so its item fitted no slot.
+ITEM_GRADES = frozenset({"Common", "Rare", "Legend", "Unique", "Epic", "Heroic", "Mythic", "Special"})
+#: The grade words of the titles listing; its Heroic titles were left out until 0.2.548.
+TITLE_GRADES = frozenset({"Common", "Rare", "Epic", "Unique", "Heroic", "Legend", "Legendary", "Mythic", "Special"})
 
 
 def class_data(cls: str, fresh: bool = False) -> dict:
     """Skills, budgets, Daevanion boards and base stats for one class (``fresh`` skips the page cache)."""
     age = 0 if fresh else 7 * 86400
     build_data = flight(fetch(f"{BASE}/classes/{cls}/build", max_age=age))
-    build = find_object(build_data, '{"skills":[{"id":')
-    daev = find_object(flight(fetch(f"{BASE}/daevanion/{cls}", max_age=age)), '{"boards":[')
+    build = resolve_text_refs(find_object(build_data, '{"skills":[{"id":'), build_data)
+    daev_data = flight(fetch(f"{BASE}/daevanion/{cls}", max_age=age))
+    daev = resolve_text_refs(find_object(daev_data, '{"boards":['), daev_data)
     class_page = flight(fetch(f"{BASE}/classes/{cls}", max_age=age))
     base_stats = _base_stats(class_page)
     return {
@@ -193,10 +198,55 @@ def parse_top_players(lines: list[str], cls: str) -> dict:
     return out
 
 
+#: An item page's facts as its structured description gives them: "<Name> is a <Grade> <Category> in AION 2 with item
+#: level N, usable from character level M. It can be enhanced to +K". Season 2's pages (December 2026) dropped the
+#: facts table the reader took them from: until 0.2.548 an item read since then had no category, no levels and no
+#: enhance cap, so a planner offered it at +0 only.
+_FACTS = re.compile(r" is an? (\w+) (.+?) in AION 2 with item level (\d+), usable from character level (\d+)\."
+                    r"(?: It can be enhanced to \+(\d+))?")
+#: the class a weapon category belongs to, which the facts table named
+_WEAPON_CLASS = {"Greatsword": "Gladiator", "Longsword": "Templar", "Dagger": "Assassin", "Bow": "Ranger",
+                 "Spellbook": "Sorcerer", "Orb": "Spiritmaster", "Mace": "Cleric", "Staff": "Chanter"}
+
+
+def description_facts(item: dict) -> dict:
+    """The facts table an item page no longer has, from its description: Category, Item Level, Required Level, Max
+    enhance (the description's cap, then in brackets the enhancement table's last step where Amplified Enhancement
+    goes past it: "+15 (+20)", as the table read) and a weapon's Class. Empty when the description has none (a
+    material, a theostone)."""
+    m = _FACTS.search(item.get("description") or "")
+    if not m:
+        return {}
+    _grade, category, level, required, cap = m.groups()
+    meta = {"Category": category, "Item Level": level, "Required Level": required}
+    if cap and int(cap):                     # an arcana card's "+0": the table gave none, and the planners take +5
+        steps = len(item.get("enchant") or [])
+        meta["Max enhance"] = f"+{cap}" + (f" (+{steps})" if steps > int(cap) else "")
+    if category in _WEAPON_CLASS:
+        meta["Class"] = _WEAPON_CLASS[category]
+    return meta
+
+
+def _described(lines: list[str]) -> dict:
+    """The page's name, icon and description, from its structured data."""
+    ld = next((x for x in lines if x.startswith('{"@context"') and '"Thing"' in x), None)
+    if ld:
+        import json as _json
+        try:
+            j = _json.loads(ld)
+            return {"name": j.get("name"), "icon": j.get("image"), "description": j.get("description")}
+        except ValueError:
+            pass
+    return {}
+
+
 def item(slug: str, cache: bool = True) -> dict:
     """Fixed stats, random stat pool and enchant table of a global item."""
     lines = text_lines(flight(fetch(f"{BASE}/items/{slug}", cache=cache)))
-    return _parse_item(lines, slug)
+    out = _parse_item(lines, slug)
+    if not out["meta"]:
+        out["meta"] = description_facts({**out, **_described(lines)})
+    return out
 
 
 def item_full(slug: str, cache: bool = False) -> dict:
@@ -213,29 +263,22 @@ def item_full(slug: str, cache: bool = False) -> dict:
             if m:
                 bonuses[int(m.group(1))] = lines[k + 1]
         out["set"] = {"name": lines[sb][: -len(" set bonus")], "bonuses": bonuses}
-    ld = next((x for x in lines if x.startswith('{"@context"') and '"Thing"' in x), None)
-    if ld:
-        import json as _json
-        try:
-            j = _json.loads(ld)
-            out["name"] = j.get("name")
-            out["icon"] = j.get("image")
-            out["description"] = j.get("description")
-        except ValueError:
-            pass
+    out.update(_described(lines))
+    if not out["meta"]:
+        out["meta"] = description_facts(out)
     name = out.get("name")
     if name and name in lines:
         i = lines.index(name)
         head = lines[i:i + 8]
-        grades = {"Common", "Rare", "Legend", "Unique", "Epic", "Mythic", "Special"}
-        out["grade"] = next((x for x in head if x in grades), None)
+        out["grade"] = next((x for x in head if x in ITEM_GRADES), None)
         lvl = next((x for x in head if x.startswith("Item Level ")), None)
         out["item_level"] = int(lvl.split()[-1]) if lvl and lvl.split()[-1].isdigit() else None
         if out["grade"]:
             gi = head.index(out["grade"])
             out["category"] = head[gi + 1] if gi + 1 < len(head) and not head[gi + 1].startswith("Item Level") \
                 else out["meta"].get("Category")
-    out.setdefault("category", out["meta"].get("Category"))
+    if not out.get("category"):
+        out["category"] = out["meta"].get("Category")
     return out
 
 
@@ -320,7 +363,7 @@ def parse_titles(lines: list[str]) -> list[dict]:
     a dash) between the faction and the bonuses: a reading that took the cells in their old places stored the role
     as the equip bonus and the equip bonus as the owned one, and lost the owned bonus (0.2.371). A page whose rows
     mostly carry a role word there has the column, and its rows are read one cell further on."""
-    grades = {"Common", "Rare", "Epic", "Unique", "Legend", "Legendary", "Mythic", "Special"}
+    grades = TITLE_GRADES
     facs = {"Both factions", "Elyos", "Asmodian"}
     starts = [i for i in range(len(lines) - 4) if lines[i + 1] in grades and lines[i + 2] in facs]
     with_role = 2 * sum(lines[i + 3] in TITLE_ROLE_WORDS for i in starts) > len(starts)
@@ -384,8 +427,15 @@ def _skill_pools(lines: list[str]) -> dict:
         i = lines.index("Random skill options")
     except ValueError:
         return out
-    names = {c.capitalize(): c for c in CLASSES}
+    from ..combat.a2log import IMPORT_ONLY_CLASSES
+    names = {c.capitalize(): c for c in (*CLASSES, *IMPORT_ONLY_CLASSES)}
     names["Spiritmaster"] = "spiritmaster"
+
+    def header(j):
+        """A class's section starts at its name over its "N skills" line. A class this list doesn't know (the
+        Brawler's until 0.2.548) still ends the section before it, rather than reading as that one's skills."""
+        return j + 1 < len(lines) and re.match(r"\d+ skills?\b", lines[j + 1]) is not None and len(lines[j]) < 40
+
     k = i + 1
     while k < len(lines) and not lines[k].startswith(POOL_ENDS):
         if lines[k] in names and k + 1 < len(lines) and "skills" in lines[k + 1]:
@@ -398,11 +448,11 @@ def _skill_pools(lines: list[str]) -> dict:
                 j += 1
             skills, chances = [], {}
             j += 1
-            while j < len(lines) and lines[j] not in names and not lines[j].startswith(POOL_ENDS):
+            while j < len(lines) and lines[j] not in names and not header(j) and not lines[j].startswith(POOL_ENDS):
                 pc = re.fullmatch(r"([\d.]+)%", lines[j])
                 if pc and skills:                      # per-skill chance follows the skill name
                     chances[skills[-1]] = float(pc.group(1)) / 100
-                elif lines[j].strip():
+                elif re.search(r"[A-Za-z]", lines[j]):  # a separator ("◆", " · ") is no skill
                     skills.append(lines[j])
                 j += 1
             even = float(ch.group(1)) / 100 if ch else (1 / len(skills) if skills else None)
@@ -419,14 +469,15 @@ def item_skill_pools(slug: str) -> dict:
     return _skill_pools(text_lines(flight(fetch(f"{BASE}/items/{slug}"))))
 
 
-#: The five arcana slots; Chalice, Parchment and Compass roll active skills,
-#: Bell and Mirror roll passives (official guide; the pools below confirm it).
-ARCANA_SLOTS = ("chalice", "parchment", "compass", "bell", "mirror")
+#: The six arcana slots: Chalice and Scales (Season 2's, 16 December 2026) roll any of the class's skills, Parchment
+#: and Compass its active skills, Bell and Mirror its passives (the pools below say so).
+ARCANA_SLOTS = ("chalice", "parchment", "compass", "bell", "mirror", "scales")
 
 
 def arcana_skill_pools() -> dict:
-    """{arcana slug: {class: pool}} for every Unique arcana found in the sitemap."""
-    sm = fetch("https://metabot.gg/sitemaps/aion-2-items-1.xml", max_age=86400)
-    slugs = re.findall(r"<loc>https://metabot.gg/en/aion-2/items/([^<]+)</loc>", sm)
+    """{arcana slug: {class: pool}} for every Unique arcana found in the sitemap (the one English sitemap since late
+    October 2026: the one read before lists no pages, so a refresh wrote no pools)."""
+    from ..db.sync import SITEMAPS
+    slugs = [u.rsplit("/items/", 1)[1] for name in SITEMAPS for u in sitemap(name) if "/items/" in u]
     arc = sorted(x for x in slugs if re.fullmatch(r"(%s)-of-[a-z]+" % "|".join(ARCANA_SLOTS), x))
     return {slug: item_skill_pools(slug) for slug in arc}

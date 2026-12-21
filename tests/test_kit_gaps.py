@@ -28,13 +28,13 @@ def test_spiritmaster_presses_its_summons_and_the_windows_they_open():
     for key in ("summon_fire", "summon_earth", "summon_water", "summon_wind", "dimensional_control",
                 "elemental_fusion"):
         assert res.casts.get(key, 0) > 0, key
-    # every summon is pressed on its cooldown, not spammed (15 s, less Cooldown Reduction)
-    assert 6 <= res.casts["summon_fire"] <= 9
-    # the Spirits' skills are the summon skills (credited like the meter does) and drive the presses
+    # every summon is pressed on its cooldown, not spammed (10 s since Season 2, 15 s before, less Cooldown Reduction)
+    assert 10 <= res.casts["summon_fire"] <= 13
+    # the Spirits' skills are the summon skills (credited like the meter does) and drive Elemental Fusion; Dimensional
+    # Control is a press on its own 30 s cooldown since Season 2 (0.2.528)
     uses = sum(res.hits_by.get(n, 0) for n in ("Summon: Fire Spirit", "Summon: Earth Spirit",
                                                 "Summon: Water Spirit", "Summon: Wind Spirit"))
-    assert res.casts["dimensional_control"] <= uses + res.hits_by.get("Ancient Spirit Skill", 0) + \
-        res.hits_by.get("Summon: Ancient Spirit", 0)
+    assert 3 <= res.casts["dimensional_control"] <= 5
     # four elements per Elemental Fusion, plus the Ancient Spirit's outright grants
     ancient = res.hits_by.get("Ancient Spirit Skill", 0) + res.hits_by.get("Summon: Ancient Spirit", 0)
     assert res.casts["elemental_fusion"] <= uses / 4 + ancient + 1
@@ -42,17 +42,17 @@ def test_spiritmaster_presses_its_summons_and_the_windows_they_open():
     assert res.casts["combustion"] * 60 / 120 < 85
 
 
-def test_dimensional_control_needs_a_spirit_skill_and_spends_the_window():
-    # without summons (and the Ancient Spirit) no Spirit ever casts, so neither press is possible
+def test_dimensional_control_needs_no_spirit_skill_and_hastens_the_spirits():
+    """Season 2 (0.2.528): Dimensional Control is pressed on its 30 s cooldown with no Spirit skill before it, and
+    doubles the Spirits' Combat Speed for 7 s; Elemental Fusion still needs four Spirit skills."""
     _, res, _ = _sim("spiritmaster", ["dimensional_control", "elemental_fusion", "combustion", "cold_shock"])
-    assert res.casts.get("dimensional_control", 0) == 0
+    assert 4 <= res.casts.get("dimensional_control", 0) <= 5                # at 0, 30, 60 and 90 s (and 120)
     assert res.casts.get("elemental_fusion", 0) == 0
-    assert "Spirit's Descent" not in res.damage_by        # only within 10 s of a summon
-    # one summon opens one window: a single Dimensional Control, however high it sits in the priority
-    sim, res, _ = _sim("spiritmaster", ["dimensional_control", "summon_wind", "combustion", "cold_shock"],
-                       duration=8.0)
-    assert res.casts["summon_wind"] == 1
-    assert res.casts.get("dimensional_control", 0) == 1
+    assert "Spirit's Descent" not in res.damage_by        # a buff since Season 2, no damage of its own
+    # a Spirit summoned in the haste uses its arrival skill twice
+    _, hasted, _ = _sim("spiritmaster", ["dimensional_control", "summon_wind", "combustion", "cold_shock"], duration=2.0)
+    _, plain, _ = _sim("spiritmaster", ["summon_wind", "combustion", "cold_shock"], duration=2.0)
+    assert hasted.hits_by["Summon: Wind Spirit"] == 2 * plain.hits_by["Summon: Wind Spirit"] == 2
 
 
 def test_spirit_hits_do_not_feed_the_casters_procs():
@@ -123,23 +123,27 @@ def test_thunder_and_lightning_follows_earths_retribution():
     assert res.casts.get("thunder_and_lightning", 0) == 0
 
 
-def test_condemnation_resets_on_crits_and_chain_of_torment_specs():
+def test_condemnation_opens_after_its_two_skills_and_chain_of_torment_specs():
+    """Season 2 (0.2.529): Condemnation is usable for 3 s after Chain of Torment and 2 s after Debilitating Mark, and
+    its level-16 option removes its cooldown, so it is pressed back to back in each window (a cooldown reset on a
+    Critical Hit, its level-12 option, before)."""
     base = typical_build("cleric")
-    reset = typical_build("cleric")
-    reset.specs = {17350000: (17350020, 17350040)}
-    scen = dummy("cleric_l45_global_median")
-    _, _, _, stats = prepare(base, scen)
-    crit = replace(stats.derived(), crit_stat=2000.0)           # a high-crit Cleric
-    pol = ["chain_of_torment", "condemnation", "earths_retribution"]
-    _, plain, _ = _sim("cleric", pol, build=base, derived=crit)
-    _, with_reset, _ = _sim("cleric", pol, build=reset, derived=crit)
-    assert with_reset.casts["condemnation"] > 1.5 * plain.casts["condemnation"]
+    free = typical_build("cleric")
+    free.specs = {17350000: (17350020, 17350050)}
+    free.bonus = {17350000: 6}                                   # past its level-16 option
+    pol = ["chain_of_torment", "debilitating_mark", "condemnation", "earths_retribution"]
+    _, plain, _ = _sim("cleric", pol, build=base)
+    _, uncapped, _ = _sim("cleric", pol, build=free)
+    assert uncapped.casts["condemnation"] > 2 * plain.casts["condemnation"] > 0
+    _, none, _ = _sim("cleric", ["condemnation", "earths_retribution"], build=base)
+    assert none.casts.get("condemnation", 0) == 0                # neither skill pressed: never usable
     # +3 s Damage over Time and the halved interval each add Chain of Torment ticks
     longer = typical_build("cleric")
     longer.specs = {17070000: (17070020,)}
+    longer.bonus = {17070000: 3}                                 # level 8 (untrained on Season 2's typical build)
     faster = typical_build("cleric")
     faster.specs = {17070000: (17070050,)}
-    faster.bonus = {17070000: 3}                                 # the spec unlocks at skill level 16
+    faster.bonus = {17070000: 11}                                # the spec unlocks at skill level 16
     pol = ["chain_of_torment", "earths_retribution"]
     ticks = {name: _sim("cleric", pol, build=b)[1].hits_by["Chain of Torment (DoT)"]
              for name, b in (("base", base), ("longer", longer), ("faster", faster))}
@@ -187,29 +191,39 @@ def _assassin(stigmas=None, specs=None, bonus=None, sp=None):
     return b
 
 
-def test_heart_gore_comes_back_on_a_crit_and_has_no_cooldown_under_illusive_clone():
-    """The Assassin measured from the log server (0.2.368): Heart Gore's Lv 16 effect resets its cooldown on a crit,
-    and Illusive Clone removes the cooldown while it lasts, so the kit presses it at the recorded cadence instead of
-    once every five seconds. The clone's damage is its tooltip's fifth of every active skill's hit, its own hits and
-    the Lv 20 Clone Attack hits (0.2.383): 20.8-21.2 % of the damage dealt in its windows, recorded."""
+def test_heart_gore_casts_three_times_a_cooldown_and_hits_harder_in_bloodlust():
+    """Season 2 (0.2.519): Heart Gore can be cast three times in a row a cooldown (its Lv 16 option, which reset the
+    cooldown on a crit, gives two more), 80 % more while Bloodlust lasts (Ambush gives it for 7 s), and Illusive Clone
+    no longer removes its cooldown. The cooldown stays 5 s: Season 2's data gives none for a skill its base casts
+    several times, and the notes change Heart Gore's casts, not its cooldown. The clone's damage is its tooltip's fifth
+    of every active skill's hit, its own hits and the Lv 20 Clone Attack hits (0.2.383): 20.8-21.2 % of the damage
+    dealt in its windows, recorded."""
     hgore = 13350000
     plain = _assassin(stigmas={})
-    reset = _assassin(stigmas={}, specs={hgore: (13350040, 13350050)}, bonus={hgore: 6})     # Lv 16 for the reset
+    five = _assassin(stigmas={}, specs={hgore: (13350040, 13350050)}, bonus={hgore: 6})      # Lv 16: two more casts
     scen = dummy("assassin_l45_global_median")
-    _, _, _, stats = prepare(plain, scen)
+    _, _, kit, stats = prepare(plain, scen)
+    assert (kit.actions["heart_gore"].cooldown, kit.actions["heart_gore"].uses) == (5.0, 3)
+    assert prepare(five, scen)[2].actions["heart_gore"].uses == 5
     crit = replace(stats.derived(), crit_stat=1800.0)                                       # a high-crit Assassin
     pol = ["heart_gore", "quick_slice"]
     _, base, _ = _sim("assassin", pol, build=plain, derived=crit)
-    _, with_reset, _ = _sim("assassin", pol, build=reset, derived=crit)
-    assert with_reset.casts["heart_gore"] > 1.4 * base.casts["heart_gore"]
-    assert "Illusive Clone" not in with_reset.damage_by
+    _, with_five, _ = _sim("assassin", pol, build=five, derived=crit)
+    # five presses a cooldown in place of three: up to 5/3 as many
+    assert base.casts["heart_gore"] >= 50
+    assert 1.4 * base.casts["heart_gore"] < with_five.casts["heart_gore"] <= 5 / 3 * base.casts["heart_gore"] + 3
+    assert "Illusive Clone" not in with_five.damage_by
+    _, lust, _ = _sim("assassin", ["ambush", "heart_gore", "quick_slice"], build=plain, derived=crit)
+    per = lust.damage_by["Heart Gore"] / lust.casts["heart_gore"] / (base.damage_by["Heart Gore"] / base.casts["heart_gore"])
+    # +80 % in Bloodlust, up 7 s of Ambush's 15 s cooldown, with most of Heart Gore's casts in it
+    assert 1.3 < per < 1.8
     clone = _assassin(stigmas={13310000: 20})
     traced = replace(scen, config=replace(scen.config, record_damage=True))
     _, res, kit = _sim("assassin", ["illusive_clone", "heart_gore", "quick_slice"], build=clone, derived=crit,
                        scen=traced)
     # 60 s since the global patch of 28 October 2026 (90 s before): it comes back twice in the 120 s fight
     assert kit.actions["illusive_clone"].cooldown == 60.0 and res.casts["illusive_clone"] >= 3
-    assert res.casts["heart_gore"] > 1.4 * base.casts["heart_gore"]
+    assert res.casts["heart_gore"] < 1.1 * base.casts["heart_gore"]       # the clone no longer frees Heart Gore
     windows = [(t, t + 20.0) for t, key in res.timeline if key == "illusive_clone"]             # Lv 20: 20 s
     inside = sum(d for t, d in res.damage_events if any(lo <= t < hi for lo, hi in windows))
     clone_damage = res.damage_by["Illusive Clone"] + res.damage_by["Clone Attack"]
@@ -234,7 +248,7 @@ def test_illusive_clone_echoes_a_fifth_of_every_active_skills_hit():
     pol = ["illusive_clone", "storm_rampage", "heart_gore", "insignia_explosion", "savage_roar", "quick_slice"]
     _, res, kit = _sim("assassin", pol, build=b, duration=19.5, scen=scen)
     echoed = res.echo_of["Illusive Clone"]
-    assert {"Storm Rampage", "Heart Gore", "Savage Roar", "Savage Smash"} <= set(echoed)
+    assert {"Storm Rampage", "Heart Gore", "Savage Roar", "Savage Back Kick"} <= set(echoed)
     assert any(name.endswith("(woven)") for name in echoed)                # the steps woven after the train
     for name, v in echoed.items():
         assert v == pytest.approx(0.20 * res.damage_by[name], rel=1e-9), name
@@ -276,40 +290,49 @@ def test_an_echo_skips_the_tagged_hits_and_keeps_its_own_key():
     sim = Sim(stats.derived(), actions, ["x"], Target(), SimConfig(duration=10.0))
     res = sim.run()
     hit = res.damage_by["Strike"] / res.hits_by["Strike"]
+    proc = res.damage_by["Proc"] / res.hits_by["Proc"]                    # no Multi-Hit chance on a proc (0.2.544)
     inside = sum(1 for t, _ in res.timeline if t <= 5.0)                  # the hits land as cast; the echoes end at 5 s
     assert 4 <= inside < res.casts["x"]
     # the fifth on the strikes only, the other echo (0.05, the 0.1 replaced) on the strikes and the procs alike
-    assert res.damage_by["Clone"] == pytest.approx(inside * hit * (0.2 + 0.05 + 0.05), rel=1e-9)
+    assert res.damage_by["Clone"] == pytest.approx(inside * (hit * (0.2 + 0.05) + proc * 0.05), rel=1e-9)
     assert res.echo_of == {"Clone": {"Strike": pytest.approx(inside * hit * 0.2, rel=1e-9)}}
 
 
 def test_triniels_dagger_and_swift_contract_grow_at_their_stigma_steps():
-    """Triniel's Dagger Lv 10 takes a tenth off every cooldown on hit, so Illusive Clone comes back sooner; Swift
-    Contract Lv 10 and 15 raise Rear Smite and Assault Stance by half for its duration (the stigma levels the
-    recorded Assassin ranks first, 0.2.368)."""
+    """Season 2 (0.2.519): Triniel's Dagger Lv 10 is "+20% additional Back Attack damage increase" (it took a tenth
+    off every cooldown on hit) and Lv 15 "-15s cooldown"; Swift Contract Lv 5 gives +10 % Weapon Damage Boost for its
+    duration, Lv 10 and 15 raise Rear Smite and Assault Stance by half (the stigma levels the recorded Assassin ranks
+    first, 0.2.368)."""
     iclone, triniel, swift = 13310000, 13300000, 13390000
-    second = {}
+    second, per_hit = {}, {}
     for level in (9, 10):
         _, res, _ = _sim("assassin", ["illusive_clone", "triniel", "quick_slice"], duration=240.0,
                          build=_assassin(stigmas={iclone: 20, triniel: level}))
         second[level] = [t for t, key in res.timeline if key == "illusive_clone"][1]
-    assert second[10] < second[9] - 10.0                                   # two Triniel hits before it, 9 s each
+        per_hit[level] = res.damage_by["Triniel's Dagger"] / res.casts["triniel"]
+    assert abs(second[10] - second[9]) < 2.0                               # it no longer pulls the clone in
+    assert per_hit[10] > 1.13 * per_hit[9]                                 # 1.50 from behind against 1.30
+    cooldown = {level: prepare(_assassin(stigmas={triniel: level}), dummy("assassin_l45_global_median"))[2]
+                .actions["triniel"].cooldown for level in (14, 15)}
+    assert cooldown[15] == cooldown[14] - 15.0
     dps = {}
-    for level in (9, 10, 15):
+    for level in (4, 5, 9, 10, 15):
         _, res, _ = _sim("assassin", ["swift", "quick_slice"], build=_assassin(stigmas={swift: level}))
         dps[level] = res.total
-    assert dps[9] < dps[10] < dps[15]
+    assert dps[4] < dps[5] and dps[9] < dps[10] < dps[15]
 
 
 def test_savage_roar_brings_its_chain_steps_and_determination_procs_late_in_the_fight():
-    """The recorded Assassin's chain records open Savage Back Kick after Savage Roar and Savage Smash after that
-    (567 and 548 chains; a Savage Fang opens nothing), each step about as much damage again as the Roar."""
-    _, res, kit = _sim("assassin", ["savage_roar", "quick_slice"])
-    assert res.casts["savage_roar"] >= 10
-    roar, kick, smash = res.damage_by["Savage Roar"], res.damage_by["Savage Back Kick"], res.damage_by["Savage Smash"]
-    assert 0.9 < kick / roar < 1.3 and 0.9 < smash / roar < 1.35          # measured 1.10 and 1.12
+    """The recorded Assassin's chain records open Savage Back Kick after Savage Roar (567 chains; a Savage Fang opens
+    nothing), about as much damage again as the Roar. Season 2 removed the second step, Savage Smash, and Savage Back
+    Kick gains an Insignia for Insignia Explosion to spend (0.2.519)."""
+    _, res, kit = _sim("assassin", ["savage_roar", "insignia_explosion", "quick_slice"])
+    assert res.casts["savage_roar"] >= 10 and "Savage Smash" not in res.damage_by
+    roar, kick = res.damage_by["Savage Roar"], res.damage_by["Savage Back Kick"]
+    assert 0.9 < kick / roar < 1.3                                         # measured 1.10
     assert res.hits_by["Savage Back Kick"] == 4 * res.casts["savage_roar"]
-    assert kit.actions["savage_roar"].cast > 2.0                           # the Roar and its two chain presses
+    assert 1.3 < kit.actions["savage_roar"].cast < 1.5                     # the Roar and its one chain press
+    assert res.casts["insignia_explosion"] >= res.casts["savage_roar"] - 1  # each Back Kick's Insignia is spent
     fang = _assassin(stigmas={13270000: 15})
     _, res, _ = _sim("assassin", ["sfang", "quick_slice"], build=fang)
     assert res.casts["sfang"] >= 2 and "Savage Smash" not in res.damage_by
@@ -337,24 +360,29 @@ def test_a_staggered_boss_takes_critical_hits():
     assert len({round(d, 6) for t, d in sim.damage_events}) == 1
 
 
-def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in():
+def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(monkeypatch):
     """Storm Rampage, usable only on a staggered boss, lands the recorded Assassins' 19 hits a stagger (0.2.380), with
     its Lv 12 Multi-Hit too: the option lands four extra hits inside each hit's record, 20 % more (the damage model's
     certain Multi-Hit since 0.2.382), where the kit doubled the hits (the hits of a fifth that follow each one in an
     Illusive Clone window are the clone's, on every skill). With its Lv 16 option each hit takes a second off every
     cooldown: the recorded Assassin's Illusive Clone came back every 46 s against its 53 s cooldown (60 s since the
     global patch of 28 October 2026, less the player's 11.1 % Cooldown Reduction; 0.2.368 compared it with 80 s, from
-    the 90 s the bundled data still had)."""
+    the 90 s the bundled data still had). Since Season 2 the option takes half a second off the Assassin's active
+    skills' cooldowns, not its stigmas': Illusive Clone comes back at its own time (0.2.519)."""
     from aion2calc.model.stats import MULTI_HIT_ON_HIT, MULTIHIT_BONUS
     storm, iclone = 13340000, 13310000
     scen = boss("assassin_l45_global_median")
     plain = _assassin(stigmas={iclone: 20}, sp={storm: 10}, bonus={storm: 6})
     multi = _assassin(stigmas={iclone: 20}, specs={storm: (13340040,)}, sp={storm: 10}, bonus={storm: 6})
     full = _assassin(stigmas={iclone: 20}, specs={storm: (13340040, 13340050)}, sp={storm: 10}, bonus={storm: 6})
-    pol = ["storm_rampage", "illusive_clone", "heart_gore", "quick_slice"]
+    pol = ["storm_rampage", "illusive_clone", "ambush", "heart_gore", "quick_slice"]
     sim, a, _ = _sim("assassin", pol, build=plain, duration=180.0, scen=scen)
     _, m, _ = _sim("assassin", pol, build=multi, duration=180.0, scen=scen)
+    from aion2calc.sim.engine import Sim
+    cuts, cut = [], Sim.reduce_cd
+    monkeypatch.setattr(Sim, "reduce_cd", lambda self, group, seconds: cuts.append((group, seconds)) or cut(self, group, seconds))
     _, b, _ = _sim("assassin", pol, build=full, duration=180.0, scen=scen)
+    monkeypatch.undo()
     assert a.casts["storm_rampage"] == b.casts["storm_rampage"] == len(scen.target.stagger_windows) == 3
     assert a.hits_by["Storm Rampage"] == m.hits_by["Storm Rampage"] == b.hits_by["Storm Rampage"] == 3 * 19
     # Multi-Hit's four extra hits, against the Multi-Hit chance a hit without the option has
@@ -362,11 +390,10 @@ def test_storm_rampage_fires_in_the_stagger_windows_and_pulls_every_cooldown_in(
         pytest.approx((1 + MULTI_HIT_ON_HIT) / (1 + sim.base.multihit * MULTIHIT_BONUS), rel=1e-6)
     first_a = [t for t, key in a.timeline if key == "illusive_clone"]
     first_b = [t for t, key in b.timeline if key == "illusive_clone"]
-    train = [t for t, key in b.timeline if key == "storm_rampage"]
-    # 19 s off its cooldown per stagger: less than that is left of the clone's 60 s when the first train lands, so the
-    # clone is pressed as soon as the train ends, and the later windows come earlier too
-    assert train[0] < first_b[1] < train[0] + 4.0 < first_a[1]
-    assert first_b[2] < first_a[2] - 5.0
+    # the clone (a stigma) keeps its own time, within the press that is going on (19 s sooner before Season 2), and
+    # each hit takes half a second off Ambush's cooldown (an active skill), none off the clone's
+    assert all(abs(x - y) < 2.0 for x, y in zip(first_a, first_b))
+    assert cuts.count(("ambush", 0.5)) == 3 * 19 and not any(group == "illusive_clone" for group, _ in cuts)
     assert "Storm Rampage" not in _sim("assassin", pol, build=full)[1].damage_by      # a dummy never staggers
 
 
@@ -376,8 +403,8 @@ def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock):
     """0.2.382: while Zikel's Blessing (its Lv 15 option) or Bow of Blessing (Lv 5) lasts, the recorded Gladiators' and
     Rangers' Multi-Hits came about 0.46 more often and 915 of 916 landed all four extra hits, where outside them they
     land one to four: "+50% Multi-Hit chance" adds 0.5 to the chance and values every Multi-Hit at the four, for the
-    buff's own duration (10 s and 0.5 s a level), not the 20 s the kit gives its other stats. Below the option's level
-    there is none."""
+    buff's own duration (10 s and 0.5 s a level). The buffs' other stats last that duration too, Bow of Blessing's since
+    0.2.525 and Zikel's Blessing's since 0.2.533 (20 s before). Below the option's level there is none."""
     from aion2calc.kit.common import ms
     from aion2calc.model.stats import MULTIHIT_FULL
     for level in (unlock - 1, unlock, 20):
@@ -392,7 +419,7 @@ def test_the_multi_hit_buffs_make_every_multi_hit_whole(cls, key, sid, unlock):
         assert multi.stats == {"multihit": 0.5, MULTIHIT_FULL: 1.0}
         dur = ms(ClassData(cls).vals(sid, level)[-1])
         assert dur == 10.0 + 0.5 * (level - 1) or (level == 20 and dur == 20.0)
-        assert multi.until - sim.buffs[key].until == pytest.approx(dur - 20.0)
+        assert multi.until == pytest.approx(sim.buffs[key].until)
 
 
 #: Options the kits read as no Multi-Hit, or as +50 % Multi-Hit chance, until 0.2.382; the recorded hits dealt with each
@@ -483,7 +510,9 @@ def _alone(cls, specs, policy_extra=None, *, derived_mods=None, duration=12.0, m
 def test_each_class_presses_its_stagger_skill_once_a_stagger_at_the_recorded_hits(cls):
     """0.2.379: the recorded players press their class's stagger-only skill back to back once their opening skills are
     out, one train of presses a stagger, four hits a press. The kit lands that train once in each of the boss's three
-    stagger windows, with the recorded hits a stagger, inside the window, and never on a training dummy."""
+    stagger windows, with the recorded hits a stagger, inside the window, and never on a training dummy. Since Season 2
+    (0.2.525) the Ranger also presses Arrow Scattershot in the 3 s Explosive Arrow opens in Inspiration, stagger or not:
+    its own action, which trains of hits the same."""
     from aion2calc.run import kit_module
     sid, key = STAGGER[cls]
     mod = kit_module(cls)
@@ -496,10 +525,12 @@ def test_each_class_presses_its_stagger_skill_once_a_stagger_at_the_recorded_hit
     starts = [t for t, k in res.timeline if k == key]
     assert len(starts) == res.casts[key] == len(windows) == 3
     assert sorted(next(i for i, (s, e) in enumerate(windows) if s <= t < e) for t in starts) == [0, 1, 2]
-    assert res.hits_by[a.name] == 3 * round(mod.ASSUME[f"{key}_hits"])
-    assert sum(1 for x in kit.actions.values() if x.skill_id == sid) == 1      # the generic reading adds no second one
+    window = f"{key}_window"                                                    # the Ranger's (Season 2)
+    assert res.hits_by[a.name] == (3 + res.casts.get(window, 0)) * round(mod.ASSUME[f"{key}_hits"])
+    assert [k for k, x in kit.actions.items() if x.skill_id == sid] in ([key], [key, window])   # no generic second one
     _, res, _ = _sim(cls, build=_staggered(cls))
-    assert a.name not in res.damage_by                                          # a dummy never staggers
+    assert res.casts.get(key, 0) == 0                                           # a dummy never staggers
+    assert res.hits_by.get(a.name, 0) == res.casts.get(window, 0) * round(mod.ASSUME[f"{key}_hits"])
 
 
 @pytest.mark.parametrize("cls", sorted(STAGGER))

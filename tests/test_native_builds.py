@@ -19,6 +19,7 @@ from PySide6.QtGui import QFocusEvent  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from aion2calc.gui import builds as b  # noqa: E402
+from aion2calc.kit.base import ClassData  # noqa: E402
 from aion2calc.gui import builds_page as bp  # noqa: E402
 from test_native_settings import FakeApp, _refused  # noqa: E402
 
@@ -101,7 +102,8 @@ def test_the_checks_are_the_web_pages():
                            "Ariel: cost exceeds its separate entered board budget.",
                            "Daevanion cost 6 exceeds entered budget 1."]
     assert (a["sp"], a["stigma"], a["crystal"]) == (5, 82, 6)
-    assert a["boardCosts"] == {"Nezekan": 6, "Zikel": 0, "Vaizel": 0, "Triniel": 0, "Ariel": 1, "Azphel": 0}
+    assert a["boardCosts"] == {"Nezekan": 6, "Zikel": 0, "Vaizel": 0, "Triniel": 0, "Ariel": 1, "Azphel": 0,
+                               "Marchutan": 0}                    # the Gladiator's Season 2 data has the Marchutan board
     assert a["levels"][KEEN] == 8
     clean = b.fresh(CATALOG, "gladiator", "pve", 45)
     assert b.assessment(CATALOG, clean)["errors"] == []
@@ -131,10 +133,21 @@ def test_an_optimizer_build_and_a_file_read_as_a_draft():
     s = b.from_summary(CATALOG, SUMMARY)
     assert (s["name"], s["level"], s["mode"]) == ("gladiator_45_PVP", 45, "pvp")
     assert s["budgets"] == {"skill": 383, "stigma": 260, "daevanion": 416, "boards": {}}
-    assert s["build"]["bonus"][KEEN] == 6 and s["build"]["bonus"]["11170000"] == 10
-    assert s["build"]["specs"][KEEN] == [11020030, 11020040, 11020050]
-    assert s["build"]["stigmas"] == {"11130000": 15, "11250000": 20, "11390000": 20, "11450000": 20}
-    assert len(s["build"]["daevanion_nodes"]) == 288 and list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
+    # the bundled build's bonus levels, Overhead Slam's options and stigmas by their ids, whatever its search picked
+    # (0.2.535 swapped two stigma levels, 0.2.536's search took five stigmas and "+30% skill Critical Hit")
+    glad = ClassData("gladiator")
+    assert s["build"]["bonus"][KEEN] == SUMMARY["build"]["bonus"].get("Keen Strike", 0)
+    assert s["build"]["bonus"]["11170000"] == SUMMARY["build"]["bonus"]["Overhead Slam"]
+    assert s["build"]["specs"]["11170000"] == [x["id"] for x in glad.skills[11170000]["specs"]
+                                               if x["text"] in SUMMARY["build"]["specs"]["Overhead Slam"]]
+    assert s["build"]["stigmas"] == {str(sid): SUMMARY["build"]["stigmas"][skill["name"]]
+                                     for sid, skill in glad.skills.items()
+                                     if skill["name"] in SUMMARY["build"]["stigmas"]}
+    assert len(s["build"]["stigmas"]) == len(SUMMARY["build"]["stigmas"]) >= 4
+    # every node of the bundled build, whatever its search picked (279 before 0.2.532's PvP values, 269 since)
+    nodes = SUMMARY["build"]["daevanion_nodes"]
+    assert len(s["build"]["daevanion_nodes"]) == len(nodes) > 200
+    assert list(s["reference"]["optimizer"]) == ["class", "scenario", "dps", "stats"]
     assert s["source"]["basis"].startswith("Imported optimizer allocation.")
     wrong = json.loads(json.dumps(SUMMARY))
     wrong["build"]["sp"] = {"No such skill": 1}
@@ -379,7 +392,9 @@ def test_files_presets_and_budgets(made, tmp_path):
     chosen["file"] = str(draft)
     page.import_file()
     assert asked[-1] == bp.ASK_IMPORT and page.message_label.text() == bp.IMPORTED
-    assert page.draft["class"] == "gladiator" and page.draft["build"]["stigmas"]["11130000"] == 15
+    zikel = str(ClassData("gladiator").by_name["Zikel's Blessing"]["id"])
+    assert page.draft["class"] == "gladiator" and \
+        page.draft["build"]["stigmas"].get(zikel) == SUMMARY["build"]["stigmas"].get("Zikel's Blessing")
     profile = tmp_path / "profile.json"
     profile.write_text(json.dumps({"data": {"profile": {"characterName": "A"}}}), encoding="utf-8")
     chosen["file"] = str(profile)
@@ -429,7 +444,8 @@ def test_the_window_draws_builds_and_lets_it_go_when_left(qapp, monkeypatch, tmp
 def test_the_slots_and_items_for_a_slot():
     d = b.fresh(CATALOG, "gladiator", "pve", 45)
     assert b.slots_for(CATALOG, "equipment")[:3] == ["MainHand", "SubHand", "Helmet"] and len(b.slots_for(CATALOG, "equipment")) == 20
-    assert b.slots_for(CATALOG, "arcana") == ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror"]
+    assert b.slots_for(CATALOG, "arcana") == ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror",
+                                              "Arcana Scales"]                    # Season 2's sixth (0.2.550)
     swords = b.available(CATALOG, d, "MainHand", "")
     assert swords and {c["category"] for c in swords} == {"Greatsword"} and all(c["required_level"] <= 45 for c in swords)
     assert [c["slug"] for c in b.available(CATALOG, d, "MainHand", "ABYSS")] == ["abyssal-claymore"]

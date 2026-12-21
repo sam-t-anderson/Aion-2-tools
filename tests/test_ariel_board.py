@@ -135,7 +135,8 @@ def test_the_board_view_counts_each_crystal_on_its_own():
     v = daevanion_view(cd, crystal | mine, 360, 120)
     assert v["used"] == cost(cd, crystal) and v["budget"] == 360
     assert v["ariel_used"] == cost(cd, mine) and v["ariel_budget"] == 120
-    assert [b["name"] for b in v["boards"] if not b["crystal"]] == [ARIEL, "Azphel"]
+    season_2 = ["Marchutan"] if cd.raw.get("season") == 2 else []           # the Sorcerer's since 0.2.527
+    assert [b["name"] for b in v["boards"] if not b["crystal"]] == [ARIEL, "Azphel"] + season_2
     full = {n["id"] for n in board(cd, ARIEL)["nodes"] if n["type"] != "Start"}
     texts = {s["label"]: s["text"] for s in daevanion_view(cd, full)["stats"]}
     assert texts["PvE Damage Boost"] == "+6.0%" and texts["Boss Damage Boost"] == "+4.0%"

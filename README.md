@@ -1,12 +1,10 @@
 # Aion 2 Calc
 
 [![CI](https://github.com/sam-t-anderson/Aion-2-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/sam-t-anderson/Aion-2-tools/actions/workflows/ci.yml)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/9y6zkUyvBv)
-[![Signed with Azure Artifact Signing](https://img.shields.io/badge/signed%20with-Azure%20Artifact%20Signing-0078D4)](docs/code-signing.md)
 
 A desktop companion and community website for **AION 2**: optimize your build, review combat, and plan encounters.
 
-[Download the app](https://github.com/sam-t-anderson/Aion-2-tools/releases/latest) · [Open the website](https://sam-t-anderson.github.io/Aion-2-tools/) · [Release notes](https://github.com/sam-t-anderson/Aion-2-tools/releases) · [Discord](https://discord.gg/9y6zkUyvBv)
+[Download the app](https://github.com/sam-t-anderson/Aion-2-tools/releases/latest) · [Open the website](https://sam-t-anderson.github.io/Aion-2-tools/) · [Release notes](https://github.com/sam-t-anderson/Aion-2-tools/releases)
 
 ## Install
 
@@ -22,14 +20,14 @@ Before you run a download, check that it is the file this repository's release b
 match the one below exactly.
 
 <!-- checksums:start -->
-Latest release: **[v0.2.515](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.515)** · [SHA256SUMS.txt](https://github.com/sam-t-anderson/Aion-2-tools/releases/download/v0.2.515/SHA256SUMS.txt)
+Latest release: **[v0.2.553](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.553)** · [SHA256SUMS.txt](https://github.com/sam-t-anderson/Aion-2-tools/releases/download/v0.2.553/SHA256SUMS.txt)
 
 | File | SHA-256 |
 |---|---|
-| `aion2calc-setup-0.2.515.exe` | `2de846be01a3839d6c38e75eec8a17a373e01ca96ec877d1b8c1969e9acd9d04` |
-| `aion2calc-0.2.515-windows-portable.zip` | `22e0496805e0cb87bb417922e00383b5b2cf212d4f4fa73ebf62902559b2930e` |
-| `aion2calc-0.2.515-macos.zip` | `6c3fc25f253f01eb99eacfa164b991cf3651ee60514cbca13261def5adaba599` |
-| `aion2calc-0.2.515-linux.tar.gz` | `5fbb818fa0d3e8dbcb4f57995255719d7b1672238913cdd93de9890ce5590f46` |
+| `aion2calc-setup-0.2.553.exe` | `b85e8e1236c2ec3c216813a166488b299372bdc3864037fe4f4540c8dc8481c5` |
+| `aion2calc-0.2.553-windows-portable.zip` | `567f4cf48aa2b1a8fd57a71f4bd343a00b1b3e6e46c57ae1869935d434cd907a` |
+| `aion2calc-0.2.553-macos.zip` | `183e8269171bc07c86e28a23b0465d0e4e31c1be2be8319c1160a8297bb253f9` |
+| `aion2calc-0.2.553-linux.tar.gz` | `a926ff49391b4ce02731ce9f67a2e3a4ba344fdb970b7fe3cbc81861a72b13a3` |
 <!-- checksums:end -->
 
 | Your computer | Command |
@@ -40,9 +38,8 @@ Latest release: **[v0.2.515](https://github.com/sam-t-anderson/Aion-2-tools/rele
 
 `Get-FileHash` prints the hash in capitals; letter case does not matter. The release page shows each file's
 SHA-256 beside it, and from 0.2.348 each release also lists them in its notes and in `SHA256SUMS.txt`
-(`sha256sum -c SHA256SUMS.txt` checks every file at once). On Windows, the
-signature is the stronger check: right-click the installer or `aion2calc.exe` → **Properties → Digital
-Signatures** shows the publisher, signed with Azure Artifact Signing and timestamped by Microsoft
+(`sha256sum -c SHA256SUMS.txt` checks every file at once). The Windows builds are not code-signed since
+0.2.531, so this is the check to rely on; releases 0.2.346 to 0.2.515 were signed
 ([code signing](docs/code-signing.md)).
 
 ## What you can do

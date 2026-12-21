@@ -164,10 +164,12 @@ def test_the_typical_build_spends_a_larger_budgets_stigma_points():
     from aion2calc.scenarios import typical_build
     cd = ClassData("sorcerer")
     plain, rich, full = (typical_build("sorcerer", stigma_points=n) for n in (30, 188, 300))
-    assert plain.stigma_spent() <= 30 and rich.stigma_spent() == 188 and full.stigma_spent() == 300
+    # every point but one a further level would need two of (Season 2's five stigmas leave one; 0.2.527)
+    assert plain.stigma_spent() <= 30 and 187 <= rich.stigma_spent() <= 188 and 299 <= full.stigma_spent() <= 300
     assert set(rich.stigmas) == set(plain.stigmas) == set(full.stigmas)
     most = max(plain.stigmas, key=lambda sid: (plain.stigmas[sid], -list(plain.stigmas).index(sid)))
-    assert cd.skills[most]["name"] == "Element Enhancement" and rich.stigmas[most] == 20
+    assert cd.skills[most]["name"] == "Delayed Explosion" and rich.stigmas[most] == 20    # Season 2's typical build
     assert all(level >= plain.stigmas[sid] for sid, level in rich.stigmas.items())
-    assert set(full.stigmas.values()) == {20}
+    # 300 points: the most-levelled three at 20, the fourth a level short (Season 2's five stigmas take 375 for all)
+    assert sorted(full.stigmas.values(), reverse=True)[:4] == [20, 20, 20, 19]
     assert typical_build("sorcerer").stigmas == plain.stigmas                 # the default budget is 30

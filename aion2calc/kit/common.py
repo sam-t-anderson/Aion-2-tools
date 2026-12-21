@@ -64,7 +64,7 @@ def ms(v) -> float:
 
 
 def fallback_to_generic(A: dict, policy: list, build, cd: ClassData, notes: list,
-                        *, pvp: bool = False, exclude: set | None = None, timing: dict | None = None) -> None:
+                        *, pvp: bool = False, exclude: set | None = None, timing: dict | None = None) -> dict:
     """Fill in any active/stigma the hand-written kit does not model.
 
     Mutates ``A`` and ``policy`` in place.  Only skills the build actually has
@@ -75,20 +75,43 @@ def fallback_to_generic(A: dict, policy: list, build, cd: ClassData, notes: list
     background stream) so the generic reading does not double-count them.
     ``timing`` is the kit's ``TIMING``: a skill it times (a measured action time)
     keeps that time instead of the generic default.
+
+    Returns the generic reading's ``scales`` of the buffs it added (0.2.537): a fallback buff's "x1.5 [passive] effect"
+    for the hand-written kit's own hook of that passive (Wave Armor's Murderous Burst, ``kit.gladiator``).
     """
     known = {a.skill_id for a in A.values()} | (exclude or set())
     unknown = {sid for sid, s in cd.skills.items()
                if sid not in known and s["kind"] in ("active", "stigma")
                and (s["kind"] != "stigma" or sid in build.stigmas)}
     if not unknown:
-        return
+        return {}
     from . import generic
     g = generic.build_kit(build, cd, pvp=pvp)
+    added = set()
     for k, a in g.actions.items():
         if a.skill_id in unknown and k not in A and not a.is_filler:
             A[k] = replace(a, cast=timing[k]) if timing and k in timing else a
             policy.insert(max(0, len(policy) - 1), k)
             notes.append(f"{a.name}: not in the hand-written kit, simulated from its tooltip")
+            added.add(k)
+    scales = {name: [(key, f) for key, f in entries if key in added or key.removesuffix("_effect") in added]
+              for name, entries in g.scales.items()}
+    return {name: entries for name, entries in scales.items() if entries}
+
+
+def press_before(policy: list, keys, before: str) -> None:
+    """Move the skills ``keys`` just before ``before`` in a kit's default ``policy``, in their order (0.2.542).
+
+    ``before`` is the first entry of the kit's always-ready core, a skill with no cooldown or a pair of them of which
+    one is always ready: below it nothing comes up, so a cooldown skill the class's recorded players press goes above
+    it (the Ranger's Supporting Fire and Griffon Arrow, 0.2.539 and 0.2.540; the Spiritmaster's Flame Blessing and the
+    Chanter's Guardian Blessing, 0.2.542). A key the policy lacks is left out; nothing moves without ``before``."""
+    if before not in policy:
+        return
+    for key in keys:
+        if key in policy and key != before:
+            policy.remove(key)
+            policy.insert(policy.index(before), key)
 
 
 def add_weave(A: dict, weave: dict, flat: float, coef: float, *, mp: float = 0.0,
@@ -137,7 +160,7 @@ def add_weave(A: dict, weave: dict, flat: float, coef: float, *, mp: float = 0.0
 
 
 def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key: str, *, hits: float, hit: float,
-                      cast: float, element: str | None = None) -> Action | None:
+                      cast: float, element: str | None = None, cuts: dict | None = None) -> Action | None:
     """The skill a class can use only on a staggered boss (0.2.379; docs/methodology.md "The stagger skills from
     the recordings"): the Gladiator's Sword Aura Rampage, the Templar's Flash Rampage, the Ranger's Arrow Scattershot,
     the Spiritmaster's Rapid Scattershot, the Cleric's Lightning Strike Scattershot, the Chanter's Gust Rampage, and
@@ -154,7 +177,9 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     skill cooldowns on hit" takes it off the class's active skills', not its stigmas' (0.2.518; the game names no
     Mastery skill, and these are the skills its wording can narrow "all skill cooldowns" to), and "Restores N MP"
     restores it a press (a hit, with "on hit"); the shield and the mobile option change nothing the simulation models.
-    Mutates ``A``; returns the action, or None when the skill is not learned.
+    ``cuts`` maps cooldown groups to the seconds each hit takes off them, for a tooltip's own "Reduces [X] cooldown by
+    1s on hit" (the Brawler's Typhoon Flurry, 0.2.530). Mutates ``A``; returns the action, or None when the skill is not
+    learned.
     """
     s = cd.skills.get(sid)
     level = levels.get(sid, 0)
@@ -164,7 +189,7 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
     flat, coef = float(pairs[0][0]), float(pairs[0][1]) / 100.0
     picked = set(build.specs.get(sid, ()))
     texts = [x.get("text") or "" for x in s.get("specs", []) if x["id"] in picked and x["unlock"] <= level]
-    multi = any(t.strip() == "Multi-Hit on hit" for t in texts)
+    multi = any(t.strip() in ("Multi-Hit on hit", "Lands as a Multi-Hit") for t in texts)   # Season 2's wording too
     cdr = mastery = 0.0
     for t in texts:
         if m := re.search(r"-(\d+(?:\.\d+)?)s (?:to )?all (?:skill )?cooldowns on hit", t):
@@ -181,10 +206,14 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
                 mp_press += float(m.group(1))
     n = max(1, round(hits))
     tags = ("multi",) if multi else ()          # a certain Multi-Hit, no Multi-Hit chance on top
+    if element is None:
+        element = cd.damage_element(sid)        # its tooltip's element, on Season 2's class data (0.2.524)
 
     def each(sim, t, i):
         if cdr:
             sim.reduce_cd("all", cdr)          # its own cooldown is the stagger window's and stays
+        for group, seconds in (cuts or {}).items():
+            sim.reduce_cd(group, seconds)
         if mastery:
             for group in {a.group() for a in sim.actions.values() if a.skill_id in active}:
                 if sim._cdr_ok(group):
@@ -197,7 +226,7 @@ def add_stagger_skill(A: dict, build, cd: ClassData, levels: dict, sid: int, key
         cs = sim.base.combat_speed + sim.stat_mods(sim.t).get("combat_speed", 0.0) + a.skill_speed
         pressing = a.cast / max(0.2, 1.0 + cs)
         sim.hit(a.name, flat * hit * n, coef * hit * n, n=n, spread=pressing * (n - 1) / n, tags=tags,
-                element=element, on_each=each if (cdr or mastery or mp_press or mp_hit) else None)
+                element=element, on_each=each if (cdr or mastery or mp_press or mp_hit or cuts) else None)
     A[key] = Action(key, s["name"], sid, cast, cooldown=STAGGER_WINDOW, affected_by_cdr=False,
                     requires=("stagger",), on_cast=on_cast, element=element)
     return A[key]

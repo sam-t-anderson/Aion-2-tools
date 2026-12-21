@@ -59,11 +59,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement through the
-project's [Discord server](https://discord.gg/9y6zkUyvBv) (contact a moderator
-or the maintainer privately) or by opening a
-[private security advisory](https://github.com/sam-t-anderson/Aion-2-tools/security/advisories/new)
-if you prefer a channel not visible to other community members.
+reported to the community leaders responsible for enforcement by opening a
+[private security advisory](https://github.com/sam-t-anderson/Aion-2-tools/security/advisories/new),
+a channel only the maintainers can see.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

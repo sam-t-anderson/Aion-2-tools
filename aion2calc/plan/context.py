@@ -141,6 +141,12 @@ class PlanContext:
                 comps.append({"slot": slot, "item": f"{e.get('name')} +{e.get('enchant', 0)}", "stats": gear})
                 I._add(deity_delta, d1)
                 I._add(skill_delta, s1)
+        # the arcana set bonuses of the cards worn after the change (0.2.552): an imported character's otherwise, and
+        # only the chosen cards' on the median loadout, which holds no arcana set
+        arcana = {s: e for s, e in ({**self.equipped, **changed}).items() if s in I.ARCANA_SLOTS}
+        if arcana:
+            from ..model.arcana_sets import with_component
+            comps[:] = with_component(comps, (e.get("name") for e in arcana.values()))
         if any(deity_delta.values()):
             comp = next((c for c in comps if c.get("slot") == PROFILE_DEITY), None)
             if comp is None:

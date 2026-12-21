@@ -94,7 +94,11 @@ EFFECTS: dict[str, tuple] = {
                label="Heightened Sixth Sense: heal on Evasion"),
         Effect(13370000, "evasion", 0, pct=False, duration=1, label="Evasion Contract: Evasion"),
         Effect(13370000, "evasion", 100.0, pct=False, duration=1, option=13370040, label="Evasion Contract: +100 Evasion"),
-        Effect(13140000, "evasion", 200.0, pct=False, duration=10.0, option=13140030, label="Shadowstep: +200 Evasion"),
+        # Season 2 (0.2.519): Evasion Contract's option adds +100 Critical Hit Resist to its Evasion; Shadowstep's
+        # +200 Evasion lasts 3 s (10 s before)
+        Effect(13370000, "crit_resist", 100.0, pct=False, duration=1, option=13370040,
+               label="Evasion Contract: +100 Critical Hit Resist"),
+        Effect(13140000, "evasion", 200.0, pct=False, duration=3.0, option=13140030, label="Shadowstep: +200 Evasion"),
         *_contract(13790000), *_defiance(13260000)),
     "chanter": (
         Effect(18710000, "hp", 0, pct=False, on="always", label="Blessing of Life: HP"),
@@ -179,7 +183,8 @@ EFFECTS: dict[str, tuple] = {
         Effect(12720000, "heal_hp", (1, 2), pct=False, on="block", cooldown=3, label="Warding Shield: heal on Block"),
         Effect(12740000, "defense_pct", 0, on="always", label="Ironclad Defense: Defense"),
         Effect(12800000, "pvp_tol", 2, on="struck", duration=0, cooldown=3, label="Block Pain: PvP Damage Tolerance"),
-        Effect(12350000, "pvp_tol", 7, duration=4, cooldown_cut=(12350010, 5.0), label="Warding Strike: Warding"),
+        # Warding's PvP Damage Tolerance: the seventh value since Season 2 dropped the Judgment trigger's time (0.2.521)
+        Effect(12350000, "pvp_tol", 6, duration=4, cooldown_cut=(12350010, 5.0), label="Warding Strike: Warding"),
         Effect(12350000, "heal_hp", (2, 3), pct=False, cooldown_cut=(12350010, 5.0), label="Warding Strike: heal"),
         Effect(12190000, "pvp_tol", 1, duration=2, label="Second Skin: PvP Damage Tolerance"),
         Effect(12230000, "hp_pct", 0, duration=1, label="Noble Armor: Max HP"),
@@ -195,7 +200,7 @@ SHIELD_ON_PRESS: dict[str, tuple] = {
     "templar": ((12070000, 4, None),          # Doom Shield: 5 % of Max HP on hit
                 (12130000, 10.0, 12130040),   # Poach, level-12 specialization: 10 %
                 (12220000, 20.0, 12220020)),  # Grapple, stigma level 10: 20 % for 10 s
-    "ranger": ((14120000, 10.0, 14120020),),  # Ambush Kick, stigma level 10: 10 % for 5 s on hit
+    # the Ranger: Ambush Kick's stigma-level-10 shield (10 % for 5 s on hit) is 1 s of Stealth since Season 2 (0.2.525)
     "spiritmaster": ((16060000, 30.0, 16060030),),   # Siphon, stigma level 15: 30 % for 30 s
 }
 
@@ -347,6 +352,7 @@ def defensives(cls: str, build: Build | None, fight: float, *, casts_per_s: floa
             out.reduction = 1 - (1 - out.reduction) * (1 - up)
             out.tenacity_s += secs * count
             row["uptime"] = up
+            row["count"] = count
         elif eff.what == "resist":
             out.status_resist += value
         elif eff.what == "tenacity":

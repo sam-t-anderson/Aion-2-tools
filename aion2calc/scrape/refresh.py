@@ -36,7 +36,9 @@ def _dump(path: Path, obj) -> None:
 
 
 def refresh(only: str | None = None, skip_kr: bool = False, items_only: bool = False) -> None:
-    classes = [] if items_only else ([only] if only else metabot.CLASSES)
+    from ..combat.a2log import IMPORT_ONLY_CLASSES
+    classes = [] if items_only else ([only] if only else metabot.CLASSES + [c for c in IMPORT_ONLY_CLASSES
+                                                                           if c not in metabot.CLASSES])
     from ..kit.game_patches import BEFORE_SEASON_2, SEASON
     for cls in classes:
         print(f"[metabot] {cls}")

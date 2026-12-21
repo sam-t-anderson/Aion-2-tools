@@ -51,7 +51,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Skill points | 203 is the example level-based budget; additional progression grants points. Configurable (`--skill-points`); use the character's in-game spent + unspent total | metabot (client Exp table), official profiles |
 | Skill level price | Lv 2–4: 1, Lv 5–7: 2, Lv 8–10: 4 (21 per skill to Lv 10) | metabot (skill acquire table) |
 | Skill level cap from points | 10; Daevanion +4 max per skill (4 nodes per skill) | metabot / Inven |
-| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
+| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives; Season 2's sixth slot, Scales, any skill, and its cards carry two deity stats at +10 each where the others carry one at +20 ([below](#character-budgets-and-legal-allocations)) | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
 | Accessory skill rolls | Unique accessories (e.g. Aulamus/Gartua) roll up to 4 passive skills at +1 from a 10-skill pool | official item data, metabot pools |
 | Specialization slots | 1 at skill Lv 8, 2 at Lv 12, 3 at Lv 20; options unlock at 8/12/16 | client data |
 | Highest active skill level at 45 | 10 SP + 4 Daevanion nodes + arcana rolls. A Unique +5 Parchment spreads 9 levels over six core actives, so the Lv 16 options (Pyroclasm reset, Wish −10 s, Blaze → Wish, Hellfire −15 s) are reachable with good rolls; a level-45 profile with only Rare arcana already shows Lv 15 actives | official profiles, derived |
@@ -60,6 +60,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Stigma slots | 5 (Lv 22/27/32/37, and 45: the fifth since the 25 November 2026 patch, whose notes do not give its level) | client data; [the patch notes](#the-25-november-2026-patch-02510) |
 | Daevanion Crystal points | **360** is the example PvE budget, including level, dungeon, quest and other progression sources; it is configurable and is not a verified maximum | metabot board guide; the global top-player "most common" board spends 351 |
 | Daevanion boards | Nezekan (134), Zikel (134), Vaizel (134), Triniel (168) share the crystal pool; Ariel (232, PvE) and Azphel (232, PvP) open at level 45 and each use their own currency, Daevanion Crystal: Ariel and Daevanion Crystal: Azphel | client data |
+| Daevanion boards since Season 2 | Marchutan (232) after Azphel, at level 45, on a crystal of its own; no budget is reported for it, so the search re-places the points a build holds there ([below](#character-budgets-and-legal-allocations)) | client data |
 | Daevanion Crystal: Ariel | The character's own total (its profile's spend, or the total entered); class optimizations take the highest total the server reports, else none. Its own budget (`--ariel-points`) | official profiles, server progression |
 
 **The Ariel board (0.2.381).** The global client's 4 November 2026 data adds a sixth board to every class, board x5 between
@@ -81,6 +82,44 @@ My Character; a class optimization in the planner takes the field's value, else 
 for the class (servers before aion2logs 0.2.166 report none, and then none is spent). Community comparisons keep their
 skill, stigma and Daevanion budgets and the four crystal boards: a submitted build leaves its Ariel and Azphel nodes,
 and clients before 0.2.381 would refuse a scope with a fourth budget.
+
+**The Marchutan board and the Azphel board's PvP damage (0.2.549).** Season 2 (16 December 2026) adds a seventh board to
+every class, after Azphel: Marchutan, at level 45 and on a crystal of its own, 152 nodes for 232 points like Ariel's and
+Azphel's. Its stats serve PvE and PvP alike. Filled, it gives Attack +66, Critical Hit +105, Accuracy +105 and Weapon
+Damage Boost +6 % (four +1.5 % nodes), with Block +105, Critical Hit Resist +105, Defense +660, HP +1,600 and Weapon
+Damage Tolerance +6 %, and four kinds of node the model has nothing for (Iron Wall, Restoration and the two that ignore
+them, and a share of maximum HP). An imported character's Marchutan nodes were already counted, but only their Attack
+and Critical Hit: the node map (`model.character.DAEV_MAP`) had no Accuracy, Weapon Damage Boost or Block. It has them
+now, and the whole board raises a typical Sorcerer's boss DPS by about 10 %. The Azphel board's PvP Attack (+72), PvP
+Damage Boost (+6 %) and PvP Evasion (+72) weren't mapped either, though its PvP Accuracy has been since 0.2.387; they
+count now, against players only (+11 % PvP DPS for the whole board); its PvP Critical Hit (+120) has no field in the
+model yet. No source reports how much Marchutan crystal players have, so the board has no budget of its own: the
+search re-places the points a build already holds there (an imported character's), on the build's stat weights, as it
+does an Ariel budget (`Optimizer._other_boards`), and a build without Marchutan nodes gets none. The bundled builds
+hold no Marchutan or Azphel nodes, so their numbers don't change.
+
+**Season 2's arcana: Scales and three new sets (0.2.550).** Season 2 (16 December 2026) adds a sixth arcana slot,
+Scales, and three sets beside Vigor and Magic: Punishment, Protection and Indomitability, each with a card for every
+slot. A Unique card of the first five slots carries one deity stat at +20, as before; the sets share them (a Chalice is
+Time [Siel] in Vigor, Protection and Indomitability and Space [Israphel] in Magic and Punishment). A Scales card carries
+two at +10 each: Destruction and Destiny (Punishment), Justice and Life (Protection), Life and Destruction
+(Indomitability). Scales rolls any of the class's skills, as Chalice does. The app now has the slot everywhere it
+listed five: an imported sixth card, which the official page names "Arcana6", goes to it; its skill pool and its
+deity stats count in the arcana advice (`opt.gear.ARCANA`, `plan.arcana`); the paper doll, the advice's arcana
+cards and the build workspace show it. The sets' 2- and 4-piece bonuses weren't modelled in 0.2.550 (below).
+
+**Arcana set bonuses (0.2.552).** Two and four cards of one set (named by the word after "of": "Chalice of Vigor")
+give its bonuses. The damage ones now count (`model.arcana_sets`): Primal Vigor's +60 PvE Attack at 2 pieces and +150
+at 4, and Punishing Overture's +100 PvE Attack and +5 % Boss Damage Boost at 4, each "when HP is 70 % or more", which
+the model takes as all of a boss fight (it takes no damage). Magic Armor's, Protected Soul's and Indomitable
+Dedication's bonuses (MP restores, defences, Restoration, a shield, PvP Damage Tolerance, Critical Hit Resist) and
+Punishing Overture's 2-piece PvE Damage Tolerance change nothing the model simulates. No guide says whether a 4-piece
+bonus adds to the 2-piece one (21 December 2026: NC's Purple Lounge guide and three community ones list the two tiers,
+one guide gives +210 and then says it isn't a sum), so the model takes the 4-piece one in place of the 2-piece one
+(`TIERS_ADD`, False), at most 60 PvE Attack short of the other reading; an in-game check settles it (the roadmap). An
+imported character's loadout carries them as a component of their own; the gear planner rebuilds it whenever it swaps
+a card, and the arcana advice adds to each variant what it does to the sets (`plan.arcana.set_value`: a card that
+breaks a 4-piece set loses its bonus, one that completes it gains it).
 
 **A character below level 45 (0.2.322).** The optimizer holds a character to what its level
 gives: the stigma slots its level opens (22/27/32/37), filled only as far as the stigma points go
@@ -1396,7 +1435,8 @@ Crush. Zikel's Blessing from Lv 15 and Bow of Blessing from Lv 5 add 0.5 to the 
 (10 s and 0.5 s a level: 17 s at 15, 20 s at 20; the kits keep 20 s for the buffs' other stats) and value every
 Multi-Hit in it at the four (`MULTIHIT_FULL`); neither option was modelled before. Battlefield Banner keeps its +10 % at
 11 % a Multi-Hit. Every direct hit still takes the chance, the passives', theostones' and echoes' that never multi-hit
-too: 0.6 % of their damage at the typical builds' 5.5 % Multi-Hit chance.
+too: 0.6 % of their damage at the typical builds' 5.5 % Multi-Hit chance. Since 0.2.544 a proc's hit takes none
+([below](#multi-hit-on-procs-02544)).
 
 **The optimizer's choices.** Each bundled class build in its boss scenario, under its own rotation, with every legal
 combination of the options of each skill that has a Multi-Hit option (the optimizer's coordinate step over one skill):
@@ -1425,7 +1465,9 @@ The bundled builds are not regenerated. Replayed in the boss scenario: Ranger 12
 −0.15 %, Templar, Cleric and Chanter −0.1 % or less. A new run would change the Sorcerer's Hellfire options, the
 Gladiator's and Ranger's stigma levels and likely the Chanter's Incandescent Blow level.
 
-**Still open.** The passives', theostones' and echoes' hits never multi-hit, and the model gives them the chance. The
+**Still open.** The passives', theostones' and echoes' hits never multi-hit, and the model gives them the chance
+(until 0.2.544: [Multi-Hit on procs](#multi-hit-on-procs-02544); the model has no theostone hits, and an echo takes
+its share of the hit it copies). The
 recorded players multi-hit on 0.26 of their pressed hits, where the typical builds' gear gives a 5.5 % chance; the
 profiles hold Multi-Hit chance on Daevanion nodes (+1.5 % and +4.5 %) and on item lines the typical loadouts may not
 all hold. Battlefield Banner's +10 %: too few hits in its windows. Chain steps take their first skill's options (the
@@ -2210,6 +2252,635 @@ My Character provides separate PvE and PvP damage actions. PvP uses the generic 
 
 The optional HP reserve below also applies to PvP, but it is a manual incoming-pressure constraint, not a simulation of an optimized opponent or a competitive win probability.
 
+### Season 2's one-mode damage changes (0.2.532)
+
+The 16 December 2026 update (Season 2) changed many skills' damage in PvE only ("PvE damage will be increased by
+approximately 50%"), a few in PvP only, and Judgment, Burst Arrow and Winter's Shackles in each mode by its own amount.
+A tooltip carries one value, the PvE one, so from each class's move to Season 2 (0.2.518–0.2.529) until 0.2.532 the
+PvP mode read the PvE value: the Spiritmaster's Elemental Fusion 35 % low, the Cleric's skills up to 60 % high. Since
+0.2.532 the PvP mode multiplies those skills' tooltip damage by their PvP factor (`kit.game_patches.SEASON_2_PVP_DAMAGE`):
+the skill's coefficient before Season 2 (the class data of v0.2.515) over Season 2's, one ratio at levels 10 to 20,
+times the notes' own PvP change where they give one. The ratios match the notes' changes (Condemnation 0.652 for
+"+50 %", Elemental Fusion 1.587 for "-35 %", Divine Aura 0.626 for "+60 %"); where they don't quite (Burst Arrow's PvE
+"+100 %" is 2.24 times in the data, Winter's Shackles' "+250 %" 3.72 times), the data's is taken.
+
+| Class | Skills (PvP factor) |
+|---|---|
+| Gladiator | Keen Strike 0.769, Rending Blow 0.833, Rush Strike 0.5, Ruinous Blow 0.833 |
+| Templar | Judgment 0.821 (PvE +30 %, PvP +10 %) |
+| Assassin | Quick Slice 0.909, Savage Fang 0.833, Triniel's Dagger 0.769 |
+| Ranger | Tempest Shot 1.334, Drill Dart 0.769, Arrow Scattershot 0.7 (PvP −30 % only), Burst Arrow 0.58 (PvE ×2.24, PvP +30 %), Deadshot 0.76, Explosive Arrow 0.555, Supporting Fire 0.869 |
+| Sorcerer | Firestorm 0.833, Blaze 0.833, Winter's Shackles 0.283 (PvE ×3.72, PvP +5 %), Frost Burst 1.15 (PvP +15 % only) |
+| Spiritmaster | Elemental Fusion 1.587 |
+| Chanter | Incandescent Blow 0.907, Dark Crush 0.89, Spinning Strike 0.826, Wind's Promise 0.833 |
+| Cleric | Earth's Retribution 0.656, Judgment Thunder 0.825, Divine Aura 0.626, Condemnation 0.652, Bolt 0.758, Empyrean Lord's Grace 0.667, Noble Aura 0.907 |
+
+A chain step or a companion strike the notes name with its skill (Thunder and Lightning, Discharge, Divine Punishment,
+Breaking Slice) has no skill of its own in the class data; the generic kit reads it from its skill's values, so it takes
+its skill's factor. A change "in both modes" (Overhead Slam's halving, Savage Roar's +10 %, Grace of Enhancement's
++50 %) is in the tooltip already and has none. Left out: the notes' PvE changes to an option or a scaling the generic
+kit doesn't read (Insignia Explosion's per-Insignia scaling, Fire Wall's Embers bonus, Elemental Fusion's level-8
+delayed damage). Empyrean Lord's Grace's hit, whose tooltip the generic kit didn't read as a proc until 0.2.534
+([below](#passive-damage-procs-the-pvp-mode-didnt-read-02534)), takes its factor since then. A future balance patch
+that changes these skills again in one mode would need the table measured again.
+
+The bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Spiritmaster's comes back to its level before Season 2 (48,410.1) and the Cleric's to about its own (8,062.8), the two classes whose PvE-only changes were largest:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 20,470.6 | 18,315.6 |
+| Templar | 16,504.8 | 14,563.3 |
+| Assassin | 17,211.6 | 17,187.7 |
+| Ranger | 15,905.1 | 13,412.8 |
+| Sorcerer | 14,256.9 | 12,283.6 |
+| Spiritmaster | 30,902.8 | 48,473.8 |
+| Cleric | 11,416.7 | 8,047.0 |
+| Chanter | 30,483.5 | 27,444.1 |
+
+### Passive damage procs the PvP mode didn't read (0.2.534)
+
+The PvP mode reads a passive's hit from its tooltip; the boss fights' hand-written kits model each class's passives
+themselves. Until 0.2.534 it knew two wordings, "Has a {0}% chance to deal {1}-{2} ... damage ... Cooldown: {3}" and
+"Deals {0}-{1} (extra) damage", so four passives' hits counted in no PvP number:
+
+| Class | Passive | Tooltip | Read as |
+|---|---|---|---|
+| Cleric | Empyrean Lord's Grace | "... and deals {2}-{3} Earth damage on landing an attack on a target. Cooldown: {4}" | every attack, once a second, at 0.667 of the tooltip (Season 2 raised its PvE damage by half, 0.2.532) |
+| Sorcerer | Vitality Evaporation | "Deals {0}-{1} Fire damage on hit if the target's HP is above {2}%. Cooldown: {3}" | every attack, once a second, while the target's HP is above the tooltip's share: always against the player proxy, whose HP stays full as the training dummy's does |
+| Spiritmaster | Corrode | "... with a {1}% chance to deal {2}-{3} Wind damage on landing a Critical Hit. Cooldown: 1s" | a 50 % chance on a Critical Hit, once a second |
+| Spiritmaster | Consecutive Countercurrent | "Has a {0}% chance to deal {1}-{2} Water extra damage on landing an attack on a target that is taking Damage over Time. Cooldown: 1s" | a 50 % chance on half the attacks (the generic kit's reading of a Damage over Time condition), once a second |
+
+The reader now takes an element named with the damage, a cooldown written out in seconds, and a "deals" inside a
+sentence when "on landing an attack" or "on hit" follows its damage (`kit.generic._PROC_CHANCE`, `_PROC_CERTAIN`).
+Every other passive of the eight classes reads as before, each class's typical build compared in both modes. A
+"deals" without those words stays out: the Gladiator's Murderous Burst deals its damage when Menace reaches 5 stacks,
+not on each hit. The passives whose hits need state the generic kit doesn't keep (the Assassin's Exploit Weakness
+clones, the Gladiator's Murderous Burst, the Sorcerer's Fire Mark) and Prayer of Amplification's options came to the
+PvP mode in 0.2.535 ([below](#passives-and-options-the-pvp-kit-models-by-hand-02535)).
+
+The three classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The new
+hits are 15.1 % of the Cleric's PvP damage, 13.2 % of the Sorcerer's (whose search now takes Vitality
+Evaporation from level 13 to 20) and 1.1 % of the Spiritmaster's, whose damage is nearly all Elemental Fusion:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Sorcerer | 12,283.6 | 14,764.8 |
+| Spiritmaster | 48,473.8 | 49,039.0 |
+| Cleric | 8,047.0 | 9,301.6 |
+
+### Passives and options the PvP kit models by hand (0.2.535)
+
+A few passives and one stigma's options do what the generic kit's tooltip reader can't follow. The boss fights'
+hand-written kits model them; since 0.2.535 the PvP kit (`kit.pvp`) does too, the same way:
+
+| Class | Passive or option | PvP since 0.2.535 |
+|---|---|---|
+| Cleric | Prayer of Amplification's options | for the prayer's duration (20 s at level 20, on a 60 s cooldown), besides its +20 % Attack: +10 % PvP Damage Boost from level 5 (the PvP part of "+20% PvE Damage Boost and +10% PvP Damage Boost"), Empyrean Lord's Grace's Critical Hit and Double Chance and its hit half again from 10, Earth's Grace's Critical Damage Boost and Accuracy half again from 15, +15 % Attack from 20 |
+| Gladiator | Murderous Burst | a Menace stack an attack; at five, its hit and its Critical Damage Boost for 3 s, at most once every 3 s as the recorded Gladiators' were (`kit.gladiator`'s `murderous_icd`); up to 4 enemies in World PvP |
+| Assassin | Exploit Weakness | on a Critical Hit, its chance of +Attack (25 % for +15 % Attack for 10 s at level 20, once a second) and its clones (7 %, once a second, 1.55 hits a proc as the recorded clones landed). The boss kit takes the +Attack as up 80 % of a fight; the PvP kit follows the chance. The clones' Insignias aren't modeled in PvP, nor Insignia Explosion's count |
+| Sorcerer | Fire Mark | a Fire attack marks the target for 5 s; Fire damage on a marked target has a 20 % chance of extra Fire damage, once a second. Blaze, which needs "a target afflicted with Fire Mark", couldn't be pressed in PvP before: no hit marked the target |
+
+**A Critical Damage Boost read twice.** The passive reader's Damage Boost rule (`kit.generic.PASSIVE_STATS`) also
+matched the "Damage Boost by {0}%" of "Critical Damage Boost by {0}%", so four passives' Critical Damage Boost counted
+a second time as a Damage Boost of the same size in every PvP number: the Assassin's Assault Stance (19 % at the
+typical build's level), the Ranger's Hunter's Resolve (19 %), the Cleric's Earth's Grace (17 %) and the Chanter's Wind's
+Promise (14.8 %). The rule now skips it. Every other passive's stats read as before, each class's typical build
+compared in both modes. Boss fights didn't use these readings.
+
+**Still not read in PvP.** The generic kit reads a skill option by a list of wordings, and 698 of the eight classes'
+896 option texts match none. Most are defensive or crowd control, but some add damage: Zikel's Blessing's "+10% PvE
+Damage Boost and +5% PvP Damage Boost" (level 10), Illusive Clone's "+20% Critical Damage Boost for the duration" (10)
+and "x1.5 [Exploit Weakness] effect for the duration" (15), Bow of Blessing's "+20% Critical Damage Boost for the
+duration" (15), Tenaciousness's "+20% Attack" (15). A build that equips those stigmas reads lower in PvP than it
+plays. 0.2.536 reads those ([the PvP option audit](#the-pvp-option-audit-02536)).
+
+The six classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The Gladiator
+gains Murderous Burst (7.2 % of its PvP damage, the search taking it from level 13 to 20) and its Critical Damage
+Boost; the Sorcerer presses Blaze (30.8 %) and lands Fire Mark (2.5 %); the Cleric's Empyrean Lord's Grace goes from
+15.1 % to 17.8 % with the prayer's options, about what Earth's Grace's false Damage Boost took away; the Assassin's
+clones are 0.4 %, and it, the Ranger and the Chanter lose their false Damage Boost:
+
+| Class | Before | Now |
+|---|---:|---:|
+| Gladiator | 18,315.6 | 20,879.2 |
+| Assassin | 17,187.7 | 14,930.1 |
+| Ranger | 13,412.8 | 10,852.2 |
+| Sorcerer | 14,764.8 | 16,921.2 |
+| Cleric | 9,301.6 | 9,257.5 |
+| Chanter | 27,444.1 | 23,662.8 |
+
+### The PvP option audit (0.2.536)
+
+The PvP mode reads each skill's options by a list of wordings (`kit.generic`), and 698 of the eight classes' 896
+option texts matched none. Most are defensive or crowd control; the audit went through the ones that change damage
+and reads them now, in PvP:
+
+| Wording | Read as | For example |
+|---|---|---|
+| "+50% Multi-Hit Chance on hit", or "+50% Multi-Hit Chance" on a damage skill | +50 % Multi-Hit chance on its hits, as "+50% Multi-Hit on hit" was | Keen Strike, Annihilate, Burst Arrow, Earth's Retribution (level 8) |
+| "Lands as a Critical Hit", "Lands as a Multi-Hit" | a certain Critical Hit, a certain Multi-Hit (the rules took the lower-case "lands as" only) | Power Burst (10), Bolt (16), Fracturing Blow (15) |
+| "+20% skill speed" | +20 % Skill Speed (the rule took "Skill Speed" only) | Savage Roar, Ruinous Blow, Siphon, Power Burst |
+| "+30% skill Critical Hit", "+300 skill Critical Hit", "+200 Aura Critical Hit", "skill Critical Hit by 30%" | that share of the Critical Hit stat, or that much, more on the skill's hits, as the boss kits' `skill_crit` | Overhead Slam, Judgment, Quick Slice (12), Condemnation (12), Savage Roar (16), Noble Aura (5) |
+| "+20% caster Critical Damage Boost for 10s on hit", "+20% caster's Attack for 5s" | the caster's buff for that time (Attack, Critical Damage Boost, Combat Speed, Double Chance, Perfect Chance; Attack "on hit" only before) | Shadowstrike (8), Assault Terror (5) |
+| a buff's "+10% PvE Damage Boost and +5% PvP Damage Boost", "+50% Multi-Hit chance", "+5% Double Chance for the duration", "+20% Critical Damage Boost", "+10% Perfect Chance", "+10% Weapon Damage Boost", "+10% additional Combat Speed", "+15% additional Attack", "+200 Critical Hit", "+10% additional Fire and Water Boost" | that stat while the buff lasts (`kit.generic.option_stats`, on the boss kits' `STIGMA_SPEC_STATS`); "+50% Multi-Hit chance" also lands every Multi-Hit whole, as the recorded Zikel's Blessing and Bow of Blessing did (0.2.382) | Zikel's Blessing (10, 15), Bow of Blessing (5, 15, 20), Vaizel's Authority (5), Tempest's Call (10, 15, 20), Prayer of Amplification (5, 20) |
+| a buff's "x1.5 [passive] effect (for the duration)" | while it lasts, the passive's stats half again and its hit, or the PvP kit's hook for it, half as large again (`Kit.scales`); a damage skill's lasts its tooltip's "for {n}"; a passive with nothing modeled to raise makes no buff | Prayer of Amplification (10, 15), Guardian Blessing (15), Swift Contract (10, 15), Element Enhancement (10, 15), Wave Armor (15, Murderous Burst), Illusive Clone (15, Exploit Weakness) |
+
+Some buffs weren't modeled at all, as the tooltip rules took a buff's Attack, Damage Boost and Critical Hit only: Lunge
+Stance's and Swift Contract's Combat Speed, Power of the Storm's (its "reduces skill cooldowns" isn't modeled), and
+Element Enhancement's Fire and Water Boost are buffs now, with their options; Battlefield Banner's options are its
+buff, as its own "Attack proportional to Defense" isn't modeled. Light of Protection and Undefeated Mantra, toggled
+party auras without a duration, are on the whole fight with their options, as the boss kits take them: +7.5 % PvP
+Damage Boost at level 20. Prayer of Amplification's options, the PvP kit's own code in 0.2.535, are this reading
+now, with the same stats.
+
+The boss kits' generic fallback, the reading a hand-written kit takes for a skill it doesn't model, kept the rules it
+was validated with in 0.2.536, and reads these since 0.2.537 ([below](#the-boss-kits-fallback-reads-the-options-too-02537)).
+Still not
+read in PvP (596 of the 896): Accuracy (the model takes a hit's from the character only), effects on the enemy (its
+Attack, Combat Speed, Stamina, MP), options that need a state the generic kit doesn't keep (Furor stacks, Stealth,
+Inspiration, Impact-type statuses, Damage over Time ticks, back attacks, a cooldown reset on a Critical Hit),
+"Remove cooldown", extra strikes and area changes, and the summons' options.
+
+The eight classes' bundled PvP builds, searched again at their reported budgets (weighted PvP DPS). The searches
+equip the buffs the PvP mode reads for the first time: Lunge Stance and Wave Armor (Gladiator), Battlefield Banner
+(Templar), Swift Contract (Assassin), Bow of Blessing at level 20 (Ranger), Element Enhancement (Sorcerer), Light of
+Protection (Cleric), Undefeated Mantra, Guardian Blessing and Power of the Storm at 20 (Chanter: Guardian Blessing's
+120 s on its 120 s cooldown keeps Wind's Promise half again all fight). The middle column is the old build under
+the new readings, its own priority list unchanged:
+
+| Class | Before | Old build, new readings | Searched again |
+|---|---:|---:|---:|
+| Gladiator | 20,879.2 | 21,813.9 | 26,182.3 |
+| Templar | 14,563.3 | 14,703.0 | 15,375.7 |
+| Assassin | 14,930.1 | 14,930.1 | 18,724.3 |
+| Ranger | 10,852.2 | 12,108.9 | 12,949.4 |
+| Sorcerer | 16,921.2 | 16,921.2 | 23,798.7 |
+| Spiritmaster | 49,039.0 | 49,039.0 | 49,287.2 |
+| Cleric | 9,257.5 | 9,347.0 | 11,599.2 |
+| Chanter | 23,662.8 | 25,069.0 | 38,353.8 |
+
+### The boss kits' fallback reads the options too (0.2.537)
+
+A hand-written boss kit takes a skill it doesn't model from the generic tooltip reading
+(`kit.common.fallback_to_generic`), and since 0.2.537 that reading has the option audit's rules in boss mode too.
+With every stigma equipped and every option chosen, five fallback skills carry options they read:
+
+| Class | Fallback skill | Its options, read since 0.2.537 |
+|---|---|---|
+| Gladiator | Wave Armor | "x1.5 [Experienced Counterstrike]" and "x1.5 [Murderous Burst] effect for the duration" (levels 10 and 15), for its Damage over Time's time |
+| Gladiator | Tenaciousness | "+20% Attack" (15), for its tooltip's first duration; its own immunity and Damage Tolerance aren't modeled |
+| Spiritmaster | Flame Blessing | "+100 Critical Hit" and "+10% Critical Damage Boost" (10 and 15), for its tooltip's "for {3}" |
+| Cleric | Noble Aura | "+200 Aura Critical Hit" (5), on its hits |
+| Chanter | Guardian Blessing | "x1.5 [Wind's Promise] effect for the duration" (15), for its 120 s on a 120 s cooldown |
+
+A passive a fallback buff raises is raised as the boss kit models it. Boss mode reads a Front or Back Attack Damage
+Boost into its own bucket (`front_amp`, `back_amp`, as `kit.gladiator` takes Experienced Counterstrike), where the PvP
+mode keeps it a Damage Boost. A passive the boss kit hooks itself takes the fallback buff's factor from the scales
+`fallback_to_generic` returns: the Gladiator's Murderous Burst under Wave Armor, the Chanter's Wind's Promise under
+Guardian Blessing. A damage skill's stat options count for its tooltip's duration as its "x1.5" options did, so in PvP
+too Marking Shot's "+10% Perfect Chance for the duration" (level 8) lasts its 10 s.
+
+Fallback skills keep their place just before the filler, so the default priority presses a fallback buff only when
+nothing else is ready; the optimizer's priority search moves it up where it pays. Every class's typical build at its
+default levels and its bundled boss build as stored simulate to the same DPS as before: their fallback skills are below
+their options' levels, or never pressed in their priority. The generic reading took Flame Blessing and Noble Aura for
+one hit a cast until 0.2.538 ([below](#flame-blessing-and-noble-aura-in-the-generic-reading-02538)).
+
+The bundled builds of the classes these options reach, searched again: the Chanter's boss build takes Guardian
+Blessing at level 15 in Barrier Spell's place and presses it first, Wind's Promise 10.1 % of its damage against
+6.8 %: 45,258 boss DPS against 42,510, and its typical top build at the reported budgets 33,439 against 31,919. The
+Gladiator's, the Cleric's and the Spiritmaster's searches found nothing better that these options make, and their
+builds are kept. The Ranger's PvP build, with Marking Shot's option, reads 12,957.7 weighted PvP DPS against
+12,949.4.
+
+### Flame Blessing and Noble Aura in the generic reading (0.2.538)
+
+The generic reading took two stigmas for a skill that hits once a cast; since 0.2.538 it reads what their tooltips say.
+Each brings its mechanics in its own action, so the PvP mode and the boss kits that take them from the generic reading
+(the Spiritmaster's, the Cleric's) get them alike:
+
+* *Flame Blessing* (Spiritmaster): "Has a {0}% chance to deal {1}-{2} extra Fire damage to enemies on landing an attack
+  for {3}. Cooldown: {4}". A buff for its time (20 s at level 20, on a 60 s cooldown), and while it lasts each of the
+  caster's attacks has its chance of the extra Fire hit, once its cooldown allows (1 s, 0.5 s with the level-20 "-50%
+  extra damage cooldown"); a proc's, a burn's or a summon's hit doesn't set it off. Its "+100 Critical Hit" and "+10%
+  Critical Damage Boost" (levels 10 and 15) are the buff's. The extra hit is hooked into the simulation by the buff's
+  action on its first cast (`kit.generic._hook_timed_proc`), so a boss kit that takes only the action gets it.
+* *Noble Aura* (Cleric): "Summons a Noble Aura near the caster that lasts for {0}. The Aura follows the caster and
+  attacks their target together. Deals {1}-{2} Earth damage to a target within 20m. Aura Attack Cooldown: {3}". A
+  summon that attacks every 2 s for 300 s (every 1 s from level 20, "-1s Aura attack cooldown"), one at a time: it isn't
+  summoned again while it's out (`kit.generic._summon`). Its attacks are the summon's, so the Cleric's on-hit passives
+  (Empyrean Lord's Grace) don't take them, and its "+200 Aura Critical Hit" (level 5) is on each; in PvP it takes Season
+  2's PvP factor, 0.907. Its damage against Debilitating Mark's and Incapacitated Immunity's targets (levels 10 and 15)
+  isn't read.
+
+The typical Cleric, whose stigmas follow metabot.gg's top players' picks, carries Noble Aura at level 1: its boss fight
+goes from 9,623 to 10,702 DPS. The typical Spiritmaster's Flame Blessing, at level 1 and last in its priority, isn't
+pressed in a boss fight, which doesn't change. The Ranger's Supporting Fire, an orb with a chance of a shot for its time,
+is worded otherwise and read as one hit a cast until 0.2.539 ([below](#supporting-fires-orb-02539)).
+
+The two classes' bundled builds, searched again. The Cleric's boss build takes Noble Aura at level 20, 16.2 % of its
+damage: 30,755 boss DPS against 29,050, and its typical top build at the reported budgets 26,872 against 24,996. Its
+PvP build takes Noble Aura at 20 too, 31 % of its damage: 14,642.8 weighted PvP DPS against 11,599.2. The
+Spiritmaster's PvP build takes Flame Blessing at 16: 50,410.5 against 49,287.2, of which the same build reads
+49,930.2 without the change, Flame Blessing's share being small (0.6 %). Its boss build's search found nothing from
+Flame Blessing, and the build is kept.
+
+### Supporting Fire's orb (0.2.539)
+
+The Ranger's Supporting Fire summons an orb that shoots on its own while it is out: "Summons an orb that provides
+supporting fire for {0} near the caster. The orb has a {1}% chance to fire a shot dealing {2}-{3} Wind damage and
+absorbing {4}% HP. ... Firing Cooldown: {7}". The generic reading took it for one hit a cast until 0.2.539. It is now a
+summon, as Noble Aura is (`kit.generic._summon`): 15 s, 30 s with the level-10 "+15s duration", on a 90 s cooldown (60 s
+with the level-15 option), one orb at a time. Its chance is 25 %, 50 % with the level-5 "+25% activation chance".
+
+**How often it fires.** The rate comes from the recordings, as the simulation's own hits come sparser than the game's
+skill and passive events. The archived fights hold 46 orbs of recorded Rangers with five shots or more, each shot
+logged as a cast of the stigma. The 14 that fired for 20 s or more are level 10 and up, so their chance is 50 %:
+
+* they fired 1.17 shots a second (median; 0.90 to 1.31);
+* their gaps were the 0.5 s firing cooldown (the median of the 14 orbs' shortest gaps is 0.496 s) plus a wait;
+* that wait fits 5.7 chances a second (`generic.ORB_TRIGGERS_PER_S`). The caster's own skill presses and passives'
+  procs logged while the orbs were out come to the same, 5.7 a second (median of the 14). That doesn't count chain
+  steps, which the log names apart from the skills, or potions and items.
+
+So an orb fires every 0.5 + 1 / (5.7 × chance) s: 1.18 shots a second at 50 %, and 0.83 at 25 %, where the slowest of
+the 15 s orbs fired 0.87 to 0.99.
+
+**Its shots** deal the tooltip's Wind damage. They are the orb's, so the Ranger's on-hit passives don't take them, and
+with the level-20 "Critical Hit on hit" each lands as a Critical Hit. In PvP they take Season 2's PvP factor, 0.869.
+
+**Checked against the recordings' damage.** Rangers whose orbs lasted 30 s had 5.5 % of their damage from it (median
+of 5 player-fights, up to 11 %), and the 15 s orbs 2.9 % (7). The typical build's orb at level 10 is 5.7 % of its boss
+fight, at levels 1 and 5 1.7 % and 2.7 %.
+
+**The Ranger's boss kit now presses it.** The kit reads Supporting Fire from its tooltip
+(`kit.common.fallback_to_generic`), which puts it just before the kit's filler, Snipe. Tempest Shot has no cooldown and
+comes before it, so it is always ready, and Supporting Fire never came up in a boss fight. The recorded Rangers press it,
+in 18 of 22 player-fights of 60 s or more, so the kit now takes it before Tempest Shot (`kit.ranger.PRESSED_FALLBACKS`).
+The typical Ranger carries it at level 1: its boss fight goes from 14,505 to 14,733 DPS, the orb 1.7 % of its damage,
+and its dummy fight from 16,526 to 16,716.
+
+The kit's other stigmas read from tooltips stay below Tempest Shot. No recorded Ranger pressed Ambush Kick or Ensnaring
+Trap. Griffon Arrow, pressed in 12 of the 22, waited for its burn until 0.2.540, when the tooltip reading took damage
+over time ([below](#damage-over-time-in-the-tooltip-reading-02540)): its Crimson Flames deal half its hit's value over
+10 s (20 s from level 10, ticking twice as often at level 20). The Rangers who pressed it had 10.8 % of their damage
+from it (median of 7 player-fights). Its hit alone was worth less than the Tempest Shots it costs at the typical
+build's level 1 (14,613 DPS pressing it, against 14,733).
+
+Three other kits had an always-ready core above the skills they read from tooltips, so those skills didn't come up in
+the default priority either: the Spiritmaster's Combustion above Flame Blessing and Jointstrike: Corrode, the
+Chanter's Incandescent Blow above Guardian Blessing after its first use, and the Gladiator's Rending Blow and Smashing
+Blow, one of the two always ready, above Crushing Wave, Wave Armor and Tenaciousness and the kit's own damage stigmas.
+The Gladiator keeps its crowd-control skills there on purpose, Crushing Wave among them, as a recorded dummy fight
+skipped them. 0.2.542 moves the ones the recorded players press above the core
+([below](#the-default-priority-presses-what-players-press-02542)).
+
+The Ranger's bundled builds, searched again:
+
+* *Boss build:* Supporting Fire at level 20, 8.3 % of its damage, with Ambush Kick at 10 in Ensnaring Trap's place and
+  Vaizel's Authority at 15 (17): 41,946 boss DPS against 39,535. The same build reads 38,552 on the code before. Its
+  priority puts the orb first, and the search found pressing Ambush Kick pays a little (0.7 % of the damage).
+* *The class comparison's typical top build* at the reported budgets carries Supporting Fire and Griffon Arrow at level
+  20, with the optimized build's bonus levels: 29,707 DPS against 26,806 with its rotation optimized, and 28,724 against
+  26,314 in its default priority.
+* *PvP build:* Supporting Fire at 20 too, 19.9 % of its damage, with Explosive Arrow at 15 (17) and Ensnaring Trap at 10
+  (20): 16,422.1 weighted PvP DPS against 12,957.7. The same build reads 12,290.7 on the code before. The orb's rate
+  is the boss fights' measure; no PvP recording checks it.
+
+### Damage over time in the tooltip reading (0.2.540)
+
+The PvP mode reads every skill from its tooltip, and the boss kits read the skills they don't model by hand the same
+way (`kit.common.fallback_to_generic`). Until 0.2.540 that reading had no damage over time: a burn, bleed or poison
+counted for nothing in PvP, and a skill a boss kit read from its tooltip (Griffon Arrow, Cursed Cloud, Jointstrike:
+Corrode) lost its own. It now reads every such clause in the data (`kit.generic.dot_of`), twelve skills of five classes:
+
+| Class | Skill | Wording |
+|---|---|---|
+| Assassin | Apply Poison (passive) | "a {0}% chance to ... inflict Poison for {4} on landing an attack. Poison deals {5}~{6} Damage over Time every 1s" |
+| Ranger | Drill Dart | "Inflicts Bleed on targets, dealing {2}-{3} Fire damage every 1s and ... for {6}" |
+| Ranger | Griffon Arrow | "Inflicts Crimson Flames for {2}. Crimson Flames: Takes {3}-{4} Fire Damage over Time every 1s" |
+| Sorcerer | Fire Wall, Cold Storm | "Embers: Deals {3}-{4} Fire Damage over Time every {5} for {2}", and Frostbite the same way |
+| Spiritmaster | Jointstrike: Curse, Cursed Cloud, Jointstrike: Corrode | "deals {2}-{3} Fire Damage over Time every 1s for {4}"; Corrode's time from "inflicting Corrode for {2}" |
+| Cleric | Chain of Torment, Debilitating Mark, Earth Punishment, Voice of Doom | "deals {4} Damage over Time every {5} for {6}", "{2} damage every {3} for {4}" |
+
+**What a tick is.** The tooltip's value is the burn's total over the tooltip's time, spread evenly over its ticks, as
+the client's other multi-hit values are ([Tooltip totals](#damage-calculation)). The hand-written kits read it that way
+(Drill Dart's Bleed, Chain of Torment's and Debilitating Mark's, Earth Punishment's, Curse, Apply Poison), and the
+recorded ticks confirm it: a tenth of the total a second for a 10 s burn.
+
+* *Drill Dart's Bleed* ticks 249 at the median of the recordings. The typical build's kit gives 352; the whole value
+  every second would be six times that.
+* *Griffon Arrow's Crimson Flames* tick about 380. At level 20 and 3,500 Attack a tenth of the total is about 430, and
+  the whole value about 4,300.
+* *Fire Wall's Embers and Cold Storm's Frostbite* tick 566 and 457 at the median. The Sorcerer's kit dealt them whole
+  every second, about 3,700 and 2,600 at the typical build's gear: ten times the recorded ticks. Their recorded shares
+  are 0.2 % and 0.3 % of the Sorcerers' damage (0.1 to 1.7 %), where the bundled boss build had Embers at 4.6 %. The kit
+  now deals a tenth a tick too: 524 and 418 at the typical build's gear. Enhanced Embers' and Enhanced Frostbite's
+  extra hit, about one a second while the burn lasts, stays the whole value: the recorded hits after the wall and the
+  storm are that size (about 4,000 to 5,000 and 3,200 to 3,700), as the kit already had them.
+
+**Options.** Some options add ticks of the same size: "+10s Damage over Time duration", "+3s Damage over Time", and a
+burn's own, such as "+2s Bleed duration", "+10s Corrode effect duration", "+10s Frostbite duration" and Earth
+Punishment's "+10s [Earth Punishment] and [Earth's Blessing] duration". A summon's "summoning duration" doesn't.
+"-50% Damage over Time intervals" and "reduces Damage over Time interval by 50%" make the ticks come twice as often at
+the same size. The recorded ticks of Chain of Torment, Debilitating Mark and Griffon Arrow at those options show this
+(every 0.5 s, about the size of the 1 s ticks), and the Cleric's kit already had it. The Ranger's kit instead spreads
+Drill Dart's Bleed over its longer time with "+2s Bleed duration", and keeps that reading.
+
+**Passives on a burning target.** Concentrated Fire (Ranger) and Consecutive Countercurrent (Spiritmaster) deal their
+hit "to a target taking Damage over Time". The PvP mode took that as half the attacks; it now checks for a burn on the
+target, so a rotation that applies none gets neither.
+
+**Not read.** Wave Armor's "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}" names no
+interval and stays one hit (until 0.2.545, [below](#burns-and-options-with-no-number-02545)). Options with no number
+aren't read: "Fire Damage over Time for 10s on hit" (Hellfire) and "Inflicts Damage over Time to target on hit"
+(Punishment), which the boss kits model by hand. Nor are the burns' riders: "Damage over Time amount increases when
+targets move", and Enhanced Crimson Flames' extra damage (modelled from the recordings in 0.2.545). A burn's ticks
+don't crit or Multi-Hit, as the simulation's damage over time never does.
+
+**What it changes.**
+
+* *Boss fights.* The typical Sorcerer's boss fight goes from 14,887 to 13,703 DPS: Embers and Frostbite were 5.1 % and
+  4.4 % of it, and are 0.9 % and 0.8 %. The Ranger's kit presses Griffon Arrow before Tempest Shot, as the recorded
+  Rangers do (`kit.ranger.PRESSED_FALLBACKS`). From level 10 its hit and burn add damage: 14,823 DPS at level 10 and
+  15,059 at 20, against 14,733 without it. At the typical build's level 1 they cost a little: 14,687. No other class's
+  typical or bundled boss DPS changes; the Spiritmaster's Cursed Cloud and Jointstrike: Corrode stay below Combustion
+  in its default priority.
+* *The bundled boss builds.* The Sorcerer's, as stored, reads 74,000 DPS with the fix (78,525 before). Searched again,
+  it takes Soul Freeze in Assault Bombardment's place and reads 78,108. That build reads 82,959 on the code before, so
+  its gain over the old build is the search's, not the fix's. The class comparison's typical Sorcerer reads 54,130
+  against 50,875: it takes the bundled build's bonus skill levels, which the new search places differently (Robe of
+  Earth and Wish of Concentration among them). The Ranger's boss build doesn't change with the fix; it carries no
+  Griffon Arrow. Re-evaluated so its typical top build, which carries Griffon Arrow at level 20, reads the burn, it is
+  polished a little on the way: 42,303 DPS against 41,946, the same on the code before. Its typical top build reads
+  30,176 against 29,707.
+* *PvP*, weighted DPS of the bundled builds:
+
+| Class | Before | Now | |
+|---|---:|---:|---|
+| Assassin | 18,724.3 | 19,322.9 | the same build: Apply Poison |
+| Ranger | 16,422.1 | 17,006.7 | searched again (the old build reads 16,984.1, the new one 16,406.8 on the code before): Drill Dart's Bleed, and Concentrated Fire while it bleeds |
+| Sorcerer | 23,798.7 | 24,261.1 | searched again: Fire Wall at 20, its Embers 1.9 % of the damage (23,536.5 on the code before) |
+| Spiritmaster | 50,410.5 | 50,136.7 | the same build: it applies no burn, so Consecutive Countercurrent no longer lands |
+| Cleric | 14,642.8 | 16,322.9 | searched again: Earth Punishment and Voice of Doom at 5, Debilitating Mark's and Chain of Torment's burns 10 % of the damage (13,722.0 on the code before) |
+
+The Assassin's and Spiritmaster's searches found nothing better than their stored builds, which are kept and read as
+the code now reads them. No PvP recording checks the burns' values in PvP; they are the boss fights' measure.
+
+The Sorcerer's example in `results/sorcerer_l45`, which the planner and the log review show for the Sorcerer before an
+import, kept the class comparison's boss build from before this version, and the numbers it was saved with (78,525 boss
+DPS, about 74,000 with the fix), until 0.2.541 made it the class comparison's boss build again: 78,108 boss DPS, with
+Hellfire as its one manual key and four macro keys.
+
+### The default priority presses what players press (0.2.542)
+
+Each kit's default priority ends in an always-ready core, and nothing below it comes up:
+
+* Tempest Shot for the Ranger;
+* Combustion for the Spiritmaster;
+* Incandescent Blow with Onslaught for the Chanter;
+* for the Gladiator, Rending Blow and the Smashing Blow of its chain, one of the two always ready.
+
+`kit.common.fallback_to_generic` puts the skills a kit reads from tooltips just before its filler, below that core. The
+Gladiator's kit also listed its own damage stigmas after its core. So none of these skills was pressed in a default
+rotation. The optimizer's priority search could move them up, but the default priority is what the typical builds, an
+imported character's current rotation and the class comparison's typical top build play.
+
+`kit.common.press_before` now moves a kit's cooldown skills above its core where the recorded players press them. The
+counts are presses of each skill in the archived recordings' boss fights of 60 s or more; a skill's ticks and chain,
+which the log names as casts, count once.
+
+| Class | Moved above the core | Recorded presses | Left below |
+|---|---|---|---|
+| Gladiator | Its damage stigmas: Lifestealing Blade, Assault Strike, Forced Restraint, Wrath Wave, Fracturing Rush, Blade Toss | Lifestealing Blade in 9 of 60 player-fights, on its cooldown; no recorded Gladiator carried the others | Tenaciousness (32 of 60, see below); Wave Armor (none); Crushing Wave and the other crowd-control skills (5 of 60) |
+| Spiritmaster | Flame Blessing; Jointstrike: Corrode from 0.2.543 ([below](#jointstrike-corrode-02543)) | 7 and 8 of 13 | Cursed Cloud, Cry of Terror, Seize Magic (none) |
+| Chanter | Guardian Blessing (a buff from level 15, its Wind's Promise option) | 4 of 49, on its cooldown | |
+| Ranger | Supporting Fire and Griffon Arrow ([0.2.539](#supporting-fires-orb-02539), [0.2.540](#damage-over-time-in-the-tooltip-reading-02540)) | 18 and 12 of 22 | Ambush Kick, Ensnaring Trap (none) |
+
+Two of the skills recorded players press stayed below:
+
+* *Tenaciousness* makes the Gladiator immune to damage for 3 s. Its level-15 +20 % Attack lasts those 3 s and doesn't
+  pay for the press (−0.3 % at level 20), so it is pressed for survival, which a DPS rotation doesn't value.
+* *Jointstrike: Corrode*'s reading lacked the Spirit's joint attack and "Increases damage taken from the Spirit by
+  10%", both of which the Spiritmaster kit needed to model. Without them it cost 1.8 to 2.8 % of the typical build's
+  damage when pressed. 0.2.543 models both and presses it ([below](#jointstrike-corrode-02543)).
+
+Each moved skill, pressed, in the typical build with it in place:
+
+* *Gladiator*: Lifestealing Blade adds 1.7 % at level 1 (the typical build's) and 2.4 % at 20; the other damage
+  stigmas 0.2 to 1.5 %.
+* *Spiritmaster*: Flame Blessing adds 0.2 % at level 1, 3.0 % at 10 and 6.1 % at 20.
+* *Chanter*: Guardian Blessing adds 3.0 % at levels 15 and 20, pressed every 120 s where it came up once a fight.
+
+The typical builds: the Gladiator's boss fight goes from 11,976 to 12,176 DPS and the Spiritmaster's from 15,822 to
+15,855; no other class's changes.
+
+The bundled boss builds don't change: their optimized priorities already pressed these skills. Searched again, the
+Gladiator's and the Spiritmaster's searches found better builds (33,231 DPS against 32,824, and 25,814 against
+25,125), but each reads the same on the code before. Those gains are the search's, not this change's, so the stored
+builds are kept. The Chanter's search found none better (45,221 against 45,258).
+
+What changes is each class page's typical top build played with the default priority. The class comparison's typical
+column doesn't use it; it takes that build with its rotation optimized. The Gladiator's goes from 30,414 to 30,715, the
+Chanter's from 26,977 to 28,469 (Guardian Blessing on its cooldown), and the Spiritmaster's stays at 18,029. These are
+computed as the report computes them, which reproduces the stored values on the code before. The optimized rotation's
+search starts from the default priority, so the Chanter's typical column moved too, which 0.2.543 corrects
+([below](#jointstrike-corrode-02543)).
+
+### Jointstrike: Corrode (0.2.543)
+
+Until 0.2.543 the Spiritmaster's kit read Jointstrike: Corrode from its tooltip (`kit.common.fallback_to_generic`). The
+reading took its hit and, from 0.2.540, Corrode's burn, but neither the Spirit's joint attack nor Corrode's "Increases
+damage taken from the Spirit by 10%". Pressed, it cost damage, so the default priority left it below Combustion
+([above](#the-default-priority-presses-what-players-press-02542)), though the recorded Spiritmasters press it in 8 of
+their 13 boss fights.
+
+The kit now models it (`kit.spiritmaster._corrode`):
+
+* *Its hit*, Fire, at the tooltip's value.
+* *Corrode's burn*: the tooltip's total over 20 s, a tick a second. Level 20's "+10s Corrode effect duration" adds ten
+  ticks. The recorded burns tick a second apart for about 20 s.
+* *The Spirits' hits take more*: every hit of a Spirit (its skills and basic attacks, the joint attacks, the Ancient
+  Spirit's) deals 10 % more while Corrode lasts, 25 % from level 5 ("+15% extra damage taken from Spirit during
+  Corrode"). The damage model adds it to the target's damage taken for the Spirits' hits only (`vuln_pet`).
+* *The joint attack* of the Spirit present, valued as Jointstrike: Destructive Attack's, lands on the corroded target,
+  so it takes the bonus too.
+* *A press takes 0.35 s*, measured as the kit's other action times are
+  ([Measured action times](#measured-action-times-02307)): the median time from a press to the player's next press is
+  0.351 s over 27 recorded presses by 8 Spiritmasters in 3 boss fights. Pooled the same way, Jointstrike: Curse's
+  presses give 0.45 s, against the 0.46 s the kit has had since 0.2.307. Before, the press took the 1.00 s the kit
+  estimates for its other stigmas.
+
+The recordings show the bonus, loosely: the Spirits' skill hits that land inside Corrode's 20 s are 1.14 to 1.40 times
+those outside it (median non-critical hits of three Spirits' skills). Other buffs overlap Corrode's windows, so this
+doesn't measure the 10 % or the 25 %.
+
+The default priority presses it on its cooldown just before the summons, after Dimensional Control and Elemental
+Fusion, so the Spirits' skills on arrival land inside it. Pressed there, the typical build (15,855 boss DPS without it)
+gains at every level, where pressing it later in the priority does less:
+
+| Corrode's level | 1 (the typical build's) | 5 | 10 | 20 |
+|---|---|---|---|---|
+| Before the summons (0.2.543) | 15,875 | 16,264 | 16,295 | 16,684 |
+| Before Jointstrike: Curse | 15,855 | 16,221 | 16,248 | 16,622 |
+| Before Combustion | 15,839 | 16,179 | 16,204 | 16,633 |
+
+(0.2.543 gave this table, and the typical build's 15,867 below, as measured before the joint attack landed on the
+corroded target; corrected in 0.2.544.)
+
+**What it changes.** Only the Spiritmaster's boss numbers; every other class's typical and bundled boss DPS, and the
+Spiritmaster's PvP build (50,136.7), read as before. The PvP mode reads Corrode from its tooltip as it did.
+
+* *The typical build*: 15,855 to 15,875 boss DPS.
+* *The bundled boss build*, searched again, takes Corrode at level 7 (1 before) and the Ancient Spirit at 15 (16),
+  and presses Corrode after Elemental Fusion, before the Fire Spirit's summon: 27,098 boss DPS against 25,125. Corrode's
+  hit, burn and joint attack are 1.7 % of its damage, and the Spirits' hits 41.0 % (37.8 % in the old build). The same
+  build reads 24,828 on the code before, below the old build, so the gain is this change's.
+* *The class page's typical top build*: 18,667 boss DPS with the default priority (18,029 before) and 19,543 with its
+  rotation optimized, the figure the class comparison shows.
+
+**The class comparison's typical column, corrected.** That column is the typical top build with its rotation
+optimized, a search that starts from the kit's default priority, so it moves when the kit or that priority does. Two
+classes' stored figures weren't recomputed when theirs moved:
+
+* *Spiritmaster*: 18,668 is the 0.2.537 figure. Flame Blessing's timed proc (0.2.538) made it 18,873, and the burns
+  (0.2.540) 18,848, on the code before this change. With Corrode it reads 19,543 (22,518 on the dummy).
+* *Chanter*: 33,439 is the 0.2.541 figure. 0.2.542's default priority, with Guardian Blessing on its cooldown, starts
+  the search elsewhere, and it finds 33,255 (37,272 on the dummy). The Chanter's bundled build is +36.1 % over it
+  (+35.3 % before).
+
+Every other class's stored figures reproduce exactly on this code, as do all eight classes' bundled builds.
+
+### Multi-Hit on procs (0.2.544)
+
+0.2.382 found that passives', theostones' and echoes' hits never multi-hit, but left the model giving every direct hit
+the Multi-Hit chance ([Multi-Hit from the recordings](#multi-hit-from-the-recordings-02382)). The kits have since
+tagged more hits as procs (`"proc"`): Flame Blessing's and Enhanced Embers' and Frostbite's extra hits, and the
+attacks of the summons read from tooltips (Noble Aura and Supporting Fire's orb, `kit.generic._summon`).
+
+**What the recordings show.** The ten fight captures of the diagnostics archive, replayed through the meter, give
+every damage record with its extra hits. An attacker's class comes from its own skills' ids, a summon's from its owner
+(`engine.summon_owners`):
+
+| Hits | Records | With a Multi-Hit |
+|---|---:|---:|
+| Pressed skills and their chain steps | 67,765 | 37 % |
+| Passives', Empyrean Lord's Grace aside | 12,944 | 7 |
+| Empyrean Lord's Grace | 1,624 | 427 (26 %) |
+| Noble Aura | 602 | 0 |
+| Supporting Fire's orb | 360 | 0 |
+| Flame Blessing's extra hits | 90 | 0 |
+| Enhanced Embers' and Frostbite's extra hits | 331 | 0 |
+| Fire Wall's own hits while it stands | 343 | 14 % |
+| The Spirits' skills | 1,086 | 25 % |
+| The Spirits' basic attacks | 885 | 23 % |
+| Theostones | 1,922 | 2 |
+| Damage over time | 16,405 | 0 |
+
+Enhanced Embers' and Frostbite's hits are recorded under Fire Wall's and Cold Storm's own ids: these are the ones after
+the wall is gone, or after the storm's first hit, which nothing else deals. Fire Wall's own hits while it stands,
+its first among them, multi-hit as the Sorcerers' pressed hits do.
+
+The Water and Wind Spirits also send records under a second family of ids (16990002, 16990003, named basic attacks
+too), 890 of them in the captures, 2 with extra hits. They are not damage. Each lands on the Spiritmaster, one for
+each of the Spirit's basic attacks that lands on an enemy (the Wind Spirit's 61 for 61 and 34 for 34, the Water
+Spirit's 19 for 21 and 9 for 9 in two captures). These are the summons' tooltips' restores, "each time an attack
+lands":
+
+* *The Wind Spirit* "restores 1.5% of the Spiritmaster's HP". Its records read 68 to 258, by the player.
+* *The Water Spirit* restores MP. Its records read 20 in every capture.
+
+The game sends these restores in the layout of a damage record. The meter's fights leave them out (none in a replayed
+capture's nine fights, as in the archive's 0.2.307 exports), and the kit counts none of them as damage, rightly.
+(0.2.544 first described them as Spirit hits the kit doesn't model; corrected the same day.)
+
+**What the model does now.** `model.damage.expected_hit` gives a hit tagged `"proc"` no Multi-Hit chance, the
+buffs' that land every Multi-Hit whole included. That covers every passive's hit in the kits, the generic reading's
+procs, Flame Blessing's and Enhanced Embers' and Frostbite's extra hits, and Noble Aura's and the orb's attacks.
+Empyrean Lord's Grace is tagged `"multihits"` (`model.stats.MULTIHIT_PROCS`) and keeps the chance, in the Cleric kit
+and in the PvP mode's reading alike. A certain Multi-Hit (`"multi"`) stays as it was. The Spiritmaster's Spirits are
+summons of their own (`"pet"`, not `"proc"`) and keep the chance, as recorded. The Brawler's procs, which no recording
+shows, are taken as the other classes' passives.
+
+**What it changes.** Every class reads a little lower. The Ranger drops most: its Supporting Fire orb and its
+passives had the Multi-Hit chance, and inside Bow of Blessing they also had its whole Multi-Hits. Next is the Gladiator,
+whose Murderous Burst had Zikel's Blessing's.
+
+| Class | Typical build, boss DPS | Bundled boss build | Bundled PvP build (weighted) |
+|---|---|---|---|
+| Gladiator | 12,176 → 12,169 | 32,824 → 32,734 (−0.27 %) | 26,182.3 → 26,069.8 (−0.43 %) |
+| Templar | 13,281 → 13,273 | 44,018 → 44,002 | 15,375.7 → 15,367.8 |
+| Assassin | 11,983 → 11,974 | 33,496 → 33,481 | 19,322.9 → 19,317.4 |
+| Ranger | 14,687 → 14,572 (−0.79 %) | 42,303 → 41,778 (−1.24 %) | 17,006.7 → 16,564.7 (−2.60 %) |
+| Sorcerer | 13,703 → 13,692 | 78,108 → 78,043 | 24,261.1 → 24,240.3 |
+| Spiritmaster | 15,875 → 15,867 | 27,098 → 27,097 | 50,136.7 → 50,132.9 |
+| Cleric | 10,702 → 10,695 | 30,755 → 30,725 | 16,322.9 → 16,297.1 |
+| Chanter | 12,998 → 12,992 | 45,258 → 45,230 | 38,353.8 → 38,324.9 |
+
+The bundled builds are re-evaluated as they stand: the same builds and priorities, with every number as this code
+reads it, the class comparison's typical column included (the Ranger's 29,725, against 30,176). Searched again, the
+Ranger's builds find nothing better: its boss build 41,091 against the stored build's 41,778, its PvP build 16,515.9
+against 16,564.7.
+The Sorcerer example (`results/sorcerer_l45`) follows the class comparison's Sorcerer build again (78,043).
+
+### Burns and options with no number (0.2.545)
+
+The tooltip reading skipped three damage effects because their tooltips give no number or no interval:
+
+* *Wave Armor* (Gladiator): "Deals {0}-{1} Damage over Time to up to 4 enemies within 3m of the caster for {2}". With no
+  interval, the reading took its value for one hit on the cast. It's now a burn of that total over its time (10 s,
+  20 s at level 20). It ticks once a second (`kit.generic.DOT_DEFAULT_EVERY`), as all twelve burns the tooltips do time
+  tick. No recorded Gladiator pressed it. Its ticks ignore the boss's Defense, as every burn's do, where the hit's
+  small flat value lost much of itself to it. Pressed before the typical build's core, it deals 0.91 % of the damage at
+  level 1 (0.49 % as a hit) and 1.46 % at level 20 (0.65 %). Its options for its time (Experienced Counterstrike's and
+  Murderous Burst's x1.5) and its press stay as they were: a skill whose only damage is its burn is a damage skill.
+* *Enhanced Crimson Flames*, Griffon Arrow's level 15 (Ranger): "Extra damage when hit while afflicted with Crimson
+  Flames". One recorded Ranger had it, over 10 of its burns. While the burn lasted, each of the Ranger's hits landed
+  an extra Griffon Arrow hit: 242 in all, a median 0.64 s apart (tenth percentile 0.51 s). A median one was 6.84 of the
+  burn's ticks, a tick a tenth of the burn's tooltip value, and 3 of the 242 multi-hit. The reading now lands one on
+  each of the caster's hits while its burn lasts: 0.68 of the burn's tooltip value, at most one every 0.64 s, as a
+  proc (`ENHANCED_DOT_FRAC`, `ENHANCED_DOT_ICD`). The arrow's own hit, which lays the burn, doesn't set one off. In the
+  recorded Ranger's fights the extra hits were 14.1 % of its damage in the 21 s after each arrow, about 6 to 7 % over
+  a fight with an arrow every 45 s. The typical Ranger's, with the arrow at level 15, read 7.7 % of its damage.
+* *Deadshot*'s level 16 (Ranger): "Extra damage on landing [Deadshot]". The kits value an "extra damage" option with
+  no number at 30 % (Burst Arrow's, Ruinous Blow's, Pummel's). Deadshot's had been left out of the Ranger kit, and of
+  the PvP mode's reading, whose rule read "Extra damage on hit" only.
+
+Three other options read as extra damage but aren't. The Brawler's Time Bomb (level 15) and Discharge Energy (level
+20) change where the hit lands: at the caster, or around the target. Judgment's and Dark Crush's need an Impact-type
+status, which a boss doesn't take.
+
+**What it changes.**
+
+* *The typical builds* don't change: none carries Griffon Arrow at 15 or Deadshot's level-16 option, or presses Wave
+  Armor in its default priority. With the arrow at 15 or 20, the typical Ranger reads 15,959 and 16,256 boss DPS,
+  against 14,730 and 14,943 on the code before. Its Enhanced Crimson Flames are then 7.7 and 8.1 % of its damage.
+* *The Ranger's bundled builds*, searched again, take Griffon Arrow at 20. The boss build reads 42,954 DPS (41,778
+  before) and the PvP build 18,486.3 (16,564.7). The same builds read 38,714 and 16,262.3 on the code before, below the
+  old builds, so their gains are this change's. The class comparison's typical Ranger takes the new build's bonus
+  skill levels: 37,406 with its rotation optimized (29,725 before), so the bundled build leads it by 14.8 % (40.5 %).
+* *The Gladiator's builds* are re-evaluated as they stand. Its searches found better builds (boss 33,207, PvP
+  26,416.6), but those also read higher on the code before (33,109 and 26,334.8, against the stored 32,734 and
+  26,069.8), so those gains are the search's. The boss build reads as before: its priority doesn't reach Wave Armor.
+  The PvP build, which presses it, reads 26,093.0 (26,069.8).
+
+### Bundled builds searched again (0.2.546)
+
+A model change's search keeps a better build only when the change is what makes it better. A build that also reads
+higher on the code before is the search's own find, and waits for a refresh of its own. 0.2.545's searches found two
+such builds for the Gladiator. This refresh takes them, and searches the Spiritmaster's boss and PvP builds again on
+the same code.
+
+* *Gladiator, boss*: 33,207 DPS (32,734 before). Wave Armor goes to level 20 (15) and is pressed early in the priority,
+  for its burn ([above](#burns-and-options-with-no-number-02545)) and for its x1.5 Experienced Counterstrike and
+  Murderous Burst over its 20 s. Lifestealing Blade goes to level 15 (20). The skill points move to Aerial Snare and
+  Ankle Slice (level 20 each) from Sword Aura Rampage (5). The class comparison's typical Gladiator takes the new
+  build's bonus skill levels and reads 31,939 with its rotation optimized (31,948 before), so the bundled build leads
+  it by 4.0 % (2.5 % before).
+* *Gladiator, PvP*: 26,416.6 (26,093.0 before). Wave Armor at 19 (16), Fracturing Rush at 10 (15).
+* *Spiritmaster*: searched again, its builds find nothing better (boss 26,789 DPS against the stored 27,096, PvP
+  49,912.6 against 50,132.9), so they stay.
+
 ### Personal multi-scenario optimization
 
 Personal character search can use its primary scenario or an equal-weight pair within the same mode. Frozen gear, Genus lines, point budgets and HP/trained-skill reserves are shared across scenarios. Current-build specialties and priority are evaluated with the same selected objective before comparison. Full weighted simulations score specialty/stigma choices, skill curves and priority changes; weighted finite-difference slopes guide approximate board proposals before full-score acceptance. Results preserve both component DPS and combined modeled DPS. Higher combined damage does not guarantee higher primary damage, survivability or PvP win probability. Ancillary skill-share, macro and sensitivity views remain primary-scenario views.
@@ -2307,7 +2978,7 @@ The model does not reproduce movement or boss mechanics, complete party interact
 | Flame Arrow chain multipliers | 1.00 / 1.12 / 1.33 (A2DIL share ratios) | `ASSUME` |
 | Blaze "delayed damage" size | 30 % of the main hit | `ASSUME` |
 | Hellfire "Fire DoT" size | 25 % of the hit over 10 s | `ASSUME` |
-| Enhanced Embers / Frostbite | one extra Embers/Frostbite tick per landed attack, 1 s ICD | `ASSUME` |
+| Enhanced Embers / Frostbite | one extra hit of the whole Embers/Frostbite value per landed attack, 1 s ICD: the size of the recorded hits after the wall and the storm (a burn's tick is a tenth of that value, [0.2.540](#damage-over-time-in-the-tooltip-reading-02540)) | `ASSUME` |
 | Base MP at 45 | 2,500 (+gear, +Robe of Earth %) | `run.py` |
 | Gear rolls | expected value of each item's random roll pool | loadout JSON |
 | Loadouts | `*_l45_global_median` = most common gear of top tracked global players; `sorcerer_l45_geared` = first-month upgrade target (Rupture Tome +10, Bakarma Guard +10, Aulamus +10, Abyssal Bracelets +10, Unbound by Genus + Empty Closet, 5 Unique arcana +5) | `data/global/loadouts/` |
@@ -2847,6 +3518,7 @@ A piece keeps its index, marked `continued_in` with the kind of piece, and the l
 - *Importing a Brawler.* Once the class is out globally, importing a Brawler says the calculator does not model it yet; it raised an error before.
 - *The Korean reference.* The bundled `data/kr/a2dil/brawler.json` holds the top 10 Brawler training-dummy minutes on A2DIL (8 November 2026). They spend 80–100 % of the minute in Rampage, 98 % in the median run. Ascending Blow [Rampage] deals 16 % of the damage, Phantom 15 %, Chain Fist [Rampage] 14 % and Exploding Fist [Rampage] 10 %. Eight of the ten struck the dummy from the front (95–99 % of their hits), one from behind and one from the side, so they say nothing of a boss fight's positions. A Brawler's log is compared with it by the meter's skill names (`analyze.vs_top`), and a log that names no class is a Brawler's by its skills' ids.
 - *Not modelled.* There is no class data, kit or bundled build: the class picker does not list the Brawler and the optimizer does not take it. metabot.gg shows the class since December 2026 (read 18 December), so `python -m aion2calc refresh --only brawler` writes its class data, and the data-driven kit (`kit/generic.py`) can simulate its tooltips. Rage and Rampage need a kit of their own, as the other classes' bespoke mechanics have. Until the calculator models it, the launch sync leaves the class out (0.2.516, `a2log.UNMODELLED_CLASSES`), and a refresh skips it while metabot.gg shows no page for it (`metabot.UPCOMING`).
+- *Since 0.2.530* the calculator scores imported Brawlers on a kit of its own, and the class picker still leaves the Brawler out: [The Brawler on Season 2 (0.2.530)](#the-brawler-on-season-2-02530).
 
 ## The 25 November 2026 patch (0.2.510)
 
@@ -3005,8 +3677,8 @@ keeps the class data they have. A class leaves the set with the update that brin
 then writes metabot.gg's copy for it.
 
 **The Brawler.** metabot.gg lists the Brawler's class page too (read 18 December). The sync leaves it out
-(`a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
-without the Rage and Rampage it plays by ([The Brawler](#the-brawler-02390)).
+(then `a2log.UNMODELLED_CLASSES`): written to the data folder, it would join the class picker on the data-driven kit,
+without the Rage and Rampage it plays by ([The Brawler](#the-brawler-02390)). Since 0.2.530 the sync reads it for imported Brawlers, which the calculator scores on a kit of its own ([The Brawler on Season 2](#the-brawler-on-season-2-02530)).
 
 ## Season 2's dungeons: their last bosses and Frenzy timers (0.2.517)
 
@@ -3064,7 +3736,11 @@ it are `kit.game_patches.BEFORE_SEASON_2`; the Chanter is the first to leave it.
   without the stamp: the sync wrote those before 12 November, with Sprint Mantra and the old layout, and a player
   whose sync can't run keeps one;
 * the build catalog (`tools/export_build_catalog.py`) applies the 25 November patch layer as the loader does, since
-  Season 2's data still has the four stigma slot levels from before that patch.
+  Season 2's data still has the four stigma slot levels from before that patch;
+* its bundled presets are searched again (`tools/export_bundled_presets.py <class>`), as they name their
+  specializations by their text ([0.2.520](#the-bundled-presets-load-again-02520));
+* an elemental class's kit tags its hits with their skills' elements (`ClassData.element`) and its element buffs set
+  `elem_amp` or `<element>_amp` ([0.2.524](#season-2s-elements-02524)).
 
 **The Chanter's changes**, from the 16 December patch notes and the class's tooltips:
 
@@ -3101,3 +3777,560 @@ Season 2, 23,283 on Season 2's values with the kit before this version, 24,427 n
 leaves Tempest's Call out; in the typical build (the top players' picks, Tempest's Call at 12) Tempest's Call adds
 1.4 %. Undefeated Mantra's lower value also moves the combat logs' buff credit: a Chanter's Mantra at level 22 counts
 16 % (21 % before), from the class data, for a fight recorded before Season 2 too.
+
+## The Assassin on Season 2 (0.2.519)
+
+The second class to leave `kit.game_patches.BEFORE_SEASON_2`, the same way as the Chanter (above). On Season 2's values
+its kit before this version stopped with an error: Apply Poison's tooltip has three more values ahead of the Poison's
+duration (Incoming Heal, HP Potion Recovery and HP absorption cuts). The kit now reads that tooltip's values by kind
+(the first time is the duration, the first pair the damage, the last time the cooldown), and follows the 16 December
+patch notes and the Season 2 tooltips:
+
+* *The Insignias are the Assassin's own*, up to five, each gain renewing them for 15 s (Exploit Weakness's tooltip;
+  10 s before). Savage Back Kick, the step of Savage Roar's chain, gains one a press ("100% chance to grant 1
+  Insignia on hit": the kit takes one a press, though the step lands about four hits); Savage Fang gains five on use;
+  Shadowstep's level-10 option one on use; each Exploit Weakness clone proc one. Savage Roar, Ambush's, Heart Gore's
+  and Shadow Fall's options engrave none any more. Insignia Explosion (5 s, 100 MP) spends them and hits for the
+  count it spends, its tooltip's damage for one to five (110, 130, 176, 200 and 250 % of its base, as the notes say),
+  is pressed whenever one is up, and keeps two with its level-8 option; spending five at once resets Heart Gore's
+  cooldown. Before, the kit took every explosion at five.
+* *Bloodlust*, the notes' Killing Intent: Ambush (15 s) gives it on use for 7 s, as does Savage Fang's level-5
+  option; up to three stacks, each +2 % Double Chance (Ambush's tooltip), the duration renewed by each.
+* *Heart Gore*: three casts a cooldown (the tooltip's "up to 3 consecutive times"), two more with its level-16
+  option (it reset the cooldown on a crit); 80 % more damage while Bloodlust lasts; its level-8 option +30 % on a
+  Back Attack (it engraved an Insignia). Illusive Clone no longer removes its cooldown. **The cooldown is the kit's
+  reading:** Season 2's class data (metabot.gg's and DBAion2's alike) gives no cooldown for the two skills whose base
+  casts several times in a row, Heart Gore and the Templar's Judgment, while the notes give Judgment's (5 s to 7 s)
+  and change only Heart Gore's casts; the kit keeps Heart Gore's 5 s (`ASSUME["heart_gore_cooldown"]`). Its level-8
+  option "Critical Hit on targets inflicted with Impact-type status" is left out: the kit tracks no Impact on a boss.
+* *The options*: Quick Slice's level 12 "+30% skill Critical Hit" (it took 1 s off Insignia Explosion) and level 16
+  "Ignores Block and Evasion" (a certain Critical Hit too before), on the combo's three hits; Savage Roar's level 16
+  "+300 skill Accuracy and +30% skill Critical Hit" (the Accuracy left out, as for the Chanter); Ambush's level 8 and
+  Triniel's Dagger's level 10 "+20% additional Back Attack damage increase" (Ambush engraved two Insignias,
+  Triniel's Dagger took a tenth off every cooldown); Triniel's Dagger's level 15 "-15s cooldown"; Swift Contract's
+  level 5 "+10% Weapon Damage Boost for the duration" (an MP cost cut). Assault Ambush takes no cooldown reduction
+  and casts 50 % faster, as every class's Assault skill; Storm Rampage's level-16 option takes 0.5 s off the active
+  skills' cooldowns, not Illusive Clone's.
+* *Savage Smash*, the second step of Savage Roar's chain, is gone; the chain's time is taken as half of the two
+  steps' (0.75 s, an estimate). The defensive model: Shadowstep's +200 Evasion lasts 3 s (10 s before), and Evasion
+  Contract's option adds +100 Critical Hit Resist.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 12,334 DPS on the data from
+before Season 2; on Season 2's values the kit before this version stopped with an error; 16,730 now. Heart Gore is
+41 % of it (114 casts in the 180 s fight: three a cooldown, and Savage Fang's five Insignias reset it), Insignia
+Explosion 15 %. No Season 2 Assassin fight has been uploaded to compare it with; the measured values (the action
+times, Heart Gore's 28 % share before Season 2) are from the recordings before it.
+
+## The bundled presets load again (0.2.520)
+
+The bundled presets are the class comparison's boss builds (`results/compare/<class>`), the PvP builds
+(`results/pvp/<class>`) and the Sorcerer's example (`results/sorcerer_l45`): what the planner offers before a character
+is imported, the log review's optimum, the Advice page's and a community server's canonical-preset seeds
+([0.2.384](#bundled-presets-from-the-highest-reported-budgets-02384)). They name each specialization by its text, and
+three classes' texts changed under them:
+
+* the 25 November patch ([0.2.510](#the-25-november-2026-patch-02510)) reworded the Chanter's Incandescent Blow ("Ignores
+  Block and Evasion and lands as Multi-Hit" to "Lands as Multi-Hit") and Spinning Strike ("Ignores Block and Evasion and
+  lands as a Critical Hit" to "Lands as a Critical Hit"), and raised the Ranger's Marking Shot option from +5 % to +10 %
+  Perfect Chance;
+* Season 2 changed most of the Assassin's ([0.2.519](#the-assassin-on-season-2-02519)).
+
+So since 0.2.510 the Chanter's and the Ranger's presets, and since 0.2.519 the Assassin's, didn't load: the planner
+stopped with "Unknown specialty for <skill>", and a community server's seeding refused them ("unknown
+specialization"). The checks loaded only the Sorcerer's, the Spiritmaster's and the Gladiator's presets.
+
+`tools/export_bundled_presets.py <class> ...` searches a class's two presets again the way 0.2.384 made them, with the
+point budgets and bonus skill levels each was made with (the highest the community server's contributors had reported
+on 5 November 2026): the boss build with two optimizer iterations (`report.run_report`), the PvP build with the
+community comparison's three-candidate search (`app.community_comparison.search`). It writes the class comparison's
+index again from every class's build. A class whose data changes has its presets searched again with it (the list in
+[The Chanter on Season 2](#the-chanter-on-season-2-02518)), and `tests/test_bundled_presets_load.py` loads every
+preset as the planner and a community server read it.
+
+**The typical top build's Daevanion nodes.** Searching the presets again showed a fault in the class data too. Since the
+16 December update, metabot.gg's class build pages name the most common build's Daevanion nodes by a text row
+(`"daevanion":"$157"`, the row holding the text elsewhere in the page), and the scraper (`scrape.metabot.class_data`)
+kept the reference. On Season 2's data, which the Chanter's and the Assassin's kits read since 0.2.518 and 0.2.519,
+their typical top builds had no Daevanion nodes: on a boss the Chanter's read 8,311 DPS in place of 12,998, the
+Assassin's 7,639 in place of 11,983. The typical build is what a report and the class comparison compare with, where
+the combat logs' buff credit takes the typical damage boost from (`combat.contribution`), and where `calibrate` takes
+the typical Combat Speed from. The scraper now reads a `"$<id>"` string that points at
+a text row as that row's text (`scrape.rsc.resolve_text_refs`; a text row has no line end, and its length says where it
+stops). The Chanter's and the Assassin's bundled data are read again from the same pages: only the Daevanion nodes
+change, 283 and 288 of them. Six of the nine classes' Season 2 pages name the nodes this way. The optimizer's search
+doesn't start from them, so the best builds in 0.2.518 and 0.2.519 are unchanged.
+
+| Class | Boss DPS (0.2.384) | Boss DPS now | Typical top build now | PvP weighted (0.2.384) | PvP weighted now |
+|---|---:|---:|---:|---:|---:|
+| Chanter | 37,594 | 42,510 | 31,919 | 30,645.8 | 30,483.5 |
+| Ranger | 20,048 | 21,779 | 17,334 | 12,806.5 | 13,197.7 |
+| Assassin | 26,845 | 33,496 | 31,632 | 14,230.5 | 17,211.6 |
+
+The earlier numbers are the presets' own, on the data before the changes; those builds no longer load. The boss
+numbers rise with the changes (Season 2 for the Chanter and the Assassin), and the class comparison's index moves with
+them.
+
+## The Gladiator on Season 2 (0.2.521)
+
+The third class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit before this version ran on Season 2's values but
+read them the old way: Ruinous Blow's Furor values as Prepare for Battle's (20 % PvE Damage Boost and 3 Critical Hit
+for 20 s), and Overhead Slam's level-12 and level-16 options as a certain Critical Hit and the removal of its cooldown.
+The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Furor*, the patch notes' Frenzy: Mocking Blade and Rush Strike grant it for 5 s on hit, Ruinous Blow for 10 s
+  (in Prepare for Battle's place) and Rage Burst for 5 s. Each stack is +20 % PvE Damage Boost and +3 % Front Attack
+  Damage Boost, up to two, the values and times read from each skill's tooltip. A grant adds a stack and renews the
+  time; the game doesn't say whether a shorter grant cuts a longer one short, and the kit doesn't.
+* *Overhead Slam* (and its Upward Strike chain): the cooldown is gone and the damage halved (the data: 44 % of its
+  value before), and it now "activates while Furor is active". A boss is immune to Knockdown, so on a boss Furor is
+  what lets it be pressed: the kit gates it on Furor. With no cooldown the kit keeps the ~1 s cycle the recordings
+  showed when the "Remove cooldown" option took it away before (`ASSUME["overhead_spam_cd"]`). Its level-12 option
+  is "+30% skill Critical Hit" (a certain Critical Hit before): 30 % more of the Critical Hit stat on both hits. Its
+  level-16 option is "Extra damage on 2 stacks of Furor" (it removed the cooldown), with no number: the kit takes 30 %
+  on both hits while two stacks last, the value it already takes for Ruinous Blow's "Extra damage on hit".
+* *Keeping Furor up.* Pressed on cooldown, the four grants overlap and Furor lasts about half the fight on the
+  calibration build. A player renews it instead, so Rush Strike and Mocking Blade wait while Furor has more than 1 s
+  left (`ASSUME["furor_refresh"]`): it then lasts 74-77 % of a 120-300 s fight on that build, 90 % on the optimizer's,
+  and the calibration build deals 10 % more. Waiting 0.5 s or 2 s instead gives results within 1 % of each other.
+* *Ruinous Blow*: 40 s and 100 MP (45 s and 250 MP), 20 % more damage. Its level-8 option is "+1 consecutive use" (it
+  was +30 % skill Critical Hit), two presses a cooldown; the notes' charge times "(40s / 20s)" don't say how the two
+  presses share it, so both come in the one 40 s cooldown here. Rending Blow's level-16 option takes 1 s off its
+  cooldown on hit (it restored MP on a Critical Hit).
+* *MP*: Mocking Blade restores 100 MP and Aerial Snare 150 instead of costing 200 and 150; Rending Blow costs 50 (120),
+  and so Smashing Blow, which costs what it costs in the recordings.
+* *Smashing Blow*, which has no coefficient of its own, was measured as 0.47 of an Overhead Slam press (0.2.319). The
+  notes halve Overhead Slam and raise Rending Blow and Smashing Blow by about 20 %, so the kit measures it against
+  Rending Blow's tooltip now: 1.05 of it, what the 0.47 was at the same skill levels on the data before Season 2
+  (1.04-1.06 at levels 10-20; `ASSUME["smashing_frac"]`).
+* *Rage Burst*: +10 % PvE Damage Boost for 10 s as before, Wounded for 20 s (10 s), and Furor. Its level-20 option
+  adds a 10 % PvE Damage Tolerance cut to Wounded (it added 10 % PvE Damage Boost to the buff).
+* *The other options*: Keen Strike's level-12 option takes 1 s off Aerial Snare's cooldown (Ruinous Blow's before);
+  Leaping Slam's level-8 option cuts Impact-type Resist (it gave Prepare for Battle for 3 s); Sword Aura Rampage's
+  level-16 option takes 0.5 s off the active skills' cooldowns (`kit.common.add_stagger_skill`, as for the Chanter).
+  Assault Strike takes no cooldown reduction and casts 50 % faster, as every class's Assault skill. The rest come with
+  the data: Keen Strike's chain about 30 % more damage, Rush Strike 100 %, Zikel's Blessing a 60 s cooldown (120 s).
+
+**The meter.** The decoder tells an MP or Stamina restore from healing by the amount the skill's own text names
+([0.2.355](#stamina-and-mp-restores-are-not-healing-02355)), read from the class data. Season 2's text names Mocking
+Blade's 100 MP and Aerial Snare's 150, and no longer Rending Blow's level-16 option's 50 MP (Smashing Blow's records)
+or Heart Gore's 100 MP (the Assassin, 0.2.519): those two stay known for the recordings made before it
+(`meter.a2parser.lookup.BEFORE_SEASON_2_MP`).
+
+**Not modelled.** Focused Block's level-15 option grants Furor for 10 s on a Parry: the kit plays no Parry against a
+boss. Experienced Counterstrike's PvE Damage Boost for the party on a Block (0.4 % at level 1, 5.4 % before) was not
+modelled before either; its Front Attack Damage Boost is unchanged.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 13,949 DPS on the data from before
+Season 2, 17,879 on Season 2's values with the kit before this version, 18,683 now. Overhead Slam and Upward Strike
+are 36 % of it (146 Overhead Slams in the 180 s fight), Ruinous Blow 19 %, Rending Blow and Smashing Blow 19 %. The
+bundled presets, whose specializations Season 2 reworded, are searched again
+([0.2.520](#the-bundled-presets-load-again-02520)): 32,824 boss DPS at the reported budgets (31,875 before) and 20,470.6
+weighted PvP (17,486.5). No Season 2 Gladiator fight has been uploaded to compare it with; the measured values (the
+action times, Upward Strike's 1.08 of an Overhead Slam press, the basic chain) are from the recordings before it.
+
+## The Templar on Season 2 (0.2.522)
+
+The fourth class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit before this version ran on Season 2's values but
+pressed Judgment with no cooldown at all (Season 2's data gives none for a skill its base presses several times in a
+row) and read Punishment's first damage value as an uncharged press. The kit now follows the 16 December patch notes and
+the Season 2 tooltips:
+
+* *Judgment*: up to three presses a cooldown (the tooltip's "Can be used up to 3 consecutive times"), five with its
+  level-16 option, on a 7 s cooldown (the notes: 5 s before; `ASSUME["judgment_cooldown"]`), and 30 % more damage
+  (the data). It still needs a window: Shield Smite and Doom Shield open one for 5 s (2 s and 3 s before) and reset its
+  cooldown, a fresh set of presses; Warding Strike and Shield Rush open it no more. Shield Smite's cooldown is 7 s (10
+  s), its level-12 option a Stun chance (it took 2 s off the cooldown).
+* *Judgment's options*: level 8, "Deals extra damage on consecutive use", where the notes give "25-100 % based on the
+  number of consecutive uses" within 3 s: the kit takes 25 % a press after the first, so +25 % and +50 % for the
+  second and third and +100 % for a fifth (`ASSUME["judgment_chain_bonus"]`, a reading). Level 12, "+30% skill
+  Critical Hit" (a certain Critical Hit before). Level 16, two more presses and Power of Judgment for 10 s after three
+  consecutive presses: +20 % Attack and +10 % Front Attack Damage Boost, the notes' numbers (it removed the cooldown
+  before). The level-8 option on an Impact-type status is left out: the kit tracks no Impact on a boss.
+* *Doom Shield* (45 s, 30 s before) waits while a Judgment window still has presses left: its reset then gives a fresh
+  set rather than throwing the rest away. Pressed on cooldown it lost 5 of 89 Judgments in a 180 s boss fight of the
+  typical build with it; waiting, the build deals 2.4 % more (2.6 % over 300 s).
+* *Punishment* is an instant press (it was charged, three levels): the tooltip's one damage value, and its press is the
+  recorded charged press less its 0.95 s charge (0.61 s; no Season 2 Templar has been recorded). Its level-8 option is
+  "+50% Multi-Hit Chance on hit" (+30 % skill speed before).
+* *Punishing Strike*, which has no coefficient of its own: 1.05 of a Pummel press, the 1.17 measured (0.2.315) less
+  the notes' "PvE damage reduced by approximately 10%" (`ASSUME["punishing_frac"]`).
+* *The rest*: Vicious Strike's level-12 option takes 1 s off Warding Strike's cooldown (2 s); Warding Strike's
+  cooldown is 45 s (30 s); Assault Fury takes no cooldown reduction and casts 50 % faster, as every class's Assault
+  skill; Flash Rampage's level-16 option takes 0.5 s off the active skills' cooldowns (`kit.common.add_stagger_skill`).
+  Fury's PvE Damage Boost on Block is 0.5 % at level 1 (5.5 %), from the data.
+* *The defensive model*: Warding Strike's tooltip lost the Judgment trigger's time, so Warding's PvP Damage Tolerance
+  is its seventh value, where the model read the eighth and would have found nothing.
+
+**Not modelled.** Shield of Protection's level-15 option resets Judgment and opens it for 5 s on a Block: the kit plays
+no Block against a boss.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 20,263 DPS on the data from before
+Season 2, 28,636 on Season 2's values with the kit before this version (Judgment 68 % of it, pressed with no
+cooldown), 21,053 now. Judgment is 37 % of it, 93 presses in the 180 s fight: three in each of the 31 windows its
+26 Shield Smites and 5 Doom Shields open. At the reported budgets of the bundled presets, searched again
+([0.2.520](#the-bundled-presets-load-again-02520)), Judgment reaches its level-16 option, five presses a window, and is
+57 % of 44,018 boss DPS (35,686 before); 16,504.8 weighted PvP (15,427.2). The level-8 option's reading carries much of
+that: its five presses average 1.5 times a plain one. No Season 2 Templar fight has been uploaded to compare it with;
+the measured values (the action times, Punishing Strike's share, the basic chain) are from the recordings before it.
+
+## Season 2's elements (0.2.524)
+
+Season 2 makes elements count for four classes. The notes give more of the Sorcerer's, the Spiritmaster's and the
+Cleric's skills an element ("Elemental damage will be applied to the ... attack skills": the Spiritmaster gains 16, the
+Sorcerer and the Cleric a few each; the Ranger's arrows had theirs already), and the Ranger (Precision, Barrage,
+Resonance), the Spiritmaster (Spirit's Descent, Elemental Fusion's option) and the Cleric (Radiant Benediction) buffs
+that raise **All Element Damage Boost**. The damage model knew two elements, Fire and Water, from the Sorcerer's Element
+Enhancement.
+
+* *A skill's element is its tooltip's*: "deals X Wind damage", "X Water extra damage", "extra Fire damage", "X Fire
+  Damage over Time" (`kit.base.tooltip_element`, `ClassData.element`). The parser agrees with every skill in the
+  notes' lists that the global client has; two names in them (the Sorcerer's "The Depths", the Spiritmaster's "Curse of
+  Despair") are no skill of the global client, and Spirit's Descent's tooltip describes its buff, no damage.
+* *The element multiplier*: an elemental hit takes its own element's Boost (`fire_amp` ... `earth_amp`: Element
+  Enhancement's Fire and Water Boost, Winter's Fragment's Water Element Boost) and All Element Damage Boost
+  (`elem_amp`) in the one element multiplier, as the model took Element Enhancement's Boost before; a hit of no element
+  (the melee classes', every Assault skill's) takes neither. One element's Damage Boost (`amp_fire`, Pyroclasm's) and
+  the damage it takes from the caster (`vuln_fire`) work for all four. The game doesn't say how All Element Damage Boost
+  stacks with an element's own Boost; the model adds them, a reading.
+* *Which hits carry it*: a kit tags its own hits, as the Sorcerer's (Fire, Water) and the Cleric's (Earth) do. The
+  shared parts, the generic kit (a skill a kit doesn't model, and its proc passives) and the stagger skills, give a
+  skill's hits its tooltip's element on Season 2's class data (`ClassData.damage_element`), and none on the data from
+  before it: the Ranger, the Sorcerer, the Spiritmaster and the Cleric, which read that data until their own updates,
+  keep the numbers they have, and each gets its skills' elements with its Season 2 update. No class's numbers change
+  with this version: the four classes on Season 2's data have no elemental skill.
+
+## The Ranger on Season 2 (0.2.525)
+
+The fifth class to leave `kit.game_patches.BEFORE_SEASON_2`, and the first elemental one on
+[Season 2's elements](#season-2s-elements-02524). Its arrows deal the element their tooltips name: Wind (Snipe, Tempest
+Shot, Marking Shot, Gale Arrow, Burst Arrow, Suppressing Arrow, Deadshot, Arrow Scattershot, every stigma but Explosive
+Arrow, and the proc passives), Fire (Drill Dart and its Bleed, Explosive Arrow) and Earth (Snare Shot, Explosion Trap).
+The kit before this version ran on Season 2's values with none of the new mechanics: Burst Arrow waited for a Slow, and
+nothing raised All Element Damage Boost. It now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Precision* (Marking Shot, 10 s; 15 s with its level-8 option): +5 % All Element Damage Boost, the tooltip's fifth
+  value, besides its +300 Critical Hit. Deadshot still deals 35 % more in it.
+* *Burst Arrow* is usable while Precision is up (on a Slowed or Rooted target before) and grants *Inspiration*, the
+  notes' Resonance: +20 % All Element Damage Boost for 5 s, 7 s with its level-16 option (a 25 % chance to reset its
+  cooldown before). Its level-12 option is "Extra damage on hit" with no number: 30 %, as the other kits take such an
+  option (`ASSUME["extra_damage_frac"]`, a reading).
+* *Explosive Arrow* (stigma) waits for Inspiration. In it, it deals 50 % more (100 % from stigma level 10) and opens
+  Arrow Scattershot for its tooltip's 3 s, stagger or not. Level 5 takes 20 s off its cooldown, level 20 half of what is
+  left of it on a hit in Inspiration (it dealt 20 % more on a Slowed or Rooted target before).
+* *Arrow Scattershot* outside a stagger: one train of presses in each window Explosive Arrow opens (its own action,
+  `arrow_scattershot_window`; the recorded train, 18.2 hits in 2.49 s at 0 % Combat Speed, fits in the 3 s). It is the
+  same skill on the same key, so a macro or a hotbar holds it once: the window press is a chain step of the stagger
+  action (`Action.chain_of`), which the macro's Arrow Scattershot key presses while the window is open. Each hit adds a
+  *Barrage* stack, +1 % All Element Damage Boost for 5 s, up to 10. Its level-16 option takes 0.5 s off the active
+  skills' cooldowns a hit (`kit.common.add_stagger_skill`, the "Mastery skills" reading of
+  [0.2.518](#the-chanter-on-season-2-02518); 1 s off every cooldown before).
+* *Drill Dart's Bleed* lasts its tooltip's 6 s, 8 s with its level-8 option (Season 2 put two reductions ahead of the
+  time in the tooltip, where the kit read it). *Snare Shot's Slow*, which Rooting Eye's proc needs, lasts 3 s (5 s), 5 s
+  with its level-16 option; Snare Shot no longer opens Burst Arrow.
+* *Stigmas*: Bow of Blessing's cooldown is 60 s (90 s since the 25 November patch). Vaizel's Authority from level 15
+  multiplies Hunter's Resolve, a Critical Damage Boost, by 1.5 (Hunter's Soul before, which the kit left out). Assault
+  Smite takes no cooldown reduction and casts 50 % faster, as every class's Assault skill.
+* *A fix from before Season 2*: Vaizel's Authority and Bow of Blessing last their tooltip's time at the stigma's level,
+  10 s at level 1 and 0.5 s more a level (15.5 s at the typical build's level 12). The kit gave both 20 s at every
+  level, though the recorded Rangers' Multi-Hits had shown Bow of Blessing's own time
+  ([0.2.382](#multi-hit-from-the-recordings-02382)). The Gladiator's kit still gives Zikel's Blessing's other stats 20 s.
+* *The defensive model*: Ambush Kick's stigma-level-10 option is a second of Stealth, where it was a 10 % shield.
+
+**Not modelled**, as before Season 2: Marking Shot's level-12 option (a second press), and Vaizel's Authority's
+level-10 (Focused Eye's effect ×1.5) and level-20 (a cooldown cut on a Critical Hit) options.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 13,099 DPS on the data from before
+Season 2, 15,714 on Season 2's values with the kit before this version, 17,924 now. Deadshot is 17 % of it, Tempest
+Shot 13 %, Burst Arrow 11 %, Drill Dart and Explosive Arrow 10 % each and Arrow Scattershot 4 %; Precision is up the
+whole fight, Inspiration 36 % of it and Barrage 38 %, and each of the 7 Explosive Arrows opens a window the kit presses
+Arrow Scattershot in. At the reported budgets of the bundled presets, searched again, the boss build reaches 39,535 DPS
+(21,779 before), 15,905.1 weighted PvP (13,197.7). The boss build's jump is Season 2's combination at high stigma levels:
+Explosive Arrow at level 20 halves its cooldown in Inspiration (13 presses in 180 s), each opens a window, and each
+window's train, with Arrow Scattershot's level-16 option, takes about 9 s off every active skill (Burst Arrow, Marking
+Shot and Gale Arrow 22 presses each). It rests on the "Mastery skills" reading and on a whole train in each window. No
+Season 2 Ranger fight has been uploaded to compare it with; the measured values (the action times, Arrow Scattershot's
+train, the basic chain) are from the recordings before it.
+
+## The Sorcerer on Season 2 (0.2.527)
+
+The sixth class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit would have misread Season 2's data in two places:
+Cold Snap's cooldown, which Season 2's tooltip puts after Chill's time, and Bittercold Wind's damage (below). The kit
+now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Hellfire*: its use grants Overheated for 7 s, and it deals 150 % more while Overheated is active; a press while
+  Overheated is still up removes it. The kit took it that every press lands in the Overheated its own use grants:
+  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. A Season 2 recording
+  showed it wrong in 0.2.547: only a press within an earlier press's Overheated gains it
+  ([below](#hellfires-overheated-from-a-season-2-recording-02547)). The other reading, only a
+  second press within 7 s gaining it, which a 30 to 45 s cooldown hardly allows, would leave Hellfire about 20 % weaker
+  than before Season 2, a cut the notes don't announce. The archived fidelity comparison with the top Korean dummy
+  logs (the Korean client got Season 2 in January 2026) had Hellfire at 21.4 % of the damage against 8.6 % in the kit
+  before, about the 2.5 times the reading gives, if Korea's Hellfire changed the same way.
+* *Bittercold Wind*: a 1 s summon of 20 hits whatever the Combat Speed, which together deal the tooltip's value, on a
+  20 s cooldown. Season 2's tooltip value is 5.58 times the one before it, while the notes say the hits and the
+  damage stay as they were. The recordings settle it: before Season 2 a Bittercold Wind summon landed 13 to 18 hits
+  (most 18), each about 2,300 damage beside the same player's Blaze at about 9,000 and Ice Chain at about 5,600 (seven
+  fights of two players): 0.42 of the old tooltip at the typical build, about 0.28 of it before crits and boosts,
+  which is the new tooltip's twentieth. The kit before took the old tooltip for the whole cast's damage over 7 hits,
+  about a fifth of what a cast dealt, as the Korean logs' share had shown (14.3 % against the kit's 5.2 %). Its level-8
+  option is "Up to +20% damage when less targets are hit" (+1 s summon before): +20 % on a boss; its level-16 option
+  takes 20 s off Frost's cooldown on use (1 s a hit before).
+* *Winter's Shackles*: a 45 s cooldown (40 s), and 3.7 times its damage before in the data. Its level-8 option grants
+  Winter's Fragments for 10 s: +7 % PvE Damage Boost and +7 % Water Element Boost (and +3.5 % PvP), the notes' numbers
+  (+20 % PvE Damage Boost for 5 s before). *Winter's Illusion*, its chain, keeps its measured 1.5 times a Winter's
+  Shackles hit, so it rises with it (the notes: +250 % PvE damage), and deals 150 % more to a target with Frost
+  (`ASSUME["illusion_vs_frost"]`). Whether the data's raise is Winter's Shackles' own, or Winter's Illusion's shown on
+  its parent, no recording can tell yet.
+* *Glacial Smite* deals its tooltip's extra Water damage to a target with Frost (the tooltip's "Frozen"). *Cold Snap*
+  also strikes a target with Frostbite (Cold Storm's), deals Water damage and inflicts Chill, which lowers Frost
+  Resist, nothing a boss's damage uses; its cooldown is the tooltip's last time value.
+* *Elements*: Grace of Enhancement (+50 % damage in the data), Vitality Evaporation, Lumiel's Space and The Depths deal
+  Fire damage, Soul Freeze and Cold Snap Water, as their tooltips say.
+* *The rest*: Enhanced Embers deals 20 % more (`ASSUME["embers_bonus"]`); Fire Wall's and Cold Storm's summons are
+  usable while moving and unaffected by Combat Speed, as the kit already played them; Assault Bombardment takes no
+  cooldown reduction and casts 50 % faster, as every class's Assault skill; Firestorm and Blaze deal about 20 % more,
+  from the data; Flame Scattershot's level-16 option takes 0.5 s off the active skills' cooldowns a hit
+  (`kit.common.add_stagger_skill`; 1 s off every cooldown before).
+
+**Not modelled**: Frost Burst's and Winter's Illusion's PvP damage changes (+15 %, +5 %), which the data doesn't carry.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 20,544 DPS on the data and kit from
+before Season 2, 34,719 now. Hellfire is 33 % of it (18 % before), twelve charged presses each in its own Overheated (up
+43 % of the fight), Bittercold Wind 16 % (8 %) and Winter's Illusion 5 %; Winter's Fragments is up 25 % of the fight.
+Much of the rise rests on the Hellfire reading: with Hellfire at its base the same presses would be about 13 % of the
+damage and the build about a fifth lower. The typical build reads 14,887 (12,285 before; Season 2's typical build wears
+five stigmas, Delayed Explosion the most levelled), 5 % of it from Overheated, since its default priority presses
+Hellfire uncharged. At the reported budgets of the bundled presets, searched again (the class comparison's boss build,
+also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,525 boss DPS (49,658 before), Hellfire
+38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
+Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
+train, the basic chain, Winter's Illusion's share) are from the recordings before it.
+
+### Hellfire's Overheated, from a Season 2 recording (0.2.547)
+
+The first public upload with a Sorcerer since Season 2 (a party of seven in one of its new dungeons: five boss fights
+and two others) settles how Overheated works. The Sorcerer pressed Hellfire 73 times, each a charged press of two hits.
+Read by the notes' rule, where a press without Overheated grants it for 7 s and a press while it is up removes it,
+17 presses came while it was up. Their plain hits (no Critical Hit, Perfect or Double) are 2.61 times the other
+presses' by median (250,076 against 95,854 damage; 13 and 43 hits), and the two groups don't overlap: the smallest
+boosted plain hit (159,357) is above the largest other one (140,477). So the press that grants Overheated lands at its
+base, the next press within 7 s deals 150 % more and grants none, and the press after that lands at its base again
+(one came 6.6 s after a boosted press, at its base). The kit took every press to land in its own Overheated; it now
+boosts a press only while an earlier press's Overheated is up, and removes it then (`kit.sorcerer`,
+`ASSUME["hellfire_heat"]` stays 2.5). Overheated raises Hellfire alone: the player's other skills hit as hard inside
+it as outside (by median, Firestorm 1.10 times, Blaze 1.17, Fire Wall 1.00, Cold Storm 0.93).
+
+Presses within 7 s of each other are common because Firestorm's level-12 option takes 2 s off Hellfire's 45 s
+cooldown for each fireball: the recorded Sorcerer pressed Hellfire every 8.7 s by median, 19 of 68 gaps under 7 s.
+Hellfire's base looks right: its recorded hits at their base are 6.3 times the same player's Blaze hits, against about
+5.8 from the kit's values at levels 16 to 20. The recording's Hellfire is 37 to 45 % of the player's damage in its five
+boss fights, a fire build (Blaze 15 to 20 %, Fire Wall 6 to 10 %) unlike the bundled build, which also leans on
+Bittercold Wind. The Korean dummy logs' Hellfire share (21.4 %), which 0.2.527 read as every press boosted, comes from
+other builds pressing faster (24 hits a minute). This is one player's fight; more Season 2 Sorcerer fights should
+confirm it ([roadmap](COMBAT_ROADMAP.md#-outstanding--still-to-build-or-verify)).
+
+**What it gives.** Hellfire is now a quarter of the bundled boss build's damage, not two fifths: the build (the class
+comparison's, also the Sorcerer's example in `results/sorcerer_l45`) reads 63,316 boss DPS against 78,043, with Hellfire
+25 % of it (39 %) in 20 charged presses, 3 of them in Overheated. A new search found nothing better (56,793), so the
+build stays, re-evaluated. The class comparison's typical top build reads 41,888 (54,113), and the typical build's
+default priority 12,936 (13,692). The PvP mode doesn't read Overheated, so the PvP numbers don't change. Against the
+Korean dummy logs the typical build's shares overlap less (58 % against 67 %: Hellfire 9.5 % against their 21.4 %), as
+expected of a build that presses Hellfire far less often than those players (uncharged, 5 times in its three-minute boss
+fight, where they land 24 Hellfire hits a minute).
+
+## The Spiritmaster on Season 2 (0.2.528)
+
+The seventh class to leave `kit.game_patches.BEFORE_SEASON_2`. Its kit would have misread Season 2's data in three
+places: Spirit's Descent's tooltip, now an All Element Damage Boost, which the kit read as a proc's damage (it raised an
+error); Jointstrike: Curse's joint attack, whose values Season 2 moved two places on; and Dimensional Control, which no
+longer waits for a Spirit skill. The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *The summons* come back every 10 s (15 s); the Water Spirit restores 40 MP (20), which the kit doesn't count.
+* *Dimensional Control*: no Spirit skill needed, a 30 s cooldown (pressed in the second after a Spirit skill before),
+  Wind damage, a 10 s Slow, and on use the Spirits' Combat Speed doubled for 7 s, 9 s with its level-8 option ("Extra
+  damage after 3s" before). The kit doubles what a Spirit does in it: a skill use that comes while it lasts counts
+  twice, with its element for Four Elements, and a basic attack that lands in it twice; the Ancient Spirit swings
+  twice as often. Its level-8 Multi-Hit option is "+300 skill Accuracy", its level-16 Root a Seal.
+* *Spirit's Descent*: 10 s on any summon, the Ancient Spirit's too (30 s before), All Element Damage Boost: 5.3 % at
+  level 1 and 0.3 % a level (11 % at 20), from the data. A Spirit comes every 2.5 s, so it is up almost all the time.
+  While it is, Elemental Fusion deals 100 % more, its delayed damage too (`ASSUME["fusion_descent"]`), and Element
+  Unification's Critical Damage Boost counts 1.5 times.
+* *Elemental Fusion*: about 35 % less PvE damage in the data, and its level-8 option's delayed damage 10 % less:
+  0.216 of the hit (0.24 measured).
+* *Spirit Revitalization* takes 1 s off the Ancient Spirit's cooldown only, on a 21 % chance at level 1 and 1 % more a
+  level, once a second; it took time off every Spirit's before, which the kit didn't count. The Ancient Spirit's
+  level-10 option takes 30 s off its cooldown (1.5 times Spirit's Descent before).
+* *The joint attacks* (Jointstrike: Curse, Jointstrike: Destructive Attack) list one value a Spirit; the kit takes the
+  one of the Spirit present, the Ancient Spirit while it stays, else the Spirit summoned last, at the place its tooltip
+  names it. The kit before took the Water Spirit's from a fixed place; for Jointstrike: Destructive Attack that place
+  held the Fire Spirit's value.
+* *Elements*, as the tooltips say: Fire (Soul's Cry, Elemental Fusion, Magic Block), Wind (Jointstrike: Curse and
+  its Curse, Dimensional Control, Corrode, Siphon), Earth (Jointstrike: Destructive Attack, the Ancient Spirit) and
+  Water (Consecutive Countercurrent); the Spirits' own hits keep their elements.
+* *The rest*: Assault Terror takes no cooldown reduction and casts 50 % faster, as every class's Assault skill;
+  Rapid Scattershot's level-16 option takes 0.5 s off the active skills' cooldowns a hit
+  (`kit.common.add_stagger_skill`).
+
+**Not modelled**, as before Season 2: Elemental Fusion's level-8 "+10% all Element Boost on hit" and its level-12
+charged press. Nor the healing and status changes (Jointstrike: Curse's, Jointstrike: Corrode's), which a boss's damage
+doesn't use.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 16,550 DPS on the data and kit from
+before Season 2, 23,815 now. Elemental Fusion is 29 % of it with its delayed damage, 63 presses all during Spirit's
+Descent (up the whole fight), Combustion 19 % and the Spirits' skills and attacks 29 %; Dimensional Control's haste is
+up 34 % of the fight, and the Ancient Spirit comes 5 times (3 before), its level-10 option and Spirit Revitalization
+taking time off its cooldown. The typical build reads 15,822 (12,345 before). At the reported budgets of the bundled
+presets, searched again: 25,125 boss DPS (17,205 before) and 30,902.8 weighted PvP (48,410.1). The PvP build falls
+because the PvP mode, the generic player-target kit of every class (`kit/pvp.py`), reads the tooltips, which since
+Season 2 carry the PvE value where the notes change PvE damage only: Elemental Fusion's 35 % cut, which a player
+shouldn't take, is most of it; giving the PvP mode the PvP values is a change of its own, for every class. No Season 2
+Spiritmaster fight has been uploaded to compare it with; the pet cadence is the one measured before it.
+
+## The Cleric on Season 2 (0.2.529)
+
+The eighth and last class to leave `kit.game_patches.BEFORE_SEASON_2`, which is now empty. On Season 2's data the kit
+from before ran, but on rules the game no longer has: Condemnation usable while Chain of Torment's damage over time is
+on the target, a certain crit on Earth Punishment's targets and its cooldown reset on a crit, the Condemnation build of
+*The Cleric's Condemnation build (0.2.310)*. The kit now follows the 16 December patch notes and the Season 2 tooltips:
+
+* *Condemnation* is usable for 3 s after Chain of Torment and 2 s after Debilitating Mark, the times their tooltips
+  give ("[Condemnation] becomes available for 3s on skill use"); a window already open longer stays. Its level-12
+  option is +300 skill Critical Hit (its cooldown reset on a Critical Hit before) and its level-16 option removes its
+  cooldown (a certain Multi-Hit before), so with it Condemnation is pressed back to back through each window. Without
+  it, on its 3 s cooldown, a window holds one: the kit holds Debilitating Mark while Condemnation's cooldown would
+  outlast the 2 s it opens. Pressed as soon as it was ready, right after the Condemnation Chain of Torment opened,
+  half of Debilitating Mark's windows went unused: 18 Condemnations in the typical build's three minutes, 26 held.
+  That is a player's choice rather than a rule, and a macro, which presses a skill as soon as it is ready, doesn't
+  make it.
+* *Earth Punishment*'s level-5 option halves its damage over time's interval, the same ticks twice as often
+  (Condemnation's certain crit on its targets before).
+* *Radiant Benediction*, on landing an attack, gives All Element Damage Boost for 10 s on a 10 s cooldown: 0.3 % a
+  level, from the data, up the whole fight.
+* *Damage*: Earth's Retribution and its chain, Condemnation and Empyrean Lord's Grace about 50 % more PvE damage,
+  Divine Aura 60 %, Bolt 30 %, Judgment Thunder and Divine Punishment 20 % and Noble Aura 10 %, all in the data (the
+  kit's chain steps are shares of Earth's Retribution and Judgment Thunder, so they follow). Light of Protection's PvE
+  Damage Boost is 5.5 % at level 1 and 0.5 % a level, 11 % at the typical build's level 12 (16 % before).
+* *Elements*, as the tooltips say: Earth (Earth's Retribution, Chain of Torment, Condemnation, Divine Aura, Earth
+  Punishment, Noble Aura, Empyrean Lord's Grace, Root, Power Burst, Voice of Doom) and Wind (Judgment Thunder, Bolt,
+  Debilitating Mark, Lightning Strike Scattershot). Thunder and Lightning, Discharge and Divine Punishment, which have
+  no tooltip of their own, take their chain's element; Assault Mark's tooltip names none. The damage over time of
+  Chain of Torment, Debilitating Mark and Earth Punishment is their skill's.
+* *The rest*: Debilitating Mark's animation is 30 % faster; Assault Mark takes no cooldown reduction and casts 50 %
+  faster, as every class's Assault skill; Lightning Strike Scattershot's level-12 option now reads "Lands as a
+  Multi-Hit" ("Multi-Hit on hit" before; `kit.common.add_stagger_skill` reads both), and its level-16 option takes
+  0.5 s off the active skills' cooldowns a hit.
+
+**Not modelled**: the heals' changes (Healing Light and Radiant Recovery used at once, Radiant Recovery's cooldown
+option, Healing Enhancement's Heal Boost, Salvation's Incoming Heal), Heal Block's and Voice of Doom's heal and HP
+absorption cuts, and Assault Mark's Defense and All Element Tolerance, none of which a boss's damage uses; the heals
+keep the measured rate of *The Cleric's heals and basic chain (0.2.317)*. Those two sections describe the game before
+Season 2.
+
+**What it gives.** The optimizer's best boss build with the median level-45 loadout: 17,078 DPS on the data and kit
+from before Season 2, 17,328 now, with the same stigmas and option picks (Earth Punishment 10, Prayer of Amplification
+5, Light of Protection 7, Power Burst; Condemnation's second and fourth options, now +12 % and +300 skill Critical
+Hit). Condemnation is 12 % of it, 27
+presses (46 % and 110 before), and the rest's higher damage makes up for it: Bolt 19 %, Divine Aura 14 %, Empyrean
+Lord's Grace 11 %, Judgment Thunder with Divine Punishment 17 %; Radiant Benediction is up 97 % of the fight. That
+loadout's Condemnation reaches level 14 (10 trained, 4 from the Daevanion board), short of its no-cooldown option: at
+16 the typical build with it reads 12,886 against 9,860 with the Critical Hit option alone, Condemnation 94 presses and
+42 % of the damage. The typical build reads 9,623 (7,934 before); its stigmas follow the top players' picks that
+metabot.gg lists, which since Season 2 are Light of Protection, Noble Aura, Prayer of Amplification, Yustiel's Power
+and Salvation, with Earth Punishment no longer among them. At the reported budgets of the bundled presets, searched
+again: 29,050 boss DPS (29,700 before) and 11,416.7 weighted PvP (8,062.8). With the reported bonus skill levels
+Condemnation reaches its no-cooldown option, which the boss build takes with the +300 Critical Hit one: 96 presses, 30 %
+of its damage. The PvP build rises because the PvP mode reads the tooltips, which carry the PvE values where the notes
+change PvE damage only (*The Spiritmaster on Season 2 (0.2.528)*), and the notes raise only the Cleric's PvE damage.
+None of the archived recordings is from Season 2, so none checks these readings yet.
+
+## The Brawler on Season 2 (0.2.530)
+
+**What changed.** metabot.gg has shown the Brawler's class page since the 16 December update (read 18 December): its 35
+skills with names, tooltips and values at every level. The calculator now scores a Brawler imported from its official
+profile, on a kit of its own (`kit/brawler.py`), and the launch sync and a refresh read the page with the eight
+classes'. metabot.gg tracks no Brawler players yet, though: the page's top-player picks, gear and enchant lists are
+empty. So there is no median gear for a default loadout, no typical build and no reported point budgets for a bundled
+build. The class picker, the planner's build drafts, the bundled builds and the class comparison leave the Brawler out
+(`a2log.IMPORT_ONLY_CLASSES`, which replaces `UNMODELLED_CLASSES`), and an imported Brawler's report has no typical top
+build to compare with (`scenarios.has_typical_build`). The import says that its numbers rest on the tooltips and the
+Korean runs.
+
+*Since 0.2.551* the data decides instead (`scenarios.import_only`): once the launch sync reads top-player picks on the
+Brawler's page and makes its median loadout from them, the class picker lists it, the planner plans it from that
+loadout and its typical build, and an imported Brawler's report compares with that build, with no new release. Its
+bundled builds and its row in the class comparison come with a release that searches them, at the point budgets the
+server reports for Brawlers by then; until that release the planner's build drafts (the build workspace's catalog, made
+from the bundled class data) still leave it out. On 21 December metabot.gg's leaderboards had indexed two level-45
+Brawlers in NA East, and no other public source lists the picks the typical build needs (skill and stigma levels,
+Daevanion nodes, gear by slot): a published analysis of the 26 strongest gives their stigmas and arcana but no skill
+levels or boards.
+
+**What the kit rests on.** No global Brawler fight has been recorded. Its values are the Season 2 tooltips'; its rhythm
+comes from the top ten Korean training-dummy runs on A2DIL (a minute each, read 19 December 2026), whose per-hit
+timelines give:
+
+* *Rampage* up 98.7 % of the minute in the median run (79.6–100 %). The kit presses it first and keeps it up the whole
+  fight; Rage itself is not counted. The global Brawler may not keep it up as long: the runs press Exploding Fist,
+  whose 300 Rage feeds Rampage, every 3.2 s and Ascending Blow every 5.5 s (median), where the global client gives both
+  a 10 s cooldown. The Korean version differs there, and the kit uses the global cooldowns.
+* *The basic chains.* A Roundhouse chain step takes two server ticks, and beside 70 % of them a step of Flurry's chain
+  lands in the same tick (34.4 Roundhouse and 24.0 Flurry chains a minute). Per hit, Roundhouse, Cross Hook and Haymaker
+  deal 0.36, 0.67 and 0.71 of the run's mean hit in 3, 2 and 2 hits, and Flurry, Torrent and Beatdown 0.22, 0.31 and
+  0.38: the follow-ups' presses are 1.24 and 1.31 times Roundhouse's and 0.94 and 1.15 times Flurry's. Roundhouse's
+  press against Flurry's, 1.64, is the tooltips' 75 % against 45.6 %, so the Korean and global values agree there.
+* *Action times*: 0.57 s at 0 % Combat Speed for a Roundhouse step with its Flurry step and 0.33 s for every other
+  press, the runs' cycles (0.45 and 0.26 s) at the global median gear's 8.2 % Combat Speed and Rampage's 18.8 %. Their
+  players' own Combat Speed isn't shown; more would make these longer.
+* *Exploding Fist [Rampage]* lands two hits a press. *Ascending Blow*'s hits are 12.7 times a Roundhouse step's, what its
+  tooltip gives in Martial Spirit (+150 %): the players hold it for Martial Spirit, which the kit does (Ground Smash then
+  waits for the next Ascending Blow). Exploding Fist's hits aren't, so the kit presses it when ready.
+* *Chain Fist [Rampage]* comes every 1.5 s, about once a Roundhouse chain: Roundhouse's hits take 1 s each off its
+  cooldown in Rampage (2 s with Roundhouse's level-16 option, which all ten runs take).
+
+*Typhoon Flurry*, the stagger skill (the dummy is never staggered), takes the median of the eight other classes'
+recorded stagger trains (19.25 hits over 3.16 s, each 0.215 of the tooltip), each hit taking 1 s off Exploding Fist's
+and Ascending Blow's cooldowns, as its tooltip says (`kit.common.add_stagger_skill`'s `cuts`).
+
+**What it models.** Rampage's Combat Speed, Front Attack Damage Boost and PvE Damage Boost, its options' +5 % PvE
+Damage Boost and +5 % Double Chance, and its level-16 option's Martial Spirit on use; Rampage Boost's Attack in
+Rampage. The chains and Chain Fist's cooldown; Martial Spirit (3 s from Ground Smash, +150 % for Ascending Blow and
+Exploding Fist). Chain Fist's options (+20 % on a Front Attack, a certain Critical Hit in Rampage), Roundhouse's,
+Flurry's (+50 % Multi-Hit Chance, +30 % skill Critical Hit, its Critical Damage Boost stacks, which its chain keeps at
+five), Ascending Blow's, Exploding Fist's (+10 % Front Attack Damage Boost) and Ground Smash's (a second use). The
+options "+50 % damage to targets with Incapacitated Immunity" apply to a dungeon boss, as the Templar's Annihilate
+does (0.2.320). The stigmas: Ferocity's PvE Damage Boost (+100 Critical Hit from level 10, Rampage Boost ×1.5 from
+15), Phantom's clones (a 15 % chance a hit, +10 % from level 5, each clone its tooltip's hit), Pulverize's two strikes
+every eighth counted hit (fifth from level 10; a hit counted at most every 0.5 s), Full Force at its tooltip's lowest
+damage (it rises 50 % for each 10 % of the Rage it spends, which the kit doesn't count) and the other damage stigmas
+from their tooltips. The passives: Dominance, Impact Hit, Shatter Frontline (its Accuracy and Critical Hit, and a 25 %
+chance of extra damage on a Front Attack, once a second), Lightweight (extra damage once a second on a target at half
+its HP or more) and Impact Blow (the same on a Staggered target). In the boss scenario every Brawler hit lands from the
+front, as no recorded shares exist (the Korean runs hit the dummy 95–99 % from the front), and no parry rate applies.
+
+**Not modelled.** Sweeping Kick and Focused Block, which work on Blocking the boss's attacks (the Korean runs press
+Sweeping Kick 2.3 times a minute, 2.9 % of their damage); Shoulder Tackle, whose damage comes after a Dodge or in flight
+as the Templar's Shield Rush's does, and which the runs never press; Whirlwind's single-target option; Rage, and Full
+Force's rise with it; Defiance, the defences and the healing.
+
+**What it gives.** A test build (level-10 skills; Phantom 15, Pulverize and Ferocity 10) on the training dummy overlaps
+the Korean runs' damage shares by 79 %, their Rampage variants and chain steps counted as the skills they belong to
+(`report.kr_share_overlap`; without that, 73 % of their damage read as skills missing from the global client). Its
+shares: Exploding Fist 15 %, Ascending Blow 14 %, Chain Fist 10 %, the Roundhouse chain 25 %, Flurry's 9 %, Phantom 7 %
+and the passives' procs 12 %; the runs': Ascending Blow 16 %, Phantom 15 %, Chain Fist 14 %, Exploding Fist 10 %, the
+Roundhouse chain 20 % and Flurry's 7 %. The character optimizer runs on an imported Brawler as on any class.
+
+## Zikel's Blessing and Lunge Stance last their tooltip's time (0.2.533)
+
+The Gladiator kit gave its two buff stigmas a fixed +20 % for a fixed 20 s, whatever their level, as the Ranger kit
+did Vaizel's Authority and Bow of Blessing until 0.2.525. Both tooltips give +20 % (Zikel's Blessing's Attack,
+Lunge Stance's Combat Speed) for a time that grows with the stigma's level: 10 s at level 1, 12 s at 5, 14.5 s at 10,
+17 s at 15 and 20 s at 20, on a 60 s cooldown. The kit now reads the share and the time from the tooltip
+(`kit.gladiator._stigma_buff`); Zikel's Blessing's level-10 PvE Damage Boost and level-15 Multi-Hits come with it as
+before, the Multi-Hits already for the buff's own time.
+
+A build with either stigma below level 20 reads lower: the typical build, whose Zikel's Blessing is at level 12
+(15.5 s, up 32 % of a boss fight against 39.5 %), goes from 12,175 to 11,976 boss DPS. The bundled builds and the
+class comparison's typical build at the reported budgets carry Zikel's Blessing at level 20, so they don't change.
+Still not modelled: Zikel's Blessing's +100 Accuracy (a buff's Accuracy doesn't reach the parry chance, and the
+recorded Gladiators are parried 0.04 % of the time) and Lunge Stance's options (its Double Chance, its ×1.5 Identify
+Weakness and its cooldown cut).

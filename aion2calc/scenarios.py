@@ -130,6 +130,31 @@ def _fit_board(cd: ClassData, nodes: set, budget: int) -> set:
     return taken
 
 
+def has_typical_build(cls: str) -> bool:
+    """Whether metabot.gg lists the class's top players' picks, which :func:`typical_build` is made from: not for the
+    Brawler yet, whose players it doesn't track (0.2.530), so nothing is compared with a typical build for it."""
+    tp = ClassData(cls).raw.get("top_players") or {}
+    return bool(tp.get("skills") or tp.get("passives") or tp.get("stigmas"))
+
+
+def import_only(cls: str) -> bool:
+    """Whether the calculator scores ``cls`` for imported characters only: a class in ``a2log.IMPORT_ONLY_CLASSES``
+    (the Brawler) while metabot.gg lists none of its top players' picks, or the launch sync hasn't made its median
+    loadout from them yet. Until 0.2.551 that held whatever the data said; once the sync brings the class's top
+    players, it plans, gets a typical build and compares with it like the other classes, with no new release."""
+    from .combat.a2log import IMPORT_ONLY_CLASSES
+    if cls not in IMPORT_ONLY_CLASSES:
+        return False
+    if not has_typical_build(cls):
+        return True
+    from .model.character import load_loadout
+    try:
+        load_loadout(f"{cls}_l45_global_median")
+    except (OSError, ValueError):
+        return True
+    return False
+
+
 def typical_build(cls: str, sp_budget: int | None = None, stigma_points: int | None = None,
                   level: int | None = None, daev_budget: int | None = None) -> Build:
     """What a typical top tracked global L45 player runs (metabot live statistics).

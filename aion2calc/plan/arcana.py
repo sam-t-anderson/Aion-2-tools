@@ -69,19 +69,19 @@ def card_deity(e: dict) -> dict | None:
     ``source`` is ``"card"`` when the card's own stats say it (an imported card's main stats; the official API names
     it by its type, "Time") and ``"catalog"`` when it is its variant's fixed stat at the card's grade (a card added
     from the catalog, or one imported before 0.2.389). None when neither knows it."""
-    for x in e.get("main_stats") or []:
-        label = _deity_label(x.get("name")) or _deity_label(x.get("id"))
-        if label:
-            return {"label": label, "points": _points(x.get("value")) + _points(x.get("extra")), "source": "card"}
+    own = [{"label": label, "points": _points(x.get("value")) + _points(x.get("extra"))}
+           for x in e.get("main_stats") or [] for label in [_deity_label(x.get("name")) or _deity_label(x.get("id"))]
+           if label]
+    if own:
+        return {**_joined(own), "source": "card"}
     fields = {f: label for label, f in I.DEITY_LABELS.items() if f}
     mine = [(fields[f], v) for f, v in (e.get("deity") or {}).items() if f in fields and v]
     if len(mine) == 1:
         return {"label": mine[0][0], "points": float(mine[0][1]), "source": "card"}
     it = _catalog_variant(e)
-    for label, value in ((it or {}).get("fixed") or {}).items():
-        if label in I.DEITY_LABELS:
-            return {"label": label, "points": _points(value), "source": "catalog"}
-    return None
+    fixed = [{"label": label, "points": _points(value)} for label, value in ((it or {}).get("fixed") or {}).items()
+             if label in I.DEITY_LABELS]
+    return {**_joined(fixed), "source": "catalog"} if fixed else None
 
 
 def card_stats(e: dict) -> list[list]:
@@ -146,6 +146,19 @@ def deity_value(ctx: PlanContext, field: str | None, points: float) -> float:
     return ctx.dps(loadout=lo) / ctx.dps(ctx.equipped) - 1
 
 
+def set_value(ctx: PlanContext, slot: str, name: str) -> float:
+    """DPS gain (fraction) of the arcana set bonuses a card named ``name`` in ``slot`` would make, against the cards
+    worn now (0.2.552): four Vigor cards with a Magic one, the Magic one swapped for Vigor, keep Primal Vigor at 4
+    pieces and gain nothing; a Vigor one swapped for Magic drops it to 2. None worn (a median loadout): nothing."""
+    from ..model.arcana_sets import with_component
+    worn = {s: e.get("name") for s, e in ctx.equipped.items() if s in I.ARCANA_SLOTS}
+    if not worn:
+        return 0.0
+    lo = ctx.assemble(ctx.equipped)
+    lo["components"] = with_component(lo["components"], {**worn, slot: name}.values())
+    return ctx.dps(loadout=lo) / ctx.dps(ctx.equipped) - 1
+
+
 def pool_slots(cls: str) -> dict[str, list[str]]:
     """Which arcana cards can roll each skill: ``{skill name: ["Chalice", "Bell", …]}`` from the bundled
     option pools, so a preset's bonus levels can say where to look for them."""
@@ -201,6 +214,15 @@ def _expected(pool: dict, values: dict, rolls: int, cap: int, samples: int = 200
     return tot / samples
 
 
+def _joined(deities: list[dict]) -> dict:
+    """One deity stat as it is, or a Scales card's two (Season 2, 0.2.550) as one: "Destruction [Zikel] / Destiny
+    [Marchutan]" at their points (+10 each; the larger, were they to differ)."""
+    if len(deities) <= 1:
+        return dict(deities[0]) if deities else {}
+    out = {"label": " / ".join(d["label"] for d in deities), "points": max(d["points"] for d in deities)}
+    return {**out, "field": None} if all("field" in d for d in deities) else out
+
+
 def _variants(category: str) -> list[dict]:
     conn = store.connect()
     out = []
@@ -208,11 +230,10 @@ def _variants(category: str) -> list[dict]:
         it = store.item(conn, slug)
         if not it:
             continue
-        deity = {}
-        for label, v in (it.get("fixed") or {}).items():
-            if label in I.DEITY_LABELS:
-                deity = {"label": label, "field": I.DEITY_LABELS[label], "points": I._numbers(v)[0]}
-        out.append({"slug": slug, "name": it["name"], "grade": it.get("grade"), "deity": deity, "icon": it.get("icon")})
+        deities = [{"label": label, "field": I.DEITY_LABELS[label], "points": I._numbers(v)[0]}
+                   for label, v in (it.get("fixed") or {}).items() if label in I.DEITY_LABELS]
+        out.append({"slug": slug, "name": it["name"], "grade": it.get("grade"), "deity": _joined(deities),
+                    "deities": deities, "icon": it.get("icon")})
     return out
 
 
@@ -239,7 +260,9 @@ def plan_arcana(ctx: PlanContext, inv: dict | None = None, enhance: int = ARCANA
         chances = pool.get("chances") or {s: 1.0 for s in pool.get("skills", [])}
         uniques = [v for v in _variants(cat) if v["grade"] == "Unique"] or _variants(cat)
         for v in uniques:
-            v["dps"] = deity_value(ctx, v["deity"].get("field"), v["deity"].get("points", 0))
+            v["dps"] = sum(deity_value(ctx, d.get("field"), d.get("points", 0)) for d in v.get("deities") or [])
+            v["set_gain"] = set_value(ctx, slot, v["name"])
+            v["dps"] += v["set_gain"]
         variant = max(uniques, key=lambda v: v["dps"]) if uniques else None
         rolls = BASE_ROLLS["Unique"] + enhance
         ideal, ideal_gain = _ideal(chances, values, rolls, cap)
@@ -271,6 +294,7 @@ def plan_arcana(ctx: PlanContext, inv: dict | None = None, enhance: int = ARCANA
                      "variant": variant and {"name": variant["name"], "deity": variant["deity"].get("label"),
                                              "icon": variant.get("icon"), "grade": variant.get("grade"),
                                              "points": variant["deity"].get("points"), "gain": variant["dps"],
+                                             "set_gain": variant.get("set_gain", 0.0),
                                              "other": [{"name": v["name"], "deity": v["deity"].get("label"),
                                                         "gain": v["dps"]} for v in uniques if v is not variant]},
                      "chase": [{"skill": s, "gain_per_level": g} for s, g in ranked[:4]],

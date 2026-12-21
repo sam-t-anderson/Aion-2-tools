@@ -6,9 +6,10 @@ How it finds things
     * the equipment universe is whatever metabot's category pages list
       (weapons, armor, accessories, arcana, theostones), so new items appear
       automatically.
-    * classes are discovered from the sitemap, so a new class shows up too, once
-      the calculator models it (``a2log.UNMODELLED_CLASSES``); a class whose kit
-      reads the data from before Season 2 keeps its copy (``BEFORE_SEASON_2``).
+    * classes are discovered from the sitemap: the calculator's eight and the
+      classes it scores for imported characters (``a2log.IMPORT_ONLY_CLASSES``,
+      the Brawler since 0.2.530); a class whose kit reads the data from before
+      Season 2 keeps its copy (``BEFORE_SEASON_2``).
 
 What it writes
     * items into the SQLite catalog (``db/store.py``)
@@ -27,7 +28,7 @@ import time
 import traceback
 from dataclasses import dataclass, field
 
-from ..combat.a2log import UNMODELLED_CLASSES
+from ..combat.a2log import IMPORT_ONLY_CLASSES
 from ..kit.base import valid_base_stats
 from ..kit.game_patches import BEFORE_SEASON_2, SEASON
 from ..paths import read_json, write_user_json
@@ -51,6 +52,43 @@ def no_stats(entry: dict) -> bool:
 def empty_item(item: dict) -> bool:
     """An item record with nothing read from its page: no name besides having no stats. A theostone has a name."""
     return no_stats(item) and not item.get("name")
+
+
+def heroic_unread(item: dict) -> bool:
+    """A Heroic item stored with no grade: the page's grade word, new with Season 2, was unknown until 0.2.548, so
+    the item had no category either and fitted no slot. Its page is read again."""
+    return not item.get("grade") and " is a Heroic " in (item.get("description") or "")
+
+
+def misread_pools(item: dict) -> bool:
+    """Skill pools that read the next class's section as skills: once metabot.gg listed the Brawler (December 2026),
+    every page read before 0.2.548 put its "5 skills · 20% each" and "up to Lv. 4" lines and its skills in the
+    Chanter's pool. Its page is read again."""
+    return any(re.match(r"\d+ skills?\b|up to Lv\.", s) for pool in (item.get("skill_pools") or {}).values()
+               for s in pool.get("skills") or [])
+
+
+def _page_text(name: str) -> bool:
+    """A pool entry that is page text, not a skill: a separator ("◆") or the heading after the table."""
+    return not re.search(r"[A-Za-z]", name) or name.startswith(metabot.POOL_ENDS)
+
+
+def clean_pools(item: dict) -> bool:
+    """Drop page text from an item's skill pools in place (True if anything went). An even chance a skill, which
+    counted the separator as a skill, is spread over the skills again."""
+    changed = False
+    for pool in (item.get("skill_pools") or {}).values():
+        skills = pool.get("skills") or []
+        keep = [x for x in skills if not _page_text(x)]
+        if len(keep) == len(skills):
+            continue
+        chances = {k: v for k, v in (pool.get("chances") or {}).items() if not _page_text(k)}
+        values = set(chances.values())
+        if keep and len(values) == 1 and abs(sum(chances.values()) - 1) > 0.02:
+            chances = {k: 1 / len(keep) for k in chances}
+        pool["skills"], pool["chances"] = keep, chances
+        changed = True
+    return changed
 
 
 @dataclass
@@ -78,6 +116,7 @@ class Sync:
         self.log = log or (lambda msg: None)
         self.db_path = db_path
         self.state = SyncState()
+        self.repaired_items: list[str] = []      # items the repair changed in place, for the files made from them
 
     # ----------------------------------------------------------------- utils
     def _say(self, phase: str, msg: str = "", done: int | None = None, total: int | None = None):
@@ -103,7 +142,7 @@ class Sync:
             pages = self._sitemaps(conn)
             changed_classes = self._classes(conn, pages)
             changed_items = self._items(conn, pages)
-            self._collections(conn, pages, changed_items)
+            self._collections(conn, pages, changed_items + self.repaired_items)
             if changed_classes:
                 self._say("loadouts", f"regenerating median loadouts for {len(changed_classes)} classes")
                 from ..loadouts import make_all
@@ -168,8 +207,46 @@ class Sync:
                     ref.update({slug: shipped[slug] for slug in gone})
                     write_user_json(ref, "global", "items.json")
                     self.state.changed["item_reference_repaired"] = len(gone)
+            self._repair_season_2(conn)
         except Exception as err:                 # a repair that cannot run leaves the data as it was
             self.state.errors.append(f"repair: {type(err).__name__}: {err}")
+
+    def _repair_season_2(self, conn) -> None:
+        """What syncs stored while metabot's Season 2 pages read wrong (fixed in 0.2.548): Heroic items without a grade
+        or a category and skill pools holding the Brawler's section are fetched again; separators in a pool go in
+        place, and an item stored without its facts (category, levels, enhance cap) takes them from its description;
+        titles without a Heroic one are read again, as the listing's Heroic titles were left out."""
+        import json
+        from ..paths import user_data
+        again, cleaned = [], []
+        for slug, data, lastmod in conn.execute("SELECT slug, data, lastmod FROM items").fetchall():
+            item = json.loads(data)
+            if heroic_unread(item) or misread_pools(item):
+                again.append(slug)
+                continue
+            changed = clean_pools(item)
+            if not item.get("meta") and metabot.description_facts(item):
+                # the facts table Season 2's pages dropped, from the stored description: no fetch
+                item["meta"] = metabot.description_facts(item)
+                item["category"] = item.get("category") or item["meta"]["Category"]
+                item["item_level"] = item.get("item_level") or int(item["meta"]["Item Level"])
+                changed = True
+            if changed:
+                cleaned.append((slug, item, lastmod))
+        if again:
+            with conn:
+                conn.executemany("UPDATE items SET lastmod=NULL WHERE slug=?", [(s,) for s in again])
+            self.state.changed["items_read_again"] = len(again)
+        if cleaned:
+            with conn:
+                for _slug, item, lastmod in cleaned:
+                    store.upsert_item(conn, item, lastmod)
+            self.repaired_items = [slug for slug, _, _ in cleaned]
+            self.state.changed["items_repaired_in_place"] = len(cleaned)
+        if (user_data() / "global" / "titles.json").exists():
+            if not any(t.get("grade") == "Heroic" for t in read_json("global", "titles.json")):
+                with conn:
+                    conn.execute("UPDATE pages SET fetched_at=0 WHERE url=?", (f"{metabot.BASE}/titles",))
 
     def _sitemaps(self, conn) -> dict[str, str]:
         self._say("sitemaps", "reading metabot sitemaps")
@@ -208,10 +285,11 @@ class Sync:
     def _classes(self, conn, pages: dict[str, str]) -> list[str]:
         urls = {u: m for u, m in pages.items() if re.fullmatch(r".*/en/aion-2/classes/[a-z]+", u)}
         listed = sorted(u.rsplit("/", 1)[-1] for u in urls) or list(metabot.CLASSES)
-        # Left out (0.2.516): a class the calculator does not model yet (the Brawler, whose page metabot.gg has listed
-        # since December 2026, would join the class picker on the data-driven kit, without the Rage and Rampage it
-        # plays by), and a class whose kit reads the data from before Season 2, which keeps the copy it has.
-        found = [c for c in listed if c not in UNMODELLED_CLASSES and c not in BEFORE_SEASON_2]
+        # Read: the calculator's classes and those it scores for imported characters (the Brawler since 0.2.530; a
+        # class metabot.gg lists that the calculator doesn't know is left out, 0.2.516). Left out too: a class whose kit
+        # reads the data from before Season 2, which keeps the copy it has.
+        known = set(metabot.CLASSES) | set(IMPORT_ONLY_CLASSES)
+        found = [c for c in listed if c in known and c not in BEFORE_SEASON_2]
         changed = []
         self._say("classes", f"{len(found)} classes", 0, len(found))
         for i, cls in enumerate(found):
@@ -289,7 +367,7 @@ class Sync:
         if any(re.match(r"(%s)-of-" % "|".join(metabot.ARCANA_SLOTS), s) for s in changed_items) or self.force:
             pools = {}
             for r in conn.execute("SELECT slug, data FROM items WHERE category IN "
-                                  "('Chalice','Parchment','Compass','Bell','Mirror')"):
+                                  "('Chalice','Parchment','Compass','Bell','Mirror','Scales')"):
                 if re.fullmatch(r"(%s)-of-[a-z]+" % "|".join(metabot.ARCANA_SLOTS), r[0]):
                     import json
                     p = json.loads(r[1]).get("skill_pools")

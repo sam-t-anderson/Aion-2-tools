@@ -22,12 +22,21 @@ of the pet.  This kit adds:
 Every damage number comes from ``data/global/classes/spiritmaster.json``; the
 pet cadence and basic-attack size — which the client does not spell out — live
 in :data:`TIMING` / :data:`ASSUME` so they are easy to tune against real logs.
+
+Season 2 (the 16 December 2026 update, 0.2.528): the summons come back every
+10 s; Dimensional Control needs no Spirit skill and, on a 30 s cooldown, doubles
+the Spirits' Combat Speed for 7 s; Spirit's Descent, 10 s on any summon, is All
+Element Damage Boost, doubles Elemental Fusion and multiplies Element
+Unification by 1.5; Spirit Revitalization shortens the Ancient Spirit's cooldown
+only; the Spirits' joint attacks and the skills deal their tooltips' elements.
 """
 from __future__ import annotations
 
+import re
+
 from ..sim.engine import EPS, Action
 from .base import Build, ClassData
-from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, spec_options  # noqa: F401
+from .common import Kit, add_stagger_skill, add_weave, fallback_to_generic, ms, press_before, spec_options  # noqa: F401
 
 __all__ = ["build_kit", "spec_options"]
 
@@ -38,7 +47,7 @@ SID = dict(
     SSTRIKE=16710000, SPROT=16720000, SDESCENT=16730000, CORRODE=16740000, SREVITAL=16750000,
     MFOCUS=16760000, COUNTER=16800000, SCOMMUNION=16770000, REVITAL=16790000, EUNIFY=16780000,
     KAISINEL=16360000, MAGICBLK=16260000, JDESTRUCT=16240000, ENHANCE=16190000,
-    ATERROR=16700000, SIPHON=16060000, ANCIENT=16250000,
+    ATERROR=16700000, SIPHON=16060000, ANCIENT=16250000, JCORRODE=16150000,
 )
 
 #: Action time in seconds at 0% Combat Speed.  Combustion, Jointstrike: Curse (0.2.307), the summons,
@@ -47,11 +56,10 @@ SID = dict(
 #: skills, and Soul's Cry and the stigmas have too few presses.
 TIMING = {
     "cold_shock": 0.85, "combustion": 0.50, "jointstrike_curse": 0.46, "soul_cry": 0.95,
+    "jointstrike_corrode": 0.35,  # 0.2.543: 27 recorded presses by 8 Spiritmasters in 3 fights
     "chain_followup": 0.55, "stigma": 1.00,
     "summon": 0.24, "dimensional_control": 0.36, "elemental_fusion": 0.34,
     "spirit_arrival": 0.30,       # summon press -> the Spirit uses its skill (recorded pet casts)
-    "dc_window": 1.0,             # how long a Spirit skill keeps Dimensional Control usable (recorded:
-                                  #   97% of presses within 1 s of a Spirit skill)
     "pet_skill_period": 3.0,      # the Spirit Skill Cooldown listed in the data
     "pet_swing": 0.5,             # a Spirit's basic-attack interval (recorded)
     "ancient_swing": 1.4,         # the Ancient Spirit's basic attacks spread over its 30 s (recorded: 21)
@@ -67,8 +75,9 @@ ASSUME = {
     "basics": {"FIRESP": 3.3, "EARTHSP": 1.9, "WINDSP": 2.3, "WATERSP": 0.85},
     "pet_basic_frac": 0.10,       # a Spirit basic attack vs its skill hit (recorded 0.06-0.15; was 0.35)
     "ancient_basic_frac": 0.19,   # an Ancient Spirit basic attack vs its skill hit (recorded 0.18-0.20)
-    "dc_delayed_frac": 0.36,      # Dimensional Control "Extra damage after 3s" vs its hit (recorded 0.35-0.38)
-    "fusion_delayed_frac": 0.24,  # Elemental Fusion "Extra damage after 3s" vs its hit (recorded 0.23-0.25)
+    "fusion_delayed_frac": 0.216,  # Elemental Fusion "Extra damage after 3s" vs its hit: recorded 0.23-0.25 (0.24),
+                                   #   less the 16 December notes' 10 %
+    "fusion_descent": 2.0,        # Elemental Fusion's 100 % more during Spirit's Descent, its delayed damage too
     "fusion_every": 4,            # Spirit skills per Four Elements -> Elemental Fusion
     "ancient_duration": 30.0,     # Ancient Spirit stigma: a 30s window of a much stronger pet
     "crit_rate": 0.60,
@@ -92,6 +101,12 @@ WEAVE = {
               "rapid_scattershot": 0.72},
     "per_press": 0.02,
 }
+
+#: Stigmas this kit reads from their tooltips (``fallback_to_generic``) that the recorded Spiritmasters press: the
+#: rotation takes them before Combustion (0.2.542). Flame Blessing is pressed in 7 of 13 recorded boss fights.
+#: Jointstrike: Corrode, pressed in 8 of 13, is the kit's own since 0.2.543 (``_build_stigmas``). Cursed Cloud, Cry of
+#: Terror and Seize Magic stay below, as no recorded Spiritmaster pressed them.
+PRESSED_FALLBACKS = ("flame_blessing",)
 
 #: The four summons: kit key, Spirit name, element.
 SPIRITS = (("FIRESP", "Fire", "fire"), ("EARTHSP", "Earth", "earth"), ("WATERSP", "Water", "water"),
@@ -143,9 +158,11 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
     # Element Unification: +Critical Damage on landing a Spirit skill, kept up by the pet. One stack since the 25
     # November 2026 patch, five times a stack's before (5.5% at level 1, +0.5% a level): the five stacks the model held
     # then come to the same (0.2.510)
+    eunify = 0.0
     if lv("EUNIFY") > 0:
         ev = cd.vals(SID["EUNIFY"], lv("EUNIFY"))
-        static["crit_dmg"] = static.get("crit_dmg", 0.0) + ev[0] / 100.0
+        eunify = ev[0] / 100.0
+        static["crit_dmg"] = static.get("crit_dmg", 0.0) + eunify
 
     # --- the Spirits ------------------------------------------------------------
     dc_f, dc_c = (dmg("DIMCTRL") if lv("DIMCTRL") > 0 else (0.0, 0.0))
@@ -161,13 +178,21 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
     # crit procs / DoT-rider passives (hooks)
     corrode = _proc(cd, lv, "CORRODE", 1, 2, None)
     counter = _proc(cd, lv, "COUNTER", 0, 1, None)
-    descent = _proc(cd, lv, "SDESCENT", 0, 1, None)
+    # Spirit's Descent since Season 2: All Element Damage Boost for 10 s on any summon (a proc's damage before),
+    # under which Element Unification counts 1.5 times
+    dv = cd.vals(SID["SDESCENT"], lv("SDESCENT")) if lv("SDESCENT") > 0 else []
+    descent_stats = {"elem_amp": float(dv[0]) / 100.0} if dv and isinstance(dv[0], (int, float)) else {}
+    if eunify:
+        descent_stats["crit_dmg"] = 0.5 * eunify
+    descent_time = next((ms(x) for x in dv if isinstance(x, dict)), 10.0)
+    # Spirit Revitalization since Season 2: a chance on hit to take time off the Ancient Spirit's cooldown only
+    rv = cd.vals(SID["SREVITAL"], lv("SREVITAL")) if lv("SREVITAL") > 0 else []
+    revital = (float(rv[0]) / 100.0, ms(rv[1])) if len(rv) > 1 and isinstance(rv[1], dict) else None
+    el = cd.damage_element
 
     def spirit_skill(sim, four=False):
-        """A Spirit used its skill: Dimensional Control opens briefly and an element is gained (the
-        Ancient Spirit grants Four Elements outright); none is gained while Four Elements is up."""
-        if dc_f:
-            sim.buff("dc_window", TIMING["dc_window"])
+        """A Spirit used its skill: an element is gained (the Ancient Spirit grants Four Elements outright); none is
+        gained while Four Elements is up."""
         if not fu_f or sim.has_buff("four_elements"):
             return
         pet = sim.kit_state.setdefault("spiritmaster_pet", {"elements": 0})
@@ -176,23 +201,22 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
             pet["elements"] = 0
             sim.buff("four_elements", _HELD)
 
-    def descend(sim, seconds):
-        # Spirit's Descent: the caster's hits can proc it for 10 s after a summon (30 s after the Ancient's)
-        cur = sim.buffs.get("spirit_descent")
-        if cur is None or cur.until < sim.t + seconds:
-            sim.buff("spirit_descent", seconds)
+    def descend(sim):
+        # Spirit's Descent: 10 s on any summon, the Ancient Spirit's too since Season 2 (30 s before)
+        if descent_stats:
+            cur = sim.buffs.get("spirit_descent")
+            if cur is None or cur.until < sim.t + descent_time:
+                sim.buff("spirit_descent", descent_time, dict(descent_stats))
 
     def hook(sim, t, info):
         if {"proc", "dot", "pet"} & set(info["tags"]):
             return
         if corrode and sim.proc("corrode", corrode[0] * ASSUME["crit_rate"], 1.0, t):
-            sim.hit("Corrode", corrode[1], corrode[2], tags=("proc",))
+            sim.hit("Corrode", corrode[1], corrode[2], element=el(SID["CORRODE"]), tags=("proc",))
         if counter and sim.has_debuff("curse", t) and sim.proc("countercurrent", counter[0], 1.0, t):
-            sim.hit("Consecutive Countercurrent", counter[1], counter[2], tags=("proc",))
-        if descent and sim.has_buff("spirit_descent", t):
-            boost = 1.5 if sim.has_buff("descent_boost", t) else 1.0     # Ancient Spirit level 10
-            if sim.proc("descent", min(1.0, descent[0] * boost), 1.0, t):
-                sim.hit("Spirit's Descent", descent[1], descent[2], mult=boost, tags=("proc",))
+            sim.hit("Consecutive Countercurrent", counter[1], counter[2], element=el(SID["COUNTER"]), tags=("proc",))
+        if revital and "ancient_spirit" in sim.actions and sim.proc("revitalization", revital[0], 1.0, t):
+            sim.reduce_cd("ancient_spirit", revital[1])
 
     def summon_action(key, label, element):
         f, c = dmg(key)
@@ -204,8 +228,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
         kb = ASSUME["pet_basic_frac"] * basics
 
         def use(sim):
-            sim.hit(name, f, c, element=element, tags=("pet",), mods=mods)
-            spirit_skill(sim)
+            # Dimensional Control's haste (Season 2): the Spirit acts twice as often while it lasts
+            for _ in range(2 if sim.has_buff("spirit_haste") else 1):
+                sim.hit(name, f, c, element=element, tags=("pet",), mods=mods)
+                spirit_skill(sim)
 
         def maybe_use(sim, frac):
             if sim.proc(f"{key.lower()}_follow_up", frac, 0.0, sim.t):
@@ -213,7 +239,8 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
 
         def summon_cast(sim, a):
             t0 = sim.t + TIMING["spirit_arrival"]
-            descend(sim, 10.0)
+            sim.kit_state["spiritmaster_spirit"] = label            # the Spirit that joins the joint attacks
+            descend(sim)
             sim.schedule(t0, lambda: use(sim))
             whole = int(follow)
             for i in range(1, whole + 1):
@@ -222,8 +249,13 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
                 sim.schedule(t0 + (whole + 1) * period, lambda: maybe_use(sim, follow - whole))
             if kb:
                 n = max(1, round(basics))
-                sim.hit(f"{label} Spirit (basic)", f * kb, c * kb, element=element, tags=("pet",), mods=mods,
-                        n=n, spread=TIMING["pet_swing"] * (n - 1), delay=TIMING["spirit_arrival"] + TIMING["pet_swing"])
+                first = TIMING["spirit_arrival"] + TIMING["pet_swing"]
+                haste = sim.buffs.get("spirit_haste")
+                until = haste.until if haste is not None else -1.0
+                # a basic attack that lands in Dimensional Control's haste comes twice
+                mults = [2.0 if sim.t + first + TIMING["pet_swing"] * i < until else 1.0 for i in range(n)]
+                sim.hit(f"{label} Spirit (basic)", f * kb, c * kb, element=element, tags=("pet",),
+                        mods=mods, n=n, spread=TIMING["pet_swing"] * (n - 1), delay=first, mults=mults)
         return Action(f"summon_{label.lower()}", name, SID[key], TIMING["summon"],
                       cooldown=cd.cd(SID[key], lv(key)), mp=cd.mp(SID[key], lv(key)) * (0.5 if has(key, 1) else 1.0),
                       element=element, on_cast=summon_cast)
@@ -233,25 +265,29 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
             A[f"summon_{label.lower()}"] = summon_action(key, label, element)
 
     if dc_f:
-        dc_mods = {"multihit": 0.5} if has("DIMCTRL", 3) else None
+        # Season 2: no Spirit skill needed, a 30 s cooldown, and the Spirits' Combat Speed doubled for 7 s on use (9 s
+        # with its level-8 option, which was "Extra damage after 3s"); its level-8 Multi-Hit option is skill Accuracy
+        dcv = cd.vals(SID["DIMCTRL"], max(1, lv("DIMCTRL")))
+        haste = next((ms(x) for x in reversed(dcv) if isinstance(x, dict)), 7.0) + (2.0 if has("DIMCTRL", 2) else 0.0)
 
         def dc_cast(sim, a):
-            sim.buff("dc_window", 0.0)                    # spent
-            sim.hit("Dimensional Control", dc_f, dc_c, mods=dc_mods)
-            if has("DIMCTRL", 2):
-                k = ASSUME["dc_delayed_frac"]
-                sim.hit("Dimensional Control (delayed)", dc_f * k, dc_c * k, delay=3.0)
+            sim.hit("Dimensional Control", dc_f, dc_c, element=el(SID["DIMCTRL"]))
+            sim.buff("spirit_haste", haste)
             sim.gain_mp(100)
         A["dimensional_control"] = Action("dimensional_control", "Dimensional Control", SID["DIMCTRL"],
-                                          TIMING["dimensional_control"], requires=("dc_window",), on_cast=dc_cast)
+                                          TIMING["dimensional_control"], cooldown=cd.cd(SID["DIMCTRL"], lv("DIMCTRL")),
+                                          on_cast=dc_cast)
 
     if fu_f:
         def fusion_cast(sim, a):
             sim.buff("four_elements", 0.0)                # spent
-            sim.hit("Elemental Fusion", fu_f, fu_c)
+            # 100 % more during Spirit's Descent since Season 2, the delayed damage too
+            mult = ASSUME["fusion_descent"] if sim.has_buff("spirit_descent") else 1.0
+            sim.hit("Elemental Fusion", fu_f, fu_c, element=el(SID["FUSION"]), mult=mult)
             if has("FUSION", 2):
                 k = ASSUME["fusion_delayed_frac"]
-                sim.hit("Elemental Fusion (delayed)", fu_f * k, fu_c * k, delay=3.0)
+                sim.hit("Elemental Fusion (delayed)", fu_f * k, fu_c * k, element=el(SID["FUSION"]), mult=mult,
+                        delay=3.0)
             if has("FUSION", 5) and sim.proc("four_elements_regain", 0.25, 0.0, sim.t):
                 sim.buff("four_elements", _HELD)
         A["elemental_fusion"] = Action("elemental_fusion", "Elemental Fusion", SID["FUSION"],
@@ -284,15 +320,14 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
     curse_dur = ms(jv[4]) if len(jv) > 4 and isinstance(jv[4], dict) else 5.0
     cu_f = float(jv[2][0]) / max(1.0, curse_dur)        # client value is the total; spread per tick
     cu_c = float(jv[2][1]) / 100.0 / max(1.0, curse_dur)
-    join_f, join_c = (float(jv[7][0]), float(jv[7][1]) / 100.0) if len(jv) > 7 and isinstance(jv[7], list) else (0.0, 0.0)
+    curse_joins = _joints(cd, SID["CURSE"], jv)
 
     def curse_cast(sim, a):
         tags = ("crit", "noparry") if has("CURSE", 5) else ()
         mods = {"multihit": 0.5} if has("CURSE", 2) else None
-        sim.hit("Jointstrike: Curse", jc_f, jc_c, tags=tags, mods=mods)
-        if join_f:
-            sim.hit("Jointstrike: Curse (Spirit)", join_f, join_c, element="water", tags=("pet",))
-        sim.dot("curse", "Curse", cu_f, cu_c, 1.0, curse_dur)
+        sim.hit("Jointstrike: Curse", jc_f, jc_c, element=el(SID["CURSE"]), tags=tags, mods=mods)
+        _join(sim, "Jointstrike: Curse (Spirit)", curse_joins)
+        sim.dot("curse", "Curse", cu_f, cu_c, 1.0, curse_dur, element=el(SID["CURSE"]))
     A["jointstrike_curse"] = Action("jointstrike_curse", "Jointstrike: Curse", SID["CURSE"],
                                     TIMING["jointstrike_curse"], cooldown=cd.cd(SID["CURSE"], lv("CURSE")) - (2 if has("CURSE", 4) else 0),
                                     mp=cd.mp(SID["CURSE"], lv("CURSE")), on_cast=curse_cast)
@@ -301,7 +336,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
 
     def soulcry_cast(sim, a):
         mods = {"multihit": 0.5} if has("SOULCRY", 1) else None
-        sim.hit("Soul's Cry", sc_f, sc_c, mods=mods)
+        sim.hit("Soul's Cry", sc_f, sc_c, element=el(SID["SOULCRY"]), mods=mods)
     A["soul_cry"] = Action("soul_cry", "Soul's Cry", SID["SOULCRY"], TIMING["soul_cry"],
                            cooldown=cd.cd(SID["SOULCRY"], lv("SOULCRY")) - (10 if has("SOULCRY", 4) else 0),
                            mp=cd.mp(SID["SOULCRY"], lv("SOULCRY")), on_cast=soulcry_cast)
@@ -312,27 +347,32 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
         every = 5 if st("ANCIENT", 15) else 7
         kb = ASSUME["ancient_basic_frac"]
 
+        anc_el = el(SID["ANCIENT"])
+
         def ancient_skill(sim, name):
-            sim.hit(name, anc_f, anc_c, mult=anc_mult, tags=("pet",))
+            sim.hit(name, anc_f, anc_c, element=anc_el, mult=anc_mult, tags=("pet",))
             spirit_skill(sim, four=True)
 
         def ancient_basic(sim, i, end):
             if sim.t > end + EPS:
                 return
-            sim.hit("Ancient Spirit (basic)", anc_f * kb, anc_c * kb, mult=anc_mult, tags=("pet",))
+            sim.hit("Ancient Spirit (basic)", anc_f * kb, anc_c * kb, element=anc_el, mult=anc_mult, tags=("pet",))
             if i % every == 0:
                 ancient_skill(sim, "Ancient Spirit Skill")
-            sim.schedule(sim.t + TIMING["ancient_swing"], lambda: ancient_basic(sim, i + 1, end))
+            swing = TIMING["ancient_swing"] / (2.0 if sim.has_buff("spirit_haste") else 1.0)   # Dimensional Control
+            sim.schedule(sim.t + swing, lambda: ancient_basic(sim, i + 1, end))
 
         def ancient_cast(sim, a):
             t0, end = sim.t + TIMING["spirit_arrival"], sim.t + ASSUME["ancient_duration"]
-            descend(sim, ASSUME["ancient_duration"])
-            if st("ANCIENT", 10):
-                sim.buff("descent_boost", ASSUME["ancient_duration"])
+            sim.kit_state["spiritmaster_ancient_until"] = end        # it joins the joint attacks while it stays
+            descend(sim)
             sim.schedule(t0, lambda: ancient_skill(sim, a.name))
             sim.schedule(t0 + TIMING["ancient_swing"], lambda: ancient_basic(sim, 1, end))
+        # its level-10 option takes 30 s off its cooldown since Season 2 (1.5 times Spirit's Descent before)
         A["ancient_spirit"] = Action("ancient_spirit", cd.skills[SID["ANCIENT"]]["name"], SID["ANCIENT"],
-                                     TIMING["stigma"], cooldown=cd.cd(SID["ANCIENT"], build.stigmas[SID["ANCIENT"]]),
+                                     TIMING["stigma"],
+                                     cooldown=cd.cd(SID["ANCIENT"], build.stigmas[SID["ANCIENT"]])
+                                     - (30.0 if st("ANCIENT", 10) else 0.0),
                                      mp=cd.mp(SID["ANCIENT"], build.stigmas[SID["ANCIENT"]]), on_cast=ancient_cast)
 
     # ------------------------------------------------------------- stigmas
@@ -346,11 +386,42 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
     # (an unlevelled one is left out on purpose); the generic reading must not re-add them.
     pet_ids = {SID[k] for k in ("FIRESP", "WATERSP", "EARTHSP", "WINDSP", "DIMCTRL", "FUSION", "ANCIENT")}
     fallback_to_generic(A, policy, build, cd, notes, exclude=pet_ids)
+    # Flame Blessing, read from its tooltip, comes before Combustion, which is pressed whenever nothing else is ready:
+    # below it, it never came up (before 0.2.542), and the recorded Spiritmasters press it (``PRESSED_FALLBACKS``)
+    press_before(policy, PRESSED_FALLBACKS, "combustion")
     add_weave(A, WEAVE, cs_f, cs_c, mp=100 * (1.2 if has("COLD", 1) else 1.0), element="water", skip=("cold_shock",))
     essential = tuple(k for k in policy if k == "dimensional_control" or k == "elemental_fusion"
                       or k.startswith("summon_"))
     return Kit(actions=A, hooks=[hook], cond_mods=[], static=static, policy=policy,
                filler=filler, notes=notes, levels=L, essential=essential)
+
+
+#: A joint attack's Spirits and the element each one's hit deals.
+_JOINT_ELEMENT = {"Fire": "fire", "Water": "water", "Earth": "earth", "Wind": "wind", "Ancient": "earth"}
+
+
+def _joints(cd: ClassData, sid: int, vals: list) -> dict:
+    """{Spirit: (flat, coefficient, element)} of a joint attack, from where its tooltip names each Spirit's value
+    ("Fire: <chat_combat>{5}-{6}</> AoE damage"; Season 2 put two values ahead of them in Jointstrike: Curse)."""
+    out = {}
+    for name, idx in re.findall(r"(Fire|Water|Earth|Wind|Ancient): <chat_combat>\{(\d+)\}", cd.skills[sid].get("tip") or ""):
+        i = int(idx)
+        if i < len(vals) and isinstance(vals[i], list):
+            out[name] = (float(vals[i][0]), float(vals[i][1]) / 100.0, _JOINT_ELEMENT[name])
+    return out
+
+
+def _join(sim, source: str, joins: dict) -> None:
+    """The joint hit of the Spirit present: the Ancient Spirit while it stays, else the one summoned last (the Water
+    Spirit's before any summon)."""
+    if not joins:
+        return
+    if sim.kit_state.get("spiritmaster_ancient_until", -1.0) > sim.t and "Ancient" in joins:
+        name = "Ancient"
+    else:
+        name = sim.kit_state.get("spiritmaster_spirit", "Water")
+    f, c, element = joins.get(name) or joins.get("Water") or next(iter(joins.values()))
+    sim.hit(source, f, c, element=element, tags=("pet",))
 
 
 def _proc(cd, lv, key, chance_idx, dmg_idx, icd_idx):
@@ -375,33 +446,79 @@ def _build_stigmas(A, build, cd, stig, st, notes):
                              cooldown=cd.cd(SID["ENHANCE"], build.stigmas[SID["ENHANCE"]]),
                              on_cast=lambda sim, a, s=amp: sim.buff("enhance", 10.0, {"amp": s}))
 
+    if stig("JCORRODE"):
+        _corrode(A, build, cd)
+
     for key in ("SIPHON", "MAGICBLK", "JDESTRUCT", "ATERROR"):
         if not stig(key):
             continue
         akey = key.lower()
-        # Jointstrike: Destructive Attack bundles its own hit with the Water spirit-join hit
+        # Jointstrike: Destructive Attack bundles its own hit with the joint hit of the Spirit present (its tooltip
+        # lists one a Spirit; the kit read the Fire Spirit's as the Water Spirit's before 0.2.528)
         f, c = sdmg(key)
-        join = sdmg(key, 2) if key == "JDESTRUCT" else None   # Water idx for the coordinated assault
+        joins = _joints(cd, SID[key], cd.vals(SID[key], build.stigmas[SID[key]])) if key == "JDESTRUCT" else None
+        element = cd.damage_element(SID[key])
 
-        def nuke(sim, a, key=key, f=f, c=c, join=join):
+        def nuke(sim, a, key=key, f=f, c=c, joins=joins, element=element):
             tags = ("crit",) if (key == "JDESTRUCT" and st("JDESTRUCT", 15)) else ()
-            sim.hit(a.name, f, c, tags=tags)
-            if join:
-                sim.hit(a.name + " (Spirit)", join[0], join[1], element="water")
+            sim.hit(a.name, f, c, element=element, tags=tags)
+            if joins:
+                _join(sim, a.name + " (Spirit)", joins)
             if key == "ATERROR" and st("ATERROR", 5):
                 sim.buff("assault_terror", 5.0, {"attack_pct": 0.20})
+        # Assault Terror: cooldown reduction no longer applies and its skill speed is 50 % higher (Season 2)
+        assault = key == "ATERROR"
         A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
                          cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
                          mp=cd.mp(SID[key], build.stigmas[SID[key]]),
-                         skill_speed=0.2 if (key == "SIPHON" and st("SIPHON", 5)) else 0.0, on_cast=nuke)
+                         skill_speed=0.5 if assault else (0.2 if (key == "SIPHON" and st("SIPHON", 5)) else 0.0),
+                         affected_by_cdr=not assault, on_cast=nuke)
+
+
+def _corrode(A, build, cd):
+    """Jointstrike: Corrode by hand (0.2.543; read from its tooltip before, which took its hit and burn only): "deals
+    {0}-{1} Fire damage ..., inflicting Corrode for {2}. Corrode: Increases damage taken from the Spirit by 10% and deals
+    {3}-{4} Fire Damage over Time every 1s. The Spirit joins for a coordinated assault." Its hit; Corrode's burn, its
+    total over the tooltip's time a tick a second; the Spirit's hits taking 10 % more while Corrode lasts
+    (``vuln_pet``), 25 % from level 5 ("+15% extra damage taken from Spirit during Corrode"); and the joint hit of the
+    Spirit present, as Jointstrike: Destructive Attack's, on the corroded target. Level 20's "+10s Corrode effect
+    duration" lengthens the burn and the bonus. A press takes the recorded 0.35 s (``TIMING``)."""
+    sid = SID["JCORRODE"]
+    level = build.stigmas[sid]
+    v = cd.vals(sid, level)
+    hit_f, hit_c = float(v[0][0]), float(v[0][1]) / 100.0
+    base = ms(v[2])
+    lasts = base
+    tick_f, tick_c = float(v[3][0]) / base, float(v[3][1]) / 100.0 / base
+    m = re.search(r"damage taken from the Spirit by (\d+)%", re.sub(r"<[^>]+>", "", cd.skills[sid].get("tip") or ""))
+    taken = float(m.group(1)) / 100.0 if m else 0.0
+    for spec in cd.skills[sid].get("specs") or []:
+        if spec["unlock"] > level:
+            continue
+        if mo := re.fullmatch(r"\+(\d+)% extra damage taken from Spirit during Corrode", spec["text"]):
+            taken += float(mo.group(1)) / 100.0
+        elif mo := re.fullmatch(r"\+(\d+)s Corrode effect duration", spec["text"]):
+            lasts += float(mo.group(1))
+    joins = _joints(cd, sid, v)
+    element = cd.damage_element(sid)
+
+    def cast(sim, a):
+        sim.hit(a.name, hit_f, hit_c, element=element)
+        sim.dot("jointstrike_corrode", "Jointstrike: Corrode (Corrode)", tick_f, tick_c, 1.0, lasts, element=element)
+        sim.debuff("jointstrike_corrode_spirit", lasts, {"vuln_pet": taken})
+        _join(sim, a.name + " (Spirit)", joins)        # the Spirit joins in on a target already corroded
+    # The key the tooltip reading gave it, so a rotation saved before 0.2.543 keeps pressing it.
+    A["jointstrike_corrode"] = Action("jointstrike_corrode", cd.skills[sid]["name"], sid, TIMING["jointstrike_corrode"],
+                                      cooldown=cd.cd(sid, level), mp=cd.mp(sid, level), element=element, on_cast=cast)
 
 
 def _policy(actions: dict, filler: str) -> list:
     # Dimensional Control's window is brief and an element is lost while Four Elements waits, so both
-    # come before the summons that feed them.
+    # come before the summons that feed them. Jointstrike: Corrode comes just before the summons too, so
+    # their Spirits' skills land while their damage taken is up (0.2.543).
     order = ["rapid_scattershot", "ancient_spirit", "enhance", "siphon", "magicblk", "jdestruct", "aterror",
-             "dimensional_control", "elemental_fusion", "summon_fire", "summon_earth", "summon_water",
-             "summon_wind", "jointstrike_curse", "soul_cry", "combustion"]
+             "dimensional_control", "elemental_fusion", "jointstrike_corrode", "summon_fire", "summon_earth",
+             "summon_water", "summon_wind", "jointstrike_curse", "soul_cry", "combustion"]
     pol = [k for k in order if k in actions]
     pol.append(filler)
     return pol

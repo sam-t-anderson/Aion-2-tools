@@ -6,20 +6,25 @@ none of what makes it work.  This kit encodes:
 * **Back-attack positioning.**  The Assassin fights behind the boss, so Rear
   Smite's Back Attack Boost, Ambush's +30% and Triniel's Dagger's +30% apply
   (tunable via :data:`ASSUME` ``back_attack``).
-* **The Insignia combo system.**  Savage Roar / Savage Fang / Shadowstep engrave
-  Insignias; Insignia Explosion consumes them and scales with the stack count
-  (modeled at the assumed stack level).
+* **The Insignia combo system.**  Since Season 2 (0.2.519) the Insignias are the Assassin's own, up to five for
+  15 s: Savage Back Kick (Savage Roar's chain) gains one a press, Savage Fang five on use, Shadowstep's level-10
+  option one, each Exploit Weakness clone one. Insignia Explosion spends them and hits for the count it spends
+  (110 % of its base at one, 250 % at five); five at once reset Heart Gore's cooldown.
+* **Bloodlust** (Season 2): Ambush and Savage Fang's level-5 option give it for 7 s, up to three stacks of +2 % Double
+  Chance; Heart Gore deals 80 % more while it lasts.
 * **Crit payoffs.**  Exploit Weakness (+Critical Hit, +Attack proc) and Assault
-  Stance (+Critical Damage) feed Heart Gore, the low-cooldown crit-triggered hit.
+  Stance (+Critical Damage) feed Heart Gore, the crit-triggered hit, three casts a cooldown since Season 2.
 * **Apply Poison** damage-over-time and the **Ambush Stance** on-move proc.
 * Self crowd control (Shadowstrike stun) gating **Shadow Fall**.
-* **Illusive Clone**: no Heart Gore cooldown while it lasts, and its tooltip's share of every active skill's hit
-  echoed as the clone's damage, besides the clone's own hits.
+* **Illusive Clone**: its tooltip's share of every active skill's hit echoed as the clone's damage, besides the
+  clone's own hits (it no longer removes Heart Gore's cooldown since Season 2).
 
 Every damage number comes from ``data/global/classes/assassin.json``; only the
 things the client does not expose live in :data:`TIMING` / :data:`ASSUME`.
 """
 from __future__ import annotations
+
+import re
 
 from ..sim.engine import Action
 from .base import Build, ClassData
@@ -50,23 +55,28 @@ TIMING = {
     "shadow_fall": 0.95, "insignia_explosion": 0.42, "chain_followup": 0.50, "stigma": 0.31,
     "storm_rampage": 3.71,        # the presses of a stagger, 19.0 hits at 0.182 s each (0.2.380; docs/methodology.md
                                   #   "Storm Rampage and Flame Scattershot from the recordings"; 4.8 before)
-    "roar_chain": 1.5,            # Savage Back Kick then Savage Smash pressed after Savage Roar: 1.13 s recorded
-                                  #   at 31 % Combat Speed from the Roar's hit to the Smash's (0.2.368)
+    "roar_chain": 0.75,           # Savage Back Kick pressed after Savage Roar. Back Kick then Savage Smash took 1.5 s
+                                  #   (1.13 s recorded at 31 % Combat Speed from the Roar's hit to the Smash's, 0.2.368);
+                                  #   Season 2 removed Savage Smash, and the kit takes half of that (0.2.519, an estimate)
 }
 
 ASSUME = {
     "back_attack": True,          # Assassin is positioned behind the boss
     "back_mult": 1.30,            # +30% from behind (Ambush, Triniel's Dagger)
     "boss_breakable": True,       # self-stun gates Shadow Fall
-    "insignia_stacks": 5,         # assume Insignia Explosion is used at full stacks
+    "insignia_duration": 15.0,    # an Insignia's seconds when no tooltip gives them (Season 2: 15 s, 10 s before)
+    "heart_gore_cooldown": 5.0,   # Season 2's data gives no cooldown for a skill its base lets cast several times (Heart
+                                  #   Gore, the Templar's Judgment); the patch notes change Heart Gore's casts (one to
+                                  #   three), not its cooldown, which was 5 s (0.2.519)
     "exploit_attack_uptime": 0.80,  # Exploit Weakness's +Attack proc on crit, averaged
     "chain_frac": 1.5,            # Dark Strike (Infiltrate chain); community parses put detected
                                   #   chains at ~1.4-1.9x, so 1.5 (was 0.85) class-wide
     # Measured (0.2.368) from one global Assassin's 51 recorded boss fights on the log server, 79 minutes of boss
     # time (docs/methodology.md "The Assassin from the log server's uploads"):
-    "roar_chain": ((0.30, 3.65), (0.71, 1.58)),
-                                  # Savage Back Kick and Savage Smash, the chain steps after Savage Roar: each
-                                  #   step's hit against one Savage Roar hit, and its hits per Savage Roar cast
+    "roar_chain": ((0.30, 3.65),),
+                                  # Savage Back Kick, the chain step after Savage Roar: its hit against one Savage Roar
+                                  #   hit, and its hits per Savage Roar cast (Savage Smash, 0.71 and 1.58, went with
+                                  #   Season 2)
     # Storm Rampage, usable only on a staggered boss: pressed back to back once the opening skills are out, one train
     # of presses a stagger (0.2.380; 6 Assassins, 95 staggers, every fight counted once over its uploads):
     "storm_rampage_hits": 19.0,   # hits a stagger; the hits of a fifth that follow each one inside an Illusive Clone
@@ -83,13 +93,11 @@ ASSUME = {
                                   #   Attack hits, 0.9 % (0.007 and 0.011 captured); 14-27 % of their damage lands
                                   #   outside the windows, which the kit leaves out
     "exploit_clone_hits": 1.55,   # hits per Exploit Weakness clone proc (bursts of one to four)
-    "heart_gore_recast": 0.73,    # at 0 % Combat Speed: with its cooldown gone Heart Gore came back 0.56 s after
-                                  #   the previous press (median, at the recorded 31 % Combat Speed)
     # Quick Slice basic-attack combo, measured from a community L45 assassin parse (0.2.256):
     "swift_frac": 0.67,           # Quick Slice -> Swift Slice combo step (~0.67x the base)
     "breaking_frac": 0.76,        # Quick Slice -> Breaking Slice combo step (~0.76x the base)
-    "savage_roar_cadence": 8.0,   # one Savage Roar press per 8 s of boss time (in bursts 2.3 s apart): it keeps
-                                  #   the Insignia up and opens its chain, and is not the filler (0.2.368)
+    "savage_roar_cadence": 8.0,   # one Savage Roar press per 8 s of boss time (in bursts 2.3 s apart): it opens its
+                                  #   chain, which gains an Insignia since Season 2, and is not the filler (0.2.368)
 }
 
 #: The basic-attack chain's three steps (name, share of the woven steps, damage per press against
@@ -139,6 +147,10 @@ def storm_slice(build: Build, cd: ClassData, cast: float = 0.5) -> Action | None
 
     return Action("storm_slice", "Storm Slice", STORM_SLICE_SID, cast, cooldown=cooldown, affected_by_cdr=False,
                   targets=4, reach=4.0, control=3.0, on_cast=on_cast)
+
+
+def _spec_text(cd: ClassData, sid: int, idx: int) -> str:
+    return next((x.get("text") or "" for x in cd.skills[sid].get("specs") or [] if x["id"] == sid + 10 * idx), "")
 
 
 def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
@@ -209,16 +221,58 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
         de_f, de_c = float(dv[0][0]), float(dv[0][1]) / 100.0
         de_win, de_icd = float(dv[2]) / 100.0, ms(dv[3]) if len(dv) > 3 else 1.0
 
+    # The Insignias (Season 2: the Assassin's own, up to five, each gain renewing them for 15 s, the duration Exploit
+    # Weakness's tooltip gives its clones' Insignia) and Bloodlust (Ambush's tooltip: 7 s, up to three stacks, +2 %
+    # Double Chance a stack, renewed by each gain). Both are counted in the simulation's kit state; the "insignia" buff
+    # lets Insignia Explosion be pressed while any is up (0.2.519).
+    ins_dur = ASSUME["insignia_duration"]
+    if lv("EXPLOIT") > 0 and len(ev) > 7 and isinstance(ev[7], dict):
+        ins_dur = ms(ev[7])
+
+    def insignias(sim):
+        count, until = sim.kit_state.get("insignia", (0, 0.0))
+        return count if until > sim.t else 0
+
+    def gain_insignias(sim, n):
+        sim.kit_state["insignia"] = (min(5, insignias(sim) + n), sim.t + ins_dur)
+        sim.buff("insignia", ins_dur)
+
+    def spend_insignias(sim, keep):
+        n = insignias(sim)
+        left = min(n, keep)
+        sim.kit_state["insignia"] = (left, sim.kit_state["insignia"][1] if left else sim.t)
+        if not left:
+            sim.buff("insignia", 0.0)
+        return n
+
+    bv = cd.vals(SID["AMBUSH"], max(1, lv("AMBUSH")))
+    bl = (ms(bv[2]), float(bv[3]) / 100.0) if len(bv) > 3 and isinstance(bv[2], dict) else None
+    bl_tip = cd.skills[SID["AMBUSH"]].get("tip") or ""
+    bl_max = int(m.group(1)) if (m := re.search(r"Up to (\d+) Bloodlust stacks", bl_tip)) else 3
+
+    def bloodlust(sim, seconds=None):
+        if bl is None:
+            return
+        stacks, until = sim.kit_state.get("bloodlust", (0, 0.0))
+        stacks = min(bl_max, (stacks if until > sim.t else 0) + 1)
+        lasts = bl[0] if seconds is None else seconds
+        sim.kit_state["bloodlust"] = (stacks, sim.t + lasts)
+        sim.buff("bloodlust", lasts, {"double": bl[1] * stacks})
+
     # Apply Poison DoT + Ambush Stance on-move proc (hooks) -------------------
     po_f = po_c = po_ticks = 0.0
     po_chance = po_icd = 0.0
     if lv("POISON") > 0:
         pv = cd.vals(SID["POISON"], lv("POISON"))
-        po_chance, po_icd = float(pv[0]) / 100.0, ms(pv[5])
-        dur = ms(pv[2])
+        # its chance first, then the Poison's duration (the first time), its damage (the first pair) and the cooldown
+        # (the last time): Season 2 put three values ahead of the duration (Potion and HP absorption cuts; 0.2.519)
+        times = [ms(x) for x in pv if isinstance(x, dict)]
+        pair = next(x for x in pv if isinstance(x, list))
+        po_chance, po_icd = float(pv[0]) / 100.0, times[-1]
+        dur = times[0]
         po_ticks = max(1.0, dur)       # one tick per second
         # the client lists the value as the total over the duration; spread per tick
-        po_f, po_c = float(pv[3][0]) / po_ticks, float(pv[3][1]) / 100.0 / po_ticks
+        po_f, po_c = float(pair[0]) / po_ticks, float(pair[1]) / 100.0 / po_ticks
         po_dur = dur
     am_chance = am_f = am_c = am_icd = 0.0
     if lv("AMBSTANCE") > 0:
@@ -242,80 +296,91 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
             if sim.proc("exploit_clones", ec_chance * boost * p, ec_icd, t):
                 k = ASSUME["exploit_clone_hits"]
                 sim.hit("Exploit Weakness", ec_f * k, ec_c * k, n=2, tags=("proc",))
+                gain_insignias(sim, 1)    # "each clone ... grants 1 Insignia": one a proc (Season 2)
 
     # ----------------------------------------------------------------- actives
     qs_f, qs_c = dmg("QS")
 
+    def skill_crit(sim, share):
+        """An option's "+N% skill Critical Hit": N % more of the Critical Hit stat on the skill's hits."""
+        return {"crit": share * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))}
+
     def qs_cast(sim, a):
-        tags = ("crit", "noparry") if has("QS", 5) else ()
-        mods = {"multihit": 0.5} if has("QS", 3) else None
-        sim.hit("Quick Slice", qs_f, qs_c, tags=tags, mods=mods)
+        # Season 2: Lv 16 "Ignores Block and Evasion" (a certain Critical Hit as well before), Lv 12 "+30% skill
+        # Critical Hit" (it took 1 s off Insignia Explosion's cooldown before), on the combo's three hits (0.2.519)
+        tags = ("noparry",) if has("QS", 5) else ()
+        mods = dict(skill_crit(sim, 0.30)) if has("QS", 4) else {}
+        if has("QS", 3):
+            mods["multihit"] = 0.5
+        sim.hit("Quick Slice", qs_f, qs_c, tags=tags, mods=mods or None)
         # Quick Slice is the first step of the melee combo string; Swift Slice and
         # Breaking Slice follow from it (together ~13% of real damage, previously dropped).
         sw = ASSUME["swift_frac"]
         br = ASSUME["breaking_frac"]
-        sim.hit("Swift Slice", qs_f * sw, qs_c * sw, tags=tags)
-        sim.hit("Breaking Slice", qs_f * br, qs_c * br, tags=tags)
+        crit = skill_crit(sim, 0.30) if has("QS", 4) else None
+        sim.hit("Swift Slice", qs_f * sw, qs_c * sw, tags=tags, mods=crit)
+        sim.hit("Breaking Slice", qs_f * br, qs_c * br, tags=tags, mods=crit)
         sim.gain_mp(100 * (1.2 if has("QS", 1) else 1.0))
-        if has("QS", 4):
-            sim.reduce_cd("insignia_explosion", 1.0)
     A["quick_slice"] = Action("quick_slice", "Quick Slice", SID["QS"], TIMING["quick_slice"],
                               on_cast=qs_cast, is_filler=True)
 
     ro_f, ro_c = dmg("ROAR")
 
     def roar_cast(sim, a):
-        sim.hit("Savage Roar", ro_f, ro_c, mult=1.12 if has("ROAR", 3) else 1.0)
-        sim.debuff("insignia", 10.0)
+        # Season 2: Lv 16 "+300 skill Accuracy and +30% skill Critical Hit" (the Accuracy is left out: the model takes
+        # Accuracy from the character's stats only); Lv 8 gains an Insignia only on a player (0.2.519)
+        crit = skill_crit(sim, 0.30) if has("ROAR", 5) else None
+        sim.hit("Savage Roar", ro_f, ro_c, mods=crit)
         if has("ROAR", 4):
             sim.reduce_cd("shadowstrike", 1.0)
-        # its chain, Savage Back Kick then Savage Smash, pressed after it (recorded 0.4 s and 1.2 s after the Roar);
-        # each step's hit is its ratio of a Roar hit, the per-hit flat add (Penetration) included on both sides
+        # its chain, Savage Back Kick, pressed after it (recorded 0.4 s after the Roar): its hit is its ratio of a Roar
+        # hit, the per-hit flat add (Penetration) included on both sides; since Season 2 it gains an Insignia, and
+        # Savage Smash, the second step, is gone
         add = sim.base.flat_add + sim.stat_mods(sim.t).get("flat_add", 0.0)
-        for (ratio, n), name, delay in zip(ASSUME["roar_chain"], ("Savage Back Kick", "Savage Smash"), (0.4, 1.2)):
-            sim.hit(name, (ratio * (ro_f + add) - add) * n, ro_c * ratio * n, n=max(1, round(n)), delay=delay, spread=0.3)
-    # Savage Roar engraves the Insignia and opens its chain; the recorded Assassin pressed it once per 8 s of boss
-    # time (in bursts 2.3 s apart), so it keeps a cadence rather than being the filler (Quick Slice's combo is).
+        for (ratio, n), name, delay in zip(ASSUME["roar_chain"], ("Savage Back Kick",), (0.4,)):
+            sim.hit(name, (ratio * (ro_f + add) - add) * n, ro_c * ratio * n, n=max(1, round(n)), delay=delay, spread=0.3,
+                    mods=crit)
+        gain_insignias(sim, 1)
+    # Savage Roar opens its chain, whose Savage Back Kick gains the Insignia; the recorded Assassin pressed it once per
+    # 8 s of boss time (in bursts 2.3 s apart), so it keeps a cadence rather than being the filler (Quick Slice's combo is).
     A["savage_roar"] = Action("savage_roar", "Savage Roar", SID["ROAR"], TIMING["savage_roar"] + TIMING["roar_chain"],
                               cooldown=ASSUME["savage_roar_cadence"],
                               skill_speed=0.2 if has("ROAR", 2) else 0.0, on_cast=roar_cast)
 
-    # Ambush (Back attack bonus)
+    # Ambush (Back attack bonus). Season 2: Bloodlust on use, and its Lv 8 option "+20% additional Back Attack damage
+    # increase" where it engraved two Insignias (0.2.519)
     am2_f, am2_c = dmg("AMBUSH")
+    am_back = back + (0.20 if has("AMBUSH", 1) and ASSUME["back_attack"] else 0.0)
 
     def ambush_cast(sim, a):
-        sim.hit("Ambush", am2_f, am2_c, mult=back)
-        if has("AMBUSH", 1):
-            sim.debuff("insignia", 10.0)
+        sim.hit("Ambush", am2_f, am2_c, mult=am_back)
+        bloodlust(sim)
     A["ambush"] = Action("ambush", "Ambush", SID["AMBUSH"], TIMING["ambush"],
                          cooldown=cd.cd(SID["AMBUSH"], lv("AMBUSH")), mp=cd.mp(SID["AMBUSH"], lv("AMBUSH")),
                          on_cast=ambush_cast)
 
-    # Heart Gore (crit-triggered; low cooldown). The recorded Assassin pressed it 19.5 times a minute for 28%
-    # of the damage (0.2.368): its Lv 16 effect resets the cooldown on a crit, and Illusive Clone removes it.
+    # Heart Gore (crit-triggered). Before Season 2 the recorded Assassin pressed it 19.5 times a minute for 28 % of the
+    # damage (0.2.368): its Lv 16 effect reset the cooldown on a crit, and Illusive Clone removed it. Season 2 (0.2.519):
+    # three casts a cooldown ("Can be used up to 3 consecutive times"; Lv 16 "+2 consecutive uses"), 80 % more damage
+    # while Bloodlust lasts, Lv 8 "+30% damage on landing a Back Attack"; an Insignia Explosion spending five
+    # Insignias resets the cooldown. The cooldown is 5 s (``heart_gore_cooldown``: Season 2's data gives none). Lv 8
+    # "Critical Hit on targets inflicted with Impact-type status" is left out: the kit tracks no Impact on the boss.
     hg_f, hg_c = dmg("HGORE")
-
-    def recast(sim):
-        """Heart Gore's wait with its cooldown gone, at the current Combat Speed."""
-        return ASSUME["heart_gore_recast"] / (1.0 + sim.base.combat_speed + sim.stat_mods(sim.t).get("combat_speed", 0.0))
+    hg_tip = cd.skills[SID["HGORE"]].get("tip") or ""
+    hg_casts = int(m.group(1)) if (m := re.search(r"up to (\d+) consecutive times", hg_tip)) else 1
+    if has("HGORE", 5) and (m := re.fullmatch(r"\+(\d+) consecutive uses?", _spec_text(cd, SID["HGORE"], 5).strip())):
+        hg_casts += int(m.group(1))
+    hg_lust = 1.0 + float(m.group(1)) / 100.0 if (m := re.search(r"Deals (\d+)% more damage while Bloodlust", hg_tip)) else 1.0
+    hg_back = 1.30 if has("HGORE", 2) and ASSUME["back_attack"] else 1.0
 
     def hgore_cast(sim, a):
         tags = ("multi",) if has("HGORE", 4) else ()
-        mods = None
-        if has("HGORE", 3):       # "Up to +20% Critical Hit when less targets hit": one target, the whole +20%
-            mods = {"crit": 0.20 * (sim.base.crit_stat + sim.stat_mods(sim.t).get("crit", 0.0))}
-        sim.hit("Heart Gore", hg_f, hg_c, tags=tags, mods=mods)
+        mult = hg_back * (hg_lust if sim.has_buff("bloodlust") else 1.0)
+        sim.hit("Heart Gore", hg_f, hg_c, mult=mult, tags=tags)
         sim.gain_mp(100)
-        if has("HGORE", 2):
-            sim.debuff("insignia", 10.0)
-        if sim.has_buff("illusive_clone"):
-            sim.ready["heart_gore"] = sim.t + recast(sim)
-        elif has("HGORE", 5):     # "Resets [Heart Gore] cooldown on landing a Critical Hit": the expected wait, the
-            extra = sim.stat_mods(sim.t).get("crit", 0.0) + (mods or {}).get("crit", 0.0)   # recast on a crit's share
-            p = crit_probability(sim.base, sim.target, extra=extra)
-            sim.ready["heart_gore"] = sim.t + p * recast(sim) + (1.0 - p) * (sim.ready["heart_gore"] - sim.t)
     A["heart_gore"] = Action("heart_gore", "Heart Gore", SID["HGORE"], TIMING["heart_gore"],
-                             cooldown=cd.cd(SID["HGORE"], lv("HGORE")), on_cast=hgore_cast)
+                             cooldown=cd.cd(SID["HGORE"], lv("HGORE")) or ASSUME["heart_gore_cooldown"],
+                             uses=hg_casts, on_cast=hgore_cast)
 
     # Shadowstrike (Stun -> gates Shadow Fall; +Critical Damage buff)
     sk_f, sk_c = dmg("SSTRIKE")
@@ -364,9 +429,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
     sf_cd = cd.cd(SID["SFALL"], lv("SFALL")) - (5 if has("SFALL", 3) else 0)
 
     def sfall_cast(sim, a):
-        sim.hit("Shadow Fall", sf_f, sf_c)
-        if has("SFALL", 2):
-            sim.debuff("insignia", 10.0)
+        sim.hit("Shadow Fall", sf_f, sf_c)      # its Lv 8 option is "+10m range" since Season 2 (it engraved three)
     A["shadow_fall"] = Action("shadow_fall", "Shadow Fall", SID["SFALL"], TIMING["shadow_fall"],
                               cooldown=sf_cd, mp=cd.mp(SID["SFALL"], lv("SFALL")),
                               requires=("incap",), on_cast=sfall_cast)
@@ -380,23 +443,33 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
     add_stagger_skill(A, build, cd, L, SID["STORM"], "storm_rampage", hits=ASSUME["storm_rampage_hits"],
                       hit=ASSUME["storm_rampage_hit"], cast=TIMING["storm_rampage"])
 
-    # Insignia Explosion (consumes Insignia; scales with stacks)
-    stacks = max(1, min(5, ASSUME["insignia_stacks"]))
+    # Insignia Explosion: spends the Assassin's Insignias and hits for the count it spends, its tooltip's damage for one
+    # to five (v[3], v[6], ... v[15]); Lv 8 keeps two of them; five at once reset Heart Gore's cooldown (Season 2), and it
+    # is pressed whenever one is up and its cooldown (5 s since Season 2, Lv 16 "-2s cooldown") allows (0.2.519)
     iv = cd.vals(SID["INSIG"], max(1, lv("INSIG")))
-    idx = 3 + 3 * (stacks - 1)          # 1 stack -> v[3], 5 stacks -> v[15]
-    ins_f, ins_c = (float(iv[idx][0]), float(iv[idx][1]) / 100.0) if idx < len(iv) else dmg("INSIG")
+    ins_keep = 2 if has("INSIG", 3) else 0
+    ins_cut = float(m.group(1)) if has("INSIG", 5) and (m := re.search(r"-(\d+)s cooldown", _spec_text(cd, SID["INSIG"], 5))) else 0.0
+    ins_resets = "Resets [Heart Gore] cooldown when 5 Insignias are consumed" in (cd.skills[SID["INSIG"]].get("tip") or "")
+
+    def ins_damage(n):
+        idx = 3 + 3 * (n - 1)
+        return (float(iv[idx][0]), float(iv[idx][1]) / 100.0) if 0 < n and idx < len(iv) else dmg("INSIG")
 
     def insig_cast(sim, a):
+        n = spend_insignias(sim, ins_keep)
+        f, c = ins_damage(max(1, n))
         mods = {"multihit": 0.5} if has("INSIG", 2) else None
-        sim.hit("Insignia Explosion", ins_f, ins_c, mods=mods)
+        sim.hit("Insignia Explosion", f, c, mods=mods)
+        if n >= 5 and ins_resets:
+            sim.reset_cd("heart_gore")
     A["insignia_explosion"] = Action("insignia_explosion", "Insignia Explosion", SID["INSIG"],
                                      TIMING["insignia_explosion"],
-                                     cooldown=cd.cd(SID["INSIG"], lv("INSIG")) - (3 if has("INSIG", 5) else 0),
+                                     cooldown=cd.cd(SID["INSIG"], lv("INSIG")) - ins_cut,
                                      mp=cd.mp(SID["INSIG"], lv("INSIG")), requires=("insignia",), on_cast=insig_cast)
 
     # ------------------------------------------------------------- stigmas
-    # Illusive Clone: for its duration Heart Gore has no cooldown and the clone "deals 20% of damage dealt as extra
-    # damage": every hit of an active skill is followed by a hit of a fifth of it (0.2.383; recorded 0.16 s after its
+    # Illusive Clone: for its duration the clone "deals 20% of damage dealt as extra damage" (until Season 2 Heart Gore
+    # had no cooldown meanwhile too): every hit of an active skill is followed by a hit of a fifth of it (0.2.383; recorded 0.16 s after its
     # hit at 0.20 of it, one to a hit, the woven basic steps', Storm Rampage's and the Savage Roar chain's too), never a
     # passive's proc or a damage-over-time tick. The game records the echo under the skill's own id; the model counts
     # it as the clone's (``as_source`` keeps the recorded attribution for comparisons with recorded fights).
@@ -417,11 +490,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
             sim.echo("Illusive Clone", ASSUME["clone_echo"], ic_dur)
             if st("ICLONE", 20):
                 sim.echo("Clone Attack", ASSUME["clone_attack_echo"], ic_dur)
-            sim.ready["heart_gore"] = min(sim.ready.get("heart_gore", sim.t), sim.t + recast(sim))
         A["illusive_clone"] = Action("illusive_clone", cd.skills[SID["ICLONE"]]["name"], SID["ICLONE"], TIMING["stigma"],
                                      cooldown=cd.cd(SID["ICLONE"], build.stigmas[SID["ICLONE"]]),
                                      mp=cd.mp(SID["ICLONE"], build.stigmas[SID["ICLONE"]]), on_cast=iclone_cast)
-    _build_stigmas(A, build, cd, stig, st, back, notes, lv)
+    _build_stigmas(A, build, cd, stig, st, back, notes, lv, gain_insignias, bloodlust)
 
     policy = _policy(A, filler)
     fallback_to_generic(A, policy, build, cd, notes)
@@ -430,16 +502,19 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
                filler=filler, notes=notes, levels=L)
 
 
-def _build_stigmas(A, build, cd, stig, st, back, notes, lv):
+def _build_stigmas(A, build, cd, stig, st, back, notes, lv, gain_insignias, bloodlust):
     def sdmg(key):
         v = cd.vals(SID[key], build.stigmas[SID[key]])
         f, c = v[0]
         return float(f), float(c) / 100.0
 
-    # Swift Contract: +Combat Speed buff; its Lv 10 and 15 effects raise two passives by half for the duration
+    # Swift Contract: +Combat Speed buff; its Lv 10 and 15 effects raise two passives by half for the duration, and since
+    # Season 2 its Lv 5 one gives +10 % Weapon Damage Boost (it cut the MP cost before; 0.2.519)
     if stig("SWIFT"):
         sv = cd.vals(SID["SWIFT"], build.stigmas[SID["SWIFT"]])
         stats = {"combat_speed": sv[0] / 100.0 + (0.10 if st("SWIFT", 20) else 0.0)}
+        if st("SWIFT", 5) and "Weapon Damage Boost" in _spec_text(cd, SID["SWIFT"], 1):
+            stats["weapon_amp"] = 0.10
         if st("SWIFT", 10) and lv("REAR") > 0:          # "x1.5 [Rear Smite] effect": its Back Attack and PvE Boost
             rv = cd.vals(SID["REAR"], lv("REAR"))
             stats["amp"] = 0.5 * ((rv[0] / 100.0 if ASSUME["back_attack"] else 0.0) + rv[1] / 100.0)
@@ -450,29 +525,41 @@ def _build_stigmas(A, build, cd, stig, st, back, notes, lv):
                             on_cast=lambda sim, a, s=stats: sim.buff("swift", ms(sv[1]) if isinstance(sv[1], dict) else 20.0,
                                                                      dict(s)))
 
+    # Season 2 (0.2.519): Savage Fang gains five Insignias on use (it engraved them on the target) and its Lv 5 option
+    # gives Bloodlust for 7 s; Shadowstep's Lv 10 option gains one Insignia on use (it engraved five); Triniel's Dagger's
+    # Lv 10 option is "+20% additional Back Attack damage increase" (it took 10 % off every cooldown on hit) and its Lv 15
+    # "-15s cooldown"; Assault Ambush takes no cooldown reduction and casts 50 % faster (every class's Assault skill).
     for key in ("TRINIEL", "SFANG", "SMOKE", "AAMBUSH", "SSTEP", "TSHADOW", "AERIAL"):
         if not stig(key):
             continue
         akey = key.lower()
         f, c = sdmg(key)
         behind = back if key in ("TRINIEL",) else 1.0
+        if key == "TRINIEL" and st("TRINIEL", 10) and ASSUME["back_attack"] and "Back Attack" in _spec_text(cd, SID[key], 2):
+            behind += 0.20
+        cooldown = cd.cd(SID[key], build.stigmas[SID[key]])
+        if key == "TRINIEL" and st("TRINIEL", 15) and _spec_text(cd, SID[key], 3).strip() == "-15s cooldown":
+            cooldown -= 15.0
+        assault = key == "AAMBUSH" and "Unaffected by cooldown reduction" in (cd.skills[SID[key]].get("tip") or "")
 
         def nuke(sim, a, key=key, f=f, c=c, behind=behind):
             tags = ()
             if (key == "SFANG" and st("SFANG", 20)) or (key == "TSHADOW" and st("TSHADOW", 15)):
                 tags = ("crit",)
             sim.hit(a.name, f, c, mult=behind, tags=tags)
-            if key == "TRINIEL" and st("TRINIEL", 10):   # "-10% all skill cooldowns on hit"
-                sim.reduce_cds_by_share(0.10)
-            if key in ("SFANG", "SSTEP"):
-                sim.debuff("insignia", 10.0)             # engrave Insignias
+            if key == "SFANG":
+                gain_insignias(sim, 5)
+                if st("SFANG", 5):
+                    bloodlust(sim, 7.0)
+            elif key == "SSTEP" and st("SSTEP", 10):
+                gain_insignias(sim, 1)
             if key == "SFANG" and st("SFANG", 15):
                 sim.buff("savage_fang", 10.0, {"amp": 0.10})
             elif key == "AAMBUSH" and st("AAMBUSH", 5):
                 sim.buff("assault_ambush", 5.0, {"attack_pct": 0.20})
-        A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"],
-                         cooldown=cd.cd(SID[key], build.stigmas[SID[key]]),
-                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke)
+        A[akey] = Action(akey, cd.skills[SID[key]]["name"], SID[key], TIMING["stigma"], cooldown=cooldown,
+                         mp=cd.mp(SID[key], build.stigmas[SID[key]]), on_cast=nuke,
+                         affected_by_cdr=not assault, skill_speed=0.5 if assault else 0.0)
 
 
 def _policy(actions: dict, filler: str) -> list:

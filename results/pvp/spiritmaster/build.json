@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 305,
  "dps": {
-  "pvp": 47910.86486716936,
-  "pvp_burst": 48909.316621089834
+  "pvp": 49176.63934839404,
+  "pvp_burst": 51089.1839441864
  },
- "score": 48410.0907441296,
+ "score": 50132.91164629022,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.13",
@@ -174,7 +174,7 @@
   },
   "loadout": "spiritmaster_l45_global_median",
   "loadout_fingerprint": "4aebfbb24e8a8e48b209cf0162d2b2e2678c96dc2337057bb4c50f7032f6e72a",
-  "data_fingerprint": "096af1098008afe891a80023ae7229ddf6e8ca24e80c368ffc09b22054f5866b",
+  "data_fingerprint": "09f5bc63e0c6319b47bae5b1d4502ce659f5d41dfdb4c3110e4bff1c8dce2554",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -187,18 +187,19 @@
   "calibration": "disabled",
   "note": "Common-loadout comparison using the highest server-reported resources for this class, pooled across available region/build contexts. Reports and allocated lower bounds are not verified game caps. Each scenario contributes 50% of modeled DPS. Scores compare only the same class, mode and scope. Personal gear, Genus and survival constraints are excluded. Best evaluated eligible candidate, not proof of a global optimum.",
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "07a80851beb6217704fe6b4f492b46eb934bd7900ff679e4c8cb53a7135ea08b"
+  "scope": "97dba537f4393d838bc51eb60c387b51fd79252ba6d6949f8ba18660352424b4"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
   "sp": {
+   "Soul's Cry": 10,
    "Elemental Fusion": 10,
    "Spirit Strike": 10,
    "Corrode": 10,
    "Mental Focus": 10,
-   "Summon: Water Spirit": 3,
-   "Summon: Wind Spirit": 7,
-   "Summon: Earth Spirit": 10,
+   "Consecutive Countercurrent": 10,
+   "Summon: Wind Spirit": 3,
+   "Summon: Earth Spirit": 7,
    "Jointstrike: Curse": 10,
    "Defiance": 10,
    "Dimensional Control": 10,
@@ -208,14 +209,13 @@
    "Spirit Revitalization": 10,
    "Spirit Communion": 10,
    "Element Unification": 10,
-   "Revitalization Contract": 10,
-   "Consecutive Countercurrent": 10
+   "Revitalization Contract": 10
   },
   "stigmas": {
-   "Kaisinel's Power": 10,
-   "Enhance: Spirit's Benediction": 8,
-   "Command: Proxy": 10,
-   "Flame Blessing": 7
+   "Kaisinel's Power": 3,
+   "Enhance: Spirit's Benediction": 1,
+   "Flame Blessing": 16,
+   "Command: Proxy": 3
   },
   "specs": {
    "Cold Shock": [],
@@ -226,34 +226,32 @@
     "+2s Curse duration"
    ],
    "Summon: Earth Spirit": [
-    "-50% MP Cost",
-    "+20% PvE Damage Tolerance and +10 PvP Damage Tolerance to Earth Spirit"
+    "-50% MP Cost"
    ],
    "Dimensional Control": [
-    "+20% Slow effect",
-    "Extra damage after 3s on hit"
+    "+20% Slow effect"
    ],
    "Elemental Fusion": [
-    "Changes to AoE Skill",
+    "Changes to AoE skill",
     "Changes to Charge Skill, dealing up to 200% more damage"
    ],
-   "Soul's Cry": [],
+   "Summon: Wind Spirit": [],
+   "Soul's Cry": [
+    "+50% Multi-Hit Chance on hit",
+    "Inflicts Root for 5s"
+   ],
    "Rapid Scattershot": [
     "Absorbs 500, 500% HP"
    ],
    "Defiance": [
     "Adds [Curse of Despair] Chain Skill",
     "Restores 1,000 Stamina on using [Defiance]"
-   ],
-   "Summon: Wind Spirit": [
-    "-50% MP Cost"
    ]
   },
   "daevanion_nodes": [
    510033,
    510034,
    510048,
-   510058,
    510063,
    510064,
    510067,
@@ -262,15 +260,16 @@
    510082,
    510086,
    510088,
+   510093,
    510094,
-   510095,
-   510096,
    510097,
    510098,
+   510099,
    510100,
    510101,
    510102,
    510103,
+   510108,
    510115,
    510123,
    510124,
@@ -279,7 +278,6 @@
    510127,
    510128,
    510129,
-   510130,
    510138,
    510142,
    510144,
@@ -298,17 +296,15 @@
    510191,
    510192,
    510193,
+   520033,
    520034,
-   520035,
    520039,
    520040,
    520041,
    520048,
-   520050,
    520055,
+   520058,
    520063,
-   520064,
-   520065,
    520067,
    520070,
    520071,
@@ -329,51 +325,47 @@
    520112,
    520114,
    520117,
-   520123,
    520124,
    520125,
-   520126,
-   520127,
    520131,
    520132,
    520133,
    520138,
-   520142,
+   520140,
    520145,
    520146,
+   520153,
+   520154,
+   520155,
    520156,
-   520157,
    520161,
    520171,
+   520176,
+   520184,
    520185,
    520186,
    520187,
    520188,
    520189,
    520190,
+   520191,
    530033,
    530034,
    530035,
-   530039,
    530048,
    530050,
    530051,
    530052,
-   530054,
    530067,
    530068,
-   530069,
    530072,
    530082,
    530087,
-   530093,
    530097,
    530098,
    530102,
    530103,
-   530108,
    530118,
-   530123,
    530124,
    530125,
    530126,
@@ -400,11 +392,13 @@
    530189,
    530192,
    530193,
+   540017,
    540018,
    540019,
    540022,
    540023,
    540024,
+   540032,
    540034,
    540035,
    540036,
@@ -413,6 +407,7 @@
    540040,
    540041,
    540044,
+   540047,
    540052,
    540057,
    540059,
@@ -422,6 +417,7 @@
    540072,
    540073,
    540074,
+   540079,
    540081,
    540088,
    540093,
@@ -436,20 +432,22 @@
    540102,
    540103,
    540104,
-   540109,
    540115,
    540117,
    540119,
    540123,
-   540124,
+   540126,
    540127,
    540128,
-   540132,
    540134,
    540138,
+   540141,
    540147,
    540152,
    540153,
+   540154,
+   540155,
+   540156,
    540157,
    540159,
    540160,
@@ -477,96 +475,38 @@
   "bonus": {},
   "effective_levels": {
    "Cold Shock": 3,
-   "Combustion": 2,
+   "Combustion": 1,
    "Summon: Fire Spirit": 1,
-   "Summon: Water Spirit": 4,
+   "Summon: Water Spirit": 2,
    "Jointstrike: Curse": 11,
    "Rapid Scattershot": 10,
-   "Summon: Earth Spirit": 12,
-   "Dimensional Control": 12,
-   "Summon: Wind Spirit": 9,
-   "Soul's Cry": 3,
+   "Summon: Earth Spirit": 9,
+   "Dimensional Control": 11,
+   "Summon: Wind Spirit": 4,
+   "Soul's Cry": 12,
    "Elemental Fusion": 14,
-   "Defiance": 13,
+   "Defiance": 14,
    "Spirit Strike": 14,
    "Spirit Protection": 10,
    "Spirit's Descent": 11,
    "Corrode": 14,
-   "Spirit Revitalization": 12,
+   "Spirit Revitalization": 11,
    "Mental Focus": 14,
-   "Consecutive Countercurrent": 12,
-   "Spirit Communion": 12,
-   "Revitalization Contract": 12,
-   "Element Unification": 13,
-   "Kaisinel's Power": 10,
-   "Enhance: Spirit's Benediction": 8,
-   "Command: Proxy": 10,
-   "Flame Blessing": 7
+   "Consecutive Countercurrent": 13,
+   "Spirit Communion": 13,
+   "Revitalization Contract": 11,
+   "Element Unification": 12,
+   "Kaisinel's Power": 3,
+   "Enhance: Spirit's Benediction": 1,
+   "Flame Blessing": 16,
+   "Command: Proxy": 3
   },
   "specialties": [
-   {
-    "id": 16300000,
-    "skill": "Elemental Fusion",
-    "kind": "active",
-    "level": 14,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 16300010,
-      "number": 1,
-      "text": "Changes to AoE Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 16300020,
-      "number": 2,
-      "text": "Extra damage after 3s on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16300030,
-      "number": 3,
-      "text": "+10 all Element Boost on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16300040,
-      "number": 4,
-      "text": "Changes to Charge Skill, dealing up to 200% more damage",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 16300050,
-      "number": 5,
-      "text": "25% chance to regain Four Elements",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 16,
-    "next_slot_level": 20,
-    "free": 0
-   },
    {
     "id": 16200000,
     "skill": "Defiance",
     "kind": "active",
-    "level": 13,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -621,11 +561,127 @@
     "free": 0
    },
    {
-    "id": 16330000,
-    "skill": "Dimensional Control",
+    "id": 16300000,
+    "skill": "Elemental Fusion",
+    "kind": "active",
+    "level": 14,
+    "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 16300010,
+      "number": 1,
+      "text": "Changes to AoE skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16300020,
+      "number": 2,
+      "text": "Extra damage after 3s on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16300030,
+      "number": 3,
+      "text": "+10% all Element Boost on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16300040,
+      "number": 4,
+      "text": "Changes to Charge Skill, dealing up to 200% more damage",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16300050,
+      "number": 5,
+      "text": "25% chance to regain Four Elements",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 16070000,
+    "skill": "Soul's Cry",
     "kind": "active",
     "level": 12,
     "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 16070010,
+      "number": 1,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16070020,
+      "number": 2,
+      "text": "Inflicts Root for 5s",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16070030,
+      "number": 3,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16070040,
+      "number": 4,
+      "text": "-10s cooldown",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16070050,
+      "number": 5,
+      "text": "+2s Fear duration",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 16330000,
+    "skill": "Dimensional Control",
+    "kind": "active",
+    "level": 11,
+    "slots": 1,
     "automatic": false,
     "effects": [
      {
@@ -640,16 +696,16 @@
      {
       "id": 16330020,
       "number": 2,
-      "text": "Extra damage after 3s on hit",
+      "text": "+2s Spirit Combat Speed increase duration",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
       "id": 16330030,
       "number": 3,
-      "text": "+50% Multi-Hit chance on hit",
+      "text": "+300 skill Accuracy",
       "unlock": 8,
       "available": true,
       "selected": false,
@@ -660,80 +716,22 @@
       "number": 4,
       "text": "Pull in nearby targets",
       "unlock": 12,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
      {
       "id": 16330050,
       "number": 5,
-      "text": "30% chance to inflict Root for 3s on hit",
+      "text": "30% chance to inflict Seal for 3s on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": 16,
-    "next_slot_level": 20,
-    "free": 0
-   },
-   {
-    "id": 16130000,
-    "skill": "Summon: Earth Spirit",
-    "kind": "active",
-    "level": 12,
-    "slots": 2,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 16130010,
-      "number": 1,
-      "text": "-50% MP Cost",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 16130020,
-      "number": 2,
-      "text": "+20% PvE Damage Tolerance and +10 PvP Damage Tolerance to Earth Spirit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 16130030,
-      "number": 3,
-      "text": "10% chance to activate skill when Earth Spirit lands attack",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16130040,
-      "number": 4,
-      "text": "5% chance to restore 5% of Spirit HP when landing Earth Spirit attack",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16130050,
-      "number": 5,
-      "text": "+20% Earth Spirit Stats",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 16,
-    "next_slot_level": 20,
+    "next_effect_level": 12,
+    "next_slot_level": 12,
     "free": 0
    },
    {
@@ -756,7 +754,7 @@
      {
       "id": 16140020,
       "number": 2,
-      "text": "+50% Multi-Hit on hit",
+      "text": "+50% Multi-Hit Chance on hit",
       "unlock": 8,
       "available": true,
       "selected": false,
@@ -841,7 +839,65 @@
      {
       "id": 16340050,
       "number": 5,
-      "text": "-1s all skill cooldowns on hit",
+      "text": "-0.5s all Mastery skill cooldowns on hit",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 12,
+    "next_slot_level": 12,
+    "free": 0
+   },
+   {
+    "id": 16130000,
+    "skill": "Summon: Earth Spirit",
+    "kind": "active",
+    "level": 9,
+    "slots": 1,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 16130010,
+      "number": 1,
+      "text": "-50% MP Cost",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16130020,
+      "number": 2,
+      "text": "+20% PvE Damage Tolerance and +10 PvP Damage Tolerance to Earth Spirit",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16130030,
+      "number": 3,
+      "text": "10% chance to activate skill when Earth Spirit lands attack",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16130040,
+      "number": 4,
+      "text": "5% chance to restore 5% of Spirit HP when landing Earth Spirit attack",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16130050,
+      "number": 5,
+      "text": "+20% Earth Spirit Stats",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -856,8 +912,8 @@
     "id": 16120000,
     "skill": "Summon: Wind Spirit",
     "kind": "active",
-    "level": 9,
-    "slots": 1,
+    "level": 4,
+    "slots": 0,
     "automatic": false,
     "effects": [
      {
@@ -865,8 +921,8 @@
       "number": 1,
       "text": "-50% MP Cost",
       "unlock": 8,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -874,7 +930,7 @@
       "number": 2,
       "text": "+20% Wind Spirit Critical Hit",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -883,7 +939,7 @@
       "number": 3,
       "text": "10% chance to activate skill when Wind Spirit lands attack",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
@@ -906,15 +962,73 @@
       "free": false
      }
     ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
+    "next_effect_level": 8,
+    "next_slot_level": 8,
+    "free": 0
+   },
+   {
+    "id": 16010000,
+    "skill": "Cold Shock",
+    "kind": "active",
+    "level": 3,
+    "slots": 0,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 16010010,
+      "number": 1,
+      "text": "+20% MP restored",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16010020,
+      "number": 2,
+      "text": "Absorbs 100, 100% HP",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16010030,
+      "number": 3,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16010040,
+      "number": 4,
+      "text": "+10% Attack on landing [Earth Tremor]",
+      "unlock": 12,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 16010050,
+      "number": 5,
+      "text": "10% chance to remove 1 buff on landing [Earth Tremor]",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 8,
+    "next_slot_level": 8,
     "free": 0
    },
    {
     "id": 16110000,
     "skill": "Summon: Water Spirit",
     "kind": "active",
-    "level": 4,
+    "level": 2,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -969,126 +1083,10 @@
     "free": 0
    },
    {
-    "id": 16010000,
-    "skill": "Cold Shock",
-    "kind": "active",
-    "level": 3,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 16010010,
-      "number": 1,
-      "text": "+20% MP restored",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16010020,
-      "number": 2,
-      "text": "Absorbs 100, 100% HP",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16010030,
-      "number": 3,
-      "text": "+50% Multi-Hit on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16010040,
-      "number": 4,
-      "text": "+2% Attack on landing [Earth Tremor] (Up to 5 stacks)",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16010050,
-      "number": 5,
-      "text": "10% chance to remove 1 buff on landing [Earth Tremor]",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 16070000,
-    "skill": "Soul's Cry",
-    "kind": "active",
-    "level": 3,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 16070010,
-      "number": 1,
-      "text": "+50% Multi-Hit on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16070020,
-      "number": 2,
-      "text": "Inflicts Root for 5s",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16070030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16070040,
-      "number": 4,
-      "text": "-10s cooldown",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16070050,
-      "number": 5,
-      "text": "+2s Fear duration",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
     "id": 16040000,
     "skill": "Combustion",
     "kind": "active",
-    "level": 2,
+    "level": 1,
     "slots": 0,
     "automatic": false,
     "effects": [
@@ -1122,7 +1120,7 @@
      {
       "id": 16040040,
       "number": 4,
-      "text": "+20% Skill Speed",
+      "text": "+20% skill speed",
       "unlock": 12,
       "available": false,
       "selected": false,
@@ -1201,10 +1199,59 @@
     "free": 0
    },
    {
+    "id": 16370000,
+    "skill": "Flame Blessing",
+    "kind": "stigma",
+    "level": 16,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 16370010,
+      "number": 1,
+      "text": "+100 Accuracy",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16370020,
+      "number": 2,
+      "text": "+100 Critical Hit",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16370030,
+      "number": 3,
+      "text": "+10% Critical Damage Boost",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 16370040,
+      "number": 4,
+      "text": "-50% extra damage cooldown",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 20,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 16170000,
     "skill": "Command: Proxy",
     "kind": "stigma",
-    "level": 10,
+    "level": 3,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1213,8 +1260,8 @@
       "number": 1,
       "text": "+2s Command: Proxy duration",
       "unlock": 5,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1222,8 +1269,8 @@
       "number": 2,
       "text": "+10% PVP Damage Tolerance increase and +5% PvP Damage Tolerance increase to Spirit",
       "unlock": 10,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1245,7 +1292,7 @@
       "free": false
      }
     ],
-    "next_effect_level": 15,
+    "next_effect_level": 5,
     "next_slot_level": null,
     "free": 0
    },
@@ -1253,7 +1300,7 @@
     "id": 16360000,
     "skill": "Kaisinel's Power",
     "kind": "stigma",
-    "level": 10,
+    "level": 3,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1262,8 +1309,8 @@
       "number": 1,
       "text": "+150 Block and Evasion",
       "unlock": 5,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1271,8 +1318,8 @@
       "number": 2,
       "text": "+15% Status Effect Resist",
       "unlock": 10,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1294,7 +1341,7 @@
       "free": false
      }
     ],
-    "next_effect_level": 15,
+    "next_effect_level": 5,
     "next_slot_level": null,
     "free": 0
    },
@@ -1302,7 +1349,7 @@
     "id": 16190000,
     "skill": "Enhance: Spirit's Benediction",
     "kind": "stigma",
-    "level": 8,
+    "level": 1,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1311,8 +1358,8 @@
       "number": 1,
       "text": "Restores 10% of Max HP on cast",
       "unlock": 5,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
@@ -1343,242 +1390,190 @@
       "free": false
      }
     ],
-    "next_effect_level": 10,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 16370000,
-    "skill": "Flame Blessing",
-    "kind": "stigma",
-    "level": 7,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 16370010,
-      "number": 1,
-      "text": "+100 Accuracy",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 16370020,
-      "number": 2,
-      "text": "+100 Critical Hit",
-      "unlock": 10,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16370030,
-      "number": 3,
-      "text": "+10% Critical Damage Boost",
-      "unlock": 15,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 16370040,
-      "number": 4,
-      "text": "-50% extra damage cooldown",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 10,
+    "next_effect_level": 5,
     "next_slot_level": null,
     "free": 0
    }
   ]
  },
  "policy": [
+  "flame_blessing",
   "enhance_spirit_s_benediction",
   "elemental_fusion [mp_hi]",
   "soul_s_cry",
-  "flame_blessing",
-  "summon_fire_spirit",
-  "summon_water_spirit",
-  "summon_earth_spirit",
-  "summon_wind_spirit",
-  "jointstrike_curse",
   "cold_shock"
  ],
  "shares": {
-  "Elemental Fusion": 1.0
+  "Elemental Fusion": 0.9889599288197394,
+  "Flame Blessing": 0.005616318636985591,
+  "Corrode": 0.0054237525432744476
  },
  "opener": [
   [
    0.0,
-   "enhance_spirit_s_benediction"
+   "flame_blessing"
   ],
   [
    0.58,
+   "enhance_spirit_s_benediction"
+  ],
+  [
+   1.17,
    "elemental_fusion"
   ],
   [
-   1.35,
+   1.94,
    "elemental_fusion"
   ],
   [
-   2.12,
+   2.71,
    "elemental_fusion"
   ],
   [
-   2.89,
+   3.48,
    "elemental_fusion"
   ],
   [
-   3.66,
+   4.25,
    "elemental_fusion"
   ],
   [
-   4.43,
+   5.01,
    "elemental_fusion"
   ],
   [
-   5.2,
+   5.78,
    "elemental_fusion"
   ],
   [
-   5.97,
+   6.55,
    "elemental_fusion"
   ],
   [
-   6.74,
+   7.32,
    "elemental_fusion"
   ],
   [
-   7.51,
+   8.09,
    "elemental_fusion"
   ],
   [
-   8.28,
+   8.86,
    "elemental_fusion"
   ],
   [
-   9.04,
+   9.63,
    "elemental_fusion"
   ],
   [
-   9.81,
+   10.4,
    "elemental_fusion"
   ],
   [
-   10.58,
+   11.17,
    "elemental_fusion"
   ],
   [
-   11.35,
+   11.94,
    "elemental_fusion"
   ],
   [
-   12.12,
+   12.71,
    "elemental_fusion"
   ],
   [
-   12.89,
+   13.47,
    "elemental_fusion"
   ],
   [
-   13.66,
+   14.24,
    "elemental_fusion"
   ],
   [
-   14.43,
+   15.01,
    "elemental_fusion"
   ],
   [
-   15.2,
+   15.78,
    "elemental_fusion"
   ],
   [
-   15.97,
+   16.55,
    "elemental_fusion"
   ],
   [
-   16.74,
+   17.32,
    "elemental_fusion"
   ],
   [
-   17.5,
+   18.09,
    "elemental_fusion"
   ],
   [
-   18.27,
+   18.86,
    "elemental_fusion"
   ],
   [
-   19.04,
+   19.63,
    "elemental_fusion"
   ],
   [
-   19.81,
+   20.4,
    "elemental_fusion"
   ],
   [
-   20.58,
+   21.17,
    "elemental_fusion"
   ],
   [
-   21.35,
+   21.93,
    "elemental_fusion"
   ],
   [
-   22.12,
+   22.7,
    "elemental_fusion"
   ],
   [
-   22.89,
+   23.47,
    "elemental_fusion"
   ],
   [
-   23.66,
+   24.24,
    "elemental_fusion"
   ],
   [
-   24.43,
+   25.01,
    "elemental_fusion"
   ],
   [
-   25.2,
+   25.78,
    "elemental_fusion"
   ],
   [
-   25.96,
+   26.55,
    "elemental_fusion"
   ],
   [
-   26.73,
+   27.32,
    "elemental_fusion"
   ],
   [
-   27.5,
+   28.09,
    "elemental_fusion"
   ],
   [
-   28.27,
+   28.86,
    "elemental_fusion"
   ],
   [
-   29.04,
-   "elemental_fusion"
-  ],
-  [
-   29.81,
+   29.63,
    "elemental_fusion"
   ]
  ],
  "stats": {
-  "attack_avg": 1399.1826,
-  "crit_stat": 796.9147,
-  "crit_chance_vs_target": 0.21269986389282336,
+  "attack_avg": 1396.1007000000002,
+  "crit_stat": 807.2777,
+  "crit_chance_vs_target": 0.22343055916294297,
   "cdr": 0.0354,
   "combat_speed": 0.0824,
   "boost_bucket": 0.095,
@@ -1589,7 +1584,7 @@
  },
  "evaluation": {
   "model": "0.3.13",
-  "scope": "07a80851beb6217704fe6b4f492b46eb934bd7900ff679e4c8cb53a7135ea08b",
+  "scope": "97dba537f4393d838bc51eb60c387b51fd79252ba6d6949f8ba18660352424b4",
   "policy_version": 2
  },
  "candidate_generation": {
@@ -1602,26 +1597,26 @@
    "candidates": [
     {
      "objective": "pvp",
-     "score": 48326.775152141825,
+     "score": 49243.859394486135,
      "dps": {
-      "pvp": 47828.40846174436,
-      "pvp_burst": 48825.141842539284
+      "pvp": 48537.98158830985,
+      "pvp_burst": 49949.73720066243
      }
     },
     {
      "objective": "pvp_burst",
-     "score": 48326.775152141825,
+     "score": 49038.953952016294,
      "dps": {
-      "pvp": 47828.40846174436,
-      "pvp_burst": 48825.141842539284
+      "pvp": 48557.01833849393,
+      "pvp_burst": 49520.88956553866
      }
     },
     {
      "objective": "weighted",
-     "score": 48410.0907441296,
+     "score": 50410.50548860385,
      "dps": {
-      "pvp": 47910.86486716936,
-      "pvp_burst": 48909.316621089834
+      "pvp": 49461.17430044576,
+      "pvp_burst": 51359.83667676194
      }
     }
    ]

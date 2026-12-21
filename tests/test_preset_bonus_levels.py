@@ -92,24 +92,25 @@ def test_evaluation_with_bonus_levels_reaches_the_fifth_effect_and_third_slot():
     budgets = _budgets()
     policy = scoring_policy("sorcerer", "pve", budgets, ALLOWANCE)
     summary = _summary()
-    fifth = next(x["text"] for x in cd.by_name["Ice Chain"]["specs"] if x["unlock"] == 16)
-    # Ice Chain's first two effects fixed, not the bundled build's own (0.2.384 regenerated it with -1s [Winter's
-    # Shackles]): its level-16 Frost now and then opens Frost Burst off the build's searched rotation, so whether six
-    # bonus levels and that effect beat the plain build depends on which effects it sits beside
-    summary["build"]["specs"]["Ice Chain"] = ["+20% Skill Speed", "Deals up to 12% more damage when less targets are hit",
-                                              fifth]
+    # Winter's Shackles, at 14 without bonus levels in the example regenerated in 0.2.541 (Ice Chain, which this test
+    # took before, is left untrained there): its level-16 effect takes 15 s off its cooldown, beside the example's own
+    # first two effects
+    skill = "Winter's Shackles"
+    fifth = next(x["text"] for x in cd.by_name[skill]["specs"] if x["unlock"] == 16)
+    fragments, illusion = (cd.by_name[skill]["specs"][i]["text"] for i in (2, 3))
+    summary["build"]["specs"][skill] = [fragments, illusion, fifth]
     plain = evaluate(candidate(summary, scoring_policy("sorcerer", "pve", budgets)), budgets)
     # without bonus levels the skill stays at 14: the level-16 effect and the third slot are stripped
-    assert plain["build"]["effective_levels"]["Ice Chain"] == 14 and len(plain["build"]["specs"]["Ice Chain"]) == 2
-    summary["build"]["bonus"] = {"Ice Chain": 6}
+    assert plain["build"]["effective_levels"][skill] == 14 and len(plain["build"]["specs"][skill]) == 2
+    summary["build"]["bonus"] = {skill: 6}
     boosted = evaluate(candidate(summary, policy), budgets, ALLOWANCE)
-    assert boosted["build"]["effective_levels"]["Ice Chain"] == 20
-    assert len(boosted["build"]["specs"]["Ice Chain"]) == 3 and boosted["build"]["specs"]["Ice Chain"][-1] == fifth
-    assert boosted["build"]["bonus"] == {"Ice Chain": 6} and boosted["score"] > plain["score"]
+    assert boosted["build"]["effective_levels"][skill] == 20
+    assert len(boosted["build"]["specs"][skill]) == 3 and boosted["build"]["specs"][skill][-1] == fifth
+    assert boosted["build"]["bonus"] == {skill: 6} and boosted["score"] > plain["score"]
     assert boosted["scoring_policy"]["bonus"] == ALLOWANCE and boosted["scoring_policy"]["scope"] == policy["scope"]
     view = build_view(boosted)
-    assert view["bonus_levels"] == [{"name": "Ice Chain", "levels": 6, "arcana": ["Chalice", "Compass"]}]
-    assert next(s for s in view["skills"]["active"] if s["name"] == "Ice Chain")["gear"] == 6
+    assert view["bonus_levels"] == [{"name": skill, "levels": 6, "arcana": ["Chalice", "Compass", "Scales"]}]
+    assert next(s for s in view["skills"]["active"] if s["name"] == skill)["gear"] == 6
 
 
 def test_the_pool_goes_where_the_level_curves_gain_most():

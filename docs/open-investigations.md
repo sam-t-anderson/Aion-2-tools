@@ -829,8 +829,13 @@ to check against.
 
 ## The Brawler for the global release (8 November)
 
-The Brawler (the client's Fighter) is recognised since 0.2.390 but not modelled (methodology, "The Brawler"). What
-the global release has to settle before it can be:
+The Brawler (the client's Fighter) is recognised since 0.2.390 (methodology, "The Brawler"). **Status, 19 December
+(0.2.530):** metabot.gg has had its values since the global release, and the calculator scores imported Brawlers on a
+kit built from them and the Korean dummy runs (methodology, "The Brawler on Season 2"). Still open: recordings of a
+global Brawler fight, for its action times, Rampage's uptime with the global Rage sources, its boss hit positions,
+parry rate and idle share; Blocking (Sweeping Kick, Focused Block); metabot.gg's top Brawler players, for a class
+picker entry, a typical build and bundled builds; and the class icon. What the global release had to settle, as
+written on 8 November:
 
 - **Its skills' values.** The global client has the class's 35 skills without names, descriptions or values
   (DBAion2 shows `???`), and metabot.gg has no page for it. When it does, `python -m aion2calc refresh --only brawler`

@@ -33,7 +33,7 @@ SUBTITLE = "updates itself on every launch from the live sources — no code cha
 #: app.css's grade colours in the dark theme (``--g-*``).
 GRADE_COLORS = theme.Shades({grade: theme.Shade("g_" + key, whole=True) for grade, key in (
     ("Common", "common"), ("Rare", "rare"), ("Legend", "legend"), ("Unique", "unique"), ("Epic", "epic"),
-    ("Mythic", "mythic"), ("Special", "special"))})                    # app.css --g-*, as the look has them
+    ("Mythic", "mythic"), ("Special", "special"), ("Heroic", "epic"))})   # app.css --g-*, as the look has them
 RUNNING_MS, RESTING_MS = 2000, 15000              # how often the database's state is read, an update under way or not
 ICON_SIZE = 22
 

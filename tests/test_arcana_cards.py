@@ -68,3 +68,36 @@ def test_the_third_grade_holds_three_option_levels_by_either_name():
     assert arcana.BASE_ROLLS["Legend"] == arcana.BASE_ROLLS["Epic"] == 3
     assert inventory.options({"category": "Chalice", "grade": "Epic", "name": "Chalice of Vigor"},
                              "sorcerer")["skills"]["base"] == 3
+
+
+# ---------------------------------------------------------------- Season 2's Scales (0.2.550)
+
+def test_a_scales_card_shows_both_its_deity_stats():
+    """A Scales card carries two deity stats, +10 each; the card showed the first only."""
+    card = {"source": "equipped", "category": "Scales",
+            "main_stats": [{"id": "Destruction", "value": "10"}, {"id": "Destiny", "value": "10"}]}
+    assert arcana.card_deity(card) == {"label": "Destruction [Zikel] / Destiny [Marchutan]", "points": 10.0,
+                                       "source": "card"}
+    assert arcana.card_stats(card) == []
+    one = {"source": "equipped", "main_stats": [{"id": "Time", "value": "20"}]}
+    assert arcana.card_deity(one) == {"label": "Time [Siel]", "points": 20.0, "source": "card"}
+
+
+def test_the_scales_choice_weighs_both_stats():
+    """Each slot's choice lists the Season 2 sets that carry it; a Scales choice counts both its stats."""
+    from aion2calc.opt.gear import ARCANA, arcana_choice
+    assert list(ARCANA) == ["Chalice / Grail", "Parchment", "Compass", "Bell", "Mirror", "Scales"]
+    picks = arcana_choice({"destruction": 1.0, "justice": 1.5})
+    assert picks["Scales"]["pick"] == "Protection"                           # 15 + 0 against 10 + 0 and 0 + 10
+    assert picks["Scales"]["dps"] == {"Punishment": 10.0, "Protection": 15.0, "Indomitability": 10.0}
+    assert picks["Scales"]["stats"] == "Justice +10, Life +10"
+    assert picks["Bell"]["pick"] == "Vigor, Protection or Indomitability"     # Justice +20 against Destruction +20
+
+
+def test_an_imported_sixth_card_lands_in_the_scales_slot():
+    """The official page names arcana slots by number; a card whose catalog category is Scales goes to the sixth
+    slot, where it stayed "Arcana6", which the planners never read."""
+    from aion2calc.plan import items as I
+    assert I.ARCANA_SLOTS[-1] == "Arcana Scales" and I.ARCANA_CATEGORIES[-1] == "Scales"
+    assert I.slot_of_category("Scales", "sorcerer") == ["Arcana Scales"]
+    assert inventory.OFFICIAL_ARCANA.match("Arcana6")

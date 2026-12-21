@@ -205,3 +205,203 @@ def test_saved_advice_with_shifted_titles_is_calculated_again():
     assert not shifted_titles({"titles": {"slots": {"Attack": {"equipped": right}},
                                           "collect": [{"name": "Unbound by Genus", "owned_bonus": "PvE Damage Boost +1%"}]}})
     assert not shifted_titles({"character": {}})
+
+
+def test_a_class_build_reads_the_daevanion_nodes_a_page_names_by_a_text_row():
+    """Since the 16 December 2026 update metabot.gg's class build pages name the most common build's Daevanion nodes
+    by a text row ("daevanion":"$157", and the row 157:T<length>,<text> elsewhere, with no line end after the text).
+    The class data kept "$157", so the typical top build of a class on Season 2's data had no Daevanion nodes
+    (0.2.520)."""
+    from aion2calc.scrape.rsc import resolve_text_refs, text_row
+    nodes = "81-0.1.2.6_82-0.3"
+    first = '{"skills":[{"id":1}],"preset":{"level":45,"daevanion":"$1a","skills":[]},"note":"$$1a"}'
+    data = f'0:{first}\n1a:T{len(nodes.encode()):x},{nodes}1b:["$","div",null,{{}}]'
+    build = resolve_text_refs(json.loads(first), data)
+    assert build["preset"]["daevanion"] == nodes                  # the row's own length, not what follows it
+    assert build["note"] == "$$1a" and build["skills"] == [{"id": 1}]   # an escaped "$" is no reference
+    assert text_row(data, "ff") is None and resolve_text_refs("$ff", data) == "$ff"
+
+
+def test_the_bundled_class_data_holds_no_unresolved_reference_and_every_typical_build_its_nodes():
+    import re
+    from aion2calc.combat.a2log import IMPORT_ONLY_CLASSES
+    from aion2calc.paths import PKG_DATA
+    from aion2calc.scenarios import has_typical_build, typical_build
+
+    def strings(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from strings(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from strings(item)
+        elif isinstance(value, str):
+            yield value
+    for path in sorted((PKG_DATA / "global" / "classes").glob("*.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        assert not [s for s in strings(raw) if re.fullmatch(r"\$[0-9a-f]+", s)], path.name
+        if not has_typical_build(path.stem):          # no top players tracked: only the Brawler (0.2.530)
+            assert path.stem in IMPORT_ONLY_CLASSES, path.name
+            continue
+        assert len(typical_build(path.stem).daevanion) > 150, path.name
+
+
+# ---------------------------------------------------------------- Season 2's pages (0.2.548)
+
+def _heroic_page(monkeypatch, pools):
+    """An item page as Season 2 shows a Heroic one: the grade word under the name, then the slot."""
+    from aion2calc.scrape import metabot
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Thing", "name": "Test Earrings",
+                     "description": "Test Earrings is a Heroic Earrings in AION 2 with item level 118, usable from "
+                                    "character level 45. It can be enhanced to +20 and rolls 6 random stats."})
+    lines = (["Test Earrings", ld, "Test Earrings", "Heroic", "Earrings", "Item Level 118", "Fixed stats",
+              "Attack", "+40", "Random skill options"] + pools + ["Similar items"])
+    monkeypatch.setattr(metabot, "fetch", lambda url, **kw: "")
+    monkeypatch.setattr(metabot, "flight", lambda html: html)
+    monkeypatch.setattr(metabot, "text_lines", lambda data: lines)
+    return metabot
+
+
+BRAWLER_AFTER_CHANTER = ["Chanter", "2 skills · 50% each", " · ", "up to Lv. 4", "Crossguard", "◆", "Impact Hit",
+                         "Brawler", "2 skills · 50% each", " · ", "up to Lv. 4", "Hold the Line", "Dominance",
+                         "Templar", "1 skills · 100% each", " · ", "up to Lv. 4", "Shield Bash"]
+
+
+def test_a_heroic_item_reads_its_grade_and_slot_and_the_brawlers_pool_is_its_own(monkeypatch):
+    """Season 2's Heroic grade read as no grade and no slot, so the item fitted nowhere; the Brawler's skills,
+    a class the parser didn't know, read as the Chanter's, and a separator as a skill."""
+    metabot = _heroic_page(monkeypatch, BRAWLER_AFTER_CHANTER)
+    item = metabot.item_full("test-earrings")
+    assert item["grade"] == "Heroic" and item["category"] == "Earrings" and item["item_level"] == 118
+    # the page has no facts table, as none has since Season 2's: they come from the description
+    assert item["meta"] == {"Category": "Earrings", "Item Level": "118", "Required Level": "45", "Max enhance": "+20"}
+    pools = item["skill_pools"]
+    assert pools["chanter"]["skills"] == ["Crossguard", "Impact Hit"]
+    assert pools["chanter"]["chances"] == {"Crossguard": 0.5, "Impact Hit": 0.5}
+    assert pools["brawler"] == {"max_level": 4, "chances": {"Hold the Line": 0.5, "Dominance": 0.5},
+                                "skills": ["Hold the Line", "Dominance"]}
+    assert pools["templar"]["skills"] == ["Shield Bash"]
+
+
+def test_a_class_the_parser_does_not_know_still_ends_the_pool_before_it(monkeypatch):
+    """A class metabot.gg adds later ends the section before it instead of joining its skills."""
+    from aion2calc.scrape import metabot
+    lines = ["Random skill options", "Chanter", "1 skills · 100% each", "up to Lv. 4", "Crossguard",
+             "Newclass", "1 skills · 100% each", "up to Lv. 4", "Something New", "Similar items"]
+    assert metabot._skill_pools(lines) == {"chanter": {"max_level": 4, "chances": {"Crossguard": 1.0},
+                                                       "skills": ["Crossguard"]}}
+
+
+def test_the_titles_listing_keeps_its_heroic_titles():
+    from aion2calc.scrape import metabot
+    rows = ROWS + [("Season Champion", "Heroic", "Both factions", "Offensive", "Attack Bonus +50", "HP +200")]
+    got = metabot.parse_titles(["Titles", "Name"] + _title_lines(rows))
+    assert [t["name"] for t in got][-1] == "Season Champion" and got[-1]["grade"] == "Heroic"
+
+
+def test_the_sync_reads_again_what_season_2s_pages_stored_wrong(home, tmp_path, monkeypatch):
+    """Before anything is fetched: a Heroic item stored without a grade and a page whose pools hold the Brawler's
+    section lose their stored date, so the sync reads them again although their pages haven't changed; a pool's
+    separator goes in place, with no fetch; titles without a Heroic one are read again, although read today."""
+    import time
+    from aion2calc.db import store, sync
+    from aion2calc.paths import read_json, write_user_json
+    from aion2calc.scrape import metabot
+    when = "2026-12-16T00:00:00.000Z"
+    heroic = {"slug": "heroic-ring", "name": "Heroic Ring", "grade": None, "category": None, "fixed": {"Attack": "+9"},
+              "description": "Heroic Ring is a Heroic Ring in AION 2 with item level 118."}
+    leaked = {"slug": "leaky-ring", "name": "Leaky Ring", "grade": "Unique", "category": "Ring", "fixed": {"HP": "+9"},
+              "skill_pools": {"chanter": {"max_level": 4, "skills": ["Crossguard", "Brawler", "2 skills · 50% each",
+                                                                     "up to Lv. 4", "Dominance"],
+                                          "chances": {}}}}
+    dotted = {"slug": "chalice-of-vigor", "name": "Chalice of Vigor", "grade": "Unique", "category": "Chalice",
+              "fixed": {"Time [Siel]": "+20"},
+              "skill_pools": {"chanter": {"max_level": 4, "skills": ["Crossguard", "◆", "Impact Hit"],
+                                          "chances": {"Crossguard": 1 / 3, "◆": 1 / 3, "Impact Hit": 1 / 3}}}}
+    db = tmp_path / "s.db"
+    conn = store.connect(db)
+    with conn:
+        for it in (heroic, leaked, dotted):
+            store.upsert_item(conn, it, when)
+    titles_url = f"{metabot.BASE}/titles"
+    pages = {f"{metabot.BASE}/items/{it['slug']}": when for it in (heroic, leaked, dotted)}
+    pages[titles_url] = when
+    with conn:
+        conn.execute("INSERT INTO pages(url, kind, slug, lastmod, fetched_lastmod, fetched_at, status) "
+                     "VALUES (?,?,?,?,?,?,?)", (titles_url, "titles", "", when, when, time.time(), "ok"))
+    write_user_json([{"name": "Old", "grade": "Rare", "faction": "Elyos", "equip": "HP +9", "owned": "HP +1"}],
+                    "global", "titles.json")
+    monkeypatch.setattr(metabot, "sitemap", lambda name: pages)
+    monkeypatch.setattr(metabot, "category_slugs",
+                        lambda cat: ["heroic-ring", "leaky-ring"] if cat == "accessories" else
+                        ["chalice-of-vigor"] if cat == "arcana" else [])
+    read = []
+
+    def page(slug, cache=False):
+        read.append(slug)
+        return {"heroic-ring": dict(heroic, grade="Heroic", category="Ring"),
+                "leaky-ring": dict(leaked, skill_pools={"chanter": {"max_level": 4, "skills": ["Crossguard"],
+                                                                    "chances": {"Crossguard": 1.0}}})}[slug]
+    monkeypatch.setattr(metabot, "item_full", page)
+    listed = [{"name": f"T{i}", "grade": "Rare", "faction": "Elyos", "equip": "HP +9", "owned": "HP +1"}
+              for i in range(59)] + [{"name": "Champion", "grade": "Heroic", "faction": "Elyos",
+                                      "equip": "Attack Bonus +50", "owned": "HP +200"}]
+    monkeypatch.setattr(metabot, "titles", lambda fresh=False: listed)
+    monkeypatch.setattr(sync.Sync, "_classes", lambda self, conn, pages: [])
+    state = sync.Sync(db_path=db).run()
+    assert sorted(read) == ["heroic-ring", "leaky-ring"]
+    assert store.item(conn, "heroic-ring")["grade"] == "Heroic"
+    assert store.item(conn, "leaky-ring")["skill_pools"]["chanter"]["skills"] == ["Crossguard"]
+    assert store.item(conn, "chalice-of-vigor")["skill_pools"]["chanter"] == {
+        "max_level": 4, "skills": ["Crossguard", "Impact Hit"], "chances": {"Crossguard": 0.5, "Impact Hit": 0.5}}
+    assert read_json("global", "arcana_skill_pools.json")["chalice-of-vigor"]["chanter"]["skills"] == \
+        ["Crossguard", "Impact Hit"]
+    assert any(t["grade"] == "Heroic" for t in read_json("global", "titles.json"))
+    assert state.changed["items_read_again"] == 2 and state.changed["items_repaired_in_place"] == 1
+    again = sync.Sync(db_path=db).run()                     # once read right, nothing is read again
+    assert "items_read_again" not in again.changed and "items_repaired_in_place" not in again.changed
+
+
+DESCRIBED = ("Abyssal Claymore is a Unique Greatsword in AION 2 with item level 86, usable from character level 45. It "
+             "can be enhanced to +15 and rolls 4 random stats on top of its fixed stats.")
+
+
+def test_an_items_facts_come_from_its_description_as_the_table_gave_them():
+    """Season 2's pages have no facts table: every item read since had no category, levels or enhance cap, so the
+    planners offered it at +0. The description holds them; Amplified Enhancement's steps past the cap come from the
+    enhancement table's length ("+15 (+20)", as the table read them); an arcana card's "+0" is no cap."""
+    from aion2calc.plan import items as I
+    from aion2calc.scrape import metabot
+    claymore = {"description": DESCRIBED, "enchant": [{}] * 20}
+    facts = metabot.description_facts(claymore)
+    assert facts == {"Category": "Greatsword", "Item Level": "86", "Required Level": "45", "Max enhance": "+15 (+20)",
+                     "Class": "Gladiator"}
+    assert I.max_enchant({"meta": facts}) == 20
+    assert metabot.description_facts({"description": DESCRIBED, "enchant": [{}] * 15})["Max enhance"] == "+15"
+    card = {"description": "Chalice of Vigor is a Unique Chalice in AION 2 with item level 80, usable from character "
+                           "level 45. It can be enhanced to +0."}
+    assert "Max enhance" not in metabot.description_facts(card)
+    assert metabot.description_facts({"description": "Lesser Training Arcana is a Common Materials in AION 2."}) == {}
+
+
+def test_the_sync_puts_back_an_items_facts_from_its_description(home, tmp_path, monkeypatch):
+    """An item stored without its facts takes them from its stored description at launch, with no fetch."""
+    from aion2calc.db import store, sync
+    from aion2calc.scrape import metabot
+    bare = {"slug": "abyssal-claymore", "name": "Abyssal Claymore", "grade": "Unique", "category": None,
+            "item_level": None, "meta": {}, "fixed": {"Accuracy": "+100"}, "enchant": [{"step": "x", "stats": "y"}] * 20,
+            "description": DESCRIBED}
+    db = tmp_path / "s.db"
+    conn = store.connect(db)
+    with conn:
+        store.upsert_item(conn, bare, "2026-12-16T00:00:00.000Z")
+    monkeypatch.setattr(metabot, "sitemap", lambda name: {})
+    monkeypatch.setattr(metabot, "category_slugs", lambda cat: [])
+    monkeypatch.setattr(metabot, "titles", lambda fresh=False: [])
+    monkeypatch.setattr(sync.Sync, "_classes", lambda self, conn, pages: [])
+    state = sync.Sync(db_path=db).run()
+    got = store.item(conn, "abyssal-claymore")
+    assert got["meta"]["Max enhance"] == "+15 (+20)" and got["category"] == "Greatsword" and got["item_level"] == 86
+    row = conn.execute("SELECT category, item_level, class_name, lastmod FROM items WHERE slug='abyssal-claymore'").fetchone()
+    assert tuple(row) == ("Greatsword", 86, "Gladiator", "2026-12-16T00:00:00.000Z")
+    assert state.changed["items_repaired_in_place"] == 1

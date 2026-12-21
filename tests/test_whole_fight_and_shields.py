@@ -96,6 +96,7 @@ def test_the_templars_shields_raise_its_effective_hp_in_world_pvp():
     scen = pvp_world("templar_l45_global_median")
     build = typical_build("templar")
     build.stigmas[SID["DOOM"]] = max(build.stigmas.get(SID["DOOM"], 0), 1)
+    build.stigmas.pop(SID["NEZ"], None)          # the top players wear it on Season 2's data (0.2.522): added below
     kit = build_kit(build, ClassData("templar"))
     assert kit.actions["doom"].absorb == pytest.approx(0.05)
     assert SID["NEZ"] not in {a.skill_id for a in kit.actions.values()}          # no damage, so no action
