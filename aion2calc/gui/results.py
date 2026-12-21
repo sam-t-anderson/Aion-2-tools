@@ -740,7 +740,7 @@ def equipment_grid(v: dict) -> list[tuple[str, str]]:
 
 
 # ------------------------------------------------------------------ Arcana
-ARCANA_SUB = "Chalice, Parchment, Compass roll active skills · Bell, Mirror roll passives"
+ARCANA_SUB = "Chalice, Scales roll any skill · Parchment, Compass active skills · Bell, Mirror passives"
 NO_ARCANA = "No arcana data"
 PICKS_HEAD = "RECOMMENDED VARIANT PER SLOT"
 ROLLS_TABLE_HEAD = "SKILL ROLLS — value of each arcana slot (Unique: 4 rolls at +0, 9 at +5)"

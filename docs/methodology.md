@@ -51,7 +51,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Skill points | 203 is the example level-based budget; additional progression grants points. Configurable (`--skill-points`); use the character's in-game spent + unspent total | metabot (client Exp table), official profiles |
 | Skill level price | Lv 2–4: 1, Lv 5–7: 2, Lv 8–10: 4 (21 per skill to Lv 10) | metabot (skill acquire table) |
 | Skill level cap from points | 10; Daevanion +4 max per skill (4 nodes per skill) | metabot / Inven |
-| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
+| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives; Season 2's sixth slot, Scales, any skill, and its cards carry two deity stats at +10 each where the others carry one at +20 ([below](#character-budgets-and-legal-allocations)) | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
 | Accessory skill rolls | Unique accessories (e.g. Aulamus/Gartua) roll up to 4 passive skills at +1 from a 10-skill pool | official item data, metabot pools |
 | Specialization slots | 1 at skill Lv 8, 2 at Lv 12, 3 at Lv 20; options unlock at 8/12/16 | client data |
 | Highest active skill level at 45 | 10 SP + 4 Daevanion nodes + arcana rolls. A Unique +5 Parchment spreads 9 levels over six core actives, so the Lv 16 options (Pyroclasm reset, Wish −10 s, Blaze → Wish, Hellfire −15 s) are reachable with good rolls; a level-45 profile with only Rare arcana already shows Lv 15 actives | official profiles, derived |
@@ -97,6 +97,19 @@ model yet. No source reports how much Marchutan crystal players have, so the boa
 search re-places the points a build already holds there (an imported character's), on the build's stat weights, as it
 does an Ariel budget (`Optimizer._other_boards`), and a build without Marchutan nodes gets none. The bundled builds
 hold no Marchutan or Azphel nodes, so their numbers don't change.
+
+**Season 2's arcana: Scales and three new sets (0.2.550).** Season 2 (16 December 2026) adds a sixth arcana slot,
+Scales, and three sets beside Vigor and Magic: Punishment, Protection and Indomitability, each with a card for every
+slot. A Unique card of the first five slots carries one deity stat at +20, as before; the sets share them (a Chalice is
+Time [Siel] in Vigor, Protection and Indomitability and Space [Israphel] in Magic and Punishment). A Scales card carries
+two at +10 each: Destruction and Destiny (Punishment), Justice and Life (Protection), Life and Destruction
+(Indomitability). Scales rolls any of the class's skills, as Chalice does. The app now has the slot everywhere it
+listed five: an imported sixth card, which the official page names "Arcana6", goes to it; its skill pool and its
+deity stats count in the arcana advice (`opt.gear.ARCANA`, `plan.arcana`); the paper doll, the advice's arcana
+cards and the build workspace show it. The sets' 2- and 4-piece bonuses aren't modelled: Primal Vigor's +60 and +150
+PvE Attack and Punishing Overture's +100 PvE Attack and +5 % Boss Damage Boost, each "when HP is 70 % or more", and
+the others' defences. Whether the 4-piece bonus adds to the 2-piece one, and how much of a fight a player spends
+above 70 % HP, are both unverified.
 
 **A character below level 45 (0.2.322).** The optimizer holds a character to what its level
 gives: the stigma slots its level opens (22/27/32/37), filled only as far as the stigma points go

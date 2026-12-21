@@ -1,3 +1,13 @@
+## The Scales arcana slot and Season 2's arcana sets (0.2.550)
+
+**The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.
+
+- **Your Scales card** now shows on My Character, in Gear & Advice's paper doll and arcana cards, and in the build workspace. Its skill options count toward your bonus skill levels.
+- **Its two deity stats both count.** A Scales card carries two at +10 each (Punishment: Destruction and Destiny; Protection: Justice and Life; Indomitability: Life and Destruction), where the other slots' cards carry one at +20. The app showed and counted only the first.
+- **The arcana advice** now recommends a variant for all six slots and names Season 2's sets: a Chalice's Time comes in Vigor, Protection or Indomitability, its Space in Magic or Punishment.
+- **The slot text was out of date:** Chalice rolls any skill, not only actives. Scales does too.
+- **Not modelled yet:** the sets' 2- and 4-piece bonuses, such as Primal Vigor's +150 PvE Attack and Punishing Overture's +5% Boss Damage Boost, which apply only while HP is 70% or more.
+
 ## The Marchutan board counts in full, and the Azphel board's PvP damage (0.2.549)
 
 **An imported character's Marchutan board now counts in full.** Season 2 added a seventh Daevanion board, Marchutan, which opens at level 45 and takes a crystal of its own. The app counted only its Attack and Critical Hit and dropped its Accuracy, Weapon Damage Boost and Block.

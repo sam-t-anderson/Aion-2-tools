@@ -333,8 +333,13 @@ def test_the_arcana_words(view, dressed):
                      "deity": "Time [Siel] +20.3", "skills": ["Blaze +2", "Hellfire +1"], "stats": "Attack +20, Accuracy +15"}
     assert [(c["enchant"], c["deity"], c["skills"]) for c in r.arcana_cards(dressed)[1:]] == [
         ("+0", "Death [Triniel] +7", []), ("+0", "", ["Frost +1"])] and r.arcana_cards(view) == []
-    assert r.arcana_picks(view)[:2] == [("Chalice / Grail", "Vigor or Frenzy", ["Vigor or Frenzy: Time +20", "Magic or Purity: Space +20"]),
-                                        ("Parchment", "Either variant", ["Vigor or Frenzy: Life +20", "Magic or Purity: Destiny +20"])]
+    assert r.arcana_picks(view)[:2] == [
+        ("Chalice / Grail", "Vigor, Protection or Indomitability",
+         ["Vigor, Protection or Indomitability: Time +20", "Magic or Punishment: Space +20"]),
+        ("Parchment", "Either variant", ["Vigor or Protection: Life +20", "Magic, Punishment or Indomitability: Destiny +20"])]
+    scales = next(p for p in r.arcana_picks(view) if p[0] == "Scales")    # Season 2's two stats a card (0.2.550)
+    assert scales[2] == ["Punishment: Destruction +10, Destiny +10", "Protection: Justice +10, Life +10",
+                         "Indomitability: Life +10, Destruction +10"]
     rows = r.arcana_roll_rows(view)
     assert [row[0] for row in rows] == ["Parchment", "Mirror", "Chalice", "Compass", "Bell"]      # the best at +5 first
     assert rows[0] == ["Parchment", "+1.5%", "+3.9%", "Wish of Concentration +1.2% / +1.8% · Firestorm +0.1% / +1.4% · "
@@ -343,8 +348,9 @@ def test_the_arcana_words(view, dressed):
     worse = r.arcana_roll_rows({"extras": {"arcana_rolls": {"mirror": {
         "expected_unique_0": -0.1, "expected_unique_5": 0.2, "skills": {"Robe of Earth": [-0.8, -0.4]}}}}})
     assert worse == [["Mirror", "+-0.1%", "+0.2%", "Robe of Earth -0.8% / -0.4%"]]
-    assert r.arcana_copy(view).split("\n") == ["Chalice / Grail: Vigor or Frenzy", "Parchment: either", "Compass: Magic or Purity",
-                                                "Bell: Magic or Purity", "Mirror: Vigor or Frenzy"]
+    assert r.arcana_copy(view).split("\n") == ["Chalice / Grail: Vigor, Protection or Indomitability", "Parchment: either",
+                                                "Compass: Magic or Punishment", "Bell: Magic or Punishment",
+                                                "Mirror: Vigor or Protection", "Scales: Punishment"]
     assert r.arcana_copy(dressed).split("\n")[:3] == ["Chalice: Chalice of Vigor +5, Time [Siel] +20.3 — Blaze +2, Hellfire +1",
                                                       "Bell: Bell of Magic +0, Death [Triniel] +7", "Mirror: Mirror of Purity +0 — Frost +1"]
     assert r.arcana_copy({"arcana_items": [{"slot": "S", "name": "N", "deity": {}}]}) == "S: N +0, "   # {} is true in JavaScript
@@ -374,7 +380,7 @@ def test_the_arcana_window(qapp, dressed):
     titles = [label.text() for label in _shown(windows, QLabel, "winTitle")]
     assert titles == ["ARCANA", "DEITY & PRIMARY STATS"] and r.ARCANA_SUB in texts
     cards = _shown(windows, QFrame, "arcanaCard")
-    assert len(cards) == 3 + 5
+    assert len(cards) == 3 + 6
     first = cards[0]
     icon = first.findChildren(w.SkillIcon)[0]
     assert icon.level == "+5" and icon.path.endswith("chalice.webp") and cards[1].findChildren(w.SkillIcon)[0].level == "+0"
@@ -382,7 +388,8 @@ def test_the_arcana_window(qapp, dressed):
     assert [l.text() for l in _shown(first, QLabel) if l.objectName() in ("gold", "chip", "muted")] == [
         "Time [Siel] +20.3", "Blaze +2", "Hellfire +1", "Attack +20, Accuracy +15"]
     assert [l.text() for l in _shown(cards[4], QLabel)] == ["Parchment", "Either variant",
-                                                           "Vigor or Frenzy: Life +20<br>Magic or Purity: Destiny +20"]
+                                                           "Vigor or Protection: Life +20<br>Magic, Punishment or "
+                                                           "Indomitability: Destiny +20"]
     for words in (r.PICKS_HEAD, r.ROLLS_TABLE_HEAD, "TOTALS"):
         assert words in texts
     rolls = _shown(windows, QTableWidget)[0]

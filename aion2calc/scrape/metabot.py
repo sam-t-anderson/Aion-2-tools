@@ -469,9 +469,9 @@ def item_skill_pools(slug: str) -> dict:
     return _skill_pools(text_lines(flight(fetch(f"{BASE}/items/{slug}"))))
 
 
-#: The five arcana slots; Chalice, Parchment and Compass roll active skills,
-#: Bell and Mirror roll passives (official guide; the pools below confirm it).
-ARCANA_SLOTS = ("chalice", "parchment", "compass", "bell", "mirror")
+#: The six arcana slots: Chalice and Scales (Season 2's, 16 December 2026) roll any of the class's skills, Parchment
+#: and Compass its active skills, Bell and Mirror its passives (the pools below say so).
+ARCANA_SLOTS = ("chalice", "parchment", "compass", "bell", "mirror", "scales")
 
 
 def arcana_skill_pools() -> dict:

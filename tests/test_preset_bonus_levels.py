@@ -109,7 +109,7 @@ def test_evaluation_with_bonus_levels_reaches_the_fifth_effect_and_third_slot():
     assert boosted["build"]["bonus"] == {skill: 6} and boosted["score"] > plain["score"]
     assert boosted["scoring_policy"]["bonus"] == ALLOWANCE and boosted["scoring_policy"]["scope"] == policy["scope"]
     view = build_view(boosted)
-    assert view["bonus_levels"] == [{"name": skill, "levels": 6, "arcana": ["Chalice", "Compass"]}]
+    assert view["bonus_levels"] == [{"name": skill, "levels": 6, "arcana": ["Chalice", "Compass", "Scales"]}]
     assert next(s for s in view["skills"]["active"] if s["name"] == skill)["gear"] == 6
 
 

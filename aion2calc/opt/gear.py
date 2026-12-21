@@ -8,14 +8,24 @@ from ..model.character import LABEL_MAP, parse_bonus_text
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
-#: Arcana slots and their two deity-stat variants (global client).
+#: Arcana slots and the deity stats of their sets' Unique cards (global client, Season 2): each choice lists the sets
+#: that carry it and its (stat, points). Season 2 (16 December 2026) adds the Punishment, Protection and Indomitability
+#: sets beside Vigor and Magic, and the Scales slot, whose cards carry two deity stats at +10 each (0.2.550).
 ARCANA = {
-    "Chalice / Grail": {"Vigor or Frenzy": ("time", 20), "Magic or Purity": ("space", 20)},
-    "Parchment": {"Vigor or Frenzy": ("life", 20), "Magic or Purity": ("destiny", 20)},
-    "Compass": {"Vigor or Frenzy": ("freedom", 20), "Magic or Purity": ("death", 20)},
-    "Bell": {"Vigor or Frenzy": ("justice", 20), "Magic or Purity": ("destruction", 20)},
-    "Mirror": {"Vigor or Frenzy": ("illusion", 20), "Magic or Purity": ("wisdom", 20)},
+    "Chalice / Grail": {"Vigor, Protection or Indomitability": (("time", 20),),
+                        "Magic or Punishment": (("space", 20),)},
+    "Parchment": {"Vigor or Protection": (("life", 20),), "Magic, Punishment or Indomitability": (("destiny", 20),)},
+    "Compass": {"Vigor, Protection or Indomitability": (("freedom", 20),), "Magic or Punishment": (("death", 20),)},
+    "Bell": {"Vigor, Protection or Indomitability": (("justice", 20),), "Magic or Punishment": (("destruction", 20),)},
+    "Mirror": {"Vigor or Protection": (("illusion", 20),), "Magic, Punishment or Indomitability": (("wisdom", 20),)},
+    "Scales": {"Punishment": (("destruction", 10), ("destiny", 10)), "Protection": (("justice", 10), ("life", 10)),
+               "Indomitability": (("life", 10), ("destruction", 10))},
 }
+
+
+def arcana_stats_text(pairs) -> str:
+    """A choice's deity stats as text: "Time +20", or "Destruction +10, Destiny +10"."""
+    return ", ".join(f"{stat.capitalize()} +{points}" for stat, points in pairs)
 
 
 def per_unit(weights: list[dict]) -> dict[str, float]:
@@ -88,10 +98,11 @@ def title_ranking(pu: dict, titles: list | None = None, top: int = 12) -> list[d
 def arcana_choice(pu: dict) -> dict[str, dict]:
     out = {}
     for slot, variants in ARCANA.items():
-        scored = {name: pu.get(stat, 0.0) * pts for name, (stat, pts) in variants.items()}
+        scored = {name: sum(pu.get(stat, 0.0) * pts for stat, pts in pairs) for name, pairs in variants.items()}
         best = max(scored, key=scored.get)
         tie = len(set(round(v, 9) for v in scored.values())) == 1
-        out[slot] = {"pick": best, "stat": variants[best][0], "dps": scored, "tie": tie}
+        out[slot] = {"pick": best, "stat": ", ".join(stat for stat, _ in variants[best]), "dps": scored, "tie": tie,
+                     "stats": arcana_stats_text(variants[best])}
     return out
 
 

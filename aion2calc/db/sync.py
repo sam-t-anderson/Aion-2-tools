@@ -367,7 +367,7 @@ class Sync:
         if any(re.match(r"(%s)-of-" % "|".join(metabot.ARCANA_SLOTS), s) for s in changed_items) or self.force:
             pools = {}
             for r in conn.execute("SELECT slug, data FROM items WHERE category IN "
-                                  "('Chalice','Parchment','Compass','Bell','Mirror')"):
+                                  "('Chalice','Parchment','Compass','Bell','Mirror','Scales')"):
                 if re.fullmatch(r"(%s)-of-[a-z]+" % "|".join(metabot.ARCANA_SLOTS), r[0]):
                     import json
                     p = json.loads(r[1]).get("skill_pools")
