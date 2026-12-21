@@ -123,6 +123,10 @@ def prepare(catalog: dict, region: str, group, now: float) -> list[dict] | None:
     prepared = []
     for raw in catalog.get("events") or []:
         event = {**raw, **((catalog.get("overrides") or {}).get(region) or {}).get(raw.get("id"), {})}
+        if event.get("removed"):
+            continue        # the region dropped it (Korea's and Taiwan's Siege Bosses since 11 November 2026)
+        if event.get("regions") and region not in event["regions"]:
+            continue        # another region's event (Argo, the Spirit King is Global)
         unavailable = bool(event.get("group_times")) and str(group) not in ("1", "2", "3")
         if event.get("group_times") and not unavailable:
             hour, minute = (int(part) for part in event["group_times"][int(group) - 1].split(":"))
@@ -131,6 +135,15 @@ def prepare(catalog: dict, region: str, group, now: float) -> list[dict] | None:
         prepared.append({"event": event, "zone": zone, "unavailable": unavailable,
                          "times": [] if unavailable else events.occurrences(event, zone, now, cache)})
     return prepared
+
+
+def group_label(catalog: dict, number: str) -> str:
+    """A Korean matching group with the time the schedule gives it, "Group 2 · 22:30" (timers.js ``groupLabel``);
+    "Group 2" when the schedule gives none."""
+    overrides = ((catalog.get("overrides") or {}).get("kr") or {}).values()
+    times = next((o["group_times"] for o in overrides if isinstance(o, dict) and o.get("group_times")), None)
+    index = int(number) - 1
+    return f"Group {number} · {times[index]}" if times and 0 <= index < len(times) else f"Group {number}"
 
 
 def schedule_line(item: dict, group) -> str:
@@ -153,6 +166,8 @@ def schedule_line(item: dict, group) -> str:
 def forecast_note(event: dict) -> str:
     if event.get("disputed"):
         return "Conflicting community reports — confirm the rift anchor in game."
+    if event.get("official"):                     # its times are from official notes (0.2.555)
+        return "Official schedule — not live status."
     return "Community forecast — not live status."
 
 

@@ -1,3 +1,96 @@
+## A timer for Argo, the Spirit King, and Korea's group times in the picker (0.2.555)
+
+- **Argo, the Spirit King on the Global servers.** The Timers page and the overlay's event strip now count down to his spawns, daily at 10:30 and 22:30 server time, as the official Global notes of 4 November give them. Before, the times only appeared in the field-boss list. The card shows no window, since the notes say when he spawns but not for how long. Korea and Taiwan get no card, because their notes give no time for him.
+- **Korea's group picker names each group's time:** "Group 1 · 22:00", "Group 2 · 22:30", "Group 3 · 23:00". It's then easier to match the time the update notes' table gives your server.
+- **Official or community.** A card whose times come from official notes now says *Official schedule*, the rest *Community forecast*.
+  - Official: the Global siege and its bosses, and Argo; Korea's and Taiwan's siege and Watcher Kaira; Korea's Guardian General Nahma.
+  - Community: the rifts, the Shugo Festival, Dimensional Invasion, the Global Watcher Kaira and Nahma, and Taiwan's Nahma, whose days the notes don't give.
+
+## Korea's and Taiwan's siege and Watcher Kaira times follow the official notes (0.2.554)
+
+**The Timers page and the overlay's event strip now show Korea's and Taiwan's Abyss schedule as their official update notes of 11 November give it.** The bundled schedule still had the times from before that update.
+
+- **Artifact Siege:** it starts at Guardian General Nahma's time on Wednesdays and Saturdays. That's 22:00 in Taiwan (was 21:30). In Korea it's 22:00, 22:30 or 23:00 by matching group (was 21:20, 21:50 or 22:20).
+- **Siege Bosses:** gone in Korea and Taiwan. The Executors and the middle layer's bosses that came after the siege were removed, so their card no longer shows there.
+- **Watcher Kaira:** spawns at 01:00, 09:00, 13:00 and 21:00 in Korea and Taiwan. The app had every four hours from 00:00, an hour off even before the update.
+- **Korea's matching group:** groups 1, 2 and 3 in the app are the three times. The official tables number 21 groups, which take turns at these times and change with each server re-match, so choose the time that week's update notes list for your server.
+- **The Global servers are unchanged.** Their siege runs Thursdays and Saturdays at 21:00, with its bosses at 21:30, as in the Global notes of 4 November. The 16 December Abyss Corridor rework, in every region, changes how the corridor is entered and used, not when.
+- **The field-boss reference** notes that Korea and Taiwan removed the Executors, and gives Watcher Kaira's Korean and Taiwanese times.
+
+## Mixed runs keep one encounter type (0.2.553)
+
+**A run whose fights have different encounter types is now always filed under the same one.** Such a run is, for example, an open-world stretch with both PvP and PvE fights, or a Nightmare run with a fight the app couldn't verify. These runs are never ranked, but each is still filed under one type, and that type was picked at random. The log server could move a run between PvP and PvE open world, or between Nightmare and unverified, every time it restarted.
+
+- **Now:** the run takes the type most of its fights share, or its earliest fight's on a tie.
+- **Rankings don't change:** these runs stay unranked, as before.
+- **Checked on 100 recent public uploads:** before the fix, 13 of them filed at least one run differently depending on the restart. After it, every restart files them the same.
+
+## Arcana set bonuses count (0.2.552)
+
+**Your arcana set bonuses now count toward your damage.** Wearing two or four cards of one set gives that set's bonuses, which the app had ignored.
+
+- **What counts:** Primal Vigor (+60 PvE Attack at 2 cards, +150 at 4) and Punishing Overture (+100 PvE Attack and +5% Boss Damage Boost at 4), each "while HP is 70% or more". The app treats that condition as met for a whole boss fight. The other sets' bonuses are defensive, so they don't change damage.
+- **Gear & Advice** counts the sets too. Swapping a card that breaks a four-card set loses its bonus, and the arcana advice weighs that against the card's deity stat.
+- **Only your own character's numbers change.** The bundled builds and the class comparison carry no arcana cards.
+- **Not yet confirmed:** whether the 4-card bonus adds to the 2-card one. The app assumes it replaces it, so four Vigor cards give +150 PvE Attack rather than +210. If your character window shows otherwise, tell us and it's a one-line change.
+
+## The Brawler joins the planner as soon as its top players are tracked (0.2.551)
+
+**The Brawler no longer waits for an app update to join the planner.** It was left out of the class picker whatever the data said. Now, as soon as metabot.gg lists top Brawler players and the app's launch sync has read them:
+
+- **The Brawler appears in the class picker,** planned from its median gear and its top players' typical build.
+- **An imported Brawler's report** compares with that typical build too.
+- **Its bundled builds and its row in the class comparison** still come in a release, once they've been searched.
+
+On 21 December, metabot.gg had indexed only two level-45 Brawlers in NA East. No other public source lists the skill levels, Daevanion nodes and gear the typical build needs, so this is how the app will pick them up when they appear.
+
+## The Scales arcana slot and Season 2's arcana sets (0.2.550)
+
+**The app now has Season 2's sixth arcana slot, Scales.** Before, an imported Scales card stayed in a slot the planners never read.
+
+- **Your Scales card** now shows on My Character, in Gear & Advice's paper doll and arcana cards, and in the build workspace. Its skill options count toward your bonus skill levels.
+- **Its two deity stats both count.** A Scales card carries two at +10 each (Punishment: Destruction and Destiny; Protection: Justice and Life; Indomitability: Life and Destruction), where the other slots' cards carry one at +20. The app showed and counted only the first.
+- **The arcana advice** now recommends a variant for all six slots and names Season 2's sets: a Chalice's Time comes in Vigor, Protection or Indomitability, its Space in Magic or Punishment.
+- **The slot text was out of date:** Chalice rolls any skill, not only actives. Scales does too.
+- **Not modelled yet:** the sets' 2- and 4-piece bonuses, such as Primal Vigor's +150 PvE Attack and Punishing Overture's +5% Boss Damage Boost, which apply only while HP is 70% or more.
+
+## The Marchutan board counts in full, and the Azphel board's PvP damage (0.2.549)
+
+**An imported character's Marchutan board now counts in full.** Season 2 added a seventh Daevanion board, Marchutan, which opens at level 45 and takes a crystal of its own. The app counted only its Attack and Critical Hit and dropped its Accuracy, Weapon Damage Boost and Block.
+
+- **The whole board** raises a typical Sorcerer's boss DPS by about 10%. Weapon Damage Boost is the biggest part: four +1.5% nodes.
+- **The optimizer now places your Marchutan points too.** Nothing reports how many Marchutan crystals players have, so it spends the points your character already has on that board, in the best places for your build, instead of leaving those nodes where they are. A build with no Marchutan nodes gets none.
+- **The Azphel board's PvP damage counts too:** its PvP Attack, PvP Damage Boost and PvP Evasion count against players. The whole board adds about 11% to PvP DPS. Its PvP Critical Hit doesn't count yet.
+- **The bundled builds don't change.** None of them has Marchutan or Azphel nodes.
+
+## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
+
+**The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.
+
+- **Heroic titles** were left out of the title list for the same reason. They're read now.
+- **The Chanter's skill options were mixed with the Brawler's.** metabot.gg's item pages added a Brawler section to their skill-option tables, and the app read it as more of the Chanter's skills. The Brawler now gets its own pools, and a separator ("◆") no longer counts as a skill.
+- **Items read since Season 2 had no category, item level or enhance cap.** metabot.gg's item pages dropped the facts table these came from, so the planners offered such an item at +0 only. They now come from each page's description, which gives the same facts: checked against all 2,024 items that had both, they match exactly.
+- **On the first launch of 0.2.548** the database sync reads those Heroic item pages and the titles list again. It fills in the missing facts and removes the separators from the skill options it already stored, without fetching anything. Your other stored items aren't fetched again.
+- **The bundled item catalog** (what a new install starts from, and the web build workspace's items) now includes Season 2's items: 2,374 items, 293 of them new, 95 of those Heroic.
+- **The bundled arcana skill pools** now include the Brawler and Season 2's three new arcana sets: Indomitability, Protection and Punishment.
+
+## Hellfire's Overheated as a Season 2 recording shows it (0.2.547)
+
+**Only a Hellfire pressed while an earlier one's Overheated is up deals 150% more, and that press uses up the Overheated.** The app had boosted every Hellfire, which overstated the Sorcerer. The first public Season 2 Sorcerer fight settles it.
+
+- **What the recording shows:** of 73 Hellfire presses, the 17 made while an earlier press's Overheated was up (it lasts 7 seconds) hit 2.6 times harder. The press that grants Overheated lands at its base, and so does the press after a boosted one. Other skills don't hit harder during Overheated.
+- **The Sorcerer reads lower:**
+
+  | Build | Before | Now |
+  |---|---:|---:|
+  | Bundled boss build (also the Sorcerer example) | 78,043 | 63,316 |
+  | Class comparison's typical top build | 54,113 | 41,888 |
+  | Typical build, default priority | 13,692 | 12,936 |
+
+  Hellfire drops from 39% to 25% of the bundled build's damage. A new search found no better build, so the bundled build stays with its numbers updated. PvP numbers don't change.
+- **The example's macro is re-planned:** key 2 holds Fire Wall, Element Enhancement and Bittercold Wind; key 3 Frost, Winter's Shackles, Cold Storm and Wish of Concentration; key 4 Blaze and Firestorm; key 5 Delayed Explosion, Frost Burst and Flame Scattershot.
+- **The roadmap** now lists what to re-measure once more Season 2 fights are recorded: the Spiritmaster's Spirits' basic attacks, Hellfire's Overheated with more players, and the Brawler's kit. It also lists the arcana set bonuses, which wait on an in-game check.
+
 ## Better bundled builds for the Gladiator (0.2.546)
 
 **The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.

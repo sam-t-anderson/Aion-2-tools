@@ -444,7 +444,8 @@ def test_the_window_draws_builds_and_lets_it_go_when_left(qapp, monkeypatch, tmp
 def test_the_slots_and_items_for_a_slot():
     d = b.fresh(CATALOG, "gladiator", "pve", 45)
     assert b.slots_for(CATALOG, "equipment")[:3] == ["MainHand", "SubHand", "Helmet"] and len(b.slots_for(CATALOG, "equipment")) == 20
-    assert b.slots_for(CATALOG, "arcana") == ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror"]
+    assert b.slots_for(CATALOG, "arcana") == ["Arcana Chalice", "Arcana Parchment", "Arcana Compass", "Arcana Bell", "Arcana Mirror",
+                                              "Arcana Scales"]                    # Season 2's sixth (0.2.550)
     swords = b.available(CATALOG, d, "MainHand", "")
     assert swords and {c["category"] for c in swords} == {"Greatsword"} and all(c["required_level"] <= 45 for c in swords)
     assert [c["slug"] for c in b.available(CATALOG, d, "MainHand", "ABYSS")] == ["abyssal-claymore"]

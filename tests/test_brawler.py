@@ -92,3 +92,44 @@ def test_a_refresh_reads_the_brawler_with_the_eight_and_skips_an_upcoming_class(
     assert json.loads((tmp_path / "kr" / "a2dil" / "brawler.json").read_text(encoding="utf-8"))["class"] == "brawler"
     with pytest.raises(NotFound):                    # a released class missing from metabot is still an error
         refresh.refresh(only="chanter", skip_kr=True)
+
+
+def test_the_brawler_joins_the_planner_once_the_sync_brings_its_top_players(tmp_path, monkeypatch):
+    """Until 0.2.551 the Brawler stayed out of the class picker and the typical-build comparison whatever its data said.
+    Now its data decides: with top players' picks and the median loadout the launch sync makes from them, it plans,
+    and an imported Brawler's note no longer says it has no typical build to compare with."""
+    monkeypatch.setenv("AION2CALC_HOME", str(tmp_path))
+    from aion2calc.app.server import Handler
+    from aion2calc.kit.base import ClassData, clear_caches
+    from aion2calc.loadouts import make_loadout
+    from aion2calc.paths import PKG_DATA, write_user_json
+    from aion2calc.scenarios import has_typical_build, import_only, typical_build
+    from aion2calc.sources.character import from_profile
+
+    def classes():
+        sent = []
+        handler = Handler.__new__(Handler)
+        handler._json = sent.append
+        handler.route_get("/api/classes", {})
+        return sent[0]
+
+    clear_caches()
+    try:
+        assert import_only("brawler") and not import_only("cleric") and "brawler" not in classes()
+        raw = json.loads((PKG_DATA / "global" / "classes" / "brawler.json").read_text(encoding="utf-8"))
+        raw["top_players"] = {"tracked": 120.0, "skills": {"Chain Fist": {"avg_level": 18.0},
+                                                         "Exploding Fist": {"avg_level": 20.0}},
+                              "passives": {}, "stigmas": {"Ferocity": {"pick": 100.0, "avg_level": 15.0},
+                                                          "Phantom": {"pick": 100.0, "avg_level": 12.0}}}
+        write_user_json(raw, "global", "classes", "brawler.json")
+        clear_caches()
+        assert has_typical_build("brawler") and import_only("brawler")      # the sync hasn't made its loadout yet
+        make_loadout("brawler", user=True)
+        assert not import_only("brawler") and "brawler" in classes()
+        build = typical_build("brawler")
+        assert {ClassData("brawler").skills[sid]["name"] for sid in build.stigmas} == {"Ferocity", "Phantom"}
+        imp = from_profile({"profile": {"className": "Fighter", "characterName": "Tester", "characterLevel": 45}})
+        note = next(w for w in imp.warnings if "No global Brawler fight" in w)
+        assert "no typical top build" not in note
+    finally:
+        clear_caches()

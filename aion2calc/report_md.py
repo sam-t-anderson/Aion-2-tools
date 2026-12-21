@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .opt.gear import ARCANA, arcana_choice, enchant_value, per_unit, roll_priorities, title_ranking
+from .opt.gear import ARCANA, arcana_choice, arcana_stats_text, enchant_value, per_unit, roll_priorities, title_ranking
 
 
 def _pct(x: float) -> str:
@@ -334,16 +334,16 @@ def write_markdown(summary: dict, out_dir: str, extra: dict | None = None) -> st
     w("\n**Arcana variant per slot** (deity stat that is worth more for this build):\n")
     for slot, a in arcana.items():
         if a.get("tie"):
-            w(f"* {slot}: either variant (" + " / ".join(f"{st.capitalize()} +20" for st, _ in
-                                                       ARCANA[slot].values()) + ": no damage either way)")
+            w(f"* {slot}: either variant (" + " / ".join(arcana_stats_text(pairs) for pairs in ARCANA[slot].values())
+              + ": no damage either way)")
         else:
-            w(f"* {slot}: **{a['pick']}** ({a['stat'].capitalize()} +20)")
+            w(f"* {slot}: **{a['pick']}** ({a['stats']})")
     ar = s.get("arcana_rolls") or {}
     if ar:
         w("\n**Arcana skill rolls.** Each arcana gives (grade base + enhancement level) random skill levels from "
           "its slot's pool — Rare 2, Legend 3, Unique 4 base rolls, +1 per enhancement level (so a Unique +5 "
-          "gives 9); a skill rolled again gains another level, up to the cap. Chalice, Parchment and Compass "
-          "roll active skills; Bell and Mirror roll passives.\n")
+          "gives 9); a skill rolled again gains another level, up to the cap. Chalice and Scales roll any skill, "
+          "Parchment and Compass active skills, Bell and Mirror passives.\n")
         w("| Arcana slot | Expected DPS, Unique +0 (4 rolls) | Expected DPS, Unique +5 (9 rolls) | Best rolls (+1 / +2) |")
         w("|---|---:|---:|---|")
         for slot, a in sorted(ar.items(), key=lambda kv: -kv[1]["expected_unique_5"]):

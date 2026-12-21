@@ -75,7 +75,9 @@ What the profile does not show, and how it is handled:
 from its Season 2 skill values and the top Korean training-dummy runs, as no global Brawler fight has been recorded
 yet; the page says so. metabot.gg tracks no Brawler players yet, so there is no typical top build to compare it with,
 and the class picker, the bundled builds and the class comparison leave the Brawler out
-([method](methodology.md#the-brawler-on-season-2-02530)).
+([method](methodology.md#the-brawler-on-season-2-02530)). Since 0.2.551 the class picker and the typical build follow
+the data: once metabot.gg lists the Brawler's top players and the launch sync has read them, the Brawler is in the class
+picker and its reports compare with a typical top build, without an update; its bundled builds follow in a release.
 
 **Imported before** lists the newest eight imports. Click one to fetch its current official profile again. This refresh is separate from reopening a saved optimization snapshot.
 
@@ -799,7 +801,7 @@ In the native interface (0.2.427) the app's window draws the News page itself, w
 
 Open **Timers** in desktop or GitHub Pages. Select the game region explicitly; device location does not identify the game server. Korea also requires a matching group for group-specific forecasts. The selected region/group is saved in this browser, with the field-boss server and faction chosen below; in the app's window (since 0.2.496) they are kept with the web page's, so the window and the web page show the same choices, and the region and group also go to the app for the overlay's events strip. Cards show the schedule zone, next local/server time, countdown and three upcoming local starts. Rift cards distinguish the entry deadline from the longer event window.
 
-The bundled schedule is a dated community snapshot from [Shugo.GG](https://shugo.gg/timers), with a review date. It is not verified against the installed build or maintenance changes. Rift anchors conflict with [another community report](https://aion2codex.wiki/tools/rift-timer); confirm them in game. Countdown windows are forecasts, not observed live availability. Device clock accuracy matters. Daylight saving uses the named schedule zone; nonexistent wall times are skipped and repeated wall times retain both occurrences.
+The bundled schedule is a dated community snapshot from [Shugo.GG](https://shugo.gg/timers), with a review date. It is not verified against the installed build or maintenance changes, except where official notes are named: the Global siege days ([4 November 2026](https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f)), and since 0.2.554 Korea's and Taiwan's Artifact Siege, Guardian General Nahma and Watcher Kaira ([Korea](https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b) and [Taiwan](https://tw.ncsoft.com/aion2/board/update/view?articleId=6af393e028c745263507304c), 11 November 2026). There the siege starts at Nahma's time on Wednesdays and Saturdays, with no Siege Bosses after it, and Watcher Kaira spawns at 01:00, 09:00, 13:00 and 21:00. Korea's *matching group* 1, 2 and 3 are its three times, 22:00, 22:30 and 23:00: the official tables number 21 groups, which take turns at these times and move with each server re-match, so pick the time that week's update notes give your server. The group picker names each group's time ("Group 2 · 22:30"). A card whose times come from official notes says *Official schedule*, the others *Community forecast*. On the Global servers a card counts down to Argo, the Spirit King, daily at 10:30 and 22:30 server time since the same 4 November notes; it shows no window, since the notes give none, and Korea and Taiwan have no card for him, since their notes give no time. Rift anchors conflict with [another community report](https://aion2codex.wiki/tools/rift-timer); confirm them in game. Countdown windows are forecasts, not observed live availability. Device clock accuracy matters. Daylight saving uses the named schedule zone; nonexistent wall times are skipped and repeated wall times retain both occurrences.
 
 **Load / refresh observations** retrieves public recorded boss defeats separately. Filter by recorded log region and search the returned bosses. Up to 25 context groups are displayed; updated servers include the latest 20 retained observations per group with source-log links and omitted-history counts. Source links open the recorded encounter. Exact indexed duplicates count once; different perspectives can repeat a defeat. Physical server/channel, reliable respawn rules and current availability remain unknown. Schedules work without the community server; observations require it.
 
@@ -978,8 +980,25 @@ When the app starts, a background sync checks for new and changed data. The sync
   ([method](methodology.md#the-spiritmaster-on-season-2-02528)) and the Cleric since 0.2.529
   ([method](methodology.md#the-cleric-on-season-2-02529)), so every class the calculator models now syncs Season 2's
   data. Since 0.2.530 the sync reads the Brawler's page too, for imported Brawlers; the class picker leaves the
-  Brawler out until metabot.gg tracks Brawler players
-  ([method](methodology.md#the-brawler-on-season-2-02530)).
+  Brawler out until metabot.gg tracks Brawler players, and since 0.2.551 lists it as soon as the sync has read them
+  and made its median loadout ([method](methodology.md#the-brawler-on-season-2-02530)).
+* **Season 2's item pages (0.2.548).** Season 2 brought a grade above Unique,
+  Heroic, which an item page shows under the item's name. The reader didn't
+  know the word, so every Heroic item (the new level-45 gear, item levels 110
+  to 126) was stored with no grade and no slot, and the gear planners never
+  offered it; the titles listing's Heroic titles were left out. The skill
+  option tables gained the Brawler's section, which the reader took for more of
+  the Chanter's skills, along with its "5 skills · 20% each" line. The reader
+  now knows both, and leaves a separator ("◆") out of a pool. The pages also
+  dropped the facts table (category, item level, enhance cap), so every item
+  read since had none and the planners offered it at +0 only; the reader now
+  takes them from the page's description, which gives the same facts (they
+  match the table on all 2,024 items that had both). At the first launch of
+  0.2.548 the sync reads those Heroic items' pages again, fills in stored
+  items' facts from their descriptions and drops separators from the stored
+  pools in place, and reads the titles listing again. The bundled arcana pools
+  gain the Brawler's and Season 2's new arcana sets (Indomitability, Protection
+  and Punishment), and the bundled item catalog Season 2's items.
 * **New skills.** A skill that appears in a build is simulated from its tooltip
   by the generic kit, even for classes with a hand-written kit. Since 0.2.537 that
   reading counts the skill's options as the PvP mode does: a buff's stats while it

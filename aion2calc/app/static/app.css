@@ -218,7 +218,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 [data-grade=Common] { --gc: var(--g-common); } [data-grade=Rare] { --gc: var(--g-rare); }
 [data-grade=Legend] { --gc: var(--g-legend); } [data-grade=Unique] { --gc: var(--g-unique); }
 [data-grade=Epic] { --gc: var(--g-epic); } [data-grade=Mythic] { --gc: var(--g-mythic); }
-[data-grade=Special] { --gc: var(--g-special); }
+[data-grade=Special] { --gc: var(--g-special); } [data-grade=Heroic] { --gc: var(--g-epic); }
 .gname { color: var(--gc, var(--text)); font-weight: 600; }
 
 /* ---------- skill window ---------- */

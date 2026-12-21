@@ -10,7 +10,7 @@ from pathlib import Path
 
 from ..kit.base import ARIEL, CRYSTAL_BOARDS, ClassData, spec_slots
 from ..model.character import load_loadout, loadout_stats
-from ..opt.gear import ARCANA, arcana_choice, enchant_value, per_unit, roll_priorities, title_ranking
+from ..opt.gear import ARCANA, arcana_choice, arcana_stats_text, enchant_value, per_unit, roll_priorities, title_ranking
 
 SKILL_ICON = "https://metabot.gg/web/aion2/skills/{}.webp"
 STIGMA_ICON = "https://metabot.gg/web/aion2/stigma/{}.webp"
@@ -53,7 +53,10 @@ DAEV_LABELS = {"FixingDamage": ("Attack", 1, "num"), "Critical": ("Critical Hit"
                "PvPAmplifyDamage": ("PvP Damage Boost", 1e-4, "pct"),
                "PvPDecreaseDamage": ("PvP Damage Tolerance", 1e-4, "pct"),
                "AbnormalAccuracy": ("Status Effect Chance", 1e-4, "pct"),
-               "AbnormalResistance": ("Status Effect Resist", 1e-4, "pct")}
+               "AbnormalResistance": ("Status Effect Resist", 1e-4, "pct"),
+               # Marchutan's (Season 2)
+               "AmplifyWeaponDamage": ("Weapon Damage Boost", 1e-4, "pct"),
+               "DecreaseWeaponDamage": ("Weapon Damage Tolerance", 1e-4, "pct")}
 
 
 def fmt_stats(stats: dict) -> list[dict]:
@@ -219,7 +222,7 @@ def extras_view(lo: dict, weights: list | None, summary: dict | None) -> dict:
         "wings": [{"item": c.get("item"), "stats": fmt_stats(c.get("stats", {}))} for c in wings],
         "deity": fmt_stats(_sum(c.get("stats", {}) for c in deity)),
         "arcana": [{"slot": slot, "pick": a["pick"], "stat": a["stat"], "tie": a.get("tie"),
-                    "variants": {name: f"{st.capitalize()} +{pts}" for name, (st, pts) in ARCANA[slot].items()}}
+                    "variants": {name: arcana_stats_text(pairs) for name, pairs in ARCANA[slot].items()}}
                    for slot, a in arc.items()],
         "arcana_rolls": (summary or {}).get("arcana_rolls") or {},
     }

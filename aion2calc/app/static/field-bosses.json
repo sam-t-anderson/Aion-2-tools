@@ -10,7 +10,8 @@
     {"name": "Wikily — AION 2 field bosses, spawn locations and drops (catalog)", "url": "https://wikily.gg/aion-2/bosses"},
     {"name": "Questlog — AION 2 boss schedule (scheduled Abyss bosses)", "url": "https://questlog.gg/aion-2/en/boss-schedule"},
     {"name": "Shugo.GG — AION 2 timers (scheduled Abyss bosses)", "url": "https://shugo.gg/timers"},
-    {"name": "AION 2 official patch notes, 3 Nov (PST) / 4 Nov (CET) 2026 (Gartua and High Commander Lagta, Artifact Bosses, Argo, the Spirit King)", "url": "https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f"}
+    {"name": "AION 2 official patch notes, 3 Nov (PST) / 4 Nov (CET) 2026 (Gartua and High Commander Lagta, Artifact Bosses, Argo, the Spirit King)", "url": "https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f"},
+    {"name": "AION 2 Korea and Taiwan official update notes, 11 November 2026 (Siege Bosses removed, Watcher Kaira's times)", "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b"}
   ],
   "bosses": [
     {"name": "Kernon of the West", "faction": "elyos", "zone": "Verteron · Cantas Valley", "level": 45, "respawn_minutes": 30, "checked_in_game": false},
@@ -61,11 +62,11 @@
     {"name": "Soul Ruler Kashapa", "faction": "asmodian", "zone": "Altgard · Pafnite Burial Ground", "level": 48, "respawn_minutes": 360, "checked_in_game": true},
     {"name": "High Commander Lagta", "faction": "asmodian", "zone": "Altgard · Ragta Fortress", "level": 48, "respawn_minutes": 660, "checked_in_game": false},
     {"name": "Immortal Gartua", "faction": "asmodian", "zone": "Altgard · Isle of Immortality", "level": 51, "respawn_minutes": 660, "checked_in_game": false},
-    {"name": "Watcher Kaira", "faction": "abyss", "zone": "Chaotic Lower Reshanta (random spot)", "level": 65, "respawn_minutes": null, "schedule": "Global: every 3 hours from 01:00 server time. See Regional event timers above.", "checked_in_game": false},
-    {"name": "Executor Tamasa", "faction": "abyss", "zone": "Chaotic Lower Reshanta · Reshanta's Root", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update).", "checked_in_game": false},
-    {"name": "Executor Argo", "faction": "abyss", "zone": "Archipelago of Siel's Wings · Siel's Heart", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update).", "checked_in_game": false},
-    {"name": "Executor Kaira", "faction": "abyss", "zone": "Sulfur Tree Island · Branding Island", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update).", "checked_in_game": false},
+    {"name": "Watcher Kaira", "faction": "abyss", "zone": "Chaotic Lower Reshanta (random spot)", "level": 65, "respawn_minutes": null, "schedule": "Global: every 3 hours from 01:00 server time. Korea and Taiwan: 01:00, 09:00, 13:00 and 21:00 (official, since 11 November 2026). See Regional event timers above.", "checked_in_game": false},
+    {"name": "Executor Tamasa", "faction": "abyss", "zone": "Chaotic Lower Reshanta · Reshanta's Root", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update). Korea and Taiwan removed it on 11 November 2026.", "checked_in_game": false},
+    {"name": "Executor Argo", "faction": "abyss", "zone": "Archipelago of Siel's Wings · Siel's Heart", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update). Korea and Taiwan removed it on 11 November 2026.", "checked_in_game": false},
+    {"name": "Executor Kaira", "faction": "abyss", "zone": "Sulfur Tree Island · Branding Island", "level": 65, "respawn_minutes": null, "schedule": "Global: Thu and Sat 21:30 server time, right after Artifact Siege (Mon, Thu and Sat until the 4 November 2026 update). Korea and Taiwan removed it on 11 November 2026.", "checked_in_game": false},
     {"name": "Guardian Lord Nahma", "faction": "abyss", "zone": "Chaotic Lower Reshanta (three spawn points)", "level": 65, "respawn_minutes": null, "schedule": "Global: Fri and Sun 21:00 server time. See Regional event timers above.", "checked_in_game": false},
-    {"name": "Argo, the Spirit King", "faction": "abyss", "zone": "Chaotic Lower Reshanta", "level": 65, "respawn_minutes": null, "schedule": "Global: daily at 10:30 and 22:30 server time (official, since the 4 November 2026 update).", "checked_in_game": false}
+    {"name": "Argo, the Spirit King", "faction": "abyss", "zone": "Chaotic Lower Reshanta", "level": 65, "respawn_minutes": null, "schedule": "Global: daily at 10:30 and 22:30 server time (official, since the 4 November 2026 update). See Regional event timers above.", "checked_in_game": false}
   ]
 }

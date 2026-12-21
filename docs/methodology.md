@@ -51,7 +51,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Skill points | 203 is the example level-based budget; additional progression grants points. Configurable (`--skill-points`); use the character's in-game spent + unspent total | metabot (client Exp table), official profiles |
 | Skill level price | Lv 2–4: 1, Lv 5–7: 2, Lv 8–10: 4 (21 per skill to Lv 10) | metabot (skill acquire table) |
 | Skill level cap from points | 10; Daevanion +4 max per skill (4 nodes per skill) | metabot / Inven |
-| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
+| Arcana skill rolls | (grade base + enhancement level) random skill levels per arcana — Rare 2, Legend 3, Unique 4 base, +1 per enhancement (Unique +5 = 9); repeats stack up to +4 per skill. Chalice (any skill), Parchment and Compass (two halves of the active skills) roll actives; Bell and Mirror roll passives; Season 2's sixth slot, Scales, any skill, and its cards carry two deity stats at +10 each where the others carry one at +20 ([below](#character-budgets-and-legal-allocations)) | official item data (`/api/gameconst/item`, character equipment) + metabot pools (`data/global/arcana_skill_pools.json`) |
 | Accessory skill rolls | Unique accessories (e.g. Aulamus/Gartua) roll up to 4 passive skills at +1 from a 10-skill pool | official item data, metabot pools |
 | Specialization slots | 1 at skill Lv 8, 2 at Lv 12, 3 at Lv 20; options unlock at 8/12/16 | client data |
 | Highest active skill level at 45 | 10 SP + 4 Daevanion nodes + arcana rolls. A Unique +5 Parchment spreads 9 levels over six core actives, so the Lv 16 options (Pyroclasm reset, Wish −10 s, Blaze → Wish, Hellfire −15 s) are reachable with good rolls; a level-45 profile with only Rare arcana already shows Lv 15 actives | official profiles, derived |
@@ -60,6 +60,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Stigma slots | 5 (Lv 22/27/32/37, and 45: the fifth since the 25 November 2026 patch, whose notes do not give its level) | client data; [the patch notes](#the-25-november-2026-patch-02510) |
 | Daevanion Crystal points | **360** is the example PvE budget, including level, dungeon, quest and other progression sources; it is configurable and is not a verified maximum | metabot board guide; the global top-player "most common" board spends 351 |
 | Daevanion boards | Nezekan (134), Zikel (134), Vaizel (134), Triniel (168) share the crystal pool; Ariel (232, PvE) and Azphel (232, PvP) open at level 45 and each use their own currency, Daevanion Crystal: Ariel and Daevanion Crystal: Azphel | client data |
+| Daevanion boards since Season 2 | Marchutan (232) after Azphel, at level 45, on a crystal of its own; no budget is reported for it, so the search re-places the points a build holds there ([below](#character-budgets-and-legal-allocations)) | client data |
 | Daevanion Crystal: Ariel | The character's own total (its profile's spend, or the total entered); class optimizations take the highest total the server reports, else none. Its own budget (`--ariel-points`) | official profiles, server progression |
 
 **The Ariel board (0.2.381).** The global client's 4 November 2026 data adds a sixth board to every class, board x5 between
@@ -81,6 +82,44 @@ My Character; a class optimization in the planner takes the field's value, else 
 for the class (servers before aion2logs 0.2.166 report none, and then none is spent). Community comparisons keep their
 skill, stigma and Daevanion budgets and the four crystal boards: a submitted build leaves its Ariel and Azphel nodes,
 and clients before 0.2.381 would refuse a scope with a fourth budget.
+
+**The Marchutan board and the Azphel board's PvP damage (0.2.549).** Season 2 (16 December 2026) adds a seventh board to
+every class, after Azphel: Marchutan, at level 45 and on a crystal of its own, 152 nodes for 232 points like Ariel's and
+Azphel's. Its stats serve PvE and PvP alike. Filled, it gives Attack +66, Critical Hit +105, Accuracy +105 and Weapon
+Damage Boost +6 % (four +1.5 % nodes), with Block +105, Critical Hit Resist +105, Defense +660, HP +1,600 and Weapon
+Damage Tolerance +6 %, and four kinds of node the model has nothing for (Iron Wall, Restoration and the two that ignore
+them, and a share of maximum HP). An imported character's Marchutan nodes were already counted, but only their Attack
+and Critical Hit: the node map (`model.character.DAEV_MAP`) had no Accuracy, Weapon Damage Boost or Block. It has them
+now, and the whole board raises a typical Sorcerer's boss DPS by about 10 %. The Azphel board's PvP Attack (+72), PvP
+Damage Boost (+6 %) and PvP Evasion (+72) weren't mapped either, though its PvP Accuracy has been since 0.2.387; they
+count now, against players only (+11 % PvP DPS for the whole board); its PvP Critical Hit (+120) has no field in the
+model yet. No source reports how much Marchutan crystal players have, so the board has no budget of its own: the
+search re-places the points a build already holds there (an imported character's), on the build's stat weights, as it
+does an Ariel budget (`Optimizer._other_boards`), and a build without Marchutan nodes gets none. The bundled builds
+hold no Marchutan or Azphel nodes, so their numbers don't change.
+
+**Season 2's arcana: Scales and three new sets (0.2.550).** Season 2 (16 December 2026) adds a sixth arcana slot,
+Scales, and three sets beside Vigor and Magic: Punishment, Protection and Indomitability, each with a card for every
+slot. A Unique card of the first five slots carries one deity stat at +20, as before; the sets share them (a Chalice is
+Time [Siel] in Vigor, Protection and Indomitability and Space [Israphel] in Magic and Punishment). A Scales card carries
+two at +10 each: Destruction and Destiny (Punishment), Justice and Life (Protection), Life and Destruction
+(Indomitability). Scales rolls any of the class's skills, as Chalice does. The app now has the slot everywhere it
+listed five: an imported sixth card, which the official page names "Arcana6", goes to it; its skill pool and its
+deity stats count in the arcana advice (`opt.gear.ARCANA`, `plan.arcana`); the paper doll, the advice's arcana
+cards and the build workspace show it. The sets' 2- and 4-piece bonuses weren't modelled in 0.2.550 (below).
+
+**Arcana set bonuses (0.2.552).** Two and four cards of one set (named by the word after "of": "Chalice of Vigor")
+give its bonuses. The damage ones now count (`model.arcana_sets`): Primal Vigor's +60 PvE Attack at 2 pieces and +150
+at 4, and Punishing Overture's +100 PvE Attack and +5 % Boss Damage Boost at 4, each "when HP is 70 % or more", which
+the model takes as all of a boss fight (it takes no damage). Magic Armor's, Protected Soul's and Indomitable
+Dedication's bonuses (MP restores, defences, Restoration, a shield, PvP Damage Tolerance, Critical Hit Resist) and
+Punishing Overture's 2-piece PvE Damage Tolerance change nothing the model simulates. No guide says whether a 4-piece
+bonus adds to the 2-piece one (21 December 2026: NC's Purple Lounge guide and three community ones list the two tiers,
+one guide gives +210 and then says it isn't a sum), so the model takes the 4-piece one in place of the 2-piece one
+(`TIERS_ADD`, False), at most 60 PvE Attack short of the other reading; an in-game check settles it (the roadmap). An
+imported character's loadout carries them as a component of their own; the gear planner rebuilds it whenever it swaps
+a card, and the arcana advice adds to each variant what it does to the sets (`plan.arcana.set_value`: a card that
+breaks a 4-piece set loses its bonus, one that completes it gains it).
 
 **A character below level 45 (0.2.322).** The optimizer holds a character to what its level
 gives: the stigma slots its level opens (22/27/32/37), filled only as far as the stigma points go
@@ -4019,8 +4058,10 @@ Cold Snap's cooldown, which Season 2's tooltip puts after Chill's time, and Bitt
 now follows the 16 December patch notes and the Season 2 tooltips:
 
 * *Hellfire*: its use grants Overheated for 7 s, and it deals 150 % more while Overheated is active; a press while
-  Overheated is still up removes it. The kit takes it that every press lands in the Overheated its own use grants:
-  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. The other reading, only a
+  Overheated is still up removes it. The kit took it that every press lands in the Overheated its own use grants:
+  2.5 times (`ASSUME["hellfire_heat"]`, a reading), on a base the data lowers by about 20 %. A Season 2 recording
+  showed it wrong in 0.2.547: only a press within an earlier press's Overheated gains it
+  ([below](#hellfires-overheated-from-a-season-2-recording-02547)). The other reading, only a
   second press within 7 s gaining it, which a 30 to 45 s cooldown hardly allows, would leave Hellfire about 20 % weaker
   than before Season 2, a cut the notes don't announce. The archived fidelity comparison with the top Korean dummy
   logs (the Korean client got Season 2 in January 2026) had Hellfire at 21.4 % of the damage against 8.6 % in the kit
@@ -4064,6 +4105,38 @@ also the Sorcerer's example in `results/sorcerer_l45`, and the PvP build): 78,52
 38 % of it in 21 charged presses, Firestorm's level-12 option cutting its cooldown; 14,256.9 weighted PvP (10,485.9). No
 Season 2 Sorcerer fight has been uploaded to compare it with; the measured values (the action times, Flame Scattershot's
 train, the basic chain, Winter's Illusion's share) are from the recordings before it.
+
+### Hellfire's Overheated, from a Season 2 recording (0.2.547)
+
+The first public upload with a Sorcerer since Season 2 (a party of seven in one of its new dungeons: five boss fights
+and two others) settles how Overheated works. The Sorcerer pressed Hellfire 73 times, each a charged press of two hits.
+Read by the notes' rule, where a press without Overheated grants it for 7 s and a press while it is up removes it,
+17 presses came while it was up. Their plain hits (no Critical Hit, Perfect or Double) are 2.61 times the other
+presses' by median (250,076 against 95,854 damage; 13 and 43 hits), and the two groups don't overlap: the smallest
+boosted plain hit (159,357) is above the largest other one (140,477). So the press that grants Overheated lands at its
+base, the next press within 7 s deals 150 % more and grants none, and the press after that lands at its base again
+(one came 6.6 s after a boosted press, at its base). The kit took every press to land in its own Overheated; it now
+boosts a press only while an earlier press's Overheated is up, and removes it then (`kit.sorcerer`,
+`ASSUME["hellfire_heat"]` stays 2.5). Overheated raises Hellfire alone: the player's other skills hit as hard inside
+it as outside (by median, Firestorm 1.10 times, Blaze 1.17, Fire Wall 1.00, Cold Storm 0.93).
+
+Presses within 7 s of each other are common because Firestorm's level-12 option takes 2 s off Hellfire's 45 s
+cooldown for each fireball: the recorded Sorcerer pressed Hellfire every 8.7 s by median, 19 of 68 gaps under 7 s.
+Hellfire's base looks right: its recorded hits at their base are 6.3 times the same player's Blaze hits, against about
+5.8 from the kit's values at levels 16 to 20. The recording's Hellfire is 37 to 45 % of the player's damage in its five
+boss fights, a fire build (Blaze 15 to 20 %, Fire Wall 6 to 10 %) unlike the bundled build, which also leans on
+Bittercold Wind. The Korean dummy logs' Hellfire share (21.4 %), which 0.2.527 read as every press boosted, comes from
+other builds pressing faster (24 hits a minute). This is one player's fight; more Season 2 Sorcerer fights should
+confirm it ([roadmap](COMBAT_ROADMAP.md#-outstanding--still-to-build-or-verify)).
+
+**What it gives.** Hellfire is now a quarter of the bundled boss build's damage, not two fifths: the build (the class
+comparison's, also the Sorcerer's example in `results/sorcerer_l45`) reads 63,316 boss DPS against 78,043, with Hellfire
+25 % of it (39 %) in 20 charged presses, 3 of them in Overheated. A new search found nothing better (56,793), so the
+build stays, re-evaluated. The class comparison's typical top build reads 41,888 (54,113), and the typical build's
+default priority 12,936 (13,692). The PvP mode doesn't read Overheated, so the PvP numbers don't change. Against the
+Korean dummy logs the typical build's shares overlap less (58 % against 67 %: Hellfire 9.5 % against their 21.4 %), as
+expected of a build that presses Hellfire far less often than those players (uncharged, 5 times in its three-minute boss
+fight, where they land 24 Hellfire hits a minute).
 
 ## The Spiritmaster on Season 2 (0.2.528)
 
@@ -4181,6 +4254,16 @@ build. The class picker, the planner's build drafts, the bundled builds and the 
 (`a2log.IMPORT_ONLY_CLASSES`, which replaces `UNMODELLED_CLASSES`), and an imported Brawler's report has no typical top
 build to compare with (`scenarios.has_typical_build`). The import says that its numbers rest on the tooltips and the
 Korean runs.
+
+*Since 0.2.551* the data decides instead (`scenarios.import_only`): once the launch sync reads top-player picks on the
+Brawler's page and makes its median loadout from them, the class picker lists it, the planner plans it from that
+loadout and its typical build, and an imported Brawler's report compares with that build, with no new release. Its
+bundled builds and its row in the class comparison come with a release that searches them, at the point budgets the
+server reports for Brawlers by then; until that release the planner's build drafts (the build workspace's catalog, made
+from the bundled class data) still leave it out. On 21 December metabot.gg's leaderboards had indexed two level-45
+Brawlers in NA East, and no other public source lists the picks the typical build needs (skill and stigma levels,
+Daevanion nodes, gear by slot): a published analysis of the 26 strongest gives their stigmas and arcana but no skill
+levels or boards.
 
 **What the kit rests on.** No global Brawler fight has been recorded. Its values are the Season 2 tooltips'; its rhythm
 comes from the top ten Korean training-dummy runs on A2DIL (a minute each, read 19 December 2026), whose per-hit

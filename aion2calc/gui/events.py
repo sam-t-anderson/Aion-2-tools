@@ -103,6 +103,10 @@ def resolve_events(catalog: dict, region: str, group) -> list[tuple[dict, str]]:
     out = []
     for raw in catalog.get("events") or []:
         event = {**raw, **((catalog.get("overrides") or {}).get(region) or {}).get(raw.get("id"), {})}
+        if event.get("removed"):
+            continue        # the region dropped it (Korea's and Taiwan's Siege Bosses since 11 November 2026)
+        if event.get("regions") and region not in event["regions"]:
+            continue        # another region's event (Argo, the Spirit King is Global)
         if event.get("group_times"):
             if str(group) not in ("1", "2", "3"):
                 continue

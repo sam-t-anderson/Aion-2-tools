@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checked_at": "2026-11-04",
+  "checked_at": "2026-12-21",
   "source_updated_at": "2026-10-05",
-  "review_after": "2026-11-18",
+  "review_after": "2027-01-04",
   "source_url": "https://shugo.gg/timers",
   "source_name": "Shugo.GG community schedule",
   "status": "community_unverified",
   "conflict_url": "https://aion2codex.wiki/tools/rift-timer",
-  "note": "Community schedule estimates. Confirm times in game, especially after maintenance or a build update. Rift anchor times conflict across community sources. Scheduled windows do not establish live event, boss availability or respawn state. The Artifact Siege and its bosses run Thursdays and Saturdays on the Global servers since the official Global patch notes of 3 Nov (PST) / 4 Nov (CET) 2026 (https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f).",
+  "note": "Community schedule estimates. Confirm times in game, especially after maintenance or a build update. Rift anchor times conflict across community sources. Scheduled windows do not establish live event, boss availability or respawn state. The Artifact Siege and its bosses run Thursdays and Saturdays, and Argo, the Spirit King spawns at 10:30 and 22:30, on the Global servers since the official Global patch notes of 3 Nov (PST) / 4 Nov (CET) 2026 (https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f). Korea and Taiwan follow their official update notes of 11 November 2026: the Artifact Siege starts at Guardian General Nahma's time on Wednesdays and Saturdays, the Siege Bosses after it are gone, and Watcher Kaira spawns at 01:00, 09:00, 13:00 and 21:00. Korea's 21 matching groups take turns at the three times (group 1 here is 22:00, 2 is 22:30, 3 is 23:00); each server re-match moves a server's group, so check that week's update notes for yours.",
   "regions": [
     {
       "id": "na-east",
@@ -139,7 +139,8 @@
         4,
         6
       ],
-      "duration_minutes": 30
+      "duration_minutes": 30,
+      "official": true
     },
     {
       "id": "siege-bosses",
@@ -152,7 +153,8 @@
         4,
         6
       ],
-      "duration_minutes": 30
+      "duration_minutes": 30,
+      "official": true
     },
     {
       "id": "nahma",
@@ -182,6 +184,24 @@
       ],
       "minute": 0,
       "duration_minutes": 30
+    },
+    {
+      "id": "argo",
+      "name": "Argo, the Spirit King",
+      "hours": [
+        10,
+        22
+      ],
+      "minute": 30,
+      "duration_minutes": 0,
+      "regions": [
+        "na-east",
+        "na-west",
+        "eu",
+        "sa",
+        "asia"
+      ],
+      "official": true
     },
     {
       "id": "daily",
@@ -215,38 +235,31 @@
           6
         ],
         "group_times": [
-          "21:20",
-          "21:50",
-          "22:20"
-        ]
+          "22:00",
+          "22:30",
+          "23:00"
+        ],
+        "official": true
       },
       "siege-bosses": {
-        "days": [
-          3,
-          6
-        ],
-        "group_times": [
-          "21:45",
-          "22:15",
-          "22:45"
-        ]
+        "removed": true
       },
       "nahma": {
         "group_times": [
           "22:00",
           "22:30",
           "23:00"
-        ]
+        ],
+        "official": true
       },
       "kaira": {
         "hours": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20
-        ]
+          1,
+          9,
+          13,
+          21
+        ],
+        "official": true
       },
       "daily": {
         "hours": [
@@ -264,23 +277,17 @@
     "tw": {
       "siege": {
         "hours": [
-          21
+          22
         ],
-        "minute": 30,
+        "minute": 0,
         "days": [
           3,
           6
-        ]
+        ],
+        "official": true
       },
       "siege-bosses": {
-        "hours": [
-          21
-        ],
-        "minute": 45,
-        "days": [
-          3,
-          6
-        ]
+        "removed": true
       },
       "nahma": {
         "hours": [
@@ -289,13 +296,12 @@
       },
       "kaira": {
         "hours": [
-          0,
-          4,
-          8,
-          12,
-          16,
-          20
-        ]
+          1,
+          9,
+          13,
+          21
+        ],
+        "official": true
       },
       "daily": {
         "hours": [
@@ -310,5 +316,38 @@
         "timezone": "Asia/Taipei"
       }
     }
-  }
+  },
+  "official_sources": [
+    {
+      "region": "global",
+      "date": "2026-11-04",
+      "url": "https://aion2.plaync.com/en-us/board/update/view?articleId=6aead0e86cfe4756db5b913f",
+      "covers": [
+        "siege",
+        "siege-bosses",
+        "argo"
+      ]
+    },
+    {
+      "region": "kr",
+      "date": "2026-11-11",
+      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b",
+      "covers": [
+        "siege",
+        "siege-bosses",
+        "nahma",
+        "kaira"
+      ]
+    },
+    {
+      "region": "tw",
+      "date": "2026-11-11",
+      "url": "https://tw.ncsoft.com/aion2/board/update/view?articleId=6af393e028c745263507304c",
+      "covers": [
+        "siege",
+        "siege-bosses",
+        "kaira"
+      ]
+    }
+  ]
 }
