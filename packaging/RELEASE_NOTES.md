@@ -1,3 +1,12 @@
+## Roadmap diagnostics asks for what only you can see (0.2.560)
+
+**With Roadmap diagnostics on, the Live Meter page now asks for the on-screen values the roadmap waits on, and has a report form for each hands-on test.** Both go to the log server the same private way as the captures.
+
+- **Notes during a capture.** When a capture notes an Abyss Corridor run, the page asks for the Artifact UI's holders and corridor usage time and your Abyss Points (at entry and at the exit); after a teleport, for the Kibelisk's name. A note is saved with the capture, on its clock.
+- **Test reports.** The RTSS live test, the Hidden Cube radar live test, an overlay screenshot and the arcana set check each have their own short form. A report carries your answers, the settings the test concerns (no folders or account details) and an optional screenshot (the overlay report needs one).
+- **The same on both pages:** the web page and the native app ask the same questions.
+- **The status line counts uploads waiting,** captures and reports together.
+
 ## Roadmap diagnostics: captures the roadmap waits on, recorded and sent for you (0.2.559)
 
 **A new opt-in under Live Meter → Advanced capture → Capture diagnostics records the situations the roadmap still waits on and sends those captures to the log server, privately.** Several open items need a raw capture of a particular situation, and remembering to record at the right moment is the hard part.

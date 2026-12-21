@@ -117,7 +117,7 @@ def test_the_queue_uploads_to_the_signed_in_server_and_keeps_what_failed(home, m
         RD.after_capture({"file": str(path)}, [{"kind": "roadmap", "label": "arena"}], keep_local=False)
     calls = []
 
-    def upload(server, token, path, items, version):
+    def upload(server, token, path, items, version, kind="capture"):
         calls.append((server, path.name, items))
         if path.name == "big.zip":
             raise urllib.error.HTTPError("u", 413, "too big", {}, None)
@@ -242,7 +242,7 @@ def test_the_status_line_reads_the_same_in_the_native_page():
     on = lm.roadmap_words({"enabled": True, "pending": 2, "eligibility": {"allowed": True, "server": "https://logs.test",
                                                                            "role": "owner"},
                            "recent": [{"at": 0, "items": ["arena"]}]})
-    assert on.startswith("Uploading to https://logs.test as owner · 2 captures waiting to upload · last sent ")
+    assert on.startswith("Uploading to https://logs.test as owner · 2 uploads waiting · last sent ")
     assert on.endswith("(arena).")
     assert lm.roadmap_words({"enabled": True, "eligibility": {"allowed": False, "reason": "Sign in first"}}) == \
         "Not uploading: Sign in first."

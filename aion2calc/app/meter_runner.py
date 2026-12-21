@@ -1046,6 +1046,26 @@ class Runner:
         del self.marks[:-self.MARK_LIMIT]
         return [dict(m) for m in self.marks]
 
+    def note_value(self, item: str, values) -> list:
+        """Roadmap reports (0.2.560): what the game showed for a moment Roadmap diagnostics noted (the Artifact UI's
+        numbers, a Kibelisk's name), kept as a mark with its values on the capture's clock, so it travels in the
+        capture's marks and upload. Only while a capture records with Roadmap diagnostics on."""
+        if not (self.recording_active() and self._roadmap_setting()):
+            raise ValueError("Start a capture with Roadmap diagnostics on first")
+        from .roadmap_reports import note_for
+        label, note, clean = note_for(item, values)
+        marks = self.mark(label, note, source="roadmap")
+        self.marks[-1]["values"] = clean
+        marks[-1]["values"] = dict(clean)
+        return marks
+
+    def roadmap_due(self) -> list:
+        """The on-screen notes this capture is waiting on (roadmap_reports.due)."""
+        if not (self.running and self.roadmap is not None):
+            return []
+        from .roadmap_reports import due
+        return due(list(self.roadmap_rows), [dict(m) for m in self.marks])
+
     def recording_active(self) -> bool:
         """Raw TCP payloads are being recorded right now (the capture runs and the switch is on)."""
         switch = getattr(self, "_recording", None)

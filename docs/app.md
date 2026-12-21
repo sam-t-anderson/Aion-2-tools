@@ -400,6 +400,13 @@ Several roadmap items wait on a capture of a particular situation rather than a 
 
 A raw capture holds other players' character names and the game's traffic, the same as a diagnostic ZIP with **Record TCP payloads** on. Turn the option on only for an account the operator asked to collect these captures.
 
+**What only you can see (0.2.560).** With the option on, two forms sit under its status line:
+
+- **Note what the game shows.** Some items need a number or a name from the screen, at the moment it showed. When a capture notes an Abyss Corridor run, the page asks for the Artifact UI's holders and corridor usage time and your Abyss Points (at entry, and again at the exit); after a teleport, for the Kibelisk's name and region. **Save note** stamps it on the capture's clock as a mark with its values, so it goes with the capture's upload. The page asks again for each new run or teleport, and you can add a note at any time during a capture.
+- **Report a hands-on test.** The RTSS live test, the Hidden Cube radar live test, an overlay screenshot and the arcana set check each have their own questions (the roadmap's [Waiting on the owner](COMBAT_ROADMAP.md#-waiting-on-the-owner) list says what each test is). A report goes the same private way as a capture, as a small ZIP: your answers, the app version and system, the settings the test concerns (the RTSS, radar or overlay settings, as a settings backup carries them, so no folders or account details) and a screenshot if you add one (PNG or JPEG, up to 8 MB; the overlay report needs one).
+
+Both pages, the web page and the native app's, ask the same questions.
+
 **For the operator:** approve an account on the log server's host with `python -m aion2logs captures approve <account id> --note "…"` (add `--owner` for your own), list what arrived with `captures list`, copy one into a folder with `captures export <id> <folder>` and delete one with `captures delete <id>`; the [server repository](https://github.com/sam-t-anderson/Aion-2-tools-server)'s operations guide has the rest (server 0.2.185).
 
 ## Overlay
