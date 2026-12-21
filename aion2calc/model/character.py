@@ -51,6 +51,13 @@ DAEV_MAP = {
     # Accuracy against monsters (Ariel) and players (Azphel): it lowers a boss's parries and counts against a
     # player's Block (0.2.387)
     "PvEAccuracy": ("pve_accuracy", 1), "PvPAccuracy": ("pvp_accuracy", 1),
+    # the Azphel board's PvP damage (+3 PvP Attack, +1.5 % PvP Damage Boost a node) and PvP Evasion, which count
+    # against players only, as Evasion does; its PvP Critical Hit has no field in the model (0.2.549)
+    "PvPAddDamage": ("pvp_atk", 1), "PvPAmplifyDamage": ("amp_pvp", 1e-4), "PvPEvasion": ("evasion", 1),
+    # the Marchutan board (Season 2, level 45, a crystal of its own): Accuracy, Weapon Damage Boost (+1.5 % a node)
+    # and Block, with the Attack, Critical Hit, HP, Defense and Critical Hit Resist above (0.2.549). Its Iron Wall,
+    # Restoration, maximum HP share and Weapon Damage Tolerance change nothing the model simulates.
+    "Accuracy": ("accuracy", 1), "AmplifyWeaponDamage": ("weapon_amp", 1e-4), "Block": ("block", 1),
 }
 
 #: deity stat display names -> Stats field

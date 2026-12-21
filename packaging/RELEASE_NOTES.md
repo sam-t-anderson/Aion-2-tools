@@ -1,3 +1,12 @@
+## The Marchutan board counts in full, and the Azphel board's PvP damage (0.2.549)
+
+**An imported character's Marchutan board now counts in full.** Season 2 added a seventh Daevanion board, Marchutan, which opens at level 45 and takes a crystal of its own. The app counted only its Attack and Critical Hit and dropped its Accuracy, Weapon Damage Boost and Block.
+
+- **The whole board** raises a typical Sorcerer's boss DPS by about 10%. Weapon Damage Boost is the biggest part: four +1.5% nodes.
+- **The optimizer now places your Marchutan points too.** Nothing reports how many Marchutan crystals players have, so it spends the points your character already has on that board, in the best places for your build, instead of leaving those nodes where they are. A build with no Marchutan nodes gets none.
+- **The Azphel board's PvP damage counts too:** its PvP Attack, PvP Damage Boost and PvP Evasion count against players. The whole board adds about 11% to PvP DPS. Its PvP Critical Hit doesn't count yet.
+- **The bundled builds don't change.** None of them has Marchutan or Azphel nodes.
+
 ## Better bundled builds for the Gladiator (0.2.546)
 
 **The Gladiator's bundled builds are the best the optimizer now finds.** The searches run for 0.2.545 found better Gladiator builds. Since they weren't better because of that release's changes, they were left for this one.

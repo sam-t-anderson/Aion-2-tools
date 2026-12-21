@@ -53,7 +53,10 @@ DAEV_LABELS = {"FixingDamage": ("Attack", 1, "num"), "Critical": ("Critical Hit"
                "PvPAmplifyDamage": ("PvP Damage Boost", 1e-4, "pct"),
                "PvPDecreaseDamage": ("PvP Damage Tolerance", 1e-4, "pct"),
                "AbnormalAccuracy": ("Status Effect Chance", 1e-4, "pct"),
-               "AbnormalResistance": ("Status Effect Resist", 1e-4, "pct")}
+               "AbnormalResistance": ("Status Effect Resist", 1e-4, "pct"),
+               # Marchutan's (Season 2)
+               "AmplifyWeaponDamage": ("Weapon Damage Boost", 1e-4, "pct"),
+               "DecreaseWeaponDamage": ("Weapon Damage Tolerance", 1e-4, "pct")}
 
 
 def fmt_stats(stats: dict) -> list[dict]:

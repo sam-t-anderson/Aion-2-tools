@@ -60,6 +60,7 @@ Budgets constrain a particular optimization, not the maximum progression availab
 | Stigma slots | 5 (Lv 22/27/32/37, and 45: the fifth since the 25 November 2026 patch, whose notes do not give its level) | client data; [the patch notes](#the-25-november-2026-patch-02510) |
 | Daevanion Crystal points | **360** is the example PvE budget, including level, dungeon, quest and other progression sources; it is configurable and is not a verified maximum | metabot board guide; the global top-player "most common" board spends 351 |
 | Daevanion boards | Nezekan (134), Zikel (134), Vaizel (134), Triniel (168) share the crystal pool; Ariel (232, PvE) and Azphel (232, PvP) open at level 45 and each use their own currency, Daevanion Crystal: Ariel and Daevanion Crystal: Azphel | client data |
+| Daevanion boards since Season 2 | Marchutan (232) after Azphel, at level 45, on a crystal of its own; no budget is reported for it, so the search re-places the points a build holds there ([below](#character-budgets-and-legal-allocations)) | client data |
 | Daevanion Crystal: Ariel | The character's own total (its profile's spend, or the total entered); class optimizations take the highest total the server reports, else none. Its own budget (`--ariel-points`) | official profiles, server progression |
 
 **The Ariel board (0.2.381).** The global client's 4 November 2026 data adds a sixth board to every class, board x5 between
@@ -81,6 +82,21 @@ My Character; a class optimization in the planner takes the field's value, else 
 for the class (servers before aion2logs 0.2.166 report none, and then none is spent). Community comparisons keep their
 skill, stigma and Daevanion budgets and the four crystal boards: a submitted build leaves its Ariel and Azphel nodes,
 and clients before 0.2.381 would refuse a scope with a fourth budget.
+
+**The Marchutan board and the Azphel board's PvP damage (0.2.549).** Season 2 (16 December 2026) adds a seventh board to
+every class, after Azphel: Marchutan, at level 45 and on a crystal of its own, 152 nodes for 232 points like Ariel's and
+Azphel's. Its stats serve PvE and PvP alike. Filled, it gives Attack +66, Critical Hit +105, Accuracy +105 and Weapon
+Damage Boost +6 % (four +1.5 % nodes), with Block +105, Critical Hit Resist +105, Defense +660, HP +1,600 and Weapon
+Damage Tolerance +6 %, and four kinds of node the model has nothing for (Iron Wall, Restoration and the two that ignore
+them, and a share of maximum HP). An imported character's Marchutan nodes were already counted, but only their Attack
+and Critical Hit: the node map (`model.character.DAEV_MAP`) had no Accuracy, Weapon Damage Boost or Block. It has them
+now, and the whole board raises a typical Sorcerer's boss DPS by about 10 %. The Azphel board's PvP Attack (+72), PvP
+Damage Boost (+6 %) and PvP Evasion (+72) weren't mapped either, though its PvP Accuracy has been since 0.2.387; they
+count now, against players only (+11 % PvP DPS for the whole board); its PvP Critical Hit (+120) has no field in the
+model yet. No source reports how much Marchutan crystal players have, so the board has no budget of its own: the
+search re-places the points a build already holds there (an imported character's), on the build's stat weights, as it
+does an Ariel budget (`Optimizer._other_boards`), and a build without Marchutan nodes gets none. The bundled builds
+hold no Marchutan or Azphel nodes, so their numbers don't change.
 
 **A character below level 45 (0.2.322).** The optimizer holds a character to what its level
 gives: the stigma slots its level opens (22/27/32/37), filled only as far as the stigma points go
