@@ -1756,7 +1756,10 @@ up to 2 consecutive times" in the client's tooltip. The recorded Assassin who to
 time within a second 22 times in 124 gaps between presses (within 4 s 35 times), where the 10 s cooldown alone
 allows none. The simulation's `Action.uses` lets a cooldown hold several presses: the cooldown runs from the first,
 and the rest stay pressable until it ends. The player-target kits read every "+N consecutive use" option the same
-way.
+way. Since 0.2.557 the boss kits do too for the three damage skills they had left at one press: the Assassin's
+Ambush (level 16, "+2 consecutive uses": three presses) and the Ranger's Marking Shot (level 12) and Explosion
+Trap (level 16, "+1 consecutive use" each: two). Ruinous Blow, Heart Gore, Judgment and Ground Smash already
+counted theirs; the options left are on heals and defensive skills, which change no damage.
 
 **Storm Slice is Defiance's level-8 chain.** It is not in the bundled client data; aion2.gg's read of the EU/NA
 client 2.0.10.0 and aion2.app's of 28 October 2026 agree at all 40 levels: 518 + 133 % of Attack at level 1

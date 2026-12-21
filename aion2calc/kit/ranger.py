@@ -203,9 +203,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
         if has("MARK", 1):
             stats["perfect"] = 0.10       # +10% Perfect Chance while it lasts (+5% before the 25 November 2026 patch)
         sim.buff("precision", prec_dur, stats)
+    # Its level-12 option "+1 consecutive use": two presses a cooldown, as the player-target kit counts it (0.2.557)
     A["marking_shot"] = Action("marking_shot", "Marking Shot", SID["MARK"], TIMING["marking_shot"],
                                cooldown=cd.cd(SID["MARK"], lv("MARK")), mp=cd.mp(SID["MARK"], lv("MARK")),
-                               on_cast=mark_cast)
+                               uses=2 if has("MARK", 4) else 1, on_cast=mark_cast)
 
     # Gale Arrow (grants Gale: +Combat Speed, +PvE Damage Boost)
     ga_f, ga_c = dmg("GALE")
@@ -283,8 +284,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "snipe") -> Kit:
 
     # Explosion Trap
     tr_f, tr_c = dmg("TRAP")
+    # Its level-16 option "+1 consecutive use": two traps a cooldown, as the player-target kit counts it (0.2.557)
     A["explosion_trap"] = Action("explosion_trap", "Explosion Trap", SID["TRAP"], TIMING["explosion_trap"],
                                  cooldown=cd.cd(SID["TRAP"], lv("TRAP")), mp=cd.mp(SID["TRAP"], lv("TRAP")),
+                                 uses=2 if has("TRAP", 5) else 1,
                                  on_cast=lambda sim, a: sim.hit("Explosion Trap", tr_f, tr_c, element=el("TRAP")))
 
     # Deadshot (charge nuke; +35% with Precision)

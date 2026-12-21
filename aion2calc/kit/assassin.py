@@ -355,9 +355,11 @@ def build_kit(build: Build, cd: ClassData, filler: str = "quick_slice") -> Kit:
     def ambush_cast(sim, a):
         sim.hit("Ambush", am2_f, am2_c, mult=am_back)
         bloodlust(sim)
+    # Its level-16 option "+2 consecutive uses" makes three presses a cooldown, as the player-target kit and the
+    # tooltip reading already count it (0.2.557); each press is a hit and a Bloodlust stack.
     A["ambush"] = Action("ambush", "Ambush", SID["AMBUSH"], TIMING["ambush"],
                          cooldown=cd.cd(SID["AMBUSH"], lv("AMBUSH")), mp=cd.mp(SID["AMBUSH"], lv("AMBUSH")),
-                         on_cast=ambush_cast)
+                         uses=3 if has("AMBUSH", 5) else 1, on_cast=ambush_cast)
 
     # Heart Gore (crit-triggered). Before Season 2 the recorded Assassin pressed it 19.5 times a minute for 28 % of the
     # damage (0.2.368): its Lv 16 effect reset the cooldown on a crit, and Illusive Clone removed it. Season 2 (0.2.519):

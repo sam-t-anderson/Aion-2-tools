@@ -1,3 +1,13 @@
+## Ambush, Marking Shot and Explosion Trap's extra presses count in boss fights (0.2.557)
+
+**Three skill options that let you press a skill again before its cooldown starts now count in boss fights.** The PvP mode already counted them, but the boss calculations pressed these skills once a cooldown whatever the option said.
+
+- **The Assassin's Ambush:** its level-16 option "+2 consecutive uses" gives three presses a cooldown, each a hit and a Bloodlust stack.
+- **The Ranger's Marking Shot** (level-12 option) **and Explosion Trap** (level-16 option): "+1 consecutive use" each, so two presses a cooldown.
+- **The Assassin's bundled boss build now takes Ambush at level 20 with its option:** 35,430 boss DPS, up from 33,481. On the previous code the same build scores 33,906, so most of the gain comes from the extra presses. The class comparison's typical Assassin goes from 31,617 to 32,336.
+- **The Ranger's bundled build is unchanged.** It doesn't take either option, and pressing Marking Shot a second time doesn't pay in the model: the second press pushes out stronger skills, so the optimizer leaves the option out.
+- **Your own character:** if you took one of these options, its extra presses now count in your boss numbers too.
+
 ## The field-boss texts fit the Fera bot again (0.2.556)
 
 **0.2.554 made five Abyss bosses' schedule texts too long for the Fera Discord bot.** The bot reads the field-boss reference this app publishes, shows each scheduled boss's text as its timing, and cuts the text at 120 characters. The texts of Watcher Kaira and the three Executors had grown Korean and Taiwanese times, which ran past that limit and don't apply to the bot's Global servers. Argo, the Spirit King's text was 123 characters.
