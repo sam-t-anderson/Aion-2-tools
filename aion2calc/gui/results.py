@@ -660,7 +660,7 @@ LEFT_SLOTS = ("MainHand", "SubHand", "Helmet", "Shoulder", "Torso", "Pants", "Gl
 #: An item's colour by its grade (``--g-*``): its name, and its tile's left edge.
 GRADES = theme.Shades({grade: theme.Shade("g_" + key, whole=True) for grade, key in (
     ("Common", "common"), ("Rare", "rare"), ("Legend", "legend"), ("Unique", "unique"), ("Epic", "epic"),
-    ("Mythic", "mythic"), ("Special", "special"))})                    # app.css --g-*, as the look has them
+    ("Mythic", "mythic"), ("Special", "special"), ("Heroic", "epic"))})   # app.css --g-*, as the look has them
 EQUIPMENT_GRID = "Stats from equipment, rolls and manastones"
 ROLLS_HEAD, ENCHANT_HEAD = "KEEP / REROLL TOWARD (best first)", "ENCHANT PRIORITY"
 

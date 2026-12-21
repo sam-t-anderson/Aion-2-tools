@@ -1,3 +1,14 @@
+## Season 2's Heroic items, Heroic titles and the Brawler's skill options (0.2.548)
+
+**The gear planners offer Season 2's Heroic gear.** Season 2 brought a new item grade above Unique, Heroic. The app didn't recognise it on metabot.gg's item pages, so every Heroic item (the new level-45 gear, item levels 110 to 126) was stored with no grade and no slot, and the gear planners never offered it.
+
+- **Heroic titles** were left out of the title list for the same reason. They're read now.
+- **The Chanter's skill options were mixed with the Brawler's.** metabot.gg's item pages added a Brawler section to their skill-option tables, and the app read it as more of the Chanter's skills. The Brawler now gets its own pools, and a separator ("◆") no longer counts as a skill.
+- **Items read since Season 2 had no category, item level or enhance cap.** metabot.gg's item pages dropped the facts table these came from, so the planners offered such an item at +0 only. They now come from each page's description, which gives the same facts: checked against all 2,024 items that had both, they match exactly.
+- **On the first launch of 0.2.548** the database sync reads those Heroic item pages and the titles list again. It fills in the missing facts and removes the separators from the skill options it already stored, without fetching anything. Your other stored items aren't fetched again.
+- **The bundled item catalog** (what a new install starts from, and the web build workspace's items) now includes Season 2's items: 2,374 items, 293 of them new, 95 of those Heroic.
+- **The bundled arcana skill pools** now include the Brawler and Season 2's three new arcana sets: Indomitability, Protection and Punishment.
+
 ## Hellfire's Overheated as a Season 2 recording shows it (0.2.547)
 
 **Only a Hellfire pressed while an earlier one's Overheated is up deals 150% more, and that press uses up the Overheated.** The app had boosted every Hellfire, which overstated the Sorcerer. The first public Season 2 Sorcerer fight settles it.

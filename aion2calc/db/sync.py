@@ -54,6 +54,43 @@ def empty_item(item: dict) -> bool:
     return no_stats(item) and not item.get("name")
 
 
+def heroic_unread(item: dict) -> bool:
+    """A Heroic item stored with no grade: the page's grade word, new with Season 2, was unknown until 0.2.548, so
+    the item had no category either and fitted no slot. Its page is read again."""
+    return not item.get("grade") and " is a Heroic " in (item.get("description") or "")
+
+
+def misread_pools(item: dict) -> bool:
+    """Skill pools that read the next class's section as skills: once metabot.gg listed the Brawler (December 2026),
+    every page read before 0.2.548 put its "5 skills · 20% each" and "up to Lv. 4" lines and its skills in the
+    Chanter's pool. Its page is read again."""
+    return any(re.match(r"\d+ skills?\b|up to Lv\.", s) for pool in (item.get("skill_pools") or {}).values()
+               for s in pool.get("skills") or [])
+
+
+def _page_text(name: str) -> bool:
+    """A pool entry that is page text, not a skill: a separator ("◆") or the heading after the table."""
+    return not re.search(r"[A-Za-z]", name) or name.startswith(metabot.POOL_ENDS)
+
+
+def clean_pools(item: dict) -> bool:
+    """Drop page text from an item's skill pools in place (True if anything went). An even chance a skill, which
+    counted the separator as a skill, is spread over the skills again."""
+    changed = False
+    for pool in (item.get("skill_pools") or {}).values():
+        skills = pool.get("skills") or []
+        keep = [x for x in skills if not _page_text(x)]
+        if len(keep) == len(skills):
+            continue
+        chances = {k: v for k, v in (pool.get("chances") or {}).items() if not _page_text(k)}
+        values = set(chances.values())
+        if keep and len(values) == 1 and abs(sum(chances.values()) - 1) > 0.02:
+            chances = {k: 1 / len(keep) for k in chances}
+        pool["skills"], pool["chances"] = keep, chances
+        changed = True
+    return changed
+
+
 @dataclass
 class SyncState:
     phase: str = "idle"
@@ -79,6 +116,7 @@ class Sync:
         self.log = log or (lambda msg: None)
         self.db_path = db_path
         self.state = SyncState()
+        self.repaired_items: list[str] = []      # items the repair changed in place, for the files made from them
 
     # ----------------------------------------------------------------- utils
     def _say(self, phase: str, msg: str = "", done: int | None = None, total: int | None = None):
@@ -104,7 +142,7 @@ class Sync:
             pages = self._sitemaps(conn)
             changed_classes = self._classes(conn, pages)
             changed_items = self._items(conn, pages)
-            self._collections(conn, pages, changed_items)
+            self._collections(conn, pages, changed_items + self.repaired_items)
             if changed_classes:
                 self._say("loadouts", f"regenerating median loadouts for {len(changed_classes)} classes")
                 from ..loadouts import make_all
@@ -169,8 +207,46 @@ class Sync:
                     ref.update({slug: shipped[slug] for slug in gone})
                     write_user_json(ref, "global", "items.json")
                     self.state.changed["item_reference_repaired"] = len(gone)
+            self._repair_season_2(conn)
         except Exception as err:                 # a repair that cannot run leaves the data as it was
             self.state.errors.append(f"repair: {type(err).__name__}: {err}")
+
+    def _repair_season_2(self, conn) -> None:
+        """What syncs stored while metabot's Season 2 pages read wrong (fixed in 0.2.548): Heroic items without a grade
+        or a category and skill pools holding the Brawler's section are fetched again; separators in a pool go in
+        place, and an item stored without its facts (category, levels, enhance cap) takes them from its description;
+        titles without a Heroic one are read again, as the listing's Heroic titles were left out."""
+        import json
+        from ..paths import user_data
+        again, cleaned = [], []
+        for slug, data, lastmod in conn.execute("SELECT slug, data, lastmod FROM items").fetchall():
+            item = json.loads(data)
+            if heroic_unread(item) or misread_pools(item):
+                again.append(slug)
+                continue
+            changed = clean_pools(item)
+            if not item.get("meta") and metabot.description_facts(item):
+                # the facts table Season 2's pages dropped, from the stored description: no fetch
+                item["meta"] = metabot.description_facts(item)
+                item["category"] = item.get("category") or item["meta"]["Category"]
+                item["item_level"] = item.get("item_level") or int(item["meta"]["Item Level"])
+                changed = True
+            if changed:
+                cleaned.append((slug, item, lastmod))
+        if again:
+            with conn:
+                conn.executemany("UPDATE items SET lastmod=NULL WHERE slug=?", [(s,) for s in again])
+            self.state.changed["items_read_again"] = len(again)
+        if cleaned:
+            with conn:
+                for _slug, item, lastmod in cleaned:
+                    store.upsert_item(conn, item, lastmod)
+            self.repaired_items = [slug for slug, _, _ in cleaned]
+            self.state.changed["items_repaired_in_place"] = len(cleaned)
+        if (user_data() / "global" / "titles.json").exists():
+            if not any(t.get("grade") == "Heroic" for t in read_json("global", "titles.json")):
+                with conn:
+                    conn.execute("UPDATE pages SET fetched_at=0 WHERE url=?", (f"{metabot.BASE}/titles",))
 
     def _sitemaps(self, conn) -> dict[str, str]:
         self._say("sitemaps", "reading metabot sitemaps")
