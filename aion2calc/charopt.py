@@ -87,8 +87,12 @@ def spent_of(imp: ImportedCharacter) -> dict:
 
 
 def budgets_of(imp: ImportedCharacter) -> dict:
-    """The points the character has, as its profile shows them spent, or the total the player entered for it."""
+    """The points the character has, as its profile shows them spent, or the total the player entered for it. A
+    profile that shows no stigma point spent has its level's stigma points, so the optimizer still fills the
+    stigma slots (0.2.561)."""
     result = spent_of(imp)
+    if result["stigma"] == 0:
+        result["stigma"] = ClassData(imp.cls).budget(imp.build.level)["stigma"]
     from .paths import read_json
     try:
         saved = read_json(ENTERED_POINTS).get(imp.key, {})
