@@ -268,7 +268,7 @@ def from_profile(ch: dict) -> ImportedCharacter:
 
     b = Build(cls, level=p.get("characterLevel", 45))
     b.daevanion = nodes
-    stig = []
+    stig, levelled = [], []
     for s in (ch.get("skill") or {}).get("skillList", []):
         sk = cd.skills.get(s.get("id")) or cd.by_name.get(s.get("name"))
         total = s.get("skillLevel") or 0
@@ -281,6 +281,8 @@ def from_profile(ch: dict) -> ImportedCharacter:
         if s.get("category") == "Dp":
             if s.get("equip") and total > 0:
                 stig.append((sk["id"], total))
+            elif total > 0:
+                levelled.append((sk["id"], total))
             continue
         if total <= 0:
             continue
@@ -288,6 +290,13 @@ def from_profile(ch: dict) -> ImportedCharacter:
         if sp > 1:
             b.sp[sk["id"]] = max(1, min(sk.get("buyMax", 10), sp))
     slots = cd.budget(b.level)["slots"]
+    if not stig and levelled:
+        # Some profiles mark none of their stigmas as equipped, though several are levelled (a Brawler seen on
+        # 22 December 2026; other profiles of every class mark theirs): the highest levelled are taken as the ones
+        # in use, so the stigma points they cost still count (0.2.561)
+        stig = levelled
+        warnings.append(f"the profile marks no stigma as equipped: the {min(slots, len(levelled))} highest-levelled "
+                        "are taken as the ones in use")
     b.stigmas = dict(sorted(stig, key=lambda kv: -kv[1])[:slots])
     systems["stigmas"] = [{"id": k, "name": cd.skills[k]["name"], "level": v} for k, v in b.stigmas.items()]
     lvl_sp = cd.budget(b.level)["skill"]

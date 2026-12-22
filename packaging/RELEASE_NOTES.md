@@ -1,3 +1,10 @@
+## A character whose profile marks no stigma gets its stigmas back (0.2.561)
+
+**My Character kept no stigma for a character whose official profile marks none of its stigmas as equipped, and the optimizer then recommended none.** A Brawler's profile showed five levelled stigmas with none marked as equipped. The import keeps only the marked ones, so it kept none. The optimizer sets the stigma points to what the profile shows spent, so it found none and skipped the stigma search.
+
+- **The import now takes the highest-levelled stigmas** (as many as the character has slots) when the profile marks none, and says so among the import's notes. A profile that marks its stigmas is read as before.
+- **A character whose profile shows no stigma point spent gets its level's stigma points** in the optimizer, so the stigma search runs and recommends stigmas.
+
 ## Roadmap diagnostics asks for what only you can see (0.2.560)
 
 **With Roadmap diagnostics on, the Live Meter page now asks for the on-screen values the roadmap waits on, and has a report form for each hands-on test.** Both go to the log server the same private way as the captures.
