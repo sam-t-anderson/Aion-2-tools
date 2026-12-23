@@ -280,7 +280,10 @@ def test_the_breakdown_shows_every_section_at_once_where_it_has_room_and_its_tab
     look = "h => ['display', 'color', 'fontFamily', 'textTransform'].map(k => getComputedStyle(h)[k])"
     title = window.locator(".wh h2").evaluate(look)                                # the Players window's own title
     assert title[0] == "block" and title[2].startswith("Cinzel") and title[3] == "uppercase"
-    assert headings.evaluate_all(f"hs => hs.map({look})") == [title] * 5
+    # measured in one step: evaluate_all collects the headings first, and a redraw of the panel (every reading) before it
+    # measures them leaves it measuring removed ones, which have no style
+    measured = "[...document.querySelectorAll('#pbd h3.psh')]"
+    assert page.evaluate(f"{measured}.map({look})") == [title] * 5
     box = {name: page.locator(f"#pbd .{name}").bounding_box() for name in ("pdmg", "pchart", "pacc", "pdef", "pskl")}
     left, right = box["pdmg"], box["pacc"]
     assert box["pchart"]["x"] == left["x"] and box["pdef"]["x"] == right["x"] and right["x"] > left["x"] + left["width"]
@@ -316,7 +319,7 @@ def test_the_breakdown_shows_every_section_at_once_where_it_has_room_and_its_tab
     page.set_viewport_size({"width": 860, "height": 1000})
     tabs = page.locator("#pbd .ptabs")
     tabs.wait_for()
-    assert headings.evaluate_all("hs => hs.every(h => getComputedStyle(h).display === 'none')")
+    assert page.evaluate(f"{measured}.map(h => getComputedStyle(h).display)") == ["none"] * 5
 
     def shown():
         return [pane for pane in ("dps", "def", "acc") if page.locator(f'#pbd .ppanel[data-pane="{pane}"]').is_visible()]

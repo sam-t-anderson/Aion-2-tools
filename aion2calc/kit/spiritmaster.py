@@ -73,6 +73,8 @@ ASSUME = {
     "follow_ups": {"FIRESP": 1.8, "EARTHSP": 1.35, "WINDSP": 0.5, "WATERSP": 0.15},
     # ... and its basic attacks.
     "basics": {"FIRESP": 3.3, "EARTHSP": 1.9, "WINDSP": 2.3, "WATERSP": 0.85},
+    "spirit_speed_share": 1.3,    # the Spirits inherit 130 % of the caster's Combat Speed since 23 December 2026; the
+                                  # recorded counts and swings above are from before, taken as 100 % (the notes don't say)
     "pet_basic_frac": 0.10,       # a Spirit basic attack vs its skill hit (recorded 0.06-0.15; was 0.35)
     "ancient_basic_frac": 0.19,   # an Ancient Spirit basic attack vs its skill hit (recorded 0.18-0.20)
     "fusion_delayed_frac": 0.216,  # Elemental Fusion "Extra damage after 3s" vs its hit: recorded 0.23-0.25 (0.24),
@@ -218,6 +220,13 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
         if revital and "ancient_spirit" in sim.actions and sim.proc("revitalization", revital[0], 1.0, t):
             sim.reduce_cd("ancient_spirit", revital[1])
 
+    def pace(sim):
+        """How much more often the Spirits act than in the recordings, which their share of the caster's Combat Speed
+        gives (``spirit_speed_share``). It scales the damage of what a Spirit does after its arrival's skill; the times
+        stay the recorded ones, so the rotation around them doesn't move."""
+        speed = max(0.0, sim.base.combat_speed + sim.stat_mods(sim.t).get("combat_speed", 0.0))
+        return (1.0 + ASSUME["spirit_speed_share"] * speed) / (1.0 + speed)
+
     def summon_action(key, label, element):
         f, c = dmg(key)
         if key == "WATERSP" and has(key, 2):
@@ -227,15 +236,15 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
         follow, basics = ASSUME["follow_ups"][key], ASSUME["basics"][key]
         kb = ASSUME["pet_basic_frac"] * basics
 
-        def use(sim):
+        def use(sim, k=1.0):
             # Dimensional Control's haste (Season 2): the Spirit acts twice as often while it lasts
             for _ in range(2 if sim.has_buff("spirit_haste") else 1):
-                sim.hit(name, f, c, element=element, tags=("pet",), mods=mods)
+                sim.hit(name, f, c, element=element, tags=("pet",), mods=mods, mult=k)
                 spirit_skill(sim)
 
         def maybe_use(sim, frac):
             if sim.proc(f"{key.lower()}_follow_up", frac, 0.0, sim.t):
-                use(sim)
+                use(sim, pace(sim))
 
         def summon_cast(sim, a):
             t0 = sim.t + TIMING["spirit_arrival"]
@@ -244,7 +253,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
             sim.schedule(t0, lambda: use(sim))
             whole = int(follow)
             for i in range(1, whole + 1):
-                sim.schedule(t0 + i * period, lambda: use(sim))
+                sim.schedule(t0 + i * period, lambda: use(sim, pace(sim)))
             if follow > whole:
                 sim.schedule(t0 + (whole + 1) * period, lambda: maybe_use(sim, follow - whole))
             if kb:
@@ -254,7 +263,7 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
                 until = haste.until if haste is not None else -1.0
                 # a basic attack that lands in Dimensional Control's haste comes twice
                 mults = [2.0 if sim.t + first + TIMING["pet_swing"] * i < until else 1.0 for i in range(n)]
-                sim.hit(f"{label} Spirit (basic)", f * kb, c * kb, element=element, tags=("pet",),
+                sim.hit(f"{label} Spirit (basic)", f * kb * pace(sim), c * kb * pace(sim), element=element, tags=("pet",),
                         mods=mods, n=n, spread=TIMING["pet_swing"] * (n - 1), delay=first, mults=mults)
         return Action(f"summon_{label.lower()}", name, SID[key], TIMING["summon"],
                       cooldown=cd.cd(SID[key], lv(key)), mp=cd.mp(SID[key], lv(key)) * (0.5 if has(key, 1) else 1.0),
@@ -349,16 +358,16 @@ def build_kit(build: Build, cd: ClassData, filler: str = "cold_shock") -> Kit:
 
         anc_el = el(SID["ANCIENT"])
 
-        def ancient_skill(sim, name):
-            sim.hit(name, anc_f, anc_c, element=anc_el, mult=anc_mult, tags=("pet",))
+        def ancient_skill(sim, name, k=1.0):
+            sim.hit(name, anc_f, anc_c, element=anc_el, mult=anc_mult * k, tags=("pet",))
             spirit_skill(sim, four=True)
 
         def ancient_basic(sim, i, end):
             if sim.t > end + EPS:
                 return
-            sim.hit("Ancient Spirit (basic)", anc_f * kb, anc_c * kb, element=anc_el, mult=anc_mult, tags=("pet",))
+            sim.hit("Ancient Spirit (basic)", anc_f * kb, anc_c * kb, element=anc_el, mult=anc_mult * pace(sim), tags=("pet",))
             if i % every == 0:
-                ancient_skill(sim, "Ancient Spirit Skill")
+                ancient_skill(sim, "Ancient Spirit Skill", pace(sim))
             swing = TIMING["ancient_swing"] / (2.0 if sim.has_buff("spirit_haste") else 1.0)   # Dimensional Control
             sim.schedule(sim.t + swing, lambda: ancient_basic(sim, i + 1, end))
 

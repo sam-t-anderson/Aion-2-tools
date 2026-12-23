@@ -984,6 +984,9 @@ When the app starts, a background sync checks for new and changed data. The sync
   patch's changes to the class data whichever copy it reads, where that copy
   still holds the value from before the patch, and leaves a copy that has caught
   up as it is ([method](methodology.md#the-25-november-patch-on-the-class-data-the-launch-sync-writes-02515)).
+  The 23 December 2026 patch is applied the same way since 0.2.563: a sixth
+  stigma slot and the Sorcerer's, the Cleric's and the Brawler's damage changes
+  ([method](methodology.md#the-23-december-2026-patch-02563)).
 * **metabot.gg refusing the sync (0.2.516).** From 12 November 2026 metabot.gg
   answered the sync's page requests with "403 Forbidden": the app called itself
   a Chrome browser, which the site refuses from a program. The item catalog,

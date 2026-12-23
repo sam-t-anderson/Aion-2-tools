@@ -101,13 +101,13 @@ def synced(tmp_path, monkeypatch):
     clear_caches()
 
 
-def test_a_looked_up_character_keeps_its_fifth_stigma_and_the_optimizer_searches_five(synced):
+def test_a_looked_up_character_keeps_its_fifth_stigma_and_the_optimizer_searches_every_slot(synced):
     import test_app
     from aion2calc.opt.pipeline import Optimizer
     from aion2calc.scenarios import SCENARIOS
     from aion2calc.sources.character import from_profile
     cd = ClassData("sorcerer")
-    assert cd.raw["source"] and cd.budget(45)["slots"] == 5 and cd.raw["stigma_slot_levels"][-1] == 45
+    assert cd.raw["source"] and cd.budget(45)["slots"] == 6 and cd.raw["stigma_slot_levels"][-1] == 45
     profile = test_app._profile()
     stigmas = [s["name"] for s in cd.skills.values() if s["kind"] == "stigma"][:6]
     profile["skill"]["skillList"] = [s for s in profile["skill"]["skillList"] if s["category"] != "Dp"] + [
@@ -117,7 +117,7 @@ def test_a_looked_up_character_keeps_its_fifth_stigma_and_the_optimizer_searches
     assert sorted(imp.build.stigmas.values()) == [2, 4, 6, 8, 10]               # all five equipped, not the top four
     assert len(imp.systems["stigmas"]) == 5
     opt = Optimizer("sorcerer", SCENARIOS["boss"](None), verbose=False, level=45)
-    assert opt.slots == 5 and opt.stigma_slots == 5
+    assert opt.slots == 6 and opt.stigma_slots == 6                          # a sixth since the 23 December patch
 
 
 def test_the_synced_copy_keeps_the_patchs_skills(synced):
@@ -127,10 +127,12 @@ def test_the_synced_copy_keeps_the_patchs_skills(synced):
 
 @pytest.mark.parametrize("cls", sorted(set(CLASSES) - game_patches.BEFORE_SEASON_2))
 def test_a_class_on_season_2s_data_still_takes_the_fifth_stigma_slot(cls):
-    """Season 2's data keeps the four slot levels from before the 25 November patch; the patch layer adds the fifth,
-    and none of its skill changes, which Season 2 replaced, applies (0.2.518)."""
+    """Season 2's data keeps the four slot levels from before the 25 November patch; the patch layer adds the fifth
+    (and the 23 December patch's sixth), and none of the November patch's skill changes, which Season 2 replaced,
+    applies (0.2.518). The December patch's do (tests/test_patch_2026_12_23.py)."""
     shipped = _shipped(cls)
     assert shipped["season"] == 2 and shipped["stigma_slot_levels"] == [22, 27, 32, 37]
     patched = game_patches.apply(copy.deepcopy(shipped))
-    assert patched["stigma_slot_levels"] == [22, 27, 32, 37, 45]
-    assert patched["skills"] == shipped["skills"]
+    assert patched["stigma_slot_levels"] == [22, 27, 32, 37, 45, 45]
+    december = {sid for c, sid in [*game_patches.DECEMBER_23_PVE, ("chanter", 18160000)] if c == cls}
+    assert {s["id"] for s, old in zip(patched["skills"], shipped["skills"]) if s != old} == december

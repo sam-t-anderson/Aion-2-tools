@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .kit.base import CRYSTAL_BOARDS, Build, ClassData
+from .kit.game_patches import PVP_DAMAGE
 from .run import Scenario
 from .sim.engine import SimConfig, Target
 
@@ -35,7 +36,7 @@ PVP_NOTE = ("Experimental PvP damage-only proxy: 180 seconds against a stationar
 
 def pvp(loadout: str = "sorcerer_l45_global_median", duration: float = 180.0) -> Scenario:
     return Scenario(loadout=loadout,
-                    target=Target(tolerance=0, is_boss=False, is_player=True),
+                    target=Target(tolerance=0, is_boss=False, is_player=True, damage_taken=PVP_DAMAGE),
                     config=SimConfig(duration=duration))
 
 
@@ -212,7 +213,8 @@ def typical_build(cls: str, sp_budget: int | None = None, stigma_points: int | N
     picked = sum(float(r.get("pick") or 0) for r in tp.get("stigmas", {}).values())
     worn = max(1, round(picked / 100)) if picked > 0 else slots
     # a stigma costs a point at level 1: fewer points than slots leave the rest empty
-    stig = sorted(stig, key=lambda nr: -nr[1]["pick"])[: min(slots, worn, points)]
+    stig = sorted(stig, key=lambda nr: -nr[1]["pick"])[: min(slots, worn, points,
+                                                              cd.raw.get("picked_with_slots", slots))]
     lv = {cd.by_name[n]["id"]: max(1, round(r.get("avg_level") or 1)) for n, r in stig}
     spare = points > sum(stigma_points_to_reach(v) for v in lv.values())
     for sid in reversed(list(lv)):                               # least-picked gives way first

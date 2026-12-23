@@ -85,7 +85,7 @@ def test_the_bundled_class_data_is_season_2s():
     assert set(cd.skills[SID["SMITE"]]["cd"]) == {7} and set(cd.skills[SID["WARD"]]["cd"]) == {45}
     punishment = cd.vals(SID["PUNISH"], 1)
     assert punishment[0] == punishment[1] and "Charge" not in cd.skills[SID["PUNISH"]]["tip"]
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_judgment_takes_three_presses_a_cooldown_and_five_with_its_option():

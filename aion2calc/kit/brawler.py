@@ -16,7 +16,7 @@ typical build or bundled build). This kit adds:
   Chain Fist's cooldown in Rampage. Beside 70 % of those steps the Korean runs land a step of Flurry's chain (Flurry,
   Torrent, Beatdown) in the same server tick, and the kit adds them so.
 * **Martial Spirit.**  Ground Smash, and Rampage's level-16 option on use, grant it for 3 s; Ascending Blow and
-  Exploding Fist deal 150 % more in it. Ascending Blow waits for it and Ground Smash for Ascending Blow; Exploding
+  Exploding Fist deal 120 % more in it (150 % before the 23 December 2026 patch; read from their tooltips). Ascending Blow waits for it and Ground Smash for Ascending Blow; Exploding
   Fist, which feeds Rampage's Rage, is pressed when ready.
 * **Chain Fist** in Rampage, usable without a Critical Hit, its cooldown cut by Roundhouse's hits.
 * **Typhoon Flurry**, the stagger skill, each hit taking 1 s off Exploding Fist's and Ascending Blow's cooldowns.
@@ -83,6 +83,14 @@ SKILL_OF = {"Cross Hook": "Roundhouse", "Haymaker": "Roundhouse", "Torrent": "Fl
             "Phantom Kick": "Whirlwind"}
 
 _FIGHT = 1e9                      # Rampage, once pressed, lasts the fight
+
+
+def martial_spirit(cd: ClassData, sid: int) -> float:
+    """What a skill's damage is multiplied by in Martial Spirit: "Increases damage by 120% while Martial Spirit is active"
+    (150 % before the 23 December 2026 patch)."""
+    tip = re.sub(r"<[^>]*>", "", cd.skills[sid].get("tip") or "")
+    m = re.search(r"Increases damage by (\d+(?:\.\d+)?)% while Martial Spirit", tip)
+    return 1.0 + (float(m.group(1)) if m else 120.0) / 100.0
 
 
 def build_kit(build: Build, cd: ClassData, filler: str = "roundhouse") -> Kit:
@@ -256,9 +264,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "roundhouse") -> Kit:
     if ab:
         ab_f, ab_c = pair(ab, 4)                              # Ascending Blow [Rampage], an instant press
         ab_mult = (1.2 if has("ASCEND", 4) else 1.0)          # "Up to +20% damage when less targets hit"
+        ab_spirit = martial_spirit(cd, SID["ASCEND"])
 
         def ascend_cast(sim, a):
-            k = ab_mult * (2.5 if sim.has_buff("martial_spirit") else 1.0)
+            k = ab_mult * (ab_spirit if sim.has_buff("martial_spirit") else 1.0)
             if has("ASCEND", 5) and boss_immune(sim):
                 k *= 1.5                                      # "+50% damage to targets with Incapacitated Immunity"
             sim.hit("Ascending Blow", ab_f, ab_c, mult=k, mods=skill_crit(sim, 0.20) if has("ASCEND", 2) else None)
@@ -273,9 +282,10 @@ def build_kit(build: Build, cd: ClassData, filler: str = "roundhouse") -> Kit:
     ef = vals("EXPLODE") if lv("EXPLODE") > 0 else []
     if ef:
         ef_f, ef_c = pair(ef, 2)                              # Exploding Fist [Rampage], an instant press
+        ef_spirit = martial_spirit(cd, SID["EXPLODE"])
 
         def explode_cast(sim, a):
-            k = 2.5 if sim.has_buff("martial_spirit") else 1.0
+            k = ef_spirit if sim.has_buff("martial_spirit") else 1.0
             if has("EXPLODE", 5) and boss_immune(sim):
                 k *= 1.5
             sim.hit("Exploding Fist", ef_f, ef_c, n=ASSUME["exploding_fist_hits"], spread=0.2, mult=k,

@@ -17,7 +17,7 @@ from .opt.bonus import trim, valid_pool
 from .paths import list_names, bundled_model_data
 from .presets import BUDGETS, InvalidPreset, candidate as legacy_candidate, parse
 
-MODEL_VERSION = "0.3.14"  # Bump for evaluator/model changes, not capture/UI releases.
+MODEL_VERSION = "0.3.15"  # Bump for evaluator/model changes, not capture/UI releases.
 # 0.3.0: hand-written kits for all eight classes (was sorcerer only) — see aion2calc/kit/.
 # Changes every class's modeled rotation, so the server re-scores all presets under it.
 # 0.3.3: kit action times measured from recorded casts (0.2.307) and each class's recorded
@@ -56,6 +56,9 @@ MODEL_VERSION = "0.3.14"  # Bump for evaluator/model changes, not capture/UI rel
 # (0.2.518-0.2.530), its element damage (0.2.523), its PvE-only changes kept out of PvP (0.2.532), the options and
 # damage over time read from tooltips (0.2.535-0.2.545), and the boss kits' consecutive uses (0.2.557). Each
 # class's data fingerprint changed with Season 2 too, so a scope opened since then is opened again once.
+# 0.3.15 (0.2.563): the 23 December 2026 patch: PvP damage halved, so a PvP score from before it reads twice as high as
+# the same build's now; a sixth stigma slot, the Sorcerer's, the Cleric's and the Brawler's PvE damage changes and the
+# Spirits' share of Combat Speed; and a stigma search that finds better levels for five and six slots.
 VERSION = 2
 POLICY_VERSION = 1
 MODES = {"pve": ("boss", "dummy"), "pvp": ("pvp", "pvp_burst")}

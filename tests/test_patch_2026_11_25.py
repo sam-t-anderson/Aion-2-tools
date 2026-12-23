@@ -68,12 +68,13 @@ def _kit(cls: str, specs: dict[str, tuple[int, ...]], passives: dict[str, int] |
     return cd, kit
 
 
-def test_every_class_equips_five_stigmas_at_level_45():
+def test_every_class_equips_a_fifth_stigma_at_level_45():
+    """And a sixth since the 23 December patch (tests/test_patch_2026_12_23.py)."""
     for cls in CLASSES:
         cd = ClassData(cls)
-        assert cd.raw["stigma_slot_levels"] == [22, 27, 32, 37, 45]
-        assert cd.budget(45)["slots"] == 5 and cd.budget(44)["slots"] == 4 and cd.budget(37)["slots"] == 4
-        assert [row["slots"] for row in CATALOG["classes"][cls]["budget"] if row["level"] in (44, 45)] == [4, 5]
+        assert cd.raw["stigma_slot_levels"][:5] == [22, 27, 32, 37, 45]
+        assert cd.budget(45)["slots"] == 6 and cd.budget(44)["slots"] == 4 and cd.budget(37)["slots"] == 4
+        assert [row["slots"] for row in CATALOG["classes"][cls]["budget"] if row["level"] in (44, 45)] == [4, 6]
 
 
 def test_the_rangers_marking_shot_and_bow_of_blessing():
@@ -131,7 +132,7 @@ def test_the_stigma_patterns_are_the_same_unordered_and_fill_a_fifth_slot():
     assert five and all(len(p) == 5 and sum(stigma_points_to_reach(level) for level in p) <= 30 for p in five)
 
 
-def test_the_stigma_search_also_leaves_the_fifth_slot_empty(monkeypatch):
+def test_the_stigma_search_also_leaves_the_slots_past_the_fourth_empty(monkeypatch):
     tried = []
 
     def search(self, build, policy, cands, slots, patterns, best_b, best):
@@ -142,7 +143,7 @@ def test_the_stigma_search_also_leaves_the_fifth_slot_empty(monkeypatch):
     scenario = SCENARIOS["boss"]("sorcerer_l45_global_median")
     opt = Optimizer("sorcerer", scenario, verbose=False)
     opt.optimize_stigmas(typical_build("sorcerer"), [])
-    assert opt.stigma_slots == 5 and tried == [5, 4]                # five stigmas, and four with the fifth slot empty
+    assert opt.stigma_slots == 6 and tried == [6, 5, 4]             # six stigmas, then five and four
     tried.clear()
     young = Optimizer("sorcerer", scenario, verbose=False, level=40)
     young.optimize_stigmas(typical_build("sorcerer", level=40), [])

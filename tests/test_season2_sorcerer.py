@@ -95,7 +95,7 @@ def test_the_bundled_class_data_is_season_2s():
     assert "lasting for 1s" in cd.skills[SID["BW"]]["tip"] and set(cd.skills[SID["BW"]]["cd"]) == {20}
     assert "Slow or Frostbite" in cd.skills[SID["COLD_SNAP"]]["tip"]
     assert "extra Water damage to Frozen targets" in cd.skills[SID["GLACIAL"]]["tip"]
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_only_a_hellfire_pressed_in_an_earlier_ones_overheated_deals_more_and_removes_it():

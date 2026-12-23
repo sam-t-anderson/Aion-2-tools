@@ -1,3 +1,17 @@
+## The 23 December patch: a sixth stigma, class changes and halved PvP damage (0.2.563)
+
+**The app follows the Global game's [23 December patch notes](https://aion2.plaync.com/en-us/board/update/view?articleId=6b2b7f80792f576aeb6565a1).** Its class data source hadn't caught up with the patch hours after it, so the app applies the changes itself until it does.
+
+- **Six stigma slots.** My Character keeps a sixth equipped stigma, and the planner and the optimizer fill six slots at level 45.
+- **Class changes in the boss calculations:**
+  - **Sorcerer:** Hellfire and Bittercold Wind −20%; Frost +20%; Delayed Explosion +10%; Flame Arrow, Burst and Pyroclasm +5%.
+  - **Cleric:** Noble Aura +50%.
+  - **Brawler:** Full Force −15%; Ground Smash +20%; Roundhouse, Cross Hook and Haymaker +10%; Martial Spirit's bonus to Exploding Fist and Ascending Blow is 120%, was 150%.
+  - **Spiritmaster:** the Spirits gain more from your Combat Speed.
+- **PvP numbers are about half what they were**, because the patch halves PvP damage. Which build is better doesn't change. The community comparisons start again, so old scores aren't ranked against new ones.
+- **Dying Dramata's Nest:** the overlay's enrage timer for Decaying Durvati is 5 minutes on Normal and 4 minutes on Hard.
+- **A faster stigma search that finds better levels.** For a Brawler with 73 stigma points it took about ten minutes with five slots, and now takes about two with six. In two tests at the same points it also found better levels, worth 0.8% and 4% more DPS.
+
 ## Korea's and Taiwan's new siege and Nahma times (0.2.562)
 
 **The Artifact Siege and Guardian General Nahma start earlier in Korea and Taiwan since the 23 December patch**, on the same days as before. The Timers page, the website and the overlay's event strip follow the [Korean](https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b2acfb8792f576aeb65654b) and [Taiwanese](https://tw.ncsoft.com/aion2/board/update/view?articleId=6b2af9b15afb1398135183f4) update notes.

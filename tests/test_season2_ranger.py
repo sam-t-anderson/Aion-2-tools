@@ -98,7 +98,7 @@ def test_the_bundled_class_data_is_season_2s():
     assert "grants Barrage" in cd.skills[SID["SCATTER"]]["tip"]
     assert "while Inspiration is active" in cd.skills[SID["EXPLOSIVE"]]["tip"]
     assert set(cd.skills[SID["BOWBLESS"]]["cd"]) == {60}              # 90 s before (120 s before 25 November)
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_precision_adds_all_element_damage_boost():
