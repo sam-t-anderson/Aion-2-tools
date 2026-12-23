@@ -224,13 +224,26 @@ const buildLabel=x=>String(x??'').replace(/version:product:([0-9.]+)/g,(_,v)=>'P
   function preferences() { try {return JSON.parse(localStorage.getItem("a2-combat-colors")) || {};} catch (_) {return {}; } }
   // A log names a party player's class in lower case ("ranger") and an entity's capitalised ("Ranger"), as an opponent's is.
   function color(cls) { const key=String(cls || "").toLowerCase(); const pref=preferences(); const candidate=(pref.colors || {})[key] || defaults[key] || "#e8cf8e"; return pref.enabled === false ? "#e8cf8e" : /^#[0-9a-f]{6}$/i.test(candidate) ? candidate : "#e8cf8e"; }
-  function settings(root,onSave) {
-    const pref=preferences();
-    root.innerHTML=`<label><input type="checkbox" data-enable ${pref.enabled!==false?"checked":""}> Use class colors</label><div class="row" style="gap:6px;margin:6px 0"><label>Palette <select data-palette><option value="">Choose a palette…</option>${Object.keys(PALETTES).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select></label><button class="btn small" data-apply-palette>Apply</button></div><div class="cr-colors">${Object.keys(defaults).map(c=>`<label>${esc(c)} <input type="color" data-color="${c}" value="${color(c)}"></label>`).join("")}</div><button class="btn small" data-reset>Reset class colors</button>`;
-    const save=()=>{const pref={enabled:root.querySelector("[data-enable]").checked,colors:Object.fromEntries([...root.querySelectorAll("[data-color]")].map(e=>[e.dataset.color,e.value]))};localStorage.setItem("a2-combat-colors",JSON.stringify(pref));if(onSave)onSave(pref);};
+  // The class colours chosen in Settings, of the preference it keeps. Versions before 0.2.566 kept all nine whenever one
+  // was changed, the others as the review draws them: in such a save the ones at the review's own are not choices.
+  // (One may be: High contrast's white cleric.)
+  function chosenColors(pref) {
+    const own={}, classes=Object.keys(defaults);
+    for(const c of classes){const v=((pref||{}).colors||{})[c];if(typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v))own[c]=v.toLowerCase();}
+    const left=classes.filter(c=>own[c]===defaults[c]);
+    if(left.length>1&&classes.every(c=>own[c]))left.forEach(c=>delete own[c]);
+    return own;
+  }
+  // The class colours' panel: a class left alone shows its colour in `shown`, the review's own unless the caller has
+  // others (the overlay's settings show the overlay's tints), and only the classes chosen are kept.
+  function settings(root,onSave,shown=defaults) {
+    const pref=preferences();let own=chosenColors(pref);
+    root.innerHTML=`<label><input type="checkbox" data-enable ${pref.enabled!==false?"checked":""}> Use class colors</label><div class="row" style="gap:6px;margin:6px 0"><label>Palette <select data-palette><option value="">Choose a palette…</option>${Object.keys(PALETTES).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select></label><button class="btn small" data-apply-palette>Apply</button></div><div class="cr-colors">${Object.keys(defaults).map(c=>`<label>${esc(c)} <input type="color" data-color="${c}" value="${own[c]||shown[c]}"></label>`).join("")}</div><button class="btn small" data-reset>Reset class colors</button>`;
+    const save=()=>{const pref={enabled:root.querySelector("[data-enable]").checked,colors:{...own}};localStorage.setItem("a2-combat-colors",JSON.stringify(pref));if(onSave)onSave(pref);};
     // the palette chosen saves nothing until Apply (its change saved the colours unchanged, a request of its own)
-    root.onchange=e=>{if(!e.target.matches("[data-palette]"))save();};root.querySelector("[data-reset]").onclick=()=>{localStorage.removeItem("a2-combat-colors");settings(root,onSave);if(onSave)onSave({});};
-    root.querySelector("[data-apply-palette]").onclick=()=>{const pal=PALETTES[root.querySelector("[data-palette]").value];if(!pal)return;root.querySelector("[data-enable]").checked=true;[...root.querySelectorAll("[data-color]")].forEach(e=>{if(pal[e.dataset.color])e.value=pal[e.dataset.color];});save();};
+    // a class's colour chosen turns class colours on, so that it shows
+    root.onchange=e=>{if(e.target.matches("[data-palette]"))return;if(e.target.dataset.color){own[e.target.dataset.color]=e.target.value;root.querySelector("[data-enable]").checked=true;}save();};root.querySelector("[data-reset]").onclick=()=>{localStorage.removeItem("a2-combat-colors");settings(root,onSave,shown);if(onSave)onSave({});};
+    root.querySelector("[data-apply-palette]").onclick=()=>{const pal=PALETTES[root.querySelector("[data-palette]").value];if(!pal)return;root.querySelector("[data-enable]").checked=true;own=chosenColors({colors:pal});root.querySelectorAll("[data-color]").forEach(e=>{e.value=own[e.dataset.color]||shown[e.dataset.color];});save();};
   }
   const table = (headers,rows) => `<div class="cr-scroll"><table class="t"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${headers.length}">No recorded events.</td></tr>`}</tbody></table></div>`;
   // Small inline NPC portrait from the bundled/community asset map (behind the
@@ -1536,5 +1549,5 @@ const buildLabel=x=>String(x??'').replace(/version:product:([0-9.]+)/g,(_,v)=>'P
     const api={update(next){fight=ownFight();doc=next;state.segment=Math.min(state.segment,doc.segments.length-1);const changed=selectLatest();render();if(changed)requestRanks();},state,dispose(){disposed=true;archiveRequest++;rankRequest++;profileRequest++;if(replayFrame)cancelAnimationFrame(replayFrame);}};
     selectLatest();render();requestRanks();autoCombine();return api;
   }
-  window.A2CombatReview={mount,color,settings,palettes:PALETTES,movementFights,movementPlan};
+  window.A2CombatReview={mount,color,chosenColors,settings,palettes:PALETTES,movementFights,movementPlan};
 })();

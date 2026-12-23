@@ -26,6 +26,7 @@ from aion2calc.gui import chime  # noqa: E402
 from aion2calc.gui import image_health  # noqa: E402
 from aion2calc.gui import settings_looks as looks  # noqa: E402
 from aion2calc.gui import settings_words as sw  # noqa: E402
+from aion2calc.gui import theme  # noqa: E402
 from aion2calc.gui.result_windows import GridTable  # noqa: E402
 from aion2calc.gui.settings_page import PatchNotes, SettingsPage  # noqa: E402
 from aion2calc.gui.settings_schema import GROUPS, ROWS  # noqa: E402
@@ -205,7 +206,7 @@ def test_the_drawn_rows_save_the_apps_settings_and_the_others_open_the_web_page(
     drawn = {r for r in sw.ROW_ORDER if r[0] in DRAWN_GROUPS or r in DRAWN_ROWS}
     assert len(OVERLAY_KEYS) == len(set(OVERLAY_KEYS)) == 62                 # 24 + 5 + 33, one each
     on_the_web = {(row.group, row.title) for row in ROWS}
-    assert on_the_web | drawn == set(sw.ROW_ORDER) and not on_the_web & drawn and len(sw.ROW_ORDER) == 38
+    assert on_the_web | drawn == set(sw.ROW_ORDER) and not on_the_web & drawn and len(sw.ROW_ORDER) == 39
 
 
 def test_the_page_shows_the_settings_without_saving_them_back(qapp, home):
@@ -943,28 +944,28 @@ def test_the_overlay_colours_and_fonts(qapp, home):
     colours = page.text_colours
     assert list(colours) == [element for element, _words in looks.TEXT_COLOURS]
     # shown by the web page's rules: a hex colour of the app's (in lower case), else the overlay's own
-    assert colours["rate"].value == "#aabbcc" and colours["total"].value == "#9bb1c1" and colours["ping"].value == "#76c59d"
+    assert colours["rate"].value == "#aabbcc" and colours["total"].value == "#f1d27c" and colours["ping"].value == "#e9edf1"
     assert colours["identity"].value == looks.TEXT_DEFAULTS["identity"] and colours["rate"].accessibleName() == "Rate text"
     assert page.font_family.currentText() == looks.DEFAULT_FONT                      # none of the fonts: the first
     assert page.controls["overlay_font_scale"].value() == 100 and page.font_weight.currentData() == 400
     assert not page.controls["overlay_glow"].box.isChecked() and page.controls["overlay_text_outline"].box.isChecked()
-    assert page.controls["overlay_glow_color"].value == "#abcdef" and page.controls["overlay_hp_color"].value == "#e4808f"
+    assert page.controls["overlay_glow_color"].value == "#abcdef" and page.controls["overlay_hp_color"].value == "#e05a5a"
     assert page.controls["overlay_text_outline"].toolTip() == looks.OUTLINE_TIP
     assert looks.COLOURS_NOTE in _texts(page) and page.saved == []
-    # a colour chosen: every text colour saved together, said in its row
+    # a colour chosen: saved with the others chosen, said in its row; the texts left alone keep the overlay's own
     colours["header"].click()
     assert asked == [("#e8cf8e", "Header")] and page.look_messages["colour"].text() == looks.SAVING
     settle(lambda: page.look_messages["colour"].text() == "Saved")
-    first = {**looks.text_colours({"overlay_text_colors": {"rate": "#aabbcc"}}), "header": "#102030"}
+    first = {"rate": "#aabbcc", "header": "#102030"}
     assert app.sent("POST", "/api/ui") == [("POST", "/api/ui", {"overlay_text_colors": first})]
     colours["rate"].click()                                                            # the same colour: no change
     colours["rate"].click()                                                            # cancelled
     assert len(app.sent("POST", "/api/ui")) == 1
-    # Reset number colors: the rate's and the total's own again, then every colour saved
-    colours["rate"].set_value("#000000")
+    # Reset text colors: every text the overlay's own again, and none kept
     _button(page, looks.COLOURS_RESET).click()
     settle(lambda: len(app.sent("POST", "/api/ui")) == 2)
-    assert app.sent("POST", "/api/ui")[-1][2] == {"overlay_text_colors": {**first, "rate": "#ffffff"}}
+    assert app.sent("POST", "/api/ui")[-1][2] == {"overlay_text_colors": {}}
+    assert {element: pick.value for element, pick in colours.items()} == looks.TEXT_DEFAULTS
     # the font, its size and weight, the checkboxes and colours: each saved and said where the fonts are
     page.font_family.setCurrentIndex(page.font_family.findData("Consolas"))
     assert page.look_messages["font"].text() == looks.SAVING
@@ -1106,6 +1107,7 @@ def test_the_look_presets(qapp, home):
     page.show_tab("overlay")
     settle(lambda: page.ui)
     box, message = page.preset_box, page.look_messages["preset"]
+    row = next(r for r in page.rows if r.title == "Overlay look presets")            # its own Apply, not a palette's
     # the starter presets, then yours, each group's name in bold and not to be chosen; the first chosen
     items = [(box.itemText(i), box.itemData(i), box.model().item(i).isEnabled()) for i in range(box.count())]
     assert len(looks.bundled()) == 17 and items[:2] == [(looks.STARTER, None, False),
@@ -1121,10 +1123,10 @@ def test_the_look_presets(qapp, home):
     assert message.text() == looks.YOURS
     # Apply: its settings saved, said, then the page drawn again from the app's; one with none is not found
     box.setCurrentIndex(box.findData("s::Empty"))
-    _button(page, looks.APPLY).click()
+    _button(row, looks.APPLY).click()
     assert message.text() == looks.NOT_FOUND and not app.sent("POST", "/api/ui")
     box.setCurrentIndex(box.findData("b::Ember"))
-    _button(page, looks.APPLY).click()
+    _button(row, looks.APPLY).click()
     assert message.text() == looks.APPLYING
     before = page.ui
     settle(lambda: page.toast.text() == looks.APPLIED)
@@ -1264,12 +1266,16 @@ def test_the_combat_class_colours(qapp, home):
     panel = page.class_colours                                                       # Appearance, the first tab
     assert panel.isVisibleTo(page) and not panel.enabled.isChecked() and panel.palette.currentIndex() == 0
     assert panel.colours["ranger"] == "#11aa33" and panel.colours["cleric"] == "#ffffff"      # in lower case, as a picker
-    # a class's colour chosen: the preference kept by the app, as the review pages read it; nothing said
+    # among the overlay's settings the same colours, a class left alone in the overlay's own tint (0.2.566)
+    bars = page.bar_colours
+    assert bars.colours == {**theme.CLASS_COLORS, "ranger": "#11aa33"} and not bars.isVisibleTo(page)
+    # a class's colour chosen: it alone is kept with the one chosen before, class colours on so that it shows; nothing said
     panel.swatches["cleric"].click()
     settle(lambda: app.sent("POST", "/api/ui"))
     sent = app.sent("POST", "/api/ui")[0][2]["combat_colors"]
-    assert asked == [("#ffffff", "cleric colour")] and sent["enabled"] is False
-    assert sent["colors"]["cleric"] == "#445566" and sent["colors"]["ranger"] == "#11aa33" and page.toast.text() == ""
+    assert asked == [("#ffffff", "cleric colour")] and page.toast.text() == ""
+    assert sent == {"enabled": True, "colors": {"ranger": "#11aa33", "cleric": "#445566"}}
+    assert bars.colours == {**theme.CLASS_COLORS, "ranger": "#11aa33", "cleric": "#445566"} and bars.enabled.isChecked()
     # a palette: chosen, nothing saved; applied, class colours on with its colours
     panel.palette.setCurrentIndex(1)
     assert len(app.sent("POST", "/api/ui")) == 1

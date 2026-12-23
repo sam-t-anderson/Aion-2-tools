@@ -201,7 +201,7 @@ def arena_of(snap: dict, cleared: bool, on: bool) -> dict | None:
     return arena if on and not cleared and isinstance(arena, dict) and fighters(arena) else None
 
 
-def body(arena: dict, players: list, is_me, layout: str, metric: str, all3: bool) -> list[tuple]:
+def body(arena: dict, players: list, is_me, layout: str, metric: str, all3: bool, class_colours=None) -> list[tuple]:
     """The rows' part in arena mode (``A2Arena.body``), as the items to draw, top to bottom:
 
     - ``("section", runs)``: a section's head, its words as runs of text and their colours (None: the head's own);
@@ -211,9 +211,11 @@ def body(arena: dict, players: list, is_me, layout: str, metric: str, all3: bool
     - ``("tri", fighter, most_dps)``: a row with all three of a fighter's figures, its bar its DPS;
     - ``("head", first)``: the compact table's head, ``first`` over its names;
     - ``("table", fighter, mosts)``: a compact table's row, each figure over a bar of its share of the most;
-    - ``("tug", runs, a, b, colour_a, colour_b)``: a tug of war between you (``a``) and the opponent (``b``)."""
+    - ``("tug", runs, a, b, colour_a, colour_b)``: a tug of war between you (``a``) and the opponent (``b``).
+
+    ``class_colours`` is the class colours chosen in Settings (``combat_colors``)."""
     if solo(arena):
-        return _solo(arena, players, is_me, layout)
+        return _solo(arena, players, is_me, layout, class_colours)
     return _team(arena, players, is_me, layout, metric, all3)
 
 
@@ -222,7 +224,7 @@ def _label(key: str) -> tuple[str, str]:
     return words, colour
 
 
-def _solo(arena: dict, players: list, is_me, layout: str) -> list[tuple]:
+def _solo(arena: dict, players: list, is_me, layout: str, class_colours=None) -> list[tuple]:
     me, them = you(arena, players, is_me), foe(arena)
     pair = [f for f in (me, them) if f is not None]
     if not pair:
@@ -231,7 +233,7 @@ def _solo(arena: dict, players: list, is_me, layout: str) -> list[tuple]:
         mosts = most(pair)
         return [("head", "Fighter")] + [("table", f, mosts) for f in pair]
     if layout == "versus" and me is not None and them is not None:
-        a, b = theme.class_color(me.get("class")), theme.class_color(them.get("class"))
+        a, b = (theme.class_color(fighter.get("class"), class_colours) for fighter in (me, them))
         items: list[tuple] = [("section", [("You ", None), ("vs", "#f1d27c", 4.0), (f" {them.get('name') or ''}", None)])]
         for key, words, colour in METRICS:
             items.append(("tug", [(words, colour)], num(me.get(key)), num(them.get(key)), a, b))

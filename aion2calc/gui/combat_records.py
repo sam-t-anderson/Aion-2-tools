@@ -45,9 +45,7 @@ SAMPLES_NOTE = ("Latest up to 50 samples in upload order; this is not a real-tim
 RECORDS_PAGE = 50
 REGION_NAMES = {"nae": "North America", "eu": "Europe", "as": "Asia", "la": "Latin America"}
 #: The log review's class colours (combat-review.js ``defaults``), which the user's palette can replace.
-CLASS_COLOURS = {"gladiator": "#c69b6d", "templar": "#f58cba", "assassin": "#fff468", "ranger": "#aad372",
-                 "sorcerer": "#3fc7eb", "spiritmaster": "#8788ee", "cleric": "#ffffff", "chanter": "#ff7c0a",
-                 "brawler": "#00c98d"}
+CLASS_COLOURS = theme.REVIEW_CLASS_COLORS
 GOLD = "#e8cf8e"
 SERVERS = pathlib.Path(__file__).resolve().parents[1] / "meter" / "a2parser" / "data" / "servers.json"
 

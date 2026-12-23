@@ -77,8 +77,7 @@ METER_ASKS = {"view", "clear", "start", "stop", "region", "act:save", "act:expor
               "record-status:0", "record-status:1"}
 COUNTER_GOLD = "#e8cf8e"                 # a counter's icon (``.keyicon``, ``.ticketicon``, ``.runicon``)
 STYLE = theme.Sheet(lambda: f"""
-    QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
-        border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; border-radius: 4px; padding: 5px 12px; font-weight: 600; }}
+    {theme.primary_button()}
     QPushButton#danger {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #a32c36, stop:1 #682029);
         border: 1px solid #d75c66; color: #fff; border-radius: 4px; padding: 5px 12px; font-weight: 600; }}
     QPushButton#primary:disabled, QPushButton#danger:disabled {{ color: rgba(255, 243, 207, 0.5); }}

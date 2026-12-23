@@ -172,10 +172,11 @@ def empty_text(answer: dict, everyone: list, metric: str, cleared: bool, filtere
     return "Waiting for combat data…" if answer.get("running") is True else "No fight yet. Start the meter in the app."
 
 
-def panel_reading(snap: dict, player: dict | None, buffs, extra, name: str, mine: bool) -> dict:
+def panel_reading(snap: dict, player: dict | None, buffs, extra, name: str, mine: bool, class_colours=None) -> dict:
     """What the player panel shows for ``player`` (overlay.js ``renderDetail``): the head, the tiles with their
     tooltips, the top skills and the buffs on them. ``buffs`` is None while the app is still asked for them, and
-    ``extra`` is the app's answer for the player (``/api/meter/player``), None until it comes."""
+    ``extra`` is the app's answer for the player (``/api/meter/player``), None until it comes. ``class_colours`` is
+    the class colours chosen in Settings (``combat_colors``)."""
     if player is None:
         return {"missing": True, "name": "Player", "sub": "", "color": theme.FALLBACK_CLASS_COLOR,
                 "line": "This player is no longer in the live view.", "tiles": [], "skills": [], "buffs": [],
@@ -231,7 +232,7 @@ def panel_reading(snap: dict, player: dict | None, buffs, extra, name: str, mine
                            "tip": f"{b.get('skill')}: {_text(uptime)}% of the fight ({fmt_secs(b.get('seconds'))}), "
                                   f"applied {_text(b.get('applications'))}×{', by this player' if b.get('self') else ''}"})
     return {"missing": False, "name": name, "sub": cls[:1].upper() + cls[1:] + (f" · CP {theme.kfmt(cp)}" if cp else ""),
-            "color": theme.class_color(cls), "line": line + (" · you" if mine else ""),
+            "color": theme.class_color(cls, class_colours), "line": line + (" · you" if mine else ""),
             "tiles": [(label, value, titles.get(label, "")) for label, value in tiles],
             "skills": skill_lines, "buffs": buff_lines, "buffs_note": note}
 
@@ -954,6 +955,7 @@ class RowLook:
         self.me_cosmetic = ui.get("overlay_me_cosmetic") if ui.get("overlay_me_cosmetic") in COSMETICS else None
         self.top_cosmetic = ui.get("overlay_top_cosmetic") if ui.get("overlay_top_cosmetic") in COSMETICS else None
         self.scroll_names = ui.get("overlay_long_names_scroll") is True
+        self.class_colours = ui.get("combat_colors")   # the class colours chosen in Settings (0.2.566)
 
     def display_name(self, player: dict, mine: bool, unnamed_self: bool) -> str:
         """The web overlay's ``displayName``: the name, "Sorcerer 2" or "P2"; your unnamed row reads "You"."""
@@ -1014,7 +1016,7 @@ class PlayerRow(QWidget):
         self.name, self.rate, self.share, self.fill, self.mine = name, rate, share, max(0.0, min(1.0, fill)), mine
         self.index, self.dead, self.cp, self.look, self.open = index, dead, cp, look, open_
         self.actor, self.crank, self.emblem, self.whole, self.cosmetic = actor, crank, emblem, whole, cosmetic
-        self.color = QColor(theme.class_color(cls))
+        self.color = QColor(theme.class_color(cls, look.class_colours))
         self.update()
 
     def set_text_look(self, look: TextLook) -> None:
@@ -3044,7 +3046,7 @@ class MeterOverlay(QWidget):
         section's head, a row, a row of three figures, the compact table's head or row, a tug of war; the widgets kept
         for the next reading. Answers whether any is drawn."""
         items = (A.body(arena, everyone, is_me, self._arena_setting("overlay_arena_layout"), metric,
-                        self._arena_setting("overlay_arena_all3")) if arena is not None else [])
+                        self._arena_setting("overlay_arena_all3"), self.look.class_colours) if arena is not None else [])
         tl, look, base = self.text_look, self._arena_look(), QFont(self.font())
         whole, height = self.card.mode == "card", self._row_height()
         used: dict[str, int] = {}
@@ -3264,10 +3266,12 @@ class MeterOverlay(QWidget):
             self._fetch_detail()                  # the buffs follow the fight every few seconds
         name, mine, _unnamed = self._names(player) if player is not None else ("Player", False, False)
         columns = max(1, (self._content_width() - 20 + 4) // 96)   # the panel's margins; 92 px tiles
-        self.panel.set_reading(panel_reading(snap, player, self.detail_buffs, self.detail_extra, name, mine), columns)
+        chosen = self.look.class_colours
+        self.panel.set_reading(panel_reading(snap, player, self.detail_buffs, self.detail_extra, name, mine, chosen),
+                               columns)
         graphed = self.ui.get("overlay_dps_graph") is True and player is not None
         self.panel.set_spark(self._player_hist.get(self.detail_key, []) if graphed else [],
-                             theme.class_color(player.get("class")) if player is not None else None)
+                             theme.class_color(player.get("class"), chosen) if player is not None else None)
         self.panel_scroll.show()
         self.panel.layout().activate()            # its tiles and lines as they now stand (see _relayout)
         width = self._content_width()

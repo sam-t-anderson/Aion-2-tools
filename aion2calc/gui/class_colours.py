@@ -1,6 +1,9 @@
 """The class colours' panel (0.2.466), as combat-review.js ``settings`` draws it: class colours on or off, a palette applied
 with **Apply**, a colour for each class, and **Reset class colors**. ``saved`` gives what was chosen, ``{}`` once reset;
 the caller keeps it (``/api/ui``'s ``combat_colors``).
+
+Settings has it twice (0.2.566): among the overlay's settings, where a class left alone shows the overlay's own tint
+(``defaults``), and with the appearance, where it shows the log review's. Both choose the same colours.
 """
 from __future__ import annotations
 
@@ -10,6 +13,7 @@ from PySide6.QtWidgets import QCheckBox, QColorDialog, QComboBox, QHBoxLayout, Q
 
 from . import combat_records as cr
 from . import combat_review as cw
+from . import theme
 from .chrome import FlowLayout
 from .combat_saved import _button, _label
 
@@ -19,8 +23,9 @@ class ClassColours(QWidget):
 
     saved = Signal(dict)
 
-    def __init__(self, preference: dict, parent: QWidget | None = None, ask_colour=None):
+    def __init__(self, preference: dict, parent: QWidget | None = None, ask_colour=None, defaults: dict | None = None):
         super().__init__(parent)
+        self.defaults = defaults or cr.CLASS_COLOURS    # each class's colour here until one is chosen
         self.setObjectName("plain")
         self.ask_colour = ask_colour or (lambda start, words: QColorDialog.getColor(QColor(start), self, words))
         column = QVBoxLayout(self)
@@ -73,13 +78,13 @@ class ClassColours(QWidget):
         self.enabled.toggled.connect(lambda _on: self.save())       # any change but the palette's saves (``onchange``)
 
     def show_preference(self, preference: dict) -> None:
-        """The panel as the preference reads: on unless turned off, each class in its colour, in lower case as a colour
-        picker gives it (0.2.481)."""
+        """The panel as the preference reads: on unless turned off, each class in the colour chosen for it, in lower case
+        as a colour picker gives it (0.2.481), else in its own here."""
         self.enabled.blockSignals(True)
         self.enabled.setChecked(preference.get("enabled") is not False)
         self.enabled.blockSignals(False)
-        self.colours = {cls: cr.class_colour(cls, {"colors": preference.get("colors") or {}}).lower()
-                        for cls in cr.CLASS_COLOURS}
+        self.chosen = theme.chosen_class_colors(preference)
+        self.colours = {cls: self.chosen.get(cls) or self.defaults[cls] for cls in cr.CLASS_COLOURS}
         for cls, colour in self.colours.items():
             self._paint(cls, colour)
 
@@ -88,32 +93,32 @@ class ClassColours(QWidget):
         self.swatches[cls].setToolTip(colour)
 
     def preference(self) -> dict:
-        return {"enabled": self.enabled.isChecked(), "colors": dict(self.colours)}
+        """What is kept: the classes chosen alone, so the others stay as each page draws them."""
+        return {"enabled": self.enabled.isChecked(), "colors": dict(self.chosen)}
 
     def save(self) -> None:
         self.saved.emit(self.preference())
 
     def _choose(self, cls: str) -> None:
-        """A class's colour chosen (``input type="color"``): saved as it is chosen."""
+        """A class's colour chosen (``input type="color"``): saved as it is chosen, class colours on so that it shows."""
         chosen = self.ask_colour(self.colours[cls], f"{cls} colour")
         if chosen is None or not chosen.isValid():
             return
-        self.colours[cls] = chosen.name()
-        self._paint(cls, self.colours[cls])
-        self.save()
+        self.chosen[cls] = chosen.name()
+        self._turned_on()
 
     def apply(self) -> None:
-        """The palette chosen applied (``data-apply-palette``): class colours on, its colours set, then saved."""
+        """The palette chosen applied (``data-apply-palette``): class colours on, its colours set, then saved. The default
+        one leaves every class its own colour, on the overlay as in the review."""
         palette = cw.PALETTES.get(self.palette.currentData() or "")
         if not palette:
             return
-        self.enabled.blockSignals(True)
-        self.enabled.setChecked(True)
-        self.enabled.blockSignals(False)
-        for cls, colour in palette.items():
-            if cls in self.colours:
-                self.colours[cls] = colour
-                self._paint(cls, colour)
+        self.chosen = theme.chosen_class_colors({"colors": palette})
+        self._turned_on()
+
+    def _turned_on(self) -> None:
+        """Class colours on with the colours chosen, shown and saved."""
+        self.show_preference({"enabled": True, "colors": self.chosen})
         self.save()
 
     def reset(self) -> None:

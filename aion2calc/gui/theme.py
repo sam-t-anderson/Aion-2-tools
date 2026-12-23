@@ -125,6 +125,19 @@ def css(name: str) -> str:
         ", .", ", 0.")
 
 
+def faded(name: str, alpha: float = 0.5) -> str:
+    """A colour of the look at an opacity (a disabled button's)."""
+    colour = COLORS[name]
+    return "rgba({}, {}, {}, {:g})".format(*(int(colour[i:i + 2], 16) for i in (1, 3, 5)), alpha)
+
+
+def primary_button() -> str:
+    """A page's main button (app.css ``.btn.primary``), in the accent."""
+    return (f"QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {COLORS['primary_a']}, "
+            f"stop:1 {COLORS['primary_b']}); border: 1px solid {css('frame_hi')}; color: {COLORS['primary_fg']}; "
+            "border-radius: 4px; padding: 5px 12px; font-weight: 600; }")
+
+
 def qcolor(name: str):
     """A custom property as a QColor, with its transparency (``--inset``'s .65 is 166 of 255)."""
     from PySide6.QtGui import QColor
@@ -219,6 +232,12 @@ CLASS_COLORS = {"sorcerer": "#3a86c8", "assassin": "#4caf6e", "templar": "#c9772
                 "chanter": "#b84f9e", "gladiator": "#c8474f", "spiritmaster": "#7a63d8", "cleric": "#3fb4b0",
                 "brawler": "#7f9a3a"}
 FALLBACK_CLASS_COLOR = "#7d8aa3"
+#: Each class's colour in the log review until one is chosen (combat-review.js ``defaults``).
+REVIEW_CLASS_COLORS = {"gladiator": "#c69b6d", "templar": "#f58cba", "assassin": "#fff468", "ranger": "#aad372",
+                       "sorcerer": "#3fc7eb", "spiritmaster": "#8788ee", "cleric": "#ffffff", "chanter": "#ff7c0a",
+                       "brawler": "#00c98d"}
+#: Every class's colour with **Use class colors** off.
+CLASS_COLORS_OFF = "#e8cf8e"
 FONT_FAMILIES = ["Noto Sans", "Segoe UI", "Roboto", "sans-serif"]
 
 
@@ -231,8 +250,27 @@ def clamp_int(value, low: int, high: int, default: int) -> int:
     return value if low <= value <= high else default
 
 
-def class_color(cls) -> str:
-    return CLASS_COLORS.get(str(cls or "").lower(), FALLBACK_CLASS_COLOR)
+def chosen_class_colors(preference) -> dict[str, str]:
+    """The class colours chosen in Settings, of the preference it keeps (``combat_colors``; combat-review.js
+    ``chosenColors``). Versions before 0.2.566 kept all nine whenever one was changed, the others as the review draws
+    them: in such a save the ones at the review's own are not choices. (One may be: High contrast's white cleric.)"""
+    colors = preference.get("colors") if isinstance(preference, dict) else None
+    own = {cls: value.lower() for cls, value in (colors.items() if isinstance(colors, dict) else ())
+           if cls in REVIEW_CLASS_COLORS and isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value)}
+    left = [cls for cls, value in REVIEW_CLASS_COLORS.items() if own.get(cls) == value]
+    if len(own) == len(REVIEW_CLASS_COLORS) and len(left) > 1:
+        for cls in left:
+            del own[cls]
+    return own
+
+
+def class_color(cls, preference=None) -> str:
+    """A class's colour on the overlay (overlay.js ``barColor``): the one chosen in Settings (``preference``, the app's
+    ``combat_colors``), else the overlay's own tint; gold for all with class colours turned off there."""
+    if isinstance(preference, dict) and preference.get("enabled") is False:
+        return CLASS_COLORS_OFF
+    key = str(cls or "").lower()
+    return chosen_class_colors(preference).get(key) or CLASS_COLORS.get(key, FALLBACK_CLASS_COLOR)
 
 
 def fixed(value: float, digits: int) -> str:

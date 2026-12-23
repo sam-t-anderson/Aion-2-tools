@@ -191,8 +191,7 @@ class AccountPage(QWidget):
             self.requests.replied.connect(self._replied)
             self.requests.failed.connect(self._failed)
         self.setStyleSheet(GatheringPage._stylesheet() + RESULT_STYLE + f"""
-            QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
-                border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; border-radius: 4px; padding: 5px 12px; font-weight: 600; }}
+            {theme.primary_button()}
             QPushButton#primary:disabled, QPushButton#small:disabled {{ color: {theme.COLORS['faint']}; }}
             QLabel#acctName {{ color: {theme.COLORS['gold']}; font-size: 22px; font-weight: 700; }}
             QLabel#acctHead {{ color: {theme.COLORS['gold']}; font-weight: 700; letter-spacing: 0.6px; }}
