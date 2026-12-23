@@ -403,7 +403,9 @@ jobs:
   release:
     name: Release
     needs: build
-    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
+    # Also when a build is missing: GitHub cancels the macOS one when it has no Mac free, and the release goes out without
+    # it (0.2.564, tools/release_builds.py). Not when the tests failed: the builds are skipped then.
+    if: ${{ !cancelled() && needs.build.result != 'skipped' && github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -417,24 +419,44 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#v}"
           else v=$(python3 -c 'import aion2calc; print(aion2calc.__version__)'); fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
-      - name: Already released?
-        id: exists
+      - name: What there is to release
+        # do: publish (this version is not released yet), add-mac (it is, without its macOS download, which a run again
+        # of this run's macOS job has built since: mac-release.yml asks for it), or nothing
+        id: builds
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
         run: |
-          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > jobs.json
+          if gh release view "v$VERSION" --json assets --jq '[.assets[].name]' > released.json 2>/dev/null; then
+            python3 tools/release_builds.py plan --jobs jobs.json --released released.json
+          else
+            python3 tools/release_builds.py plan --jobs jobs.json
+          fi
       - uses: actions/download-artifact@v8
-        if: steps.exists.outputs.yes != '1'
+        if: steps.builds.outputs.do == 'publish'
         with:
           path: assets
           pattern: aion2calc-*
           merge-multiple: true
+      - uses: actions/download-artifact@v8
+        if: steps.builds.outputs.do == 'add-mac'
+        with:
+          path: assets
+          name: aion2calc-macos
+      - name: The downloads released already
+        # their checksums go out again beside the macOS one's, taken from the released files
+        if: steps.builds.outputs.do == 'add-mac'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "v${{ steps.v.outputs.version }}" --dir assets --pattern 'aion2calc-*'
       - name: Release notes for this version
         # packaging/RELEASE_NOTES.md is the full accumulated changelog and grows past
         # GitHub's 125000-char release-body limit; publish only this version's section.
-        if: steps.exists.outputs.yes != '1'
+        if: steps.builds.outputs.do != 'nothing'
         env:
           VERSION: ${{ steps.v.outputs.version }}
+          MAC: ${{ steps.builds.outputs.mac }}
         run: |
           python3 - <<'PY'
           import os, re, pathlib
@@ -456,24 +478,37 @@ jobs:
               )
           if len(chosen) > 125000:  # GitHub release-body hard limit
               chosen = chosen[:124900].rstrip() + "\n\n…\n"
+          if os.environ.get("MAC") == "0":
+              chosen = chosen.rstrip() + (
+                  "\n\n**The macOS download follows.** GitHub had no Mac free to build this version. "
+                  "It is added here once one has.\n"
+              )
           pathlib.Path("release-notes.md").write_text(chosen, encoding="utf-8")
           print(f"Release notes: {len(chosen)} chars for v{version}")
           PY
       - name: Checksums
         # SHA256SUMS.txt goes out with the release and the notes list the same values, taken from the files
         # the builds uploaded.
-        if: steps.exists.outputs.yes != '1'
+        if: steps.builds.outputs.do != 'nothing'
         env:
           VERSION: ${{ steps.v.outputs.version }}
         run: python3 tools/release_checksums.py "$VERSION" assets/aion2calc-* --sums assets/SHA256SUMS.txt --notes release-notes.md
       - name: Create the release
-        if: steps.exists.outputs.yes != '1'
+        if: steps.builds.outputs.do == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v${{ steps.v.outputs.version }}" assets/* \
             --title "aion2calc ${{ steps.v.outputs.version }}" \
             --notes-file release-notes.md --target "$GITHUB_SHA"
+      - name: Add the macOS download
+        if: steps.builds.outputs.do == 'add-mac'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          gh release upload "v$VERSION" assets/aion2calc-*-macos.zip assets/SHA256SUMS.txt --clobber
+          gh release edit "v$VERSION" --notes-file release-notes.md
       - name: Keep the README's checksums current
         # README.md shows the latest release's SHA-256 values ("Verify your download"). main takes pull requests
         # only, so this opens one that changes nothing but that block and merges it; a merge by GITHUB_TOKEN starts
@@ -481,12 +516,14 @@ jobs:
         # The commit says [skip ci] (0.2.371): GitHub still started a pull_request run for this bot's pull request,
         # one that failed at once with no jobs (this workflow tests a same-repository pull request on its push)
         # and showed as a failed check on every release. The squash merge gets its own message, without the marker.
-        if: steps.exists.outputs.yes != '1'
+        if: steps.builds.outputs.do != 'nothing'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.v.outputs.version }}
         run: |
+          latest=$(gh release view --json tagName --jq .tagName)
+          if [ "$latest" != "v$VERSION" ]; then echo "The README lists $latest, a later release."; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch --depth=1 origin main

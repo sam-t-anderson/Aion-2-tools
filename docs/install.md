@@ -9,7 +9,7 @@ Download the file for your computer from the
 |---|---|---|
 | **Windows** (recommended) | `aion2calc-setup-<version>.exe` | Run it. It installs for your user only (no admin rights) and adds **aion2calc** to the Start menu, plus an optional desktop shortcut |
 | Windows, no install | `aion2calc-<version>-windows-portable.zip` | Unzip anywhere (a USB stick works), run `aion2calc.exe` |
-| macOS | `aion2calc-<version>-macos.zip` | Unzip, move `aion2calc.app` to Applications, open it |
+| macOS | `aion2calc-<version>-macos.zip` (it can follow the others by some hours) | Unzip, move `aion2calc.app` to Applications, open it |
 | Linux | `aion2calc-<version>-linux.tar.gz` | `tar xzf aion2calc-*-linux.tar.gz && ./aion2calc/aion2calc` |
 
 No Python and no command line are needed. The app opens in its own window, drawn by the app itself:

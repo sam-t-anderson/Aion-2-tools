@@ -186,6 +186,13 @@ packaging, and runs the Windows desktop check and the site check only when it ch
 the workflow by hand on it (Actions → CI → Run workflow). A run keeps its builds for 3 days (Actions → the run →
 Artifacts); a release keeps its own in the GitHub release.
 
+A release needs the Windows and the Linux build. When GitHub has no Mac free it cancels the macOS build after about 15
+minutes, and since 0.2.564 the release goes out without it, with a line in its notes
+([`tools/release_builds.py`](../tools/release_builds.py)). [*macOS download*](../.github/workflows/mac-release.yml) then
+asks for that build again every three hours (or by hand: Actions → macOS download → Run workflow) until a Mac has run it,
+and the Release job adds the download, its checksum and the notes. A macOS build that ran and failed still holds the
+release back, and is not run again on its own.
+
 ## Building the desktop app locally
 
 ```bash

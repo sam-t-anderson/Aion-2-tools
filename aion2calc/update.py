@@ -77,7 +77,8 @@ def pick_asset(release: dict, kind: str) -> dict | None:
 
 
 def available(release: dict | None = None) -> dict | None:
-    """``{version, url, asset, kind, silent}`` if a newer release exists for this platform, else None."""
+    """``{version, url, asset, kind, silent}`` if a newer release exists for this platform, else None. A release without
+    this platform's download is not offered until it has one: the macOS build can follow the others (0.2.564)."""
     rel = release if release is not None else latest_release()
     if not rel:
         return None
@@ -86,6 +87,8 @@ def available(release: dict | None = None) -> dict | None:
         return None
     kind = install_kind()
     asset = pick_asset(rel, kind)
+    if asset is None and _asset_match(kind):
+        return None
     return {"version": ver, "url": rel.get("html_url"), "asset": asset, "kind": kind,
             "silent": kind == "installer" and asset is not None}
 

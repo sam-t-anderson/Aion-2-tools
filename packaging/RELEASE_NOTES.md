@@ -1,3 +1,18 @@
+## Releases no longer wait for a Mac (0.2.564)
+
+**This release also brings what 0.2.561, 0.2.562 and 0.2.563 were to bring.** They never came out: GitHub had no Mac free to build them, and a release needed every build.
+
+- **From 0.2.563:** the Global game's 23 December patch, with a sixth stigma slot, the class changes, halved PvP damage and Dying Dramata's Nest's enrage timers.
+- **From 0.2.562:** Korea's and Taiwan's new Artifact Siege and Guardian General Nahma times.
+- **From 0.2.561:** a character whose profile marks no stigma as equipped keeps its stigmas, and the optimizer recommends some.
+
+[The full notes for each](https://github.com/sam-t-anderson/Aion-2-tools/blob/main/packaging/RELEASE_NOTES.md) are in the repository.
+
+**New in this version:**
+
+- **Windows and Linux releases go out when GitHub has no Mac free.** The macOS download is added to the same release once a Mac has built it, and the release's notes say so until then.
+- **On a Mac, an update is offered once its download is there.**
+
 ## The 23 December patch: a sixth stigma, class changes and halved PvP damage (0.2.563)
 
 **The app follows the Global game's [23 December patch notes](https://aion2.plaync.com/en-us/board/update/view?articleId=6b2b7f80792f576aeb6565a1).** Its class data source hadn't caught up with the patch hours after it, so the app applies the changes itself until it does.
