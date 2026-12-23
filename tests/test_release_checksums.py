@@ -87,9 +87,11 @@ def test_the_readme_lists_a_released_version_with_every_download():
     block = re.search(r"<!-- checksums:start -->(.*?)<!-- checksums:end -->", text, re.S).group(1)
     version = re.search(r"\*\*\[v(\d+\.\d+\.\d+)\]", block).group(1)
     assert tuple(map(int, version.split("."))) <= tuple(map(int, aion2calc.__version__.split(".")))
-    rows = re.findall(r"\| `([^`]+)` \| `([0-9a-f]{64})` \|", block)
-    assert [name for name, _ in rows] == [f"aion2calc-setup-{version}.exe", f"aion2calc-{version}-windows-portable.zip",
-                                          f"aion2calc-{version}-macos.zip", f"aion2calc-{version}-linux.tar.gz"]
+    names = [name for name, _ in re.findall(r"\| `([^`]+)` \| `([0-9a-f]{64})` \|", block)]
+    # the macOS download can follow the others (0.2.564, tests/test_release_without_mac.py): it is listed once released
+    mac = [f"aion2calc-{version}-macos.zip"] if any("macos" in name for name in names) else []
+    assert names == [f"aion2calc-setup-{version}.exe", f"aion2calc-{version}-windows-portable.zip", *mac,
+                     f"aion2calc-{version}-linux.tar.gz"]
 
 
 def test_the_readme_pull_request_starts_no_ci_run_of_its_own():
