@@ -10,8 +10,7 @@ would fix it.
 
 :func:`install` makes every HTTPS request the app makes (urllib and http.client, with no context of
 their own) check the certificate with the operating system's verifier, as browsers do: truststore,
-which asks the Windows chain engine, the macOS Security framework or the system's certificates on
-Linux. Mozilla's roots, bundled with the app (certifi), come second: on Windows they are tried only
+which asks the Windows chain engine or the system's certificates on Linux. Mozilla's roots, bundled with the app (certifi), come second: on Windows they are tried only
 when the system's chain fails, elsewhere they are trusted alongside the system's."""
 from __future__ import annotations
 

@@ -16,8 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import release_checksums as rc  # noqa: E402
 
-FILES = {"aion2calc-0.2.400-linux.tar.gz": b"linux", "aion2calc-0.2.400-macos.zip": b"mac",
-         "aion2calc-setup-0.2.400.exe": b"setup", "aion2calc-0.2.400-windows-portable.zip": b"portable"}
+FILES = {"aion2calc-0.2.400-linux.tar.gz": b"linux", "aion2calc-setup-0.2.400.exe": b"setup",
+         "aion2calc-0.2.400-windows-portable.zip": b"portable"}
 
 
 def _release(tmp_path):
@@ -37,7 +37,7 @@ def test_checksums_list_the_installer_first_and_skip_an_existing_sums_file(tmp_p
     (folder / "SHA256SUMS.txt").write_text("old\n")
     rows = rc.entries(sorted(folder.iterdir()))
     assert [name for name, _ in rows] == ["aion2calc-setup-0.2.400.exe", "aion2calc-0.2.400-windows-portable.zip",
-                                          "aion2calc-0.2.400-macos.zip", "aion2calc-0.2.400-linux.tar.gz"]
+                                          "aion2calc-0.2.400-linux.tar.gz"]
     assert dict(rows) == {name: _sha(data) for name, data in FILES.items()}
 
 
@@ -51,12 +51,12 @@ def test_the_release_files_notes_and_readme_get_the_same_values(tmp_path):
     assert rc.main(["0.2.400", *map(str, sorted(folder.glob("aion2calc-*"))),
                     "--sums", str(sums), "--notes", str(notes), "--readme", str(readme)]) == 0
     lines = sums.read_text(encoding="utf-8").splitlines()
-    assert lines[0] == f"{_sha(b'setup')}  aion2calc-setup-0.2.400.exe" and len(lines) == 4
+    assert lines[0] == f"{_sha(b'setup')}  aion2calc-setup-0.2.400.exe" and len(lines) == 3
     if shutil.which("sha256sum"):                     # sha256sum itself checks the release's files against it
         subprocess.run(["sha256sum", "-c", "SHA256SUMS.txt"], cwd=folder, check=True, capture_output=True)
     text = notes.read_text(encoding="utf-8")
     assert text.startswith("## Something new (0.2.400)\n\nIt works.\n\n### SHA-256\n")
-    assert f"| `aion2calc-0.2.400-macos.zip` | `{_sha(b'mac')}` |" in text
+    assert f"| `aion2calc-0.2.400-linux.tar.gz` | `{_sha(b'linux')}` |" in text
     block = readme.read_text(encoding="utf-8")
     assert "old table" not in block and block.startswith("# Title\n\n<!-- checksums:start -->\n") and block.endswith("\n\nAfter.\n")
     assert "**[v0.2.400](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.400)**" in block
@@ -89,7 +89,7 @@ def test_the_readme_lists_a_released_version_with_every_download():
     assert tuple(map(int, version.split("."))) <= tuple(map(int, aion2calc.__version__.split(".")))
     rows = re.findall(r"\| `([^`]+)` \| `([0-9a-f]{64})` \|", block)
     assert [name for name, _ in rows] == [f"aion2calc-setup-{version}.exe", f"aion2calc-{version}-windows-portable.zip",
-                                          f"aion2calc-{version}-macos.zip", f"aion2calc-{version}-linux.tar.gz"]
+                                          f"aion2calc-{version}-linux.tar.gz"]
 
 
 def test_the_readme_pull_request_starts_no_ci_run_of_its_own():

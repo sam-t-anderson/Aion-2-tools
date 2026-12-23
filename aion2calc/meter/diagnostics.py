@@ -266,6 +266,6 @@ def open_folder():
     if sys.platform == "win32":
         os.startfile(str(folder))
     else:
-        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(folder)],
+        subprocess.Popen(["xdg-open", str(folder)],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return {"folder": str(folder)}

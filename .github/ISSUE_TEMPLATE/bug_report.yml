@@ -52,7 +52,6 @@ body:
       label: Operating system
       options:
         - Windows
-        - macOS
         - Linux
         - N/A (website only)
     validations:

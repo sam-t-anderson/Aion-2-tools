@@ -240,6 +240,22 @@ def test_the_windows_build_is_not_signed_and_the_docs_say_how_to_sign_it_again()
         assert step in doc, step
 
 
+def test_the_builds_are_for_windows_and_linux_only():
+    # macOS was dropped in 0.2.565: nobody could develop or test the app on a Mac, and GitHub had none free for days, so
+    # the releases waiting for its build never came out. A release needs both builds that are left.
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    workflows = {p.name: p.read_text(encoding="utf-8") for p in (root / ".github" / "workflows").glob("*.yml")}
+    assert "mac-release.yml" not in workflows and not any("macos-" in text for text in workflows.values())
+    ci = workflows["ci.yml"]
+    assert '{"os":"windows-latest","name":"windows"},{"os":"ubuntu-latest","name":"linux"}' in ci
+    release = ci[ci.index("  release:\n    name: Release\n"):]
+    assert release.startswith("  release:\n    name: Release\n    needs: build\n    if: github.event_name == 'push'")
+    assert "darwin" not in _spec_source()
+    from aion2calc import update
+    assert update.pick_asset({"assets": [{"name": "aion2calc-0.2.560-macos.zip"}]}, "macapp") is None
+
+
 def test_update_check_reads_github_releases(home, monkeypatch):
     from http.server import BaseHTTPRequestHandler
 
@@ -321,8 +337,6 @@ def test_update_install_kind(monkeypatch):
     monkeypatch.setattr(update, "frozen", lambda: False)
     assert update.install_kind() == "source"
     monkeypatch.setattr(update, "frozen", lambda: True)
-    monkeypatch.setattr(update.sys, "platform", "darwin")
-    assert update.install_kind() == "macapp"
     monkeypatch.setattr(update.sys, "platform", "linux")
     assert update.install_kind() == "linux"
     monkeypatch.setattr(update.sys, "platform", "win32")
@@ -338,7 +352,6 @@ def test_update_pick_asset_and_available(monkeypatch):
     rel = {"tag_name": "v99.0.0", "html_url": "https://gh/rel", "assets": [
         {"name": "aion2calc-setup-99.0.0.exe", "browser_download_url": "u/exe"},
         {"name": "aion2calc-99.0.0-windows-portable.zip", "browser_download_url": "u/zip"},
-        {"name": "aion2calc-99.0.0-macos.zip", "browser_download_url": "u/mac"},
         {"name": "aion2calc-99.0.0-linux.tar.gz", "browser_download_url": "u/lin"}]}
     assert update.pick_asset(rel, "installer")["name"].endswith(".exe")
     assert update.pick_asset(rel, "linux")["name"].endswith("-linux.tar.gz")

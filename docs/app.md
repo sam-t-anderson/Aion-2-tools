@@ -343,8 +343,7 @@ to the app's `drivers` folder, and opens its normal installer. This keeps
 Npcap separate from aion2calc, as required by its license. Select
 WinPcap-compatible mode in the installer and grant capture permission.
 
-Npcap is Windows-only. macOS uses its built-in packet-capture framework.
-Linux needs the distribution's `libpcap` package plus permission to capture
+Npcap is Windows-only. Linux needs the distribution's `libpcap` package plus permission to capture
 packets; Live Meter reports that prerequisite when the operating system denies
 capture access.
 The meter keeps decoded combat events, not raw packet captures. **Save to
@@ -1040,7 +1039,7 @@ Everything the app writes goes in one folder:
 | System | Folder |
 |---|---|
 | Windows | `%LOCALAPPDATA%\aion2calc` (`C:\Users\<you>\AppData\Local\aion2calc`) |
-| Linux, macOS | `~/.aion2calc` |
+| Linux | `~/.aion2calc` |
 | any (override) | the folder in the `AION2CALC_HOME` environment variable |
 
 | Inside | Holds |
@@ -1093,7 +1092,7 @@ Optimization runs locally. Character import, data sync, icon retrieval and shari
 
 Reading a local log is separate from uploading it. Diagnostic exports are not automatically sent. See the [user guide](user-guide.md) for visibility, credentials and reporting.
 
-Every HTTPS connection checks the server's certificate with the operating system's own verifier, as the browser does (the Windows chain engine, the macOS Security framework, the system's certificates on Linux), with Mozilla's root certificates, bundled with the app, as a second check (0.2.345). Earlier versions checked against Python's copy of the Windows certificate stores, which can lack a root Windows downloads only when it first needs it: see ["could not check for updates"](install.md#settings-says-could-not-check-for-updates).
+Every HTTPS connection checks the server's certificate with the operating system's own verifier, as the browser does (the Windows chain engine, the system's certificates on Linux), with Mozilla's root certificates, bundled with the app, as a second check (0.2.345). Earlier versions checked against Python's copy of the Windows certificate stores, which can lack a root Windows downloads only when it first needs it: see ["could not check for updates"](install.md#settings-says-could-not-check-for-updates).
 
 ## Screenshots
 

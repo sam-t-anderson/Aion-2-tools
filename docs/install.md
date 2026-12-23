@@ -9,8 +9,9 @@ Download the file for your computer from the
 |---|---|---|
 | **Windows** (recommended) | `aion2calc-setup-<version>.exe` | Run it. It installs for your user only (no admin rights) and adds **aion2calc** to the Start menu, plus an optional desktop shortcut |
 | Windows, no install | `aion2calc-<version>-windows-portable.zip` | Unzip anywhere (a USB stick works), run `aion2calc.exe` |
-| macOS | `aion2calc-<version>-macos.zip` (it can follow the others by some hours) | Unzip, move `aion2calc.app` to Applications, open it |
 | Linux | `aion2calc-<version>-linux.tar.gz` | `tar xzf aion2calc-*-linux.tar.gz && ./aion2calc/aion2calc` |
+
+There is no macOS build since 0.2.565: 0.2.560 was the last release with one.
 
 No Python and no command line are needed. The app opens in its own window, drawn by the app itself:
 the native interface, the default since 0.2.426. The Live Meter page, Build Planner, My Character, Gear & Advice, Saved Results, Timers, Maps, Database,
@@ -35,9 +36,6 @@ Tracker** installs it later instead. See [Pet Tracker](app.md#pet-tracker).
 your PC": choose **More info**, then **Run anyway**. Windows 11's Smart App Control, when it is on, blocks an
 unsigned app outright, so the app can't be installed while it is on. To check a download before you run it,
 compare its SHA-256 with the values in the README ([verify your download](../README.md#verify-your-download)).
-The macOS build is not signed either: if macOS says it "cannot be opened" or "Apple could not verify" it,
-open **System Settings → Privacy & Security**, scroll down to the message about aion2calc and choose
-**Open Anyway**.
 
 ### "Failed to load Python DLL"
 
@@ -93,7 +91,7 @@ language choice until 0.2.494).
 Installing puts the new version over the old one. Your data is kept.
 
 **Your data** stays on your computer, in `%LOCALAPPDATA%\aion2calc` on Windows and
-`~/.aion2calc` on macOS and Linux (details in [app.md](app.md#where-your-data-is-saved)). If the
+`~/.aion2calc` on Linux (details in [app.md](app.md#where-your-data-is-saved)). If the
 app fails to start, the reason is in `aion2calc.log` in that folder. When Windows instead says it
 failed to load the Python DLL, see [above](#failed-to-load-python-dll).
 

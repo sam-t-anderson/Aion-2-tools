@@ -180,24 +180,17 @@ python -m pytest -q
 ```
 
 Every push runs the tests and the app in a browser and builds the app on Linux
-([CI](../.github/workflows/ci.yml)). A push to a branch builds it on Windows and macOS too only when it changes the
+([CI](../.github/workflows/ci.yml)). A push to a branch builds it on Windows too only when it changes the
 packaging, and runs the Windows desktop check and the site check only when it changes what they look at; a push to
-`main` builds on all three, and raising the version there publishes a release. To run every check on a branch, run
+`main` builds on both, and raising the version there publishes a release. To run every check on a branch, run
 the workflow by hand on it (Actions → CI → Run workflow). A run keeps its builds for 3 days (Actions → the run →
 Artifacts); a release keeps its own in the GitHub release.
-
-A release needs the Windows and the Linux build. When GitHub has no Mac free it cancels the macOS build after about 15
-minutes, and since 0.2.564 the release goes out without it, with a line in its notes
-([`tools/release_builds.py`](../tools/release_builds.py)). [*macOS download*](../.github/workflows/mac-release.yml) then
-asks for that build again every three hours (or by hand: Actions → macOS download → Run workflow) until a Mac has run it,
-and the Release job adds the download, its checksum and the notes. A macOS build that ran and failed still holds the
-release back, and is not run again on its own.
 
 ## Building the desktop app locally
 
 ```bash
 python -m pip install . pyinstaller
-pyinstaller packaging/aion2calc.spec --noconfirm     # -> dist/aion2calc/ (and dist/aion2calc.app on macOS)
+pyinstaller packaging/aion2calc.spec --noconfirm     # -> dist/aion2calc/
 dist/aion2calc/aion2calc --smoke-test                # prints each check, exit code 0 when all pass
 ```
 
@@ -217,8 +210,7 @@ in place. CI installs the built installer, updates over it, and then makes an up
 step by holding `unins000.exe` open. Each time it checks that the installed app passes `--smoke-test`.
 `/NOLAUNCH` keeps a scripted install from starting the app afterwards.
 
-PuLP's bundled CBC solver runs on Windows and Linux. On macOS, PuLP ships only an Intel CBC, so the
-app uses HiGHS instead (the `highspy` package, installed automatically on macOS).
+The optimizer solves with HiGHS (the `highspy` package, a requirement), inside the app's own process.
 
 ## Releasing
 

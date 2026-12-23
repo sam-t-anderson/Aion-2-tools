@@ -1,5 +1,5 @@
 # Tests on every push (any branch) and on pull requests from forks; builds the desktop app on Linux, and on
-# Windows and macOS where a push can change the build (main, tags, packaging changes, a run by hand), and checks
+# Windows where a push can change the build (main, tags, packaging changes, a run by hand), and checks
 # each build starts (smoke test). A push to main with a new version
 # (aion2calc/__init__.py) or a v* tag also publishes a GitHub release with the installer and portable builds.
 name: CI
@@ -27,7 +27,7 @@ on:
       assets_only:
         # The asset refresh (asset-refresh.yml) changes catalogs and images only: the tests, the site and the
         # app in a browser are what reads them. The packaging builds and the Windows desktop check cannot be
-        # changed by such a commit, and a macOS runner that never came (6 November) held its merge back.
+        # changed by such a commit, and a runner that never came (6 November) held its merge back.
         description: "Asset refresh: run the tests, the site and the browser checks, not the builds"
         type: boolean
         default: false
@@ -42,11 +42,11 @@ concurrency:
 jobs:
   changes:
     name: What the push changes
-    # A push to a branch runs the slow checks only where it can change their outcome: the Windows and macOS builds
+    # A push to a branch runs the slow checks only where it can change their outcome: the Windows build
     # when it changes the packaging, the Windows desktop check when it changes the app, its overlay or the native
     # interface, the site check when it changes the site or the app's pages. Main, a tag, a run by hand and a pull
     # request from a fork run every check; main skips the desktop and site checks its branch ran. The builds and
-    # those checks took most of December 2026's Actions minutes (a macOS minute counts ten, a Windows one two).
+    # those checks took most of December 2026's Actions minutes (a Windows minute counts two).
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -237,9 +237,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Linux on every push; Windows and macOS on main, a tag, a run by hand, or a branch push that changes the
-        # packaging (see "What the push changes"). To build a branch on all three, run the workflow by hand on it.
-        include: ${{ fromJSON(needs.changes.outputs.packaging == 'true' && '[{"os":"windows-latest","name":"windows"},{"os":"macos-latest","name":"macos"},{"os":"ubuntu-latest","name":"linux"}]' || '[{"os":"ubuntu-latest","name":"linux"}]') }}
+        # Linux on every push; Windows on main, a tag, a run by hand, or a branch push that changes the packaging (see
+        # "What the push changes"). To build a branch on both, run the workflow by hand on it. No macOS since 0.2.565.
+        include: ${{ fromJSON(needs.changes.outputs.packaging == 'true' && '[{"os":"windows-latest","name":"windows"},{"os":"ubuntu-latest","name":"linux"}]' || '[{"os":"ubuntu-latest","name":"linux"}]') }}
     runs-on: ${{ matrix.os }}
     env:
       # each smoke test below also makes one real request through the app's certificate check
@@ -305,11 +305,6 @@ jobs:
           $p = Start-Process -FilePath dist\aion2calc\aion2calc.exe -ArgumentList '--smoke-test','smoke.txt' -Wait -PassThru -NoNewWindow
           if (Test-Path smoke.txt) { Get-Content smoke.txt }
           exit $p.ExitCode
-      - name: Smoke test (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          s=0; ./dist/aion2calc.app/Contents/MacOS/aion2calc --smoke-test smoke.txt || s=$?
-          cat smoke.txt; exit $s
       - name: Smoke test (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -381,9 +376,6 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: Compress-Archive -Path dist\aion2calc -DestinationPath dist\aion2calc-${{ steps.v.outputs.version }}-windows-portable.zip
-      - name: macOS zip
-        if: runner.os == 'macOS'
-        run: cd dist && ditto -c -k --keepParent aion2calc.app aion2calc-${{ steps.v.outputs.version }}-macos.zip
       - name: Linux archive
         if: runner.os == 'Linux'
         run: tar -C dist -czf dist/aion2calc-${{ steps.v.outputs.version }}-linux.tar.gz aion2calc
@@ -396,16 +388,13 @@ jobs:
           path: |
             dist/aion2calc-setup-*.exe
             dist/aion2calc-*-windows-portable.zip
-            dist/aion2calc-*-macos.zip
             dist/aion2calc-*-linux.tar.gz
           if-no-files-found: error
 
   release:
     name: Release
     needs: build
-    # Also when a build is missing: GitHub cancels the macOS one when it has no Mac free, and the release goes out without
-    # it (0.2.564, tools/release_builds.py). Not when the tests failed: the builds are skipped then.
-    if: ${{ !cancelled() && needs.build.result != 'skipped' && github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main') }}
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -419,44 +408,24 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#v}"
           else v=$(python3 -c 'import aion2calc; print(aion2calc.__version__)'); fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
-      - name: What there is to release
-        # do: publish (this version is not released yet), add-mac (it is, without its macOS download, which a run again
-        # of this run's macOS job has built since: mac-release.yml asks for it), or nothing
-        id: builds
+      - name: Already released?
+        id: exists
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.v.outputs.version }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > jobs.json
-          if gh release view "v$VERSION" --json assets --jq '[.assets[].name]' > released.json 2>/dev/null; then
-            python3 tools/release_builds.py plan --jobs jobs.json --released released.json
-          else
-            python3 tools/release_builds.py plan --jobs jobs.json
-          fi
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v8
-        if: steps.builds.outputs.do == 'publish'
+        if: steps.exists.outputs.yes != '1'
         with:
           path: assets
           pattern: aion2calc-*
           merge-multiple: true
-      - uses: actions/download-artifact@v8
-        if: steps.builds.outputs.do == 'add-mac'
-        with:
-          path: assets
-          name: aion2calc-macos
-      - name: The downloads released already
-        # their checksums go out again beside the macOS one's, taken from the released files
-        if: steps.builds.outputs.do == 'add-mac'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release download "v${{ steps.v.outputs.version }}" --dir assets --pattern 'aion2calc-*'
       - name: Release notes for this version
         # packaging/RELEASE_NOTES.md is the full accumulated changelog and grows past
         # GitHub's 125000-char release-body limit; publish only this version's section.
-        if: steps.builds.outputs.do != 'nothing'
+        if: steps.exists.outputs.yes != '1'
         env:
           VERSION: ${{ steps.v.outputs.version }}
-          MAC: ${{ steps.builds.outputs.mac }}
         run: |
           python3 - <<'PY'
           import os, re, pathlib
@@ -478,37 +447,24 @@ jobs:
               )
           if len(chosen) > 125000:  # GitHub release-body hard limit
               chosen = chosen[:124900].rstrip() + "\n\n…\n"
-          if os.environ.get("MAC") == "0":
-              chosen = chosen.rstrip() + (
-                  "\n\n**The macOS download follows.** GitHub had no Mac free to build this version. "
-                  "It is added here once one has.\n"
-              )
           pathlib.Path("release-notes.md").write_text(chosen, encoding="utf-8")
           print(f"Release notes: {len(chosen)} chars for v{version}")
           PY
       - name: Checksums
         # SHA256SUMS.txt goes out with the release and the notes list the same values, taken from the files
         # the builds uploaded.
-        if: steps.builds.outputs.do != 'nothing'
+        if: steps.exists.outputs.yes != '1'
         env:
           VERSION: ${{ steps.v.outputs.version }}
         run: python3 tools/release_checksums.py "$VERSION" assets/aion2calc-* --sums assets/SHA256SUMS.txt --notes release-notes.md
       - name: Create the release
-        if: steps.builds.outputs.do == 'publish'
+        if: steps.exists.outputs.yes != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v${{ steps.v.outputs.version }}" assets/* \
             --title "aion2calc ${{ steps.v.outputs.version }}" \
             --notes-file release-notes.md --target "$GITHUB_SHA"
-      - name: Add the macOS download
-        if: steps.builds.outputs.do == 'add-mac'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.v.outputs.version }}
-        run: |
-          gh release upload "v$VERSION" assets/aion2calc-*-macos.zip assets/SHA256SUMS.txt --clobber
-          gh release edit "v$VERSION" --notes-file release-notes.md
       - name: Keep the README's checksums current
         # README.md shows the latest release's SHA-256 values ("Verify your download"). main takes pull requests
         # only, so this opens one that changes nothing but that block and merges it; a merge by GITHUB_TOKEN starts
@@ -516,14 +472,12 @@ jobs:
         # The commit says [skip ci] (0.2.371): GitHub still started a pull_request run for this bot's pull request,
         # one that failed at once with no jobs (this workflow tests a same-repository pull request on its push)
         # and showed as a failed check on every release. The squash merge gets its own message, without the marker.
-        if: steps.builds.outputs.do != 'nothing'
+        if: steps.exists.outputs.yes != '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.v.outputs.version }}
         run: |
-          latest=$(gh release view --json tagName --jq .tagName)
-          if [ "$latest" != "v$VERSION" ]; then echo "The README lists $latest, a later release."; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch --depth=1 origin main

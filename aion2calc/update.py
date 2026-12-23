@@ -2,7 +2,7 @@
 
 A newer release downloads quietly in the background while the app runs (0.2.353), the newest one when several
 come out meanwhile; the app shows its progress, then offers Update now, and installs it when the app closes unless
-the player turned that off. Portable/macOS/Linux downloads are offered for copying. Windows helpers wait for the
+the player turned that off. Portable and Linux downloads are offered for copying. Windows helpers wait for the
 app to close, then open the installer. Disposable updater files have bounded retention; active or uninspectable
 helpers and recent failure logs are preserved.
 """
@@ -37,16 +37,13 @@ def frozen() -> bool:
 
 
 def install_kind() -> str:
-    """How this copy was installed: ``installer`` / ``portable`` (Windows), ``macapp``,
-    ``linux``, or ``source`` (run from a checkout)."""
+    """How this copy was installed: ``installer`` / ``portable`` (Windows), ``linux``, or ``source`` (run from a checkout)."""
     if not frozen():
         return "source"
     if sys.platform == "win32":
         exe = str(Path(sys.executable)).lower().replace("\\", "/")
         la = os.environ.get("LOCALAPPDATA", "").lower().replace("\\", "/").rstrip("/")
         return "installer" if la and exe.startswith(la + "/programs/") else "portable"
-    if sys.platform == "darwin":
-        return "macapp"
     return "linux"
 
 
@@ -64,7 +61,6 @@ def _asset_match(kind: str):
     return {
         "installer": lambda n: n.startswith("aion2calc-setup-") and n.endswith(".exe"),
         "portable": lambda n: "windows-portable" in n and n.endswith(".zip"),
-        "macapp": lambda n: n.endswith("-macos.zip"),
         "linux": lambda n: n.endswith("-linux.tar.gz"),
     }.get(kind)
 
@@ -77,8 +73,7 @@ def pick_asset(release: dict, kind: str) -> dict | None:
 
 
 def available(release: dict | None = None) -> dict | None:
-    """``{version, url, asset, kind, silent}`` if a newer release exists for this platform, else None. A release without
-    this platform's download is not offered until it has one: the macOS build can follow the others (0.2.564)."""
+    """``{version, url, asset, kind, silent}`` if a newer release exists for this platform, else None."""
     rel = release if release is not None else latest_release()
     if not rel:
         return None
@@ -87,8 +82,6 @@ def available(release: dict | None = None) -> dict | None:
         return None
     kind = install_kind()
     asset = pick_asset(rel, kind)
-    if asset is None and _asset_match(kind):
-        return None
     return {"version": ver, "url": rel.get("html_url"), "asset": asset, "kind": kind,
             "silent": kind == "installer" and asset is not None}
 
@@ -247,7 +240,7 @@ def fetch(info: dict, progress=None) -> Path | None:
 
 def install_now() -> str:
     """Manual "Install update": download and apply. Ignores the once-per-version guard. The Windows
-    installer is launched interactively so the player answers its prompts; portable, macOS and Linux
+    installer is launched interactively so the player answers its prompts; portable and Linux
     builds are staged for the user to copy.
 
     It asks GitHub for the latest release when it runs, so a copy several versions behind installs

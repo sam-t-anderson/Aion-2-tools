@@ -1,3 +1,11 @@
+## Windows and Linux only (0.2.565)
+
+**The app no longer has a macOS version.** It could never be developed or tested on a Mac. GitHub also had no Mac free to build it on since 22 December, which kept three releases from coming out.
+
+- **On a Mac:** 0.2.560 was the last release with a macOS download, and [it stays available](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.560). It gets no more updates, though it may still tell you about new versions. The website and the community logs work in any browser as before.
+- **0.2.564's macOS download,** which its notes said would follow, isn't coming.
+- **On Windows and Linux** nothing changes.
+
 ## Releases no longer wait for a Mac (0.2.564)
 
 **This release also brings what 0.2.561, 0.2.562 and 0.2.563 were to bring.** They never came out: GitHub had no Mac free to build them, and a release needed every build.

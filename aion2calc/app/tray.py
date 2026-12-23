@@ -1,4 +1,4 @@
-"""Optional system-tray presence (Windows, macOS, Linux).
+"""Optional system-tray presence (Windows, Linux).
 
 When the user enables "collapse to tray", closing the app window no longer quits
 the app: the server, live meter and overlay keep running and a tray icon offers
@@ -6,9 +6,9 @@ the app: the server, live meter and overlay keep running and a tray icon offers
 effort; when it or a platform backend is unavailable this degrades to a no-op and
 the caller keeps the current "closing the window stops the app" behaviour.
 
-pystray's macOS backend must own the main thread, so :func:`run` is written to be
-called from the main thread (the launcher runs the HTTP server on a worker when
-the tray is active). ``run_detached`` is tried first for backends that support it.
+``run_detached`` is tried first for backends that support it; the others need the main
+thread, so :func:`run` is written to be called from it (the launcher runs the HTTP
+server on a worker when the tray is active).
 """
 from __future__ import annotations
 
