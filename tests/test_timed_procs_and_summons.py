@@ -126,7 +126,7 @@ def test_noble_aura_takes_its_pvp_factor():
     aura = next(h for h in hits if h[1] == "Noble Aura")
     assert aura[4]["tags"] == ("pet", "proc")                                  # the summon's attack
     assert aura[2] == pytest.approx(cd.vals(sid, 15)[1][0] * pvp_damage(cd, sid))
-    assert pvp_damage(cd, sid) == pytest.approx(0.907, abs=0.001)
+    assert pvp_damage(cd, sid) == pytest.approx(0.907 / 1.5, abs=0.001)        # the 23 December patch's +50 % is PvE's
 
 
 def test_the_typical_clerics_boss_fight_has_its_aura():
