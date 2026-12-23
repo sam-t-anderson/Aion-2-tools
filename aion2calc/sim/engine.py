@@ -111,6 +111,7 @@ class Target:
     hp_model: str = "dummy"        # "dummy" (always 100%) or "linear" (100% -> 0% over the fight)
 
     is_player: bool = False
+    damage_taken: float = 1.0      # the share of every hit and tick that lands (PvP: kit.game_patches.PVP_DAMAGE)
     # World PvP: how many enemies an area skill reaches, and the windows when no enemy is within
     # ``reach_m`` (only skills that reach at least that far can be used then)
     aoe_targets: int = 1

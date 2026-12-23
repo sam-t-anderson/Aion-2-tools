@@ -11,6 +11,10 @@ of five) and the old option texts.
 ``apply`` makes each of the patch's changes to the data read, from either copy, where the data still holds the value
 from before the patch, and only there: the shipped copy already holds them, and a source that has caught up with the
 patch is left as it is. Each change is the value the shipped copy took in 0.2.510.
+
+The 23 December 2026 patch (0.2.563) came the same way: hours after it metabot.gg showed the fifth stigma slot but not
+the sixth, and none of its damage changes. Its values are the official notes' percentages of the values before it
+(https://aion2.plaync.com/en-us/board/update/view?articleId=6b2b7f80792f576aeb6565a1).
 """
 from __future__ import annotations
 
@@ -18,6 +22,10 @@ from __future__ import annotations
 #: level the fifth slot opens; the shipped data opens it at 45, the level cap (0.2.510).
 STIGMA_SLOT_LEVELS_BEFORE = [22, 27, 32, 37]
 FIFTH_STIGMA_SLOT = 45
+#: The 23 December 2026 patch: "You will now be able to equip up to 6 Stigma skills", again without a level. It opens at
+#: the level cap here, as the fifth does: hours after the patch, no profile looked up below level 45 had more than four
+#: stigmas equipped, and 16 of 56 at 45 had five (0.2.563).
+SIXTH_STIGMA_SLOT = 45
 
 #: (class, skill id): the changes to the skill, each ``(field, before, after)``. ``spec`` is an option's text, ``cd``
 #: every level's cooldown, ``vals`` the first value of every level, ``tip`` the description.
@@ -33,7 +41,33 @@ SKILL_CHANGES = {
                                   "+10% Attack on landing [Earth Tremor]")],
     # Element Unification: one stack of five times a stack's Critical Damage (5.5% at level 1, +0.5% a level)
     ("spiritmaster", 16780000): [("vals", 1.1, 5), ("tip", " Stacks up to 5 times.", "")],
+    # The 23 December 2026 patch: in Martial Spirit Exploding Fist and Ascending Blow deal 120 % more, not 150 %, and
+    # Tempest's Call no longer takes Heal Boost away
+    ("brawler", 19200000): [("tip", "damage by 150% while Martial Spirit", "damage by 120% while Martial Spirit")],
+    ("brawler", 19160000): [("tip", "damage by 150% while Martial Spirit", "damage by 120% while Martial Spirit")],
+    ("brawler", 19090000): [("tip", "[Ascending Blow] damage by 150%", "[Ascending Blow] damage by 120%")],
+    ("chanter", 18160000): [("tip", " and changes Heal Boost to 0% for ", " for ")],
 }
+
+#: The 23 December 2026 patch's PvE damage changes, (class, skill id): (the skill's damage at level 10 before the patch,
+#: the notes' change). ``apply`` multiplies every damage value of the skill by the change where level 10 still reads the
+#: value from before. A chain step has no skill of its own in the class data and is read from its skill's values, and
+#: the notes change each chain as one: Flame Arrow, Burst and Pyroclasm +5 %, Roundhouse, Cross Hook and Haymaker +10 %.
+DECEMBER_23_PVE = {
+    ("sorcerer", 15060000): (4538, 0.80),        # Hellfire
+    ("sorcerer", 15280000): (9724, 0.80),        # Bittercold Wind
+    ("sorcerer", 15150000): (871, 1.20),         # Frost
+    ("sorcerer", 15320000): (2276, 1.10),        # Delayed Explosion
+    ("sorcerer", 15210000): (447, 1.05),         # Flame Arrow, Burst, Pyroclasm
+    ("cleric", 17440000): (1068, 1.50),          # Noble Aura
+    ("brawler", 19370000): (4646, 0.85),         # Full Force
+    ("brawler", 19090000): (1431, 1.20),         # Ground Smash
+    ("brawler", 19040000): (543, 1.10),          # Roundhouse, Cross Hook, Haymaker
+}
+
+#: The same patch: "PVP damage will be reduced by ~50%", every class's. The PvP scenarios' target takes this share of
+#: a hit (``sim.engine.Target.damage_taken``).
+PVP_DAMAGE = 0.5
 
 
 def _skill(raw: dict, sid: int) -> dict | None:
@@ -41,10 +75,11 @@ def _skill(raw: dict, sid: int) -> dict | None:
 
 
 def _stigma_slots(raw: dict) -> None:
-    levels = raw.get("stigma_slot_levels")
-    if levels != STIGMA_SLOT_LEVELS_BEFORE:
+    five = STIGMA_SLOT_LEVELS_BEFORE + [FIFTH_STIGMA_SLOT]
+    if raw.get("stigma_slot_levels") not in (STIGMA_SLOT_LEVELS_BEFORE, five):
         return
-    raw["stigma_slot_levels"] = levels + [FIFTH_STIGMA_SLOT]
+    raw["stigma_slot_levels"] = five + [SIXTH_STIGMA_SLOT]
+    raw["picked_with_slots"] = len(five)          # this copy's top players picked before the sixth slot (typical_build)
     for row in raw.get("budget") or []:
         if isinstance(row, dict) and isinstance(row.get("level"), int) and row["level"] >= FIFTH_STIGMA_SLOT:
             row["slots"] = sum(1 for level in raw["stigma_slot_levels"] if level <= row["level"])
@@ -69,8 +104,20 @@ def _change(skill: dict, field: str, before, after) -> None:
             skill["tip"] = skill["tip"].replace(before, after)
 
 
+def _pve_damage(skill: dict, before: float, factor: float) -> None:
+    """Every damage value ([flat, percent of Attack]) of a skill times ``factor``, where level 10 still reads ``before``."""
+    vals = skill.get("vals")
+    if not isinstance(vals, list) or len(vals) < 10 or not isinstance(vals[9], list):
+        return
+    first = next((v for v in vals[9] if isinstance(v, list) and v), None)
+    if first is None or first[0] != before:
+        return
+    skill["vals"] = [[[round(v[0] * factor), *(round(x * factor, 4) for x in v[1:])] if isinstance(v, list) and v else v
+                      for v in row] if isinstance(row, list) else row for row in vals]
+
+
 def apply(raw: dict) -> dict:
-    """``raw`` (one class's data, changed in place and returned) with the patch's changes it does not hold yet."""
+    """``raw`` (one class's data, changed in place and returned) with the patches' changes it does not hold yet."""
     if not isinstance(raw, dict):
         return raw
     _stigma_slots(raw)
@@ -79,6 +126,10 @@ def apply(raw: dict) -> dict:
         if skill is not None:
             for field, before, after in changes:
                 _change(skill, field, before, after)
+    for (cls, sid), (before, factor) in DECEMBER_23_PVE.items():
+        skill = _skill(raw, sid) if raw.get("class") in (cls, None) else None
+        if skill is not None:
+            _pve_damage(skill, before, factor)
     return raw
 
 
@@ -128,8 +179,11 @@ SEASON_2_PVP_DAMAGE: dict[str, dict[int, float]] = {
 
 def pvp_damage(cd, sid: int) -> float:
     """What a skill's tooltip damage is multiplied by in the PvP mode (``SEASON_2_PVP_DAMAGE``; 1 for the rest, and for
-    class data from before Season 2, whose tooltips carry both modes' value)."""
-    return SEASON_2_PVP_DAMAGE.get(cd.cls, {}).get(sid, 1.0) if cd.season >= SEASON else 1.0
+    class data from before Season 2, whose tooltips carry both modes' value). The 23 December patch's PvE changes are
+    in the tooltip's value and not in the skill's PvP damage, so they are divided out."""
+    if cd.season < SEASON:
+        return 1.0
+    return SEASON_2_PVP_DAMAGE.get(cd.cls, {}).get(sid, 1.0) / DECEMBER_23_PVE.get((cd.cls, sid), (0, 1.0))[1]
 
 
 def season_of(raw: dict) -> int:

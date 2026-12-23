@@ -65,7 +65,7 @@ def test_the_bundled_class_data_is_season_2s():
     assert cd.skills[TEMPEST]["name"] == "Tempest's Call" and set(cd.skills[TEMPEST]["cd"]) == {45}
     assert cd.vals(SPINNING_STRIKE, 1)[0] == [2840, 847.15]          # +21 %: "PvE damage increased by approximately 20%"
     assert cd.vals(UNDEFEATED, 1)[0] == 5.5                           # 10.5 % before
-    assert cd.budget(45)["slots"] == 5                                 # the patch layer still opens the fifth slot
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 @pytest.fixture()

@@ -158,13 +158,13 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 34759.67222156401,
-  "pvp_burst": 41890.168296936434
+  "pvp": 17379.836110782006,
+  "pvp_burst": 20945.084148468217
  },
- "score": 38324.920259250226,
+ "score": 19162.460129625113,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.14",
+  "model": "0.3.15",
   "class": "chanter",
   "mode": "pvp",
   "budgets": {
@@ -174,7 +174,7 @@
   },
   "loadout": "chanter_l45_global_median",
   "loadout_fingerprint": "566d30d938ac33f1d212bda64e636a4ccbde13172b1ed2a0a122ef32f846e22d",
-  "data_fingerprint": "0861a7335508d0c41bcfa437ce31d5052a02b113491ee454af745c83befbf691",
+  "data_fingerprint": "911e685bd795a5aaa703304935547e9c38bdc14c7b11f1398bc7701fbe714e20",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,7 +191,7 @@
    "per_skill": 13
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "a3ede3e387da82885d99e16e340384dd4abeab84347dbc570f21af29a4168f4a"
+  "scope": "c35e36b96c9cbcbe6fe06eba3fc463dc83d22d12aed348795c511848ad23dd2b"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1701,8 +1701,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.14",
-  "scope": "a3ede3e387da82885d99e16e340384dd4abeab84347dbc570f21af29a4168f4a",
+  "model": "0.3.15",
+  "scope": "c35e36b96c9cbcbe6fe06eba3fc463dc83d22d12aed348795c511848ad23dd2b",
   "policy_version": 2
  },
  "candidate_generation": {

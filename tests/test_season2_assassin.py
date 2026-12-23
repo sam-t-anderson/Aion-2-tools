@@ -74,7 +74,7 @@ def test_the_bundled_class_data_is_season_2s():
     cd = ClassData("assassin")
     assert "Bloodlust" in cd.skills[AMBUSH]["tip"] and set(cd.skills[AMBUSH]["cd"]) == {15}
     assert set(cd.skills[INSIGNIA]["cd"]) == {5} and not any(cd.skills[HGORE]["cd"])   # no cooldown in the data
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_insignia_explosion_hits_for_the_insignias_it_spends():

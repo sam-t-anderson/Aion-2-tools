@@ -9,7 +9,7 @@ from aion2calc import charopt
 from aion2calc.kit.base import ClassData
 from aion2calc.sources.character import from_profile
 
-LEVELLED = [(19290000, 10), (19350000, 10), (19460000, 10), (19300000, 10), (19310000, 9), (19280000, 3)]
+LEVELLED = [(19290000, 10), (19350000, 10), (19460000, 10), (19300000, 10), (19310000, 9), (19280000, 3), (19320000, 1)]
 
 
 def _profile(rows, cls="Brawler", level=45):
@@ -21,9 +21,10 @@ def _profile(rows, cls="Brawler", level=45):
 def test_unmarked_levelled_stigmas_are_taken_as_the_ones_in_use(tmp_path, monkeypatch):
     monkeypatch.setenv("AION2CALC_HOME", str(tmp_path))
     imp = from_profile(_profile([(i, lv, 0) for i, lv in LEVELLED] + [(19330000, 0, 0)]))
-    assert imp.build.stigmas == {19290000: 10, 19350000: 10, 19460000: 10, 19300000: 10, 19310000: 9}   # five slots
-    assert "the profile marks no stigma as equipped: the 5 highest-levelled are taken as the ones in use" in imp.warnings
-    assert [s["level"] for s in imp.systems["stigmas"]] == [10, 10, 10, 10, 9]
+    assert imp.build.stigmas == {19290000: 10, 19350000: 10, 19460000: 10, 19300000: 10, 19310000: 9,
+                                 19280000: 3}                             # six slots since the 23 December patch
+    assert "the profile marks no stigma as equipped: the 6 highest-levelled are taken as the ones in use" in imp.warnings
+    assert [s["level"] for s in imp.systems["stigmas"]] == [10, 10, 10, 10, 9, 3]
 
 
 def test_marked_stigmas_are_read_as_before(tmp_path, monkeypatch):

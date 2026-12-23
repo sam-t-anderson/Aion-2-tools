@@ -78,7 +78,7 @@ def test_the_bundled_class_data_is_season_2s():
     assert not any(cd.skills[OVER]["cd"]) and set(cd.skills[RUIN]["cd"]) == {40}    # Overhead Slam has no cooldown
     assert set(cd.skills[MOCK]["mp"]) == {0} and set(cd.skills[REND]["mp"]) == {50}
     assert "Furor" in cd.skills[RUIN]["tip"] and "Prepare for Battle" not in cd.skills[RUIN]["tip"]
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_four_skills_grant_furor_as_their_tooltips_say():

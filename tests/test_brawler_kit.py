@@ -72,9 +72,9 @@ def test_the_bundled_class_data_is_season_2s_with_values():
     cd = ClassData("brawler")
     assert cd.season == 2 and len(cd.skills) == 35
     assert "Rampage consumes Rage every second" in cd.skills[SID["RAMPAGE"]]["tip"]
-    assert "Martial Spirit: Increases [Exploding Fist] and [Ascending Blow] damage by 150%" in cd.skills[SID["SMASH"]]["tip"]
+    assert "Martial Spirit: Increases [Exploding Fist] and [Ascending Blow] damage by 120%" in cd.skills[SID["SMASH"]]["tip"]
     assert "Reduces [Chain Fist] cooldown by {2} on hit" in cd.skills[SID["ROUNDHOUSE"]]["tip"]
-    assert cd.vals(SID["ROUNDHOUSE"], 10)[0] == [543, 75] and cd.vals(SID["FLURRY"], 10)[0] == [340, 45.6]
+    assert cd.vals(SID["ROUNDHOUSE"], 10)[0] == [597, 82.5] and cd.vals(SID["FLURRY"], 10)[0] == [340, 45.6]
 
 
 def test_rampage_is_pressed_first_and_kept_up():
@@ -102,7 +102,7 @@ def test_the_roundhouse_chain_lands_flurrys_steps_and_cuts_chain_fist():
     assert flurry.coef == pytest.approx(0.456 * 0.70)                    # Flurry's step beside 70 % of them
     assert sim.cuts == [("chain_fist", 3.0)] and sim.has_buff("chain_1")
     _cast(kit, "cross_hook", sim)
-    assert sim.hits[-2].coef == pytest.approx(0.75 * 1.24) and sim.cuts[-1] == ("chain_fist", 2.0)
+    assert sim.hits[-2].coef == pytest.approx(0.825 * 1.24) and sim.cuts[-1] == ("chain_fist", 2.0)
     assert sim.has_buff("chain_2") and not sim.has_buff("chain_1")
     sim = _Sim(rampage=False)                                             # outside Rampage: no cut
     _cast(kit, "roundhouse", sim)
@@ -121,10 +121,10 @@ def test_martial_spirit_raises_ascending_blow_and_exploding_fist():
     _cast(kit, "ground_smash", sim)
     assert sim.buffs["martial_spirit"].until == pytest.approx(3.0)
     ab = _cast(kit, "ascending_blow", sim)
-    assert ab.mult == pytest.approx(2.5)
+    assert ab.mult == pytest.approx(2.2)                                  # 2.5 before the 23 December 2026 patch
     assert sim.buffs["ascend_cooling"].until == pytest.approx(7.0)        # Ground Smash waits for the next one
     ef = _cast(kit, "exploding_fist", sim)
-    assert (ef.n, ef.mult) == (2, pytest.approx(2.5))
+    assert (ef.n, ef.mult) == (2, pytest.approx(2.2))
     plain = _cast(kit, "exploding_fist", _Sim())
     assert plain.mult == 1.0
 
@@ -133,7 +133,7 @@ def test_the_incapacitated_immunity_options_apply_to_a_boss():
     kit = _kit(specs={SID["ASCEND"]: (4, 5), SID["EXPLODE"]: (5,)}, level=16)
     boss = _Sim(party_damage=True)
     boss.buff("martial_spirit", 3.0)
-    assert _cast(kit, "ascending_blow", boss).mult == pytest.approx(2.5 * 1.2 * 1.5)
+    assert _cast(kit, "ascending_blow", boss).mult == pytest.approx(2.2 * 1.2 * 1.5)
     assert _cast(kit, "exploding_fist", _Sim(party_damage=True)).mult == pytest.approx(1.5)
     assert _cast(kit, "exploding_fist", _Sim()).mult == 1.0                # a training dummy is taken not to have it
 

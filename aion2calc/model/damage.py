@@ -110,13 +110,14 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
     elem = 1.0
     if el:
         elem += getattr(d, f"{el}_amp", 0.0) + g(f"{el}_amp", 0.0) + getattr(d, "elem_amp", 0.0) + g("elem_amp", 0.0)
+    taken = getattr(target, "damage_taken", 1.0)      # PvP damage lands for about half since 23 December 2026 (0.2.563)
     vuln = 1.0 + g("vuln", 0.0)
     if el:
         vuln += g(f"vuln_{el}", 0.0)
     if "pet" in ctx.tags:
         vuln += g("vuln_pet", 0.0)          # "damage taken from the Spirit" (Jointstrike: Corrode's Corrode, 0.2.543)
     if dot:
-        return base_avg * boost * elem * vuln * ctx.mult
+        return base_avg * boost * elem * vuln * ctx.mult * taken
 
     # penetration is already credited through flat_add (+Pen/10)
     cut = target.defense * PEN_FLAT if target.defense > 0 else 0.0
@@ -171,4 +172,4 @@ def expected_hit(d: Derived, mods: dict, target, ctx: HitContext) -> float:
         if parried and parry:
             hit *= 1.0 - parry
         total += share * hit
-    return total * boost * elem * vuln * weapon * (1 + p_m * m_bonus) * ctx.mult
+    return total * boost * elem * vuln * weapon * (1 + p_m * m_bonus) * ctx.mult * taken

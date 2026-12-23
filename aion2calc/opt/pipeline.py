@@ -11,6 +11,7 @@ DPS is monotone across steps up to the noise-free simulator's resolution.
 from __future__ import annotations
 
 import itertools
+import math
 import re
 import time
 from dataclasses import dataclass, field, replace
@@ -117,6 +118,36 @@ def stigma_patterns(slots: int, points: int, min_levels=()) -> list[tuple]:
         return all(l >= 20 or spent - stigma_points_to_reach(l) + stigma_points_to_reach(l + 1) > points
                    for l in p)
     return sorted({tuple(sorted(p, reverse=True)) for p in patterns if maximal(p)})
+
+
+#: The most level assignments the stigma search simulates one by one: six slots at 168 points have 1.4 million. With more
+#: (five slots and up with some points) ``best_allocations`` alone picks which to simulate (0.2.563).
+STIGMA_LEVEL_JOBS = 4000
+#: How many allocations ``best_allocations`` proposes a set and round, and the most rounds.
+STIGMA_ALLOCATIONS, STIGMA_ROUNDS = 24, 4
+
+
+def assignments(pattern: tuple) -> int:
+    """How many ways a level pattern is handed out to its stigmas."""
+    n = math.factorial(len(pattern))
+    for level in set(pattern):
+        n //= math.factorial(pattern.count(level))
+    return n
+
+
+def best_allocations(curves: list[dict], points: int, count: int) -> list[tuple]:
+    """The ``count`` best level allocations that cost at most ``points``, judged by each stigma's own gain at each level
+    (``curves``: one {level: gain} a stigma), best first."""
+    reached = {0: [(0.0, ())]}
+    for curve in curves:
+        after: dict = {}
+        for spent, rows in reached.items():
+            for level, gain in curve.items():
+                total = spent + stigma_points_to_reach(level)
+                if total <= points:
+                    after.setdefault(total, []).extend((value + gain, levels + (level,)) for value, levels in rows)
+        reached = {total: sorted(rows, reverse=True)[:count] for total, rows in after.items()}
+    return [levels for _, levels in sorted((row for rows in reached.values() for row in rows), reverse=True)[:count]]
 
 
 def _stigma_worker(job):
@@ -532,10 +563,11 @@ class Optimizer:
             self.log("stigma search skipped: no stigma slot is open at this level, or no stigma point to fill one")
             return build
         best_b, best = build, self.evaluate(build, policy)
-        # a fifth slot (the 25 November 2026 patch) is tried empty too: the points that fill four stigmas well can do
-        # less spread over five (a typical Sorcerer's 30: 12,880 boss DPS with five, 13,255 with four) (0.2.510)
+        # the slots past the fourth (the 25 November and 23 December 2026 patches) are tried empty too: the points that
+        # fill four stigmas well can do less spread over more (a typical Sorcerer's 30: 12,880 boss DPS with five,
+        # 13,255 with four) (0.2.510, 0.2.563)
         searched = False
-        for count in [slots] + ([slots - 1] if slots > 4 and len(self.min_stigmas) < slots else []):
+        for count in [slots] + [n for n in range(slots - 1, 3, -1) if n >= len(self.min_stigmas)]:
             patterns = stigma_patterns(count, self.stigma_points, self.min_stigmas.values())
             if not cands or not patterns or count > len(cands):
                 continue
@@ -571,6 +603,9 @@ class Optimizer:
                                 f"stigma combinations: {done}/{total}"),
                             fallback=self.log)),
                         reverse=True)
+        start = {combo: tuple(self._distribute_stigma(combo, base_pat).values()) for _, combo in scored[:6]}
+        if len(start) * sum(map(assignments, patterns)) > STIGMA_LEVEL_JOBS:
+            return self._search_stigma_levels(build, start, best_b, best)
         jobs = []
         for _, combo in scored[:6]:
             for pat in patterns:
@@ -578,14 +613,63 @@ class Optimizer:
                     if all(level>=self.min_stigmas.get(sid,1) for sid,level in zip(combo,perm)):
                         jobs.append((combo, perm))
         self.log(f"stigma search: comparing {len(jobs)} level assignments across the top {min(6, len(scored))} combinations")
+        found: dict = {}
         for (combo, perm), v in _pmap(
                 _stigma_worker, jobs, ctx={"stigma": _CTX["stigma"]},
                 progress=lambda done, total: self.log(f"stigma levels: {done}/{total}"),
                 fallback=self.log):
+            if v > found.get(combo, (0.0,))[0]:
+                found[combo] = (v, perm)
             if v > best * (1 + 1e-7):
                 best = v
                 best_b = build.copy()
                 best_b.stigmas = dict(zip(combo, perm))
+        if slots < 4:                                 # every level was tried
+            return best_b, best
+        # the patterns leave out the levels between their steps, and so some allocations that spend the points better
+        # (4 % for a typical Gladiator's five stigmas at 50 points): go on from each set's best (0.2.563)
+        return self._search_stigma_levels(build, {**start, **{combo: perm for combo, (_, perm) in found.items()}},
+                                          best_b, best)
+
+    def _search_stigma_levels(self, build: Build, start: dict, best_b: Build, best: float) -> tuple[Build, float]:
+        """Better levels for each set of stigmas from the ones it has (``start``, {set: levels}), without trying every
+        assignment (0.2.563): each round measures every stigma of a set at every level with the others as they are,
+        simulates the allocations those gains rate best together (``best_allocations``), and goes on from the best of
+        them until no set improves."""
+        combos, now = list(start), dict(start)
+        levels = sorted({1, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, *self.min_stigmas.values()})
+        value = {combo: 0.0 for combo in combos}
+
+        def run(jobs, what):
+            self.log(f"stigma search: {len(jobs)} {what}")
+            return {job: v for job, v in _pmap(_stigma_worker, jobs, ctx={"stigma": _CTX["stigma"]},
+                                               progress=lambda done, total: self.log(f"stigma levels: {done}/{total}"),
+                                               fallback=self.log)}
+        going = list(combos)
+        for _ in range(STIGMA_ROUNDS):
+            jobs = sorted({(combo, now[combo][:i] + (level,) + now[combo][i + 1:]) for combo in going
+                           for i, sid in enumerate(combo) for level in levels if level >= self.min_stigmas.get(sid, 1)}
+                          | {(combo, now[combo]) for combo in going})
+            seen = run(jobs, f"levels of the top {len(going)} combinations")
+            tried = []
+            for combo in going:
+                value[combo] = max(value[combo], seen[(combo, now[combo])])
+                curves = [{level: seen[(combo, now[combo][:i] + (level,) + now[combo][i + 1:])] - seen[(combo, now[combo])]
+                           for level in levels if level >= self.min_stigmas.get(sid, 1)} for i, sid in enumerate(combo)]
+                tried += [(combo, found) for found in best_allocations(curves, self.stigma_points, STIGMA_ALLOCATIONS)]
+            better = {}
+            for (combo, found), v in sorted(run(tried, "level allocations").items()):
+                if v > value[combo] * (1 + 1e-7):
+                    value[combo], better[combo] = v, found
+            now.update(better)
+            going = [combo for combo in going if combo in better]
+            if not going:
+                break
+        for combo in combos:
+            if value[combo] > best * (1 + 1e-7):
+                best = value[combo]
+                best_b = build.copy()
+                best_b.stigmas = dict(zip(combo, now[combo]))
         return best_b, best
 
     def _linked_probe_terms(self, build: Build, policy: list) -> list[tuple[dict, float]]:

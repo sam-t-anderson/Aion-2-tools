@@ -3562,6 +3562,67 @@ data from a source that has not caught up with the patch would undo them; `tests
   Transcendence season missions' Sync Stones (12 a week, from 3), the Abyss Corridor, the World Market and Exchange
   and their 20 % tax, Negative Kina, the events and the shop.
 
+## The 23 December 2026 patch (0.2.563)
+
+The global [patch notes of 23 December 2026](https://aion2.plaync.com/en-us/board/update/view?articleId=6b2b7f80792f576aeb6565a1).
+Hours after the maintenance metabot.gg, the class data's source, showed the fifth stigma slot of November but neither the
+sixth nor any of the damage changes, so `kit.game_patches` makes them on the class data as it is read, from the shipped
+copy or the launch sync's, wherever a skill still holds its value from before; a source that has caught up is left
+alone.
+
+* **A sixth stigma slot.** "You will now be able to equip up to 6 Stigma skills", with no level given. It opens at 45
+  here, as the fifth does. Of 101 profiles looked up the same afternoon, none below level 45 had more than four stigmas
+  equipped and 16 of the 56 at 45 had five; none showed six yet. The typical build keeps to five: its top players'
+  picks are from before the patch.
+* **The Sorcerer's, the Cleric's and the Brawler's PvE damage**, by the notes' percentages: Hellfire and Bittercold Wind
+  −20 %, Frost +20 %, Delayed Explosion +10 %, Flame Arrow, Burst and Pyroclasm +5 %; Noble Aura +50 %; Full Force
+  −15 %, Ground Smash +20 %, Roundhouse, Cross Hook and Haymaker +10 %. A tooltip carries the PvE value, so the PvP mode
+  divides the change out again, on top of [Season 2's factors](#season-2s-one-mode-damage-changes-02532).
+* **Martial Spirit.** Exploding Fist and Ascending Blow deal 120 % more in it, not 150 %, in both modes. The kit reads
+  the number from their tooltips.
+* **The Spirits' Combat Speed.** "Summoned spirits will now inherit 130% of their summoner's Combat Speed." The kit
+  counts a Spirit's attacks as the recordings had them, all from before the patch. What a Spirit does after its
+  arrival's skill is now worth (1 + 1.3 c) / (1 + c) times as much, for the caster's Combat Speed c. **An assumption:**
+  the notes don't say what share the Spirits had before, and it is taken as 100 %. If it was less, the gain is larger.
+* **PvP damage halved.** "PVP damage will be reduced by ~50%", for every class: a PvP target takes half of every hit and
+  tick (`Target.damage_taken`). It moves no build against another, but a PvP score from before the patch reads twice as
+  high as the same build's now, so the community comparison's model version is 0.3.15 and its scopes start again.
+* **Dying Dramata's Nest** has its [Frenzy timers](#season-2s-dungeons-their-last-bosses-and-frenzy-timers-02517).
+* **Not modelled.** Recuperation's base healing +50 %, until a source shows its values; the Chanter's heals only take
+  time in the model. Debilitating Smash's fix (it now activates on a block, as its tooltip said) changes nothing: the kit
+  presses it on cooldown. The new Heroic gear (Ancient Spirit, Noble and Horned Dragon Lord, Celestial and Demonic
+  Dragon Lord), its Transfer Crafting and the Substance Morph recipes wait for a source with their stats and recipes.
+
+**The stigma search over six slots.** The search scores every set of stigmas at one level pattern and then hands the
+points out among the six best sets. It simulated every assignment of every level pattern: 2,196 for four slots at 73
+points, 47,460 for five, and 1.4 million for six at 168. Since 0.2.563 it measures each stigma of a set at each level
+with the others as they are, simulates the 24 allocations those gains rate best together (`best_allocations`), and goes
+on from the best of them until no set improves, four rounds at most. That takes about 200 simulations a set. Where there
+are at most 4,000 assignments it still simulates them all first. The patterns leave out allocations that spend the points
+between their steps, so the new search also finds better levels than all of them did, for a typical build at 50 points
+in five slots:
+
+| | Every assignment (3,810 simulations) | Now (1,200) |
+|---|---:|---:|
+| Cleric | 13,802 | 13,911 |
+| Gladiator | 12,220 | 12,711 |
+
+The slots past the fourth are tried empty too, as the fifth was: six stigmas, then five, then four. For a looked-up Brawler
+with 73 points the whole search is 9,514 simulations in 114 s on four cores; with five slots it was 51,658, about ten
+minutes.
+
+**What it moves.** The bundled boss builds, the same skills and points before and after:
+
+| Class | Before | Now | Of it, the patch |
+|---|---:|---:|---:|
+| Sorcerer | 63,316 | 59,415 | −8.4 % |
+| Cleric | 30,725 | 33,073 | +7.6 % |
+| Spiritmaster | 27,096 | 27,243 | +0.5 % |
+
+The Sorcerer's keeps its build with a priority searched again, which wins back 2.4 %. The other classes' boss numbers are
+the same to the last digit, and every bundled PvP build scores half of what it did. The builds are still the ones searched
+with five slots.
+
 ## Bosses above 100 million HP and Corroded Decontamination Facility's final boss (0.2.514)
 
 **The HP feed's ceiling.** An NPC's HP reaches the meter in two records: its spawn record (`40 36`, `41 36`), which
@@ -3716,9 +3777,11 @@ Ludra on Easy has no Frenzy timer since the update, but Easy, Normal and Hard sh
 Ludra's code, and its logs name no difficulty, so the overlay still shows the 10-minute timer on Easy; the entry says so.
 
 The table's other entries were read again from the metabot.gg boss pages they came from (18 December). All match
-but two, left as they are: Terminator Bargott, whose page now says 10:00 where the table has 480 s (its raid,
-Corroded Decontamination Facility, left the game with the update), and Decaying Durvati (Dying Dramata's Nest, 4:00 on
-the page, 5:00 in the table), not in the global game yet.
+but Terminator Bargott, left as it is: its page now says 10:00 where the table has 480 s, and its raid, Corroded
+Decontamination Facility, left the game with the update. Decaying Durvati, the last boss of Dying Dramata's Nest, came
+to the global game with the [23 December patch](https://aion2.plaync.com/en-us/board/update/view?articleId=6b2b7f80792f576aeb6565a1),
+whose notes give a Frenzy timer of 5 min on Normal and 4 min on Hard. The table had 5 min for both, so Hard is now 240 s
+(0.2.563).
 
 **Stages and time limits.** Global's Submerged Life Temple has three stages (the patch notes) and the catalog four
 tiers (610010–610013), all mapped: a tier that doesn't occur never matters. Deus Research Base and Shattered Arkanis

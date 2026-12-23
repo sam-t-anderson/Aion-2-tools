@@ -92,7 +92,7 @@ def test_the_bundled_class_data_is_season_2s():
         assert set(cd.skills[SID[key]]["cd"]) == {10}                    # 15 s before
     assert set(cd.skills[SID["DIMCTRL"]]["cd"]) == {30} and "Spirit's Combat Speed" in cd.skills[SID["DIMCTRL"]]["tip"]
     assert "all Element Damage Boost" in cd.skills[SID["SDESCENT"]]["tip"]
-    assert cd.budget(45)["slots"] == 5
+    assert cd.budget(45)["slots"] == 6                                 # the patch layer opens the fifth and sixth
 
 
 def test_dimensional_control_is_a_press_that_hastens_the_spirits():

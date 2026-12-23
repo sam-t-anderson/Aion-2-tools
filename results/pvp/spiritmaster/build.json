@@ -158,13 +158,13 @@
  },
  "daevanion_budget": 305,
  "dps": {
-  "pvp": 49176.63934839404,
-  "pvp_burst": 51089.1839441864
+  "pvp": 24588.31967419702,
+  "pvp_burst": 25544.5919720932
  },
- "score": 50132.91164629022,
+ "score": 25066.45582314511,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.14",
+  "model": "0.3.15",
   "class": "spiritmaster",
   "mode": "pvp",
   "budgets": {
@@ -174,7 +174,7 @@
   },
   "loadout": "spiritmaster_l45_global_median",
   "loadout_fingerprint": "4aebfbb24e8a8e48b209cf0162d2b2e2678c96dc2337057bb4c50f7032f6e72a",
-  "data_fingerprint": "09f5bc63e0c6319b47bae5b1d4502ce659f5d41dfdb4c3110e4bff1c8dce2554",
+  "data_fingerprint": "73b0cce5522ec2f5b0fce4cdd5d0e1e253eee96a40f46e4cb63752f293bb062c",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -187,7 +187,7 @@
   "calibration": "disabled",
   "note": "Common-loadout comparison using the highest server-reported resources for this class, pooled across available region/build contexts. Reports and allocated lower bounds are not verified game caps. Each scenario contributes 50% of modeled DPS. Scores compare only the same class, mode and scope. Personal gear, Genus and survival constraints are excluded. Best evaluated eligible candidate, not proof of a global optimum.",
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "3bc0c92ec80244a840b2760255084a4ab546cf8f3bc051f5514d7a4d92d15599"
+  "scope": "c643c58e36801e588abe12122b0491cfeb768349472b2e5fb63ded1819edb530"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1583,8 +1583,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.14",
-  "scope": "3bc0c92ec80244a840b2760255084a4ab546cf8f3bc051f5514d7a4d92d15599",
+  "model": "0.3.15",
+  "scope": "c643c58e36801e588abe12122b0491cfeb768349472b2e5fb63ded1819edb530",
   "policy_version": 2
  },
  "candidate_generation": {

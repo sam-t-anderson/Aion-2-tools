@@ -158,13 +158,13 @@
  },
  "daevanion_budget": 412,
  "dps": {
-  "pvp": 14244.857749657529,
-  "pvp_burst": 18349.27773574527
+  "pvp": 7122.656115624172,
+  "pvp_burst": 9174.874596851943
  },
- "score": 16297.067742701398,
+ "score": 8148.765356238058,
  "scoring_policy": {
   "version": 2,
-  "model": "0.3.14",
+  "model": "0.3.15",
   "class": "cleric",
   "mode": "pvp",
   "budgets": {
@@ -174,7 +174,7 @@
   },
   "loadout": "cleric_l45_global_median",
   "loadout_fingerprint": "9cee09a5470c855513b416919aac57b1090e38bc9129a4ba03fdb0220100655e",
-  "data_fingerprint": "d6c6263bdf79f83795a429fbeb66a18583aa6d9ab81dfdf83f3dafe84f4b91f2",
+  "data_fingerprint": "852cc0fd2cc103394d342fa795ec2f26ec5e25174af43b946e9816b638804f96",
   "score_kind": "weighted_modeled_dps",
   "weights": {
    "pvp": 0.5,
@@ -191,7 +191,7 @@
    "per_skill": 5
   },
   "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
-  "scope": "dddc81b1f2be1581e1fa33d1785697a454997cfeea55ef602c611c880db70270"
+  "scope": "f1ce2b5353fc923394a8793bdaaca3ecb6478a99b088abbaaf1961b3bfa023ee"
  },
  "model_note": "Experimental PvP damage-only proxy: 180 seconds against a stationary player target with neutral mitigation, full HP and no stagger windows. PvE/boss bonuses and learned proc/skill multipliers are excluded. Generic skill data is used for every class; PvP-specific damage coefficients, opponent gear, movement, crowd control, survival and win probability are not modeled. Uses the existing skill, stigma and crystal-board budgets; dedicated PvP progression is not optimized. A separate 30-second proxy score evaluates the same build and priority. This is not a verified competitive PvP build.",
  "build": {
@@ -1546,20 +1546,20 @@
   "earth_s_retribution"
  ],
  "shares": {
-  "Noble Aura": 0.2920467631818818,
-  "Condemnation": 0.1972917168703069,
-  "Earth's Retribution": 0.0923977883682158,
-  "Empyrean Lord's Grace": 0.08885973070524252,
-  "Bolt": 0.08517807469043319,
-  "Debilitating Mark (DoT)": 0.06598711312729075,
-  "Divine Aura": 0.05756149618887132,
-  "Chain of Torment (DoT)": 0.03644124521574822,
-  "Debilitating Mark": 0.02641199237067229,
-  "Earth Punishment (DoT)": 0.017662879878026616,
-  "Voice of Doom (DoT)": 0.01362104828904532,
-  "Chain of Torment": 0.01115124325020257,
-  "Earth Punishment": 0.009022929180479729,
-  "Voice of Doom": 0.00636597868358428
+  "Noble Aura": 0.29206934967967646,
+  "Condemnation": 0.19728542248715247,
+  "Earth's Retribution": 0.09239484051469292,
+  "Empyrean Lord's Grace": 0.08885689572970004,
+  "Bolt": 0.08517535717422439,
+  "Debilitating Mark (DoT)": 0.06598500787837373,
+  "Divine Aura": 0.057559659750333995,
+  "Chain of Torment (DoT)": 0.03644008259643682,
+  "Debilitating Mark": 0.026411149724044798,
+  "Earth Punishment (DoT)": 0.017662316362561666,
+  "Voice of Doom (DoT)": 0.013620613723934041,
+  "Chain of Torment": 0.011150887481603774,
+  "Earth Punishment": 0.00902264131348593,
+  "Voice of Doom": 0.006365775583780482
  },
  "opener": [
   [
@@ -1724,8 +1724,8 @@
   "weapon_amp": 0.1
  },
  "evaluation": {
-  "model": "0.3.14",
-  "scope": "dddc81b1f2be1581e1fa33d1785697a454997cfeea55ef602c611c880db70270",
+  "model": "0.3.15",
+  "scope": "f1ce2b5353fc923394a8793bdaaca3ecb6478a99b088abbaaf1961b3bfa023ee",
   "policy_version": 2
  },
  "candidate_generation": {
