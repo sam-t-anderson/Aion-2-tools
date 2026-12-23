@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 17379.836110782006,
-  "pvp_burst": 20945.084148468217
+  "pvp": 17803.909891764673,
+  "pvp_burst": 21474.262088672487
  },
- "score": 19162.460129625113,
+ "score": 19639.08599021858,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.15",
@@ -239,8 +239,7 @@
    ],
    "Impactful Crush": [
     "Changes to AoE damage",
-    "+1s [Impactful Crush] Stun duration",
-    "+30% Skill Speed"
+    "+1s [Impactful Crush] Stun duration"
    ],
    "Dark Crush": [
     "Absorbs 70, 70% HP",
@@ -560,8 +559,7 @@
   "daevanion_cost": 416,
   "bonus": {
    "Onslaught": 7,
-   "Incandescent Blow": 2,
-   "Impactful Crush": 6,
+   "Impactful Crush": 4,
    "Wave Blow": 5,
    "Rushing Smash": 6,
    "Dark Crush": 6,
@@ -571,13 +569,13 @@
    "Inspiring Spell": 13,
    "Attack Preparation": 6,
    "Impact Hit": 6,
-   "Wind's Promise": 6
+   "Wind's Promise": 10
   },
   "effective_levels": {
    "Onslaught": 21,
-   "Incandescent Blow": 16,
+   "Incandescent Blow": 14,
    "Rushing Smash": 20,
-   "Impactful Crush": 20,
+   "Impactful Crush": 18,
    "Dark Crush": 20,
    "Gust Rampage": 2,
    "Heat Wave Blow": 20,
@@ -595,7 +593,7 @@
    "Raging Spell": 12,
    "Earth's Promise": 12,
    "Survival Willpower": 11,
-   "Wind's Promise": 20,
+   "Wind's Promise": 24,
    "Guardian Blessing": 20,
    "Undefeated Mantra": 20,
    "Tempest's Call": 20,
@@ -766,64 +764,6 @@
       "id": 18150050,
       "number": 5,
       "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 18060000,
-    "skill": "Impactful Crush",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 18060010,
-      "number": 1,
-      "text": "Changes to AoE damage",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060020,
-      "number": 2,
-      "text": "+1s [Impactful Crush] Stun duration",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18060040,
-      "number": 4,
-      "text": "+30% Skill Speed",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060050,
-      "number": 5,
-      "text": "+20% [Impactful Crush] Stun Chance",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -1009,53 +949,53 @@
     "free": 0
    },
    {
-    "id": 18040000,
-    "skill": "Incandescent Blow",
+    "id": 18060000,
+    "skill": "Impactful Crush",
     "kind": "active",
-    "level": 16,
+    "level": 18,
     "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 18040010,
+      "id": 18060010,
       "number": 1,
-      "text": "-20% MP consumed",
+      "text": "Changes to AoE damage",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18040020,
+      "id": 18060020,
       "number": 2,
-      "text": "+200 Accuracy while using skill",
+      "text": "+1s [Impactful Crush] Stun duration",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18060030,
+      "number": 3,
+      "text": "Changes to mobile skill",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18040030,
-      "number": 3,
-      "text": "Deals up to 12% more damage when less targets are hit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18040040,
+      "id": 18060040,
       "number": 4,
-      "text": "-200 enemy Accuracy for 3s on landing Bursting Blow",
+      "text": "+30% Skill Speed",
       "unlock": 12,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18040050,
+      "id": 18060050,
       "number": 5,
-      "text": "Multi-Hit on hit",
+      "text": "+20% [Impactful Crush] Stun Chance",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -1114,6 +1054,64 @@
       "id": 18210050,
       "number": 5,
       "text": "+25% [Tremor Crush] Stun Chance",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 18040000,
+    "skill": "Incandescent Blow",
+    "kind": "active",
+    "level": 14,
+    "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 18040010,
+      "number": 1,
+      "text": "-20% MP consumed",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18040020,
+      "number": 2,
+      "text": "+200 Accuracy while using skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18040030,
+      "number": 3,
+      "text": "Deals up to 12% more damage when less targets are hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18040040,
+      "number": 4,
+      "text": "-200 enemy Accuracy for 3s on landing Bursting Blow",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18040050,
+      "number": 5,
+      "text": "Multi-Hit on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1506,13 +1504,13 @@
   "onslaught"
  ],
  "shares": {
-  "Spinning Strike": 0.22215719645340798,
-  "Onslaught (chain)": 0.19980556945999975,
-  "Onslaught": 0.15239485962573124,
-  "Wind's Promise": 0.1265041801047878,
-  "Dark Crush (chain)": 0.11952734793180964,
-  "Dark Crush": 0.09041105377916868,
-  "Rushing Smash": 0.08919979264509255
+  "Spinning Strike": 0.22174944025365692,
+  "Onslaught (chain)": 0.19820758641338995,
+  "Onslaught": 0.15118762397502172,
+  "Wind's Promise": 0.13178404538228072,
+  "Dark Crush (chain)": 0.11855573895412633,
+  "Dark Crush": 0.0899867937169507,
+  "Rushing Smash": 0.08852877130457222
  },
  "opener": [
   [
@@ -1709,32 +1707,23 @@
   "objective": "weighted",
   "iterations": 1,
   "calibration": "disabled",
-  "search_revision": 2,
   "selection": {
-   "method": "Two scenario seeds followed by direct weighted-objective refinement; retain the best evaluated candidate",
+   "method": "Weighted-objective refinement of the best earlier build; retain the better",
    "candidates": [
     {
-     "objective": "pvp",
-     "score": 34169.017345419146,
+     "objective": "earlier build",
+     "score": 19162.460129625113,
      "dps": {
-      "pvp": 31350.355191339044,
-      "pvp_burst": 36987.67949949925
-     }
-    },
-    {
-     "objective": "pvp_burst",
-     "score": 30400.784799762,
-     "dps": {
-      "pvp": 18934.09998488016,
-      "pvp_burst": 41867.469614643844
+      "pvp": 17379.836110782006,
+      "pvp_burst": 20945.084148468217
      }
     },
     {
      "objective": "weighted",
-     "score": 38353.800049285404,
+     "score": 19639.08599021858,
      "dps": {
-      "pvp": 34786.275546766396,
-      "pvp_burst": 41921.32455180442
+      "pvp": 17803.909891764673,
+      "pvp_burst": 21474.262088672487
      }
     }
    ]

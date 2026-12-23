@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 438,
  "dps": {
-  "pvp": 8912.92169339658,
-  "pvp_burst": 10404.464488886328
+  "pvp": 8934.210523886393,
+  "pvp_burst": 10422.575520414626
  },
- "score": 9658.693091141453,
+ "score": 9678.39302215051,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.15",
@@ -200,6 +200,7 @@
    "Infiltrate": 10,
    "Defiance": 10,
    "Exploit Weakness": 10,
+   "Apply Poison": 10,
    "Rear Smite": 10,
    "Assault Stance": 10,
    "Impact Hit": 10,
@@ -211,7 +212,6 @@
    "Shadow Fall": 10,
    "Storm Rampage": 10,
    "Heightened Sixth Sense": 10,
-   "Apply Poison": 10,
    "Defense Break": 10,
    "Revitalization Contract": 10,
    "Determination": 10
@@ -252,8 +252,7 @@
    ],
    "Defiance": [
     "Adds [Storm Slice] Chain Skill",
-    "Restores 1,000 Stamina on using [Defiance]",
-    "Restores 20% HP on using [Defiance]"
+    "Restores 1,000 Stamina on using [Defiance]"
    ],
    "Whirlwind Slice": [
     "+50% Multi-Hit Chance on hit"
@@ -582,10 +581,11 @@
   "stigma_spent": 267,
   "daevanion_cost": 438,
   "bonus": {
-   "Defiance": 6,
+   "Defiance": 4,
    "Heart Gore": 6,
    "Infiltrate": 6,
    "Exploit Weakness": 6,
+   "Apply Poison": 6,
    "Rear Smite": 6,
    "Assault Stance": 6,
    "Impact Hit": 6,
@@ -603,10 +603,10 @@
    "Infiltrate": 20,
    "Shadow Fall": 12,
    "Insignia Explosion": 14,
-   "Defiance": 20,
+   "Defiance": 18,
    "Heightened Sixth Sense": 13,
    "Exploit Weakness": 20,
-   "Apply Poison": 13,
+   "Apply Poison": 19,
    "Rear Smite": 20,
    "Assault Stance": 20,
    "Impact Hit": 20,
@@ -621,64 +621,6 @@
    "Aerial Bind": 13
   },
   "specialties": [
-   {
-    "id": 13260000,
-    "skill": "Defiance",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 13260010,
-      "number": 1,
-      "text": "Adds [Storm Slice] Chain Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13260020,
-      "number": 2,
-      "text": "Restores 1,000 Stamina on using [Defiance]",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13260030,
-      "number": 3,
-      "text": "Restores 20% HP on using [Defiance]",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 13260040,
-      "number": 4,
-      "text": "+2s Tenacity duration",
-      "unlock": 12,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 13260050,
-      "number": 5,
-      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
    {
     "id": 13350000,
     "skill": "Heart Gore",
@@ -793,6 +735,64 @@
     ],
     "next_effect_level": null,
     "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 13260000,
+    "skill": "Defiance",
+    "kind": "active",
+    "level": 18,
+    "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 13260010,
+      "number": 1,
+      "text": "Adds [Storm Slice] Chain Skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13260020,
+      "number": 2,
+      "text": "Restores 1,000 Stamina on using [Defiance]",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 13260030,
+      "number": 3,
+      "text": "Restores 20% HP on using [Defiance]",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13260040,
+      "number": 4,
+      "text": "+2s Tenacity duration",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 13260050,
+      "number": 5,
+      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": 20,
     "free": 0
    },
    {
@@ -1582,19 +1582,19 @@
   "quick_slice"
  ],
  "shares": {
-  "Heart Gore": 0.7430489416994225,
-  "Ambush Stance": 0.04423822958866414,
-  "Throw Shadowblade (chain)": 0.04043052200025834,
-  "Apply Poison": 0.03457496128520496,
-  "Infiltrate (chain)": 0.02899797334747077,
-  "Throw Shadowblade": 0.027253105941054616,
-  "Savage Fang": 0.024835112587478298,
-  "Infiltrate": 0.02053271965425719,
-  "Aerial Bind (chain)": 0.009908791209475012,
-  "Storm Slice": 0.007988668540642816,
-  "Aerial Bind": 0.007079940512070335,
-  "Assault Ambush": 0.006770229330479362,
-  "Exploit Weakness": 0.004340804303520922
+  "Heart Gore": 0.7411382818453861,
+  "Ambush Stance": 0.044132816786003566,
+  "Throw Shadowblade (chain)": 0.0403341823710122,
+  "Apply Poison": 0.03710701970511212,
+  "Infiltrate (chain)": 0.028928875698888176,
+  "Throw Shadowblade": 0.027188166039409267,
+  "Savage Fang": 0.024775934386935934,
+  "Infiltrate": 0.020483793385165407,
+  "Aerial Bind (chain)": 0.009885180105186225,
+  "Storm Slice": 0.007878121785542919,
+  "Aerial Bind": 0.007063070117866342,
+  "Assault Ambush": 0.006754096929725161,
+  "Exploit Weakness": 0.004330460843764736
  },
  "opener": [
   [
@@ -1803,32 +1803,23 @@
   "objective": "weighted",
   "iterations": 1,
   "calibration": "disabled",
-  "search_revision": 2,
   "selection": {
-   "method": "Two scenario seeds followed by direct weighted-objective refinement; retain the best evaluated candidate",
+   "method": "Weighted-objective refinement of the best earlier build; retain the better",
    "candidates": [
     {
-     "objective": "pvp",
-     "score": 18478.78884527076,
+     "objective": "earlier build",
+     "score": 9658.693091141453,
      "dps": {
-      "pvp": 17252.14091708486,
-      "pvp_burst": 19705.43677345666
-     }
-    },
-    {
-     "objective": "pvp_burst",
-     "score": 17069.016638391375,
-     "dps": {
-      "pvp": 13863.688232042037,
-      "pvp_burst": 20274.345044740716
+      "pvp": 8912.92169339658,
+      "pvp_burst": 10404.464488886328
      }
     },
     {
      "objective": "weighted",
-     "score": 18724.2885770806,
+     "score": 9678.39302215051,
      "dps": {
-      "pvp": 17214.754613431392,
-      "pvp_burst": 20233.822540729805
+      "pvp": 8934.210523886393,
+      "pvp_burst": 10422.575520414626
      }
     }
    ]

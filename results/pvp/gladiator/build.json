@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 11875.074568143758,
-  "pvp_burst": 14541.492094773066
+  "pvp": 12246.49061164657,
+  "pvp_burst": 15228.419333954183
  },
- "score": 13208.283331458413,
+ "score": 13737.454972800377,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.15",
@@ -217,11 +217,12 @@
    "Survival Willpower": 10
   },
   "stigmas": {
-   "Lunge Stance": 19,
+   "Assault Strike": 5,
+   "Lunge Stance": 20,
    "Zikel's Blessing": 20,
-   "Fracturing Rush": 10,
+   "Fracturing Rush": 11,
    "Rage Burst": 15,
-   "Wave Armor": 19
+   "Wave Armor": 17
   },
   "specs": {
    "Keen Strike": [],
@@ -556,11 +557,11 @@
    140209
   ],
   "sp_spent": 383,
-  "stigma_spent": 259,
+  "stigma_spent": 260,
   "daevanion_cost": 416,
   "bonus": {
    "Ruinous Blow": 6,
-   "Overhead Slam": 6,
+   "Overhead Slam": 10,
    "Leaping Slam": 6,
    "Ankle Slice": 6,
    "Mocking Blade": 6,
@@ -577,7 +578,7 @@
    "Rending Blow": 2,
    "Leaping Slam": 20,
    "Mocking Blade": 20,
-   "Overhead Slam": 20,
+   "Overhead Slam": 24,
    "Sword Aura Rampage": 11,
    "Ankle Slice": 20,
    "Crushing Wave": 3,
@@ -595,13 +596,72 @@
    "Experienced Counterstrike": 20,
    "Survival Willpower": 11,
    "Murderous Burst": 20,
-   "Lunge Stance": 19,
+   "Assault Strike": 5,
+   "Lunge Stance": 20,
    "Zikel's Blessing": 20,
-   "Fracturing Rush": 10,
+   "Fracturing Rush": 11,
    "Rage Burst": 15,
-   "Wave Armor": 19
+   "Wave Armor": 17
   },
   "specialties": [
+   {
+    "id": 11170000,
+    "skill": "Overhead Slam",
+    "kind": "active",
+    "level": 24,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 11170010,
+      "number": 1,
+      "text": "Absorbs 70, 70% HP",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170020,
+      "number": 2,
+      "text": "Changes to AoE skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11170030,
+      "number": 3,
+      "text": "Adds [Upward Strike] Chain Skill",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170040,
+      "number": 4,
+      "text": "+30% skill Critical Hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11170050,
+      "number": 5,
+      "text": "Extra damage on 2 stacks of Furor",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
    {
     "id": 11300000,
     "skill": "Aerial Snare",
@@ -827,64 +887,6 @@
       "unlock": 16,
       "available": true,
       "selected": true,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 11170000,
-    "skill": "Overhead Slam",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 11170010,
-      "number": 1,
-      "text": "Absorbs 70, 70% HP",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170020,
-      "number": 2,
-      "text": "Changes to AoE skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 11170030,
-      "number": 3,
-      "text": "Adds [Upward Strike] Chain Skill",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170040,
-      "number": 4,
-      "text": "+30% skill Critical Hit",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11170050,
-      "number": 5,
-      "text": "Extra damage on 2 stacks of Furor",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
       "free": false
      }
     ],
@@ -1299,6 +1301,55 @@
     "free": 0
    },
    {
+    "id": 11400000,
+    "skill": "Lunge Stance",
+    "kind": "stigma",
+    "level": 20,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 11400010,
+      "number": 1,
+      "text": "+5% Double Chance for the duration",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11400020,
+      "number": 2,
+      "text": "Increases Move Speed by 20% for the duration",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11400030,
+      "number": 3,
+      "text": "x1.5 [Identify Weakness] effect for the duration",
+      "unlock": 15,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11400040,
+      "number": 4,
+      "text": "50% chance to -1s [Lunge Stance] cooldown on Critical Hit for the duration",
+      "unlock": 20,
+      "available": true,
+      "selected": true,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
     "id": 11250000,
     "skill": "Zikel's Blessing",
     "kind": "stigma",
@@ -1348,59 +1399,10 @@
     "free": 0
    },
    {
-    "id": 11400000,
-    "skill": "Lunge Stance",
-    "kind": "stigma",
-    "level": 19,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 11400010,
-      "number": 1,
-      "text": "+5% Double Chance for the duration",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11400020,
-      "number": 2,
-      "text": "Increases Move Speed by 20% for the duration",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11400030,
-      "number": 3,
-      "text": "x1.5 [Identify Weakness] effect for the duration",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 11400040,
-      "number": 4,
-      "text": "50% chance to -1s [Lunge Stance] cooldown on Critical Hit for the duration",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 20,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
     "id": 11410000,
     "skill": "Wave Armor",
     "kind": "stigma",
-    "level": 19,
+    "level": 17,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1498,7 +1500,7 @@
     "id": 11450000,
     "skill": "Fracturing Rush",
     "kind": "stigma",
-    "level": 10,
+    "level": 11,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1542,35 +1544,86 @@
     "next_effect_level": 15,
     "next_slot_level": null,
     "free": 0
+   },
+   {
+    "id": 11700000,
+    "skill": "Assault Strike",
+    "kind": "stigma",
+    "level": 5,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 11700010,
+      "number": 1,
+      "text": "+20% Attack for 5s on hit",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 11700020,
+      "number": 2,
+      "text": "500 MP damage on hit",
+      "unlock": 10,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11700030,
+      "number": 3,
+      "text": "+10m range",
+      "unlock": 15,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 11700040,
+      "number": 4,
+      "text": "+20% Knockdown Chance",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 10,
+    "next_slot_level": null,
+    "free": 0
    }
   ]
  },
  "policy": [
   "ankle_slice",
   "wave_armor",
-  "lunge_stance",
-  "zikel_s_blessing",
   "rage_burst",
-  "ruinous_blow",
-  "aerial_snare",
+  "zikel_s_blessing",
+  "lunge_stance",
+  "assault_strike",
   "mocking_blade",
+  "aerial_snare",
   "fracturing_rush",
+  "ruinous_blow",
   "overhead_slam"
  ],
  "shares": {
-  "Overhead Slam (chain)": 0.26238468001788434,
-  "Overhead Slam": 0.20601007979387648,
-  "Ruinous Blow": 0.1580017547659967,
-  "Murderous Burst": 0.08265925486887821,
-  "Ankle Slice (chain)": 0.06933898006160209,
-  "Aerial Snare (chain)": 0.04990227825910734,
-  "Ankle Slice": 0.04862961017724441,
-  "Aerial Snare": 0.03382038362670243,
-  "Mocking Blade": 0.032170702773615424,
-  "Rage Burst": 0.0312631185605413,
-  "Fracturing Rush (chain)": 0.011239748385954594,
-  "Fracturing Rush": 0.007573486051291943,
-  "Wave Armor (DoT)": 0.007005922657305109
+  "Overhead Slam (chain)": 0.26779646636063575,
+  "Overhead Slam": 0.2107148046007942,
+  "Ruinous Blow": 0.15459627806968307,
+  "Murderous Burst": 0.0793508358185482,
+  "Ankle Slice (chain)": 0.06701639572120247,
+  "Aerial Snare (chain)": 0.04962411403431389,
+  "Ankle Slice": 0.04652151113782673,
+  "Aerial Snare": 0.0335440195361579,
+  "Mocking Blade": 0.033282254986061355,
+  "Rage Burst": 0.0265916296725422,
+  "Fracturing Rush (chain)": 0.01150227834484397,
+  "Fracturing Rush": 0.0077460700355960485,
+  "Wave Armor (DoT)": 0.006567442364317696,
+  "Assault Strike": 0.005145899317477577
  },
  "opener": [
   [
@@ -1583,126 +1636,126 @@
   ],
   [
    1.82,
-   "lunge_stance"
-  ],
-  [
-   2.4,
-   "zikel_s_blessing"
-  ],
-  [
-   2.9,
    "rage_burst"
   ],
   [
-   3.67,
-   "ruinous_blow"
+   2.72,
+   "zikel_s_blessing"
   ],
   [
-   4.44,
-   "ruinous_blow"
+   3.31,
+   "lunge_stance"
   ],
   [
-   5.21,
-   "aerial_snare"
+   3.89,
+   "assault_strike"
   ],
   [
-   5.98,
+   4.67,
    "mocking_blade"
   ],
   [
-   6.76,
+   5.44,
+   "aerial_snare"
+  ],
+  [
+   6.21,
    "fracturing_rush"
   ],
   [
-   7.53,
+   6.98,
+   "ruinous_blow"
+  ],
+  [
+   7.75,
+   "ruinous_blow"
+  ],
+  [
+   8.52,
    "overhead_slam"
   ],
   [
-   8.18,
+   9.18,
    "overhead_slam"
   ],
   [
-   8.83,
-   "overhead_slam"
-  ],
-  [
-   9.49,
+   9.83,
    "ankle_slice"
   ],
   [
-   10.26,
+   10.6,
    "overhead_slam"
   ],
   [
-   10.91,
+   11.26,
    "overhead_slam"
   ],
   [
-   11.57,
+   11.91,
    "overhead_slam"
   ],
   [
-   12.22,
+   12.56,
    "overhead_slam"
   ],
   [
-   12.88,
+   13.22,
    "overhead_slam"
   ],
   [
-   13.53,
+   13.87,
    "overhead_slam"
   ],
   [
-   14.19,
+   14.53,
    "overhead_slam"
   ],
   [
-   14.84,
+   15.18,
    "overhead_slam"
   ],
   [
-   15.49,
+   15.83,
    "overhead_slam"
   ],
   [
-   16.15,
+   16.49,
    "overhead_slam"
   ],
   [
-   16.8,
+   17.14,
    "overhead_slam"
   ],
   [
-   17.46,
+   17.8,
    "overhead_slam"
   ],
   [
-   18.11,
+   18.45,
    "overhead_slam"
   ],
   [
-   18.76,
+   19.11,
    "overhead_slam"
   ],
   [
-   19.42,
+   19.76,
    "ankle_slice"
   ],
   [
-   20.19,
+   20.53,
    "overhead_slam"
   ],
   [
-   20.84,
+   21.18,
    "overhead_slam"
   ],
   [
-   21.61,
+   21.84,
    "overhead_slam"
   ],
   [
-   22.38,
+   22.49,
    "overhead_slam"
   ],
   [
@@ -1710,35 +1763,35 @@
    "overhead_slam"
   ],
   [
-   23.92,
-   "overhead_slam"
-  ],
-  [
-   24.69,
+   23.8,
    "mocking_blade"
   ],
   [
-   25.6,
+   24.71,
    "overhead_slam"
   ],
   [
-   26.37,
+   25.48,
    "overhead_slam"
   ],
   [
-   27.14,
+   26.25,
    "overhead_slam"
   ],
   [
-   27.91,
+   27.02,
    "overhead_slam"
   ],
   [
-   28.68,
+   27.79,
    "overhead_slam"
   ],
   [
-   29.45,
+   28.56,
+   "overhead_slam"
+  ],
+  [
+   29.33,
    "ankle_slice"
   ]
  ],
@@ -1763,32 +1816,23 @@
   "objective": "weighted",
   "iterations": 1,
   "calibration": "disabled",
-  "search_revision": 2,
   "selection": {
-   "method": "Two scenario seeds followed by direct weighted-objective refinement; retain the best evaluated candidate",
+   "method": "Weighted-objective refinement of the best earlier build; retain the better",
    "candidates": [
     {
-     "objective": "pvp",
-     "score": 24989.35117599398,
+     "objective": "earlier build",
+     "score": 13409.999083624947,
      "dps": {
-      "pvp": 23169.968434530274,
-      "pvp_burst": 26808.73391745769
-     }
-    },
-    {
-     "objective": "pvp_burst",
-     "score": 18751.942999818268,
-     "dps": {
-      "pvp": 14037.782803523885,
-      "pvp_burst": 23466.103196112646
+      "pvp": 11927.279912899963,
+      "pvp_burst": 14892.718254349931
      }
     },
     {
      "objective": "weighted",
-     "score": 26416.566662916826,
+     "score": 13737.454972800377,
      "dps": {
-      "pvp": 23750.149136287517,
-      "pvp_burst": 29082.984189546132
+      "pvp": 12246.49061164657,
+      "pvp_burst": 15228.419333954183
      }
     }
    ]

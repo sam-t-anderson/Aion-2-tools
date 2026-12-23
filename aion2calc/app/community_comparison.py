@@ -83,9 +83,9 @@ def _observed(policy: dict) -> tuple:
 
 
 @bundled_model_data
-def refine(cls: str, mode: str, policy: dict, seed: dict, progress=None) -> dict:
+def refine(cls: str, mode: str, policy: dict, seed: dict, progress=None, iterations: int = 1) -> dict:
     """``seed`` (a build summary legal under ``policy``) optimized on the weighted objective across the mode's
-    scenarios, and evaluated."""
+    scenarios, and evaluated; ``iterations`` 0 only polishes its points, bonus levels, effects and priority."""
     from ..learn import uncalibrated
     from ..model.character import load_loadout
     from ..opt.weighted import WeightedOptimizer
@@ -103,9 +103,9 @@ def refine(cls: str, mode: str, policy: dict, seed: dict, progress=None) -> dict
         opt = WeightedOptimizer(cls, scenarios, verbose=False, progress=progress,
                                 sp_budget=policy["budgets"]["skill"], stigma_points=policy["budgets"]["stigma"],
                                 daev_budget=policy["budgets"]["daevanion"], bonus_pool=bonus)
-        result = opt.run(iterations=1, initial_build=build, initial_policy=rotation)
+        result = opt.run(iterations=iterations, initial_build=build, initial_policy=rotation)
         scored = evaluate(candidate(_described(cls, result.build, primary, result.policy), policy), budgets, bonus)
-    scored["candidate_generation"] = {"objective": "weighted", "iterations": 1, "calibration": "disabled"}
+    scored["candidate_generation"] = {"objective": "weighted", "iterations": iterations, "calibration": "disabled"}
     return scored
 
 
