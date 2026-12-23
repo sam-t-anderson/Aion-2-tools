@@ -125,11 +125,11 @@ def test_the_catalogs_events_by_region_and_korean_matching_group():
         "Wed, Sat · group time unavailable · Asia/Seoul · matching group unknown")
     grouped = next(item for item in timers.prepare(CATALOG, "kr", "2", NOW) if item["event"]["id"] == "siege")
     assert not grouped["unavailable"] and timers.schedule_line(grouped, "2") == (
-        "Wed, Sat · 22:30 · Asia/Seoul · matching group 2")
+        "Wed, Sat · 21:40 · Asia/Seoul · matching group 2")
     festival = next(item for item in europe if item["event"]["id"] == "festival")
     assert timers.schedule_line(festival, "") == "Daily · hourly at :00 · Europe/Berlin"
     assert timers.source_line(CATALOG) == (
-        "Shugo.GG community schedule · source updated 2026-10-05 · checked 2026-12-21 · review after 2027-01-04.")
+        "Shugo.GG community schedule · source updated 2026-10-05 · checked 2026-12-23 · review after 2027-01-06.")
     assert "overdue" not in timers.clock_line(CATALOG, NOW)
     assert timers.clock_line({**CATALOG, "review_after": "2026-11-18"}, NOW).endswith(
         "Schedule review is overdue; forecasts may be stale.")
@@ -337,7 +337,7 @@ def test_choosing_a_region_and_a_korean_group_keeps_them_and_works_the_schedule_
     assert ("POST", "/api/ui", {"event_region": "kr", "event_group": ""}) in app.calls   # the overlay reads it too
     assert not page.group_box.isHidden() and len(page.cards) == 8                # Korea has no Siege Bosses
     assert [page.group_box.itemText(i) for i in range(page.group_box.count())] == [
-        "Unknown — hide group-specific forecasts", "Group 1 · 22:00", "Group 2 · 22:30", "Group 3 · 23:00"]
+        "Unknown — hide group-specific forecasts", "Group 1 · 21:20", "Group 2 · 21:40", "Group 3 · 22:00"]
     waiting = [card for card in page.cards if card.item["unavailable"]]
     assert len(waiting) == 2 and all(not card.unavailable.isHidden() and card.countdown.isHidden() for card in waiting)
     page.group_box.setCurrentIndex(page.group_box.findData("2"))
@@ -347,7 +347,7 @@ def test_choosing_a_region_and_a_korean_group_keeps_them_and_works_the_schedule_
     assert list(kept) == ["region", "group", "killServer", "killFaction"]
     assert not any(card.item["unavailable"] for card in page.cards)
     siege = next(card for card in page.cards if card.item["event"]["id"] == "siege")
-    assert siege.schedule.text() == "Wed, Sat · 22:30 · Asia/Seoul · matching group 2"
+    assert siege.schedule.text() == "Wed, Sat · 21:40 · Asia/Seoul · matching group 2"
     page.clock_["now"] += 24 * 3600 * 1000                                        # a new day: worked out afresh
     page.tick()
     assert page.prepared_day == "2026-11-22"
