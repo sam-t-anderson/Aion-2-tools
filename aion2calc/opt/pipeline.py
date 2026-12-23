@@ -42,7 +42,7 @@ def _pmap(fn, items, workers: int | None = None, ctx: dict | None = None, progre
           fallback=None):
     """Parallel map over a module-level worker.
 
-    Uses ``fork`` where available (Linux, macOS) and ``spawn`` otherwise
+    Uses ``fork`` where available (Linux) and ``spawn`` otherwise
     (Windows, where the earlier fork-only path silently ran serial and made
     "Optimize my build" take many minutes). ``ctx`` is the ``_CTX`` payload the
     workers need; with ``spawn`` it is handed to each worker through

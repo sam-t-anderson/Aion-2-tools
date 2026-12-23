@@ -16,7 +16,7 @@ LIMIT = 10000
 DAY = 86400
 HASH = r"[0-9a-f]{40}"
 HELPER = r"apply-update-[0-9a-f]{8}"
-PACKAGE = r"aion2calc-(?:setup-[0-9]+\.[0-9]+\.[0-9]+\.exe|[0-9]+\.[0-9]+\.[0-9]+-(?:windows-portable\.zip|macos\.zip|linux\.tar\.gz))"
+PACKAGE = r"aion2calc-(?:setup-[0-9]+\.[0-9]+\.[0-9]+\.exe|[0-9]+\.[0-9]+\.[0-9]+-(?:windows-portable\.zip|linux\.tar\.gz))"
 
 
 def _regular(path: Path):

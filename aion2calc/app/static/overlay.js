@@ -723,16 +723,16 @@
   }
   // The class icon badge before a name: the bundled class art (game-assets.js), tinted by the
   // class colour ring. Purely visual; nothing is shown when no art is bundled for the class.
-  // The overlay's own class palette (the cool look): a bar/icon tint for all eight
-  // classes. A class colour the user chose in Settings → Combat colours (or a palette
+  // The overlay's own class palette (the cool look): a bar/icon tint for all nine
+  // classes. A class colour the user chose in Settings → Player bar colors (or a palette
   // they applied there) wins, and "Use class colors" off still gives every row the
   // neutral gold, exactly as the shared A2CombatReview.color() decides.
   const OVERLAY_CLASS_COLORS={sorcerer:"#3a86c8",assassin:"#4caf6e",templar:"#c9772b",ranger:"#b9962a",chanter:"#b84f9e",gladiator:"#c8474f",spiritmaster:"#7a63d8",cleric:"#3fb4b0",brawler:"#7f9a3a"};
   function barColor(cls){
     const key=String(cls||'').toLowerCase();
     let pref; try{pref=JSON.parse(localStorage.getItem("a2-combat-colors"))||{};}catch(_){pref={};}
-    const own=(pref.colors||{})[key];
-    if(pref.enabled===false||/^#[0-9a-f]{6}$/i.test(own||'')||!OVERLAY_CLASS_COLORS[key]) return A2CombatReview.color(key);
+    const own=A2CombatReview.chosenColors(pref)[key];
+    if(pref.enabled===false||own||!OVERLAY_CLASS_COLORS[key]) return A2CombatReview.color(key);
     return OVERLAY_CLASS_COLORS[key];
   }
   // The recording player's Odyle Energy beside the game's Odyle Energy recharge-item icon.

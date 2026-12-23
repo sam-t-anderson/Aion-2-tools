@@ -52,7 +52,7 @@ pip install -e .
 ```
 
 Live packet capture additionally needs **Npcap** (Windows) or **libpcap**
-(macOS/Linux); it is not required to run the tests or work on most features.
+(Linux); it is not required to run the tests or work on most features.
 See [`docs/cli.md`](docs/cli.md) for running from source, the architecture
 overview, and packaging details, and [`docs/install.md`](docs/install.md) for
 platform specifics.

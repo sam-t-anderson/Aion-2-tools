@@ -4,7 +4,7 @@ Bundled data ships in ``aion2calc/data`` (works offline from a fresh clone).
 Everything the program writes goes into one user folder, :func:`home`:
 
     Windows        %LOCALAPPDATA%\\aion2calc    (C:\\Users\\<you>\\AppData\\Local\\aion2calc)
-    Linux / macOS  ~/.aion2calc
+    Linux          ~/.aion2calc
     any system     $AION2CALC_HOME when it is set
 
 Inside it: ``data`` (synced game data), ``aion2.db`` (catalog, characters,

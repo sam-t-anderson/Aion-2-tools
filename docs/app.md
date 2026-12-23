@@ -343,8 +343,7 @@ to the app's `drivers` folder, and opens its normal installer. This keeps
 Npcap separate from aion2calc, as required by its license. Select
 WinPcap-compatible mode in the installer and grant capture permission.
 
-Npcap is Windows-only. macOS uses its built-in packet-capture framework.
-Linux needs the distribution's `libpcap` package plus permission to capture
+Npcap is Windows-only. Linux needs the distribution's `libpcap` package plus permission to capture
 packets; Live Meter reports that prerequisite when the operating system denies
 capture access.
 The meter keeps decoded combat events, not raw packet captures. **Save to
@@ -418,9 +417,9 @@ Both pages, the web page and the native app's, ask the same questions.
 
 The overlay is a dark blue-grey card: the header carries the view tabs, the Lock / New / Copy / Hide buttons and the Start/Stop pill; the metric row holds the DPS / HPS / D.Taken pills with the latest-combat status; the current target sits in a boss panel (name and remaining HP on top, time-to-kill, damage dealt and the top contributors beneath, with the HP and kill-progress bars attached); each player row is a class-tinted bar with the class emblem, the name (a **ME** mark on your own row), the rate in large light numbers and the total · share beside it; the ping, your Odyle Energy and your identity line form the footer strip above the opacity slider. Every control, readout and layout setting works as before — the look is the only change.
 
-Each class has its own tint on the overlay (sorcerer blue, assassin green, templar copper, ranger olive, chanter magenta, gladiator crimson, spiritmaster violet, cleric teal). A class colour you choose under **Settings → Combat colours**, or a palette you apply there, wins over the overlay tint, and the *Overlay (cool)* palette there carries the overlay tints into the review pages too.
+Each class has its own tint on the overlay (sorcerer blue, assassin green, templar copper, ranger olive, chanter magenta, gladiator crimson, spiritmaster violet, cleric teal, brawler olive green). A class colour you choose, or a palette you apply, wins over the overlay tint: on the bars, the emblem rings, class-coloured names, a player's panel and the graphs. Choose them under **Settings → Overlay → Player bar colors** (0.2.566), which shows each class as the overlay draws it, or under **Appearance → Combat class colors**, which shows them as the log review does. Both choose the same colours, for the overlay and the review alike. Choosing one turns **Use class colors** on. Only the classes you choose change; the others keep their own colour in each place, as does every class with the *Default (class colours)* palette or after **Reset class colors**. The *Overlay (cool)* palette carries the overlay tints into the review pages too. Until 0.2.566 the native overlay ignored these colours.
 
-Under **Settings → Overlay colors & fonts**, choose separate colors for rate text and total/share text. Both default to light (white rate numbers, blue-grey totals) to read on the tinted bars. The same choices apply to DPS, HPS and D.Taken; an open overlay refreshes them within ten seconds. **Reset number colors** restores both defaults.
+Under **Settings → Overlay colors & fonts**, choose separate colors for rate text and total/share text. They default to white rate numbers and pale gold shares, to read on the tinted bars. Every other text of the overlay has its own color there too. Only the texts you choose a color for change (until 0.2.566, choosing one also changed the others). The same choices apply to DPS, HPS and D.Taken; an open overlay refreshes them within ten seconds. **Reset text colors** puts every text back to the overlay's own color.
 
 Use **DPS**, **HPS** or **D.Taken** below Meter/Plan/Hide to choose the overlay metric. Each view sorts its own bars and shows the rate, total and percentage for that metric. The selection is saved on this computer. DPS uses the shared active outgoing-damage clock; HPS and incoming damage per second use recorded encounter spans, which hold steady between effects. Healing-only activity does not create a combat encounter.
 
@@ -1040,7 +1039,7 @@ Everything the app writes goes in one folder:
 | System | Folder |
 |---|---|
 | Windows | `%LOCALAPPDATA%\aion2calc` (`C:\Users\<you>\AppData\Local\aion2calc`) |
-| Linux, macOS | `~/.aion2calc` |
+| Linux | `~/.aion2calc` |
 | any (override) | the folder in the `AION2CALC_HOME` environment variable |
 
 | Inside | Holds |
@@ -1093,7 +1092,7 @@ Optimization runs locally. Character import, data sync, icon retrieval and shari
 
 Reading a local log is separate from uploading it. Diagnostic exports are not automatically sent. See the [user guide](user-guide.md) for visibility, credentials and reporting.
 
-Every HTTPS connection checks the server's certificate with the operating system's own verifier, as the browser does (the Windows chain engine, the macOS Security framework, the system's certificates on Linux), with Mozilla's root certificates, bundled with the app, as a second check (0.2.345). Earlier versions checked against Python's copy of the Windows certificate stores, which can lack a root Windows downloads only when it first needs it: see ["could not check for updates"](install.md#settings-says-could-not-check-for-updates).
+Every HTTPS connection checks the server's certificate with the operating system's own verifier, as the browser does (the Windows chain engine, the system's certificates on Linux), with Mozilla's root certificates, bundled with the app, as a second check (0.2.345). Earlier versions checked against Python's copy of the Windows certificate stores, which can lack a root Windows downloads only when it first needs it: see ["could not check for updates"](install.md#settings-says-could-not-check-for-updates).
 
 ## Screenshots
 

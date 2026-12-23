@@ -1,3 +1,23 @@
+## The overlay's bars take the colors you choose (0.2.566)
+
+**The meter overlay now draws each class in the color you chose for it.** The native overlay, the default since 0.2.426, ignored the class colors in Settings, so its bars kept their built-in colors whatever you picked. Its bars, emblem rings, class-colored names, player panel and graphs now follow your choice, within a few seconds while the overlay is open.
+
+- **Easier to find:** Settings → Overlay has a new **Player bar colors** section. It shows the colors the overlay really draws. The same colors are still under Appearance → Combat class colors, and also color the combat log review.
+- **Only what you choose changes.** Choosing one class's color used to save a color for all nine, and choosing one overlay text's color did the same for every other text. The ones you left alone now stay as they were.
+- **Choosing a class's color turns "Use class colors" on,** so the choice always shows.
+- **Reset text colors** replaces "Reset number colors". It puts every overlay text back to its own color, not just the numbers. If your overlay's texts changed color when you once picked a single one, this undoes it.
+- **The accent color** (Settings → Appearance) now also reaches selected tabs and main buttons, which stayed gold.
+
+If you had already chosen class colors, the overlay starts using them with this version. **Reset class colors** brings back its own.
+
+## Windows and Linux only (0.2.565)
+
+**The app no longer has a macOS version.** It could never be developed or tested on a Mac. GitHub also had no Mac free to build it on since 22 December, which kept three releases from coming out.
+
+- **On a Mac:** 0.2.560 was the last release with a macOS download, and [it stays available](https://github.com/sam-t-anderson/Aion-2-tools/releases/tag/v0.2.560). It gets no more updates, though it may still tell you about new versions. The website and the community logs work in any browser as before.
+- **0.2.564's macOS download,** which its notes said would follow, isn't coming.
+- **On Windows and Linux** nothing changes.
+
 ## Releases no longer wait for a Mac (0.2.564)
 
 **This release also brings what 0.2.561, 0.2.562 and 0.2.563 were to bring.** They never came out: GitHub had no Mac free to build them, and a release needed every build.

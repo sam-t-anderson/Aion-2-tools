@@ -14,7 +14,6 @@
     const order = [
       ["Windows installer", pick((n) => n.endsWith(".exe"))],
       ["Windows (portable)", pick((n) => n.includes("windows") && n.endsWith(".zip"))],
-      ["macOS", pick((n) => n.includes("mac"))],
       ["Linux", pick((n) => n.includes("linux"))],
     ];
     const btns = order.filter(([, a]) => a).map(([label, a]) => {

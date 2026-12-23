@@ -89,7 +89,7 @@ jobs:
 
           # GITHUB_TOKEN pushes do not trigger CI, so dispatch it. assets_only runs the checks that read
           # catalogs and images (tests and lint, the site, the app in a browser) and skips the packaging
-          # builds and the desktop check, which such a commit cannot change: on 6 November a macOS runner that
+          # builds and the desktop check, which such a commit cannot change: on 6 November a runner that
           # never came failed the run and the merge waited on a person. A failed or cancelled job is rerun
           # twice before the run counts as failed. Nothing unvalidated is ever merged.
           checks_pass() {

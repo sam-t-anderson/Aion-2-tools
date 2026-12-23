@@ -35,7 +35,8 @@ ROW_ORDER = (
     ("overlay", "Hidden Cube radar"), ("pettracker", "Pet Tracker"), ("pettracker", "Use Pet Tracker"),
     ("pettracker", "Pet Tracker overlay"), ("pettracker", "Pet Tracker folder"), ("overlay", "In-game (RTSS)"),
     ("overlay", "Streaming (OBS / Discord)"), ("overlay", "Overlay layout"), ("meter", "Combat records"),
-    ("backup", "Customization profiles"), ("backup", "Settings backup"), ("overlay", "Overlay colors & fonts"),
+    ("backup", "Customization profiles"), ("backup", "Settings backup"), ("overlay", "Player bar colors"),
+    ("overlay", "Overlay colors & fonts"),
     ("overlay", "Overlay text effects & per-element fonts"), ("overlay", "Overlay background"),
     ("overlay", "Overlay look presets"), ("overlay", "Hotkeys (Windows)"), ("appearance", "Combat class colors"),
     ("system", "Game database"), ("system", "Storage maintenance"), ("system", "Updates"), ("system", "Version"),
@@ -93,7 +94,7 @@ CHARACTER_NOTE = ("With My Character as the page at launch, the app opens straig
 CHARACTER_REFRESH = ("Refresh that character from the official site when the app opens, instead of showing the last "
                      "snapshot")
 CHARACTER_REFRESH_DEFAULT = "(off by default; needs the setting above)"
-TRAY = ("keep running in the system tray when the window is closed (Windows, macOS, Linux); Quit from the tray icon. "
+TRAY = ("keep running in the system tray when the window is closed (Windows, Linux); Quit from the tray icon. "
         "Takes effect on next launch.")
 #: Your data's buttons (``data-open``): the app opens each folder.
 FOLDERS = (("data", "Open folder"), ("logs", "Combat logs"), ("results", "Advice & results"))

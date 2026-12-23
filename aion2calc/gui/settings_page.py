@@ -67,7 +67,8 @@ STYLE = theme.Sheet(lambda: f"""
         border: 1px solid {theme.COLORS['line2']}; border-radius: 15px; padding: 6px 14px; font-weight: 600;
         font-size: 15px; }}
     QPushButton#settab:hover {{ color: {theme.COLORS['gold']}; border-color: {theme.COLORS['gold_dim']}; }}
-    QPushButton#settab[on="true"] {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ecd79f, stop:1 #b9984f);
+    QPushButton#settab[on="true"] {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 {theme.COLORS['on_a']}, stop:1 {theme.COLORS['on_b']});
         color: #10131a; border-color: {theme.COLORS['gold_dim']}; }}
     QFrame#setrow {{ border: none; border-bottom: 1px solid {theme.COLORS['line']}; background: transparent; }}
     {seg_style("QFrame#setrow ")}
@@ -503,6 +504,7 @@ class SettingsPage(QWidget):
                       ("overlay", "Streaming (OBS / Discord)"): self._streaming,
                       ("overlay", "Overlay layout"): lambda row: self._items(row, sw.LAYOUT),
                       ("overlay", "Hidden Cube radar"): self._radar, ("overlay", "Hotkeys (Windows)"): self._hotkeys,
+                      ("overlay", "Player bar colors"): self._bar_colours,
                       ("overlay", "Overlay colors & fonts"): self._look_colours,
                       ("overlay", "Overlay text effects & per-element fonts"): self._look_effects,
                       ("overlay", "Overlay background"): self._look_background,
@@ -1427,13 +1429,14 @@ class SettingsPage(QWidget):
         return _flow(_inline(words), pick, gap=(4, 4))
 
     def _look_colours(self, row: SetRow) -> None:
-        """The text's colours with Reset number colors; then the overlay's font, size and weight, its glow, the bars'
+        """The text's colours with Reset text colors; then the overlay's font, size and weight, its glow, the bars'
         colours, the outline and the colour cycle (``Overlay colors & fonts``)."""
         self.text_colours: dict[str, ColourPick] = {}
+        self.text_chosen: dict[str, str] = {}      # the elements a colour is kept for
         parts = []
         for element, words in looks.TEXT_COLOURS:
             pick = ColourPick(words, lambda start, words: self.ask_colour(start, words))
-            pick.picked.connect(lambda _colour: self.save_text_colours())
+            pick.picked.connect(lambda colour, element=element: self.save_text_colour(element, colour))
             self.text_colours[element] = pick
             parts.append(_flow(_inline(words), pick, gap=(4, 4)))
         parts += [_button(looks.COLOURS_RESET, self.reset_text_colours),
@@ -1463,16 +1466,18 @@ class SettingsPage(QWidget):
         row.body.addWidget(_flow(*line, gap=(14, 10)))
         row.body.addWidget(_note(looks.COLOURS_NOTE))
 
-    def save_text_colours(self) -> None:
-        """Every text colour saved together as one is chosen (``saveOverlayColors``)."""
-        self._save_look("colour", {"overlay_text_colors": {element: pick.value
-                                                           for element, pick in self.text_colours.items()}})
+    def save_text_colour(self, element: str, colour: str) -> None:
+        """A text's colour chosen (``saveOverlayColors``): kept with the others chosen; the rest stay the overlay's own
+        (until 0.2.566 every picker's was kept, so choosing one changed texts left alone)."""
+        self.text_chosen[element] = colour
+        self._save_look("colour", {"overlay_text_colors": dict(self.text_chosen)})
 
     def reset_text_colours(self) -> None:
-        """The rate's and the total's colours as the overlay's own, then every colour saved (``#ov-color-reset``)."""
-        for element in looks.RESET_COLOURS:
-            self.text_colours[element].set_value(looks.TEXT_DEFAULTS[element])
-        self.save_text_colours()
+        """Every text in the overlay's own colour again, and none kept (``#ov-color-reset``)."""
+        self.text_chosen = {}
+        for element, pick in self.text_colours.items():
+            pick.set_value(looks.TEXT_DEFAULTS[element])
+        self._save_look("colour", {"overlay_text_colors": {}})
 
     def _save_font_scale(self, value) -> None:
         """The overlay's text size (``#ov-font-scale``), saved when it is 80–160 %."""
@@ -1767,12 +1772,29 @@ class SettingsPage(QWidget):
     def _class_colours(self, row: SetRow) -> None:
         """The class colours' panel, the log review's own (``A2CombatReview.settings``): saved to the app as they change,
         as the review pages read them."""
-        from .class_colours import ClassColours
-        self.class_colours = ClassColours({}, ask_colour=lambda start, words: self.ask_colour(start, words))
-        self.class_colours.saved.connect(self._save_class_colours)
-        row.body.addWidget(self.class_colours)
+        self.class_colours = self._class_panel(row)
 
-    def _save_class_colours(self, preference: dict) -> None:
+    def _bar_colours(self, row: SetRow) -> None:
+        """The players' bars on the overlay (0.2.566): the same class colours, a class left alone in the overlay's own
+        tint."""
+        self.bar_colours = self._class_panel(row, theme.CLASS_COLORS)
+        row.body.addWidget(_note(looks.BARS_NOTE))
+
+    def _class_panel(self, row: SetRow, defaults: dict | None = None):
+        from .class_colours import ClassColours
+        panel = ClassColours({}, ask_colour=lambda start, words: self.ask_colour(start, words), defaults=defaults)
+        panel.saved.connect(lambda preference: self._save_class_colours(preference, panel))
+        row.body.addWidget(panel)
+        return panel
+
+    def _show_class_colours(self, preference: dict, but=None) -> None:
+        """Both panels (all but ``but``) as the preference reads, their palette lists as a panel drawn afresh has them."""
+        for panel in (self.bar_colours, self.class_colours):
+            if panel is not but:
+                panel.show_preference(preference)
+                panel.palette.setCurrentIndex(0)
+
+    def _save_class_colours(self, preference: dict, panel=None) -> None:
         """The class colours kept by the app (``/api/ui``'s ``combat_colors``), and where the web log review reads them
         (``a2-combat-colors``, forgotten once reset), as the panel's ``save`` keeps them; the web page says nothing of
         it."""
@@ -1780,6 +1802,7 @@ class SettingsPage(QWidget):
             self.store.setValue("a2-combat-colors", looks.js_json(preference))
         else:
             self.store.remove("a2-combat-colors")
+        self._show_class_colours(preference, but=panel)
         self.saved.append(("combat_colors", preference))
         self.ui["combat_colors"] = preference
         if self.requests is not None:
@@ -2160,8 +2183,7 @@ class SettingsPage(QWidget):
             self.pet_folder.setText(js_text(ui.get("pettracker_path")) if _truthy(ui.get("pettracker_path")) else "")
             self.controls["meter_log_cache_mb"].setValue(sw.log_cache(ui))
             self._apply_look(ui)
-            self.class_colours.show_preference(_dict(ui.get("combat_colors")))
-            self.class_colours.palette.setCurrentIndex(0)
+            self._show_class_colours(_dict(ui.get("combat_colors")))
             if _truthy(ui.get("combat_colors")):          # where the web log review reads them, as the web page does
                 self.store.setValue("a2-combat-colors", looks.js_json(ui["combat_colors"]))
         finally:
@@ -2170,7 +2192,7 @@ class SettingsPage(QWidget):
     def _apply_look(self, ui: dict) -> None:
         """The overlay's look as the app has it (0.2.480): each colour, font, effect and background number by the web
         page's template's rules; the first element's own font; the presets' list, its first chosen."""
-        colours = looks.text_colours(ui)
+        self.text_chosen, colours = looks.chosen_text_colours(ui), looks.text_colours(ui)
         for element, pick in self.text_colours.items():
             pick.set_value(colours[element])
         self._choose(self.font_family, looks.font_family(ui))

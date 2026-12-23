@@ -60,10 +60,10 @@ def stylesheet() -> str:
     """Combat Logs' look: its windows, notes and folds, the featured encounters and the parse card; a log's review
     drawn elsewhere (the Live Meter's live review, 0.2.473) takes it too."""
     return GatheringPage._stylesheet() + RESULT_STYLE + f"""
-            QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
-                border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; border-radius: 4px; padding: 5px 12px; font-weight: 600; }}
-            QPushButton#primary:disabled {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(107, 85, 35, 0.5),
-                stop:1 rgba(63, 50, 21, 0.5)); border-color: rgba(233, 203, 128, 0.33); color: rgba(255, 243, 207, 0.5); }}
+            {theme.primary_button()}
+            QPushButton#primary:disabled {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 {theme.faded('primary_a')}, stop:1 {theme.faded('primary_b')});
+                border-color: rgba(233, 203, 128, 0.33); color: {theme.faded('primary_fg')}; }}
             QPushButton#small[chosen="true"] {{ font-weight: 700; text-decoration: underline; }}
             QLabel#combatHead {{ color: {theme.COLORS['text']}; font-size: 15px; font-weight: 700; margin-top: 6px; }}
             QLabel#combatMessage {{ color: {theme.COLORS['muted']}; }}

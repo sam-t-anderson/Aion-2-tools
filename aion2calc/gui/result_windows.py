@@ -1929,7 +1929,8 @@ QLabel#counter, QFrame#win QLabel#counter {{ padding: 4px 10px; border: 1px soli
     border-radius: 4px; background: {theme.css('inset')}; font-weight: 700; }}
 QPushButton#tab, QPushButton#tabOn {{ border: 1px solid {theme.COLORS['line']}; background: {theme.css('inset')};
     color: {theme.COLORS['muted']}; padding: 7px 14px; border-radius: 4px; font-weight: 600; }}
-QPushButton#tabOn {{ color: #10131a; background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ecd79f, stop:1 #b9984f);
+QPushButton#tabOn {{ color: #10131a; background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+    stop:0 {theme.COLORS['on_a']}, stop:1 {theme.COLORS['on_b']});
     border-color: {theme.css('frame_hi')}; }}
 QFrame#skill, QFrame#stigma {{ background: {theme.COLORS['panel2']}; border: 1px solid {theme.COLORS['line']}; border-radius: 5px; }}
 QFrame#skill QLabel, QFrame#stigma QLabel, QFrame#specs {{ background: transparent; }}
@@ -1997,11 +1998,12 @@ QFrame#macroRule {{ background: {theme.COLORS['line']}; border: none; }}
 QFrame#win QLabel#macroSave {{ border: 1px solid {theme.COLORS['gold']}; padding: 10px; color: {theme.COLORS['gold']}; }}
 QPushButton#genus, QPushButton#genusOn {{ text-align: left; border-radius: 4px; padding: 0;
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {theme.COLORS['btn_a']}, stop:1 {theme.COLORS['btn_b']}); border: 1px solid {theme.css('frame')}; }}
-QPushButton#genusOn {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
+QPushButton#genusOn {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+    stop:0 {theme.COLORS['primary_a']}, stop:1 {theme.COLORS['primary_b']});
     border-color: {theme.css('frame_hi')}; }}
 QPushButton#genus QLabel, QPushButton#genusOn QLabel {{ background: transparent; }}
 QPushButton#genus QLabel#genusName {{ font-weight: 700; }}
-QPushButton#genusOn QLabel#genusName, QPushButton#genusOn QLabel#genusLevel {{ color: #fff3cf; }}
+QPushButton#genusOn QLabel#genusName, QPushButton#genusOn QLabel#genusLevel {{ color: {theme.COLORS['primary_fg']}; }}
 QPushButton#genusOn QLabel#genusName {{ font-weight: 700; }}
 QFrame#win QLabel#genusHead {{ font-size: 15px; font-weight: 700; }}
 QFrame#note QLabel#noteHead {{ font-weight: 700; }}

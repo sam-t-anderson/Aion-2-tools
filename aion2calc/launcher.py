@@ -103,10 +103,6 @@ def app_browser() -> str | None:
             if base:
                 cands += [Path(base) / "Microsoft" / "Edge" / "Application" / "msedge.exe",
                           Path(base) / "Google" / "Chrome" / "Application" / "chrome.exe"]
-    elif sys.platform == "darwin":
-        cands += [Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
-                  Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
-                  Path("/Applications/Chromium.app/Contents/MacOS/Chromium")]
     else:
         cands += [Path(w) for w in (shutil.which(n) for n in ("microsoft-edge", "google-chrome", "chromium",
                                                                 "chromium-browser")) if w]
@@ -594,8 +590,8 @@ def main(argv=None) -> int:
         # is actually available; otherwise the normal window-stops-the-app path runs.
         collapse = bool(server.ui_settings().get("tray_on_close")) and tray_mod.available()
         if collapse:
-            # pystray's macOS backend must own the main thread, so the HTTP server
-            # moves to a worker and the tray blocks here until the user picks Quit.
+            # A tray backend may need the main thread, so the HTTP server moves to a
+            # worker and the tray blocks here until the user picks Quit.
             srv_thread = threading.Thread(
                 target=lambda: server.serve(open_browser=False, sync=not args.no_sync, httpd=httpd),
                 daemon=True, name="desktop-server")

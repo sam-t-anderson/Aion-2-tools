@@ -23,16 +23,15 @@ SETTINGS_JS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 SAVING = "Saving…"
 
 # ------------------------------------------------------------------ Overlay colors & fonts
-#: Each picker's colour until one is chosen: the overlay stylesheet's own (``OVERLAY_TEXT_DEFAULTS``).
-TEXT_DEFAULTS = {"rate": "#ffffff", "total": "#9bb1c1", "name": "#e9f7ff", "header": "#e8cf8e", "target": "#f0d6da",
-                 "hp": "#e9a4b6", "ttk": "#e3ad7f", "label": "#b39aa2", "also": "#c9a86a", "ping": "#76c59d",
+#: Each picker's colour until one is chosen: what the meter overlay draws that text in (``OVERLAY_TEXT_DEFAULTS``).
+TEXT_DEFAULTS = {"rate": "#ffffff", "total": "#f1d27c", "name": "#e9f7ff", "header": "#e8cf8e", "target": "#f4f6f8",
+                 "hp": "#e7ecea", "ttk": "#e3ad7f", "label": "#e8cf8e", "also": "#c9a86a", "ping": "#e9edf1",
                  "identity": "#e8cf8e"}
 #: The text's colours in the row's order (``#ov-rate-color`` …): the element each one colours, and its words.
 TEXT_COLOURS = (("rate", "Rate text"), ("total", "Total / share text"), ("name", "Player name"), ("header", "Header"),
                 ("target", "Target text"), ("hp", "Enemy-HP text"), ("ttk", "TTK text"), ("label", "Labels"),
                 ("also", "Also-targets +N"), ("ping", "Ping line"), ("identity", "Identity line"))
-COLOURS_RESET = "Reset number colors"
-RESET_COLOURS = ("rate", "total")                   # what Reset number colors puts back
+COLOURS_RESET = "Reset text colors"
 #: The overlay's fonts as the app takes them (``""`` is the overlay's own).
 FONTS = ("", "Segoe UI", "Arial", "Verdana", "Georgia", "Trebuchet MS", "Consolas", "Tahoma")
 WEIGHTS = (400, 500, 600, 700, 800)
@@ -46,12 +45,16 @@ CYCLE_TIP = "Slowly cycle the header and player names through the colour spectru
 #: The font line after its font, size and weight: a checkbox (its setting, words and tip; on only when true) or a
 #: colour (its setting, words, and the colour until one is chosen).
 FONT_LINE = (("check", "overlay_glow", "Text glow", ""), ("colour", "overlay_glow_color", "Glow color", "#e8cf8e"),
-             ("colour", "overlay_hp_color", "Enemy HP bar color", "#e4808f"),
-             ("colour", "overlay_ttk_color", "TTK bar color", "#86a9c6"),
+             ("colour", "overlay_hp_color", "Enemy HP bar color", "#e05a5a"),
+             ("colour", "overlay_ttk_color", "TTK bar color", "#8fb3d0"),
              ("check", "overlay_text_outline", "Text outline", OUTLINE_TIP),
              ("colour", "overlay_outline_color", "Outline color", "#000000"),
              ("check", "overlay_color_cycle", "Colour-cycle", CYCLE_TIP))
 COLOURS_NOTE = "Number colors apply to DPS, HPS and D.Taken. Changes reach an open overlay within 10 seconds."
+#: Under the player bars' colours.
+BARS_NOTE = ("The color of each class's bar on the meter overlay, with its emblem ring, class-colored names and graphs. A "
+             "color chosen here is that class's in the combat log review too; a class you leave alone keeps its own in each. "
+             "Changes reach an open overlay within 10 seconds.")
 
 # ------------------------------------------------------------------ Overlay text effects & per-element fonts
 HALO_TIP = "A soft luminous ring around the overlay text, layered on top of any glow"
@@ -152,10 +155,15 @@ def hex_colour(value, fallback: str) -> str:
     return value.lower() if isinstance(value, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", value) else fallback
 
 
-def text_colours(ui) -> dict:
-    """The text's colours shown (``overlayText``): each element's, or the overlay stylesheet's own."""
+def chosen_text_colours(ui) -> dict:
+    """The text's colours chosen (``overlayChosen``): the elements the app keeps a colour for, in lower case."""
     colours = _dict(_dict(ui).get("overlay_text_colors"))
-    return {element: hex_colour(colours.get(element), TEXT_DEFAULTS[element]) for element, _words in TEXT_COLOURS}
+    return {element: colour for element, _words in TEXT_COLOURS if (colour := hex_colour(colours.get(element), ""))}
+
+
+def text_colours(ui) -> dict:
+    """The text's colours shown (``overlayText``): each element's, or what the overlay draws it in."""
+    return {**TEXT_DEFAULTS, **chosen_text_colours(ui)}
 
 
 def font_family(ui) -> str:

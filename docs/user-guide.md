@@ -109,7 +109,7 @@ arcana, stigmas, priority list, macro, stat priority, build card and Daevanion b
 **Players:** download the app from the
 [Releases page](https://github.com/sam-t-anderson/Aion-2-tools/releases/latest). On Windows, run
 `aion2calc-setup-<version>.exe` and start **Aion 2 Calc** from the Start menu; portable builds for
-Windows, macOS and Linux are there too. No Python and no command line needed. The app follows your
+Windows and Linux are there too. No Python and no command line needed. The app follows your
 computer's light or dark mode. Details and updating: [`docs/install.md`](install.md).
 
 | Dark | Light |
@@ -158,13 +158,13 @@ computer's light or dark mode. Details and updating: [`docs/install.md`](install
 
 Everything the app saves (game database, synced data, combat logs, your optimizations) goes in one
 folder: `%LOCALAPPDATA%\aion2calc` on Windows (`C:\Users\<you>\AppData\Local\aion2calc`), or
-`~/.aion2calc` on Linux and macOS. Combat logs are in its `logs` subfolder.
+`~/.aion2calc` on Linux. Combat logs are in its `logs` subfolder.
 
 Details: [`docs/app.md`](app.md).
 
 ### Live Capture, overlays and optimized presets
 
-Windows setup selects **Download and install Npcap for Live Capture** by default. It downloads the current official installer separately; finish Npcap setup with **WinPcap API-compatible Mode** selected, then restart Aion 2 Calc. Scapy and LZ4 are included in desktop packages. Source installations need the dependencies in `pyproject.toml`; the native Windows overlay additionally requires pywebview and WebView2. macOS uses its system capture framework; Linux requires libpcap and capture permissions. The app offers capture setup when needed.
+Windows setup selects **Download and install Npcap for Live Capture** by default. It downloads the current official installer separately; finish Npcap setup with **WinPcap API-compatible Mode** selected, then restart Aion 2 Calc. Scapy and LZ4 are included in desktop packages. Source installations need the dependencies in `pyproject.toml`; the native Windows overlay additionally requires pywebview and WebView2. Linux requires libpcap and capture permissions. The app offers capture setup when needed.
 
 **Live Meter → Live Capture → Start** uses the built-in decoder, all available adapters in **Auto**, host **any**, and automatic game-port detection. Enter combat to establish a recognized game flow. Packet and event counters distinguish adapter/permission problems from unrecognized protocol traffic. Disable detection to use a known fixed port (initial value `50349`). Stop cancels recording and retains the last result for export; Quit closes capture and the overlay. Custom decoders are trusted Python `.py` imports whose code executes when capture starts.
 
@@ -182,7 +182,7 @@ The **Hidden Cube radar** (Settings → Overlay, Windows, off by default) shows 
 
 ### Overlay look and look presets
 
-**Settings → Overlay layout** and **Overlay colors & fonts** control the overlay's appearance: rank numbers before each name (with the top three places tinted gold/silver/bronze), compact rows (per-second rate only), a class-colour swatch before each name, class-coloured names, zebra striping, a flat or gradient bar fill with optional rounded corners, a crisp text outline, a slow colour-cycle, and **Highlight my own row** (an accent bar on your own row, matched to your re-acquired identity so it follows you across teleports and instance changes). The **You:** line shows your live standing on the current metric (for example `You: Nyx · #2 of 8`). With **Live-ticking DPS numbers** on, the bar fills also ease smoothly between polls instead of snapping. **Show a live DPS/HPS graph** adds a sparkline of the party total over the current fight (following the active metric tab, labelled with the current and peak value and reset when a new fight starts); every point is a real reading taken each refresh, so nothing is interpolated or invented. With that graph enabled, clicking a player's row (which shows their per-skill breakdown) also adds a small sparkline of **that player's** DPS trend over the fight, above their skills. All of these ride the settings backup.
+**Settings → Overlay → Player bar colors** (0.2.566) sets the color of each class's bar. **Overlay layout** and **Overlay colors & fonts** control the rest of the overlay's appearance: rank numbers before each name (with the top three places tinted gold/silver/bronze), compact rows (per-second rate only), a class-colour swatch before each name, class-coloured names, zebra striping, a flat or gradient bar fill with optional rounded corners, a crisp text outline, a slow colour-cycle, and **Highlight my own row** (an accent bar on your own row, matched to your re-acquired identity so it follows you across teleports and instance changes). The **You:** line shows your live standing on the current metric (for example `You: Nyx · #2 of 8`). With **Live-ticking DPS numbers** on, the bar fills also ease smoothly between polls instead of snapping. **Show a live DPS/HPS graph** adds a sparkline of the party total over the current fight (following the active metric tab, labelled with the current and peak value and reset when a new fight starts); every point is a real reading taken each refresh, so nothing is interpolated or invented. With that graph enabled, clicking a player's row (which shows their per-skill breakdown) also adds a small sparkline of **that player's** DPS trend over the fight, above their skills. All of these ride the settings backup.
 
 **A player's details, the background and row effects.** Click a player's name on the overlay (or focus it and press Enter) to open their panel under the rows: total damage, DPS, contribution, combat time, hits and the parry, crit, front, back, perfect and double shares as tiles, their top skills with an icon and a bar each, and the buffs on them with each one's uptime, applications and whether they cast it themselves. The close button or a second click puts it away; a click anywhere on the row opens the same panel (0.2.368). **Background** (Settings → Overlay layout) chooses what carries the dark card: the whole card, the top portion only (header, metric pills, boss panel, Odyle lines) or none, the rows keeping a pill of their own. **My row's effect** and **Top row's effect** add an animated effect (a gold frame and diamond, a rainbow name, ember, frost, aether or starlight) to your own row and the top row; they are free for everyone and hold still in performance mode or with reduced motion. See [the app guide](app.md#a-players-details-the-background-and-row-effects).
 
@@ -201,7 +201,7 @@ A new version downloads quietly while the app runs (0.2.353); no window pops up:
 
 The same two choices are in Settings → App & data → **Updates**: **download new versions in the background** (on by default; off, the header only names a newer version) and **install a downloaded update when the app closes**. Settings → **Version** has **Update now** and **Check now**.
 
-**Update now** without a downloaded update fetches the newest release first (several versions behind, it goes straight to the newest), then validates the installer, starts a detached helper, closes the app and opens the installer after the process exits. Updates preserve user data. If the helper fails, its log is in the data folder's `updates` directory. macOS/Linux and portable archives are staged for manual replacement.
+**Update now** without a downloaded update fetches the newest release first (several versions behind, it goes straight to the newest), then validates the installer, starts a detached helper, closes the app and opens the installer after the process exits. Updates preserve user data. If the helper fails, its log is in the data folder's `updates` directory. Linux and portable archives are staged for manual replacement.
 
 After an update, **What's new** opens once over the first page with the new version's release notes (and those of any versions skipped). Close it and it does not come back. Settings → App & data → **Patch notes** opens this version's notes again and links to every version's notes on GitHub.
 

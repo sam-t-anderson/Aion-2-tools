@@ -539,7 +539,8 @@ def seg_style(within: str = "") -> str:
         {buttons('segFirst', 'segFirstOn')} {{ border-top-left-radius: 4px; border-bottom-left-radius: 4px; }}
         {buttons('segLast', 'segLastOn')} {{ border-top-right-radius: 4px; border-bottom-right-radius: 4px; }}
         {buttons('segFirstOn', 'segLastOn', 'segButtonOn')} {{
-            background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ecd79f, stop:1 #b9984f); color: #10131a; }}
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 {theme.COLORS['on_a']}, stop:1 {theme.COLORS['on_b']}); color: #10131a; }}
 """
 
 
@@ -779,8 +780,9 @@ class PetsPage(QWidget):
         QFrame#note {{ background: rgba(233, 164, 58, 0.07); border: 1px solid rgba(233, 164, 58, 0.35); border-radius: 5px;
                        color: {theme.COLORS['note_fg']}; padding: 9px 12px; }}
         QFrame#note QLabel {{ background: transparent; border: none; padding: 0; color: {theme.COLORS['note_fg']}; }}
-        QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
-                              border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; }}
+        QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+            stop:0 {theme.COLORS['primary_a']}, stop:1 {theme.COLORS['primary_b']});
+                              border: 1px solid {theme.css('frame_hi')}; color: {theme.COLORS['primary_fg']}; }}
         QPushButton#primary:disabled {{ color: rgba(255, 243, 207, 0.5); border-color: rgba(233, 203, 128, 0.3); }}
         {seg_style()}
         QFrame#ptrow {{ background: {c['panel2']}; border: 1px solid {c['line']}; border-radius: 8px; }}
