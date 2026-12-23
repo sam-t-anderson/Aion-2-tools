@@ -167,7 +167,7 @@ def test_a_certificate_nobody_trusts_is_refused(https_server, installed):
 
 def test_the_smoke_test_makes_one_real_request_through_it(https_server, monkeypatch):
     # CI's builds set AION2CALC_SMOKE_HTTPS to the update check's address, so the packaged app verifies a real
-    # certificate through this check on Windows, macOS and Linux before a release goes out.
+    # certificate through this check on Windows and Linux before a release goes out.
     url, files = https_server
     assert tls.install()
     verified, line = launcher._https_check(url)

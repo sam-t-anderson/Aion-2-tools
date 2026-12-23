@@ -84,7 +84,7 @@ def _forget() -> None:
 
 def label() -> str:
     """How this computer is named in the account's sessions."""
-    system = {"Windows": "Windows", "Darwin": "macOS", "Linux": "Linux"}.get(platform.system(), platform.system() or "a computer")
+    system = platform.system() or "a computer"
     return f"Desktop app on {system}"
 
 

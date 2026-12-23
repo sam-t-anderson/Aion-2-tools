@@ -90,12 +90,10 @@ def backfill(conn=None) -> int:
 
 
 def open_folder(path: Path | None = None) -> Path:
-    """Show the logs folder in Explorer / Finder / the file manager."""
+    """Show the logs folder in Explorer / the file manager."""
     path = path or logs_dir()
     if sys.platform == "win32":
         os.startfile(path)                                    # noqa: S606 - local folder only
-    elif sys.platform == "darwin":
-        subprocess.Popen(["open", str(path)])
     else:
         subprocess.Popen(["xdg-open", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return path

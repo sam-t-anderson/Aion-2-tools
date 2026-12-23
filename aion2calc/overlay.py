@@ -45,8 +45,8 @@ class _NativeOverlay:
     frameless always-on-top window: find and measure the game window, move the overlay,
     read the screen/monitor geometry, hit-test the cursor, and toggle click-through.
 
-    ``_Windows`` is the implemented backend. ``_MacOS`` and ``_Linux`` are scaffolds for
-    the parity work (their real API approach is documented inline). Each backend declares
+    ``_Windows`` is the implemented backend. ``_Linux`` is a scaffold for
+    the parity work (its real API approach is documented inline). Each backend declares
     ``supported``; the overlay only engages native control when that is true, and
     otherwise runs in its browser/plain-window fallback, so an unimplemented platform
     changes nothing. Keeping this one interface means the cross-platform logic (e.g.
@@ -329,27 +329,6 @@ class _Windows(_NativeOverlay):
             self.user32.ReleaseDC(None, screen)
 
 
-class _MacOS(_NativeOverlay):
-    """Scaffold for native overlay control on macOS. Not yet implemented, so
-    ``supported`` is False and the overlay runs in its browser/plain-window fallback.
-
-    To implement (via pyobjc, which pywebview already uses for its Cocoa window):
-      * game_window / monitors / virtual_screen: ``Quartz.CGWindowListCopyWindowInfo``
-        for the AION 2 window bounds, ``AppKit.NSScreen.screens()`` for monitor frames
-        (note Cocoa's bottom-left origin — flip Y to match the Windows top-left frame
-        this interface uses).
-      * move: ``NSWindow.setFrameOrigin_`` (Y-flipped).
-      * always-on-top: ``NSWindow.setLevel_(NSStatusWindowLevel)`` and
-        ``NSWindowCollectionBehaviorCanJoinAllSpaces``.
-      * set_click_through: ``NSWindow.setIgnoresMouseEvents_`` for the whole window, or
-        an AppKit hit-test against the control rects for the dynamic (hover-only) mode.
-      * cursor_in_client: ``NSEvent.mouseLocation`` converted to window coordinates.
-    Flip ``supported = True`` once these are implemented and validated on a real Mac."""
-
-    platform = "darwin"
-    supported = False
-
-
 class _Linux(_NativeOverlay):
     """Scaffold for native overlay control on Linux (X11; Wayland is more restricted).
     Not yet implemented, so ``supported`` is False and the overlay uses its fallback.
@@ -376,7 +355,7 @@ def native_overlay() -> _NativeOverlay | None:
     Single source of truth for platform selection; constructing the Windows backend can
     still fail (missing user32 symbols), in which case this returns None."""
     import sys as _sys
-    cls = {"win32": _Windows, "darwin": _MacOS, "linux": _Linux}.get(
+    cls = {"win32": _Windows, "linux": _Linux}.get(
         "linux" if _sys.platform.startswith("linux") else _sys.platform)
     if cls is None:
         return None
@@ -1541,7 +1520,7 @@ def _run_overlay(window, api, app_base: str | None = None, party: bool = False, 
             api.log.write(f"window setup failed: {type(err).__name__}: {err}")
         # Opacity/style setup must not disable foreground tracking. native_overlay()
         # is the single platform selector; today only Windows has a supported backend,
-        # so on macOS/Linux this stays None and the overlay keeps its fallback.
+        # so on Linux this stays None and the overlay keeps its fallback.
         try:
             win32 = native_overlay()
         except Exception:

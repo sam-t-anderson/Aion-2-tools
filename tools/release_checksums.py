@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = "https://github.com/sam-t-anderson/Aion-2-tools"
 START, END = "<!-- checksums:start -->", "<!-- checksums:end -->"
 #: the downloads in the order the README's install table lists them
-ORDER = ("setup-", "windows-portable", "macos", "linux")
+ORDER = ("setup-", "windows-portable", "linux")
 
 
 def digest(path: Path) -> str:

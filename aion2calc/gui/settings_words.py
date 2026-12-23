@@ -93,7 +93,7 @@ CHARACTER_NOTE = ("With My Character as the page at launch, the app opens straig
 CHARACTER_REFRESH = ("Refresh that character from the official site when the app opens, instead of showing the last "
                      "snapshot")
 CHARACTER_REFRESH_DEFAULT = "(off by default; needs the setting above)"
-TRAY = ("keep running in the system tray when the window is closed (Windows, macOS, Linux); Quit from the tray icon. "
+TRAY = ("keep running in the system tray when the window is closed (Windows, Linux); Quit from the tray icon. "
         "Takes effect on next launch.")
 #: Your data's buttons (``data-open``): the app opens each folder.
 FOLDERS = (("data", "Open folder"), ("logs", "Combat logs"), ("results", "Advice & results"))

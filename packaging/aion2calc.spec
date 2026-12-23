@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 # PyInstaller build of the aion2calc client:  pyinstaller packaging/aion2calc.spec --noconfirm
-# Output: dist/aion2calc/ (the app folder; aion2calc.exe on Windows), and dist/aion2calc.app on macOS.
+# Output: dist/aion2calc/ (the app folder; aion2calc.exe on Windows).
 import os
 import re
 import sys
@@ -8,7 +8,7 @@ import sys
 from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_dynamic_libs, collect_submodules
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
-PLAT = {"win32": "win", "darwin": "osx"}.get(sys.platform, "linux")
+PLAT = "win" if sys.platform == "win32" else "linux"
 
 datas = collect_data_files("aion2calc")
 binaries = []
@@ -38,8 +38,8 @@ for pkg in ("pystray",):
     except Exception as err:
         print(f"aion2calc.spec: skipping {pkg} ({err})")
 # pystray imports its backend lazily by platform; name them so PyInstaller keeps one.
-hiddenimports += {"win32": ["pystray._win32"], "darwin": ["pystray._darwin"]}.get(
-    sys.platform, ["pystray._xorg", "pystray._appindicator", "pystray._gtk"])
+hiddenimports += (["pystray._win32"] if sys.platform == "win32" else
+                  ["pystray._xorg", "pystray._appindicator", "pystray._gtk"])
 
 # Bundle the in-process HiGHS solver (highspy) on every platform so the packaged app never falls back
 # to CBC's external subprocess, which hangs in the windowed build at the Daevanion solve. highspy is a
@@ -111,7 +111,7 @@ for pkg in ("scapy", "lz4"):
         hiddenimports += h
     except Exception as err:
         print(f"aion2calc.spec: skipping {pkg} ({err})")
-# HTTPS certificates are checked with the system's verifier (truststore, which loads its Windows, macOS or
+# HTTPS certificates are checked with the system's verifier (truststore, which loads its Windows or
 # Linux backend by platform) and Mozilla's roots second (certifi, whose roots are a data file): see
 # aion2calc/tls.py. Both are required dependencies, imported up front so a missing one fails the build
 # rather than shipping an app whose update check cannot verify GitHub on some computers (0.2.345).
@@ -173,6 +173,3 @@ exe = EXE(
     upx=False,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="aion2calc", upx=False)
-if sys.platform == "darwin":
-    app = BUNDLE(coll, name="aion2calc.app", icon=os.path.join(SPECPATH, "aion2calc.png"),
-                 bundle_identifier="io.github.aion2calc")

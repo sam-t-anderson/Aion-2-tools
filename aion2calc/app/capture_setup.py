@@ -24,9 +24,6 @@ def status() -> dict:
         state = npcap.status()
         return {**state, "kind": "Npcap", "prompt": "Live Capture needs Npcap. Download and open its current official installer now?"}
     pcap = bool(ctypes.util.find_library("pcap"))
-    if sys.platform == "darwin":
-        return {"supported": True, "installed": pcap, "kind": "macOS packet capture",
-                "prompt": "Live Capture needs macOS packet-capture support. Open the install command now?"}
     if sys.platform.startswith("linux"):
         return {"supported": True, "installed": pcap, "kind": "libpcap",
                 "prompt": "Live Capture needs libpcap. Open a terminal with the install command now?"}
@@ -39,25 +36,16 @@ def begin_install() -> dict:
     if sys.platform == "win32":
         from . import npcap
         return npcap.begin_install()
-    command = (["brew", "install", "libpcap"] if sys.platform == "darwin" else _linux_command())
+    command = _linux_command()
     if not command:
         return {**status(), "error": "Install libpcap with your distribution's package manager, then try again."}
     shell_command = " ".join(command)
     try:
-        if sys.platform == "darwin":
-            subprocess.Popen(["osascript", "-e", f'tell application "Terminal" to do script "{shell_command}"'])
-        else:
-            terminal = next((name for name in ("x-terminal-emulator", "gnome-terminal", "konsole", "xterm")
-                             if shutil.which(name)), None)
-            if not terminal:
-                return {**status(), "error": f"Run: {shell_command}"}
-            if terminal == "gnome-terminal":
-                args = [terminal, "--", "bash", "-lc", shell_command]
-            elif terminal == "konsole":
-                args = [terminal, "-e", "bash", "-lc", shell_command]
-            else:
-                args = [terminal, "-e", "bash", "-lc", shell_command]
-            subprocess.Popen(args)
+        terminal = next((name for name in ("x-terminal-emulator", "gnome-terminal", "konsole", "xterm")
+                         if shutil.which(name)), None)
+        if not terminal:
+            return {**status(), "error": f"Run: {shell_command}"}
+        subprocess.Popen([terminal, "--" if terminal == "gnome-terminal" else "-e", "bash", "-lc", shell_command])
         return {**status(), "status": "installer-opened"}
     except OSError as exc:
         return {**status(), "error": f"{type(exc).__name__}: {exc}; run: {shell_command}"}
