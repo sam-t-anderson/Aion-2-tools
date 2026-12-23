@@ -60,9 +60,13 @@ def test_the_palettes_are_app_css(look):
         for shown, selector in (("dark", f":root[data-accent={accent}]"), ("light", f":root[data-accent={accent}][data-theme=light]")):
             rule = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", css).group(1)
             own = {n.replace("-", "_"): v.strip() for n, v in re.findall(r"--([\w-]+):\s*([^;]+);", rule)}
-            assert set(own) == {"gold", "gold_dim", "accent", "note_fg", "chart_line"}
+            # the selected tabs' and main buttons' fills (0.2.566) are the accent's in both themes: the light keeps the dark's
+            fills = {"on_a", "on_b", "primary_a", "primary_b", "primary_fg"} if shown == "dark" else set()
+            assert set(own) == {"gold", "gold_dim", "accent", "note_fg", "chart_line"} | fills
             mixed = theme.palette(shown, accent)
             assert {k: mixed[k] for k in own} == own and mixed["bg1"] == theme.palette(shown)["bg1"], (accent, shown)
+        assert all(theme.palette("light", accent)[k] == theme.palette("dark", accent)[k] != theme.palette("dark")[k]
+                   for k in ("on_a", "on_b", "primary_a", "primary_b", "primary_fg")), accent
     assert theme.palette("light", "gold") == theme.palette("light")                # gold is the theme's own
 
 
