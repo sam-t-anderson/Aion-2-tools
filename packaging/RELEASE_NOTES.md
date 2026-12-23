@@ -12,6 +12,15 @@
 - **Dying Dramata's Nest:** the overlay's enrage timer for Decaying Durvati is 5 minutes on Normal and 4 minutes on Hard.
 - **A faster stigma search that finds better levels.** For a Brawler with 73 stigma points it took about ten minutes with five slots, and now takes about two with six. In two tests at the same points it also found better levels, worth 0.8% and 4% more DPS.
 
+## Korea's and Taiwan's new siege and Nahma times (0.2.562)
+
+**The Artifact Siege and Guardian General Nahma start earlier in Korea and Taiwan since the 23 December patch**, on the same days as before. The Timers page, the website and the overlay's event strip follow the [Korean](https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b2acfb8792f576aeb65654b) and [Taiwanese](https://tw.ncsoft.com/aion2/board/update/view?articleId=6b2af9b15afb1398135183f4) update notes.
+
+- **Taiwan:** 21:20, was 22:00.
+- **Korea:** 21:20, 21:40 or 22:00 by matching group, was 22:00, 22:30 or 23:00. The same patch re-matched the servers, so check the group picker against the notes' table.
+- **Taiwan's Nahma card now says _Official schedule_:** the notes give his days (Friday and Sunday) as well as his time.
+- **The Global servers' times are unchanged.**
+
 ## A character whose profile marks no stigma gets its stigmas back (0.2.561)
 
 **My Character kept no stigma for a character whose official profile marks none of its stigmas as equipped, and the optimizer then recommended none.** A Brawler's profile showed five levelled stigmas with none marked as equipped. The import keeps only the marked ones, so it kept none. The optimizer sets the stigma points to what the profile shows spent, so it found none and skipped the stigma search.
