@@ -4117,7 +4117,7 @@ def test_the_class_colours_panel(qapp):
     assert "#123456" in panel.swatches["sorcerer"].styleSheet()
     # a colour chosen, then saved; class colours turned off saves too; the palette only once applied
     panel.swatches["ranger"].click()
-    assert chosen[-1] == {"enabled": True, "colors": {**panel.colours}} and chosen[-1]["colors"]["ranger"] == "#abcdef"
+    assert chosen[-1] == {"enabled": True, "colors": {"sorcerer": "#123456", "ranger": "#abcdef"}}   # the chosen alone
     panel.enabled.setChecked(False)
     assert chosen[-1]["enabled"] is False
     saves = len(chosen)

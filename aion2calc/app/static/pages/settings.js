@@ -747,20 +747,24 @@ async function pageSettings() {
   // Pickers show the overlay stylesheet's own defaults until a colour is chosen (saving writes every key).
   const OVERLAY_TEXT_DEFAULTS = {
     rate: "#ffffff",
-    total: "#9bb1c1",
+    total: "#f1d27c",
     name: "#e9f7ff",
     header: "#e8cf8e",
-    target: "#f0d6da",
-    hp: "#e9a4b6",
+    target: "#f4f6f8",
+    hp: "#e7ecea",
     ttk: "#e3ad7f",
-    label: "#b39aa2",
+    label: "#e8cf8e",
     also: "#c9a86a",
-    ping: "#76c59d",
+    ping: "#e9edf1",
     identity: "#e8cf8e",
   };
-  const overlayColors = ui.overlay_text_colors || {},
-    overlayText = (key) =>
-      /^#[0-9a-f]{6}$/i.test(overlayColors[key] || "") ? overlayColors[key] : OVERLAY_TEXT_DEFAULTS[key];
+  // The texts a colour is kept for; the rest stay as the overlay draws them (the defaults above).
+  let overlayChosen = Object.fromEntries(
+    Object.entries(ui.overlay_text_colors || {}).filter(
+      ([key, v]) => OVERLAY_TEXT_DEFAULTS[key] && /^#[0-9a-f]{6}$/i.test(v || ""),
+    ),
+  );
+  const overlayText = (key) => overlayChosen[key] || OVERLAY_TEXT_DEFAULTS[key];
   app().innerHTML = win(
     "Settings",
     "",
@@ -925,8 +929,9 @@ async function pageSettings() {
       ${customProfileGallery()}
       <p class="small muted">A profile bundles your whole look — <strong>theme</strong>, <strong>accent colour</strong>, <strong>class colours</strong>, the <strong>overlay look</strong> and your <strong>overlay background image</strong> — into one named set you can switch between in a click. Kept by the app on your machine, for its window and the web pages alike. Any profile that carries a background shows as a square above; click it to apply. The bundled image stays on your machine — it is never uploaded and is left out of the <strong>Copy share code</strong> (which carries only your colours and settings), and it is kept at a reduced size so it fits.</p></div></div>
     <div class="setrow" data-g="backup"><div class="lbl">Settings backup</div><div><div class="row"><button class="btn small" id="settings-export">Export settings</button><label class="btn small" for="settings-import-file">Import settings</label><input type="file" id="settings-import-file" accept="application/json,.json" style="display:none"><span id="settings-backup-msg" class="small muted" role="status"></span></div><p class="small muted">Save the overlay and app settings to a file you can restore or share, then import it back. What belongs to this computer stays out of it: the Pet Tracker folder, the overlay's background image and event sound, raw traffic recording, and the Timers region and group.</p></div></div>
-    <div class="setrow" data-g="overlay"><div class="lbl">Overlay colors &amp; fonts</div><div><div class="row"><label>Rate text <input type="color" id="ov-rate-color" value="${esc(overlayText("rate"))}"></label><label>Total / share text <input type="color" id="ov-total-color" value="${esc(overlayText("total"))}"></label><label>Player name <input type="color" id="ov-name-color" value="${esc(overlayText("name"))}"></label><label>Header <input type="color" id="ov-header-color" value="${esc(overlayText("header"))}"></label><label>Target text <input type="color" id="ov-target-color" value="${esc(overlayText("target"))}"></label><label>Enemy-HP text <input type="color" id="ov-hptext-color" value="${esc(overlayText("hp"))}"></label><label>TTK text <input type="color" id="ov-ttktext-color" value="${esc(overlayText("ttk"))}"></label><label>Labels <input type="color" id="ov-label-color" value="${esc(overlayText("label"))}"></label><label>Also-targets +N <input type="color" id="ov-also-color" value="${esc(overlayText("also"))}"></label><label>Ping line <input type="color" id="ov-ping-color" value="${esc(overlayText("ping"))}"></label><label>Identity line <input type="color" id="ov-identity-color" value="${esc(overlayText("identity"))}"></label><button class="btn small" id="ov-color-reset">Reset number colors</button><span class="small muted" id="ov-color-msg" role="status"></span></div>
-      <div class="row"><label>Font <select id="ov-font-fam">${["", "Segoe UI", "Arial", "Verdana", "Georgia", "Trebuchet MS", "Consolas", "Tahoma"].map((f) => `<option value="${esc(f)}" ${f === (ui.overlay_font_family || "") ? "selected" : ""}>${f || "Default"}</option>`).join("")}</select></label><label>Size <input type="number" id="ov-font-scale" min="80" max="160" value="${Number(ui.overlay_font_scale) || 100}" style="width:74px"> %</label><label>Weight <select id="ov-font-weight">${[400, 500, 600, 700, 800].map((w) => `<option value="${w}" ${w === (Number(ui.overlay_font_weight) || 600) ? "selected" : ""}>${w}</option>`).join("")}</select></label><label><input type="checkbox" id="ov-glow" ${ui.overlay_glow === true ? "checked" : ""}> Text glow</label><label>Glow color <input type="color" id="ov-glow-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_glow_color || "") ? ui.overlay_glow_color : "#e8cf8e")}"></label><label>Enemy HP bar color <input type="color" id="ov-hp-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_hp_color || "") ? ui.overlay_hp_color : "#e4808f")}"></label><label>TTK bar color <input type="color" id="ov-ttk-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_ttk_color || "") ? ui.overlay_ttk_color : "#86a9c6")}"></label><label title="A crisp outline around the text for legibility over busy backgrounds (separate from the soft glow)"><input type="checkbox" id="ov-outline" ${ui.overlay_text_outline === true ? "checked" : ""}> Text outline</label><label>Outline color <input type="color" id="ov-outline-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_outline_color || "") ? ui.overlay_outline_color : "#000000")}"></label><label title="Slowly cycle the header and player names through the colour spectrum (respects your reduced-motion setting)"><input type="checkbox" id="ov-cycle" ${ui.overlay_color_cycle === true ? "checked" : ""}> Colour-cycle</label><span class="small muted" id="ov-font-msg" role="status"></span></div>
+    <div class="setrow" data-g="overlay"><div class="lbl">Player bar colors</div><div><div id="ov-class-colors"></div><p class="small muted">The color of each class's bar on the meter overlay, with its emblem ring, class-colored names and graphs. A color chosen here is that class's in the combat log review too; a class you leave alone keeps its own in each. Changes reach an open overlay within 10 seconds.</p></div></div>
+    <div class="setrow" data-g="overlay"><div class="lbl">Overlay colors &amp; fonts</div><div><div class="row"><label>Rate text <input type="color" id="ov-rate-color" value="${esc(overlayText("rate"))}"></label><label>Total / share text <input type="color" id="ov-total-color" value="${esc(overlayText("total"))}"></label><label>Player name <input type="color" id="ov-name-color" value="${esc(overlayText("name"))}"></label><label>Header <input type="color" id="ov-header-color" value="${esc(overlayText("header"))}"></label><label>Target text <input type="color" id="ov-target-color" value="${esc(overlayText("target"))}"></label><label>Enemy-HP text <input type="color" id="ov-hptext-color" value="${esc(overlayText("hp"))}"></label><label>TTK text <input type="color" id="ov-ttktext-color" value="${esc(overlayText("ttk"))}"></label><label>Labels <input type="color" id="ov-label-color" value="${esc(overlayText("label"))}"></label><label>Also-targets +N <input type="color" id="ov-also-color" value="${esc(overlayText("also"))}"></label><label>Ping line <input type="color" id="ov-ping-color" value="${esc(overlayText("ping"))}"></label><label>Identity line <input type="color" id="ov-identity-color" value="${esc(overlayText("identity"))}"></label><button class="btn small" id="ov-color-reset">Reset text colors</button><span class="small muted" id="ov-color-msg" role="status"></span></div>
+      <div class="row"><label>Font <select id="ov-font-fam">${["", "Segoe UI", "Arial", "Verdana", "Georgia", "Trebuchet MS", "Consolas", "Tahoma"].map((f) => `<option value="${esc(f)}" ${f === (ui.overlay_font_family || "") ? "selected" : ""}>${f || "Default"}</option>`).join("")}</select></label><label>Size <input type="number" id="ov-font-scale" min="80" max="160" value="${Number(ui.overlay_font_scale) || 100}" style="width:74px"> %</label><label>Weight <select id="ov-font-weight">${[400, 500, 600, 700, 800].map((w) => `<option value="${w}" ${w === (Number(ui.overlay_font_weight) || 600) ? "selected" : ""}>${w}</option>`).join("")}</select></label><label><input type="checkbox" id="ov-glow" ${ui.overlay_glow === true ? "checked" : ""}> Text glow</label><label>Glow color <input type="color" id="ov-glow-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_glow_color || "") ? ui.overlay_glow_color : "#e8cf8e")}"></label><label>Enemy HP bar color <input type="color" id="ov-hp-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_hp_color || "") ? ui.overlay_hp_color : "#e05a5a")}"></label><label>TTK bar color <input type="color" id="ov-ttk-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_ttk_color || "") ? ui.overlay_ttk_color : "#8fb3d0")}"></label><label title="A crisp outline around the text for legibility over busy backgrounds (separate from the soft glow)"><input type="checkbox" id="ov-outline" ${ui.overlay_text_outline === true ? "checked" : ""}> Text outline</label><label>Outline color <input type="color" id="ov-outline-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_outline_color || "") ? ui.overlay_outline_color : "#000000")}"></label><label title="Slowly cycle the header and player names through the colour spectrum (respects your reduced-motion setting)"><input type="checkbox" id="ov-cycle" ${ui.overlay_color_cycle === true ? "checked" : ""}> Colour-cycle</label><span class="small muted" id="ov-font-msg" role="status"></span></div>
       <p class="small muted">Number colors apply to DPS, HPS and D.Taken. Changes reach an open overlay within 10 seconds.</p></div></div>
     <div class="setrow" data-g="overlay"><div class="lbl">Overlay text effects &amp; per-element fonts</div><div>
       <div class="row"><label title="A soft luminous ring around the overlay text, layered on top of any glow"><input type="checkbox" id="ov-halo" ${ui.overlay_text_halo === true ? "checked" : ""}> Halo</label><label>Halo color <input type="color" id="ov-halo-color" value="${esc(/^#[0-9a-f]{6}$/i.test(ui.overlay_halo_color || "") ? ui.overlay_halo_color : "#e8cf8e")}"></label><label title="A subtle sheen sweeping across the headline text, like reflective material catching light (respects your reduced-motion setting)"><input type="checkbox" id="ov-retro" ${ui.overlay_text_retro === true ? "checked" : ""}> Retroreflection</label></div>
@@ -1022,7 +1027,19 @@ async function pageSettings() {
       }
     };
   if (ui.combat_colors) localStorage.setItem("a2-combat-colors", JSON.stringify(ui.combat_colors));
-  A2CombatReview.settings($("#class-colors"), (pref) => api("/api/ui", { combat_colors: pref }));
+  // The class colours twice: with the appearance as the log review draws them, and with the overlay's settings, where a
+  // class left alone shows the overlay's own tint. Both choose the same colours, so the other is drawn again.
+  const classPanels = { "#class-colors": undefined, "#ov-class-colors": A2CombatReview.palettes["Overlay (cool)"] };
+  const drawClassPanel = (id) =>
+    A2CombatReview.settings(
+      $(id),
+      (pref) => {
+        for (const other of Object.keys(classPanels)) if (other !== id) drawClassPanel(other);
+        return api("/api/ui", { combat_colors: pref });
+      },
+      classPanels[id],
+    );
+  Object.keys(classPanels).forEach(drawClassPanel);
   $("#ov-preset").onchange = () => {
     const sel = $("#ov-preset").value,
       msg = $("#ov-preset-msg");
@@ -1348,47 +1365,26 @@ async function pageSettings() {
     toast("Shared profile saved");
     pageSettings();
   };
+  // Only the texts a colour is chosen for are kept: until 0.2.566 every picker's was, so choosing one changed the others.
   const saveOverlayColors = async () => {
     const msg = $("#ov-color-msg");
     msg.textContent = "Saving…";
     try {
-      await api("/api/ui", {
-        overlay_text_colors: {
-          rate: $("#ov-rate-color").value,
-          total: $("#ov-total-color").value,
-          name: $("#ov-name-color").value,
-          header: $("#ov-header-color").value,
-          target: $("#ov-target-color").value,
-          hp: $("#ov-hptext-color").value,
-          ttk: $("#ov-ttktext-color").value,
-          label: $("#ov-label-color").value,
-          also: $("#ov-also-color").value,
-          ping: $("#ov-ping-color").value,
-          identity: $("#ov-identity-color").value,
-        },
-      });
+      await api("/api/ui", { overlay_text_colors: overlayChosen });
       msg.textContent = "Saved";
     } catch (e) {
       msg.textContent = e.message;
     }
   };
-  for (const id of [
-    "ov-rate-color",
-    "ov-total-color",
-    "ov-name-color",
-    "ov-header-color",
-    "ov-target-color",
-    "ov-hptext-color",
-    "ov-ttktext-color",
-    "ov-label-color",
-    "ov-also-color",
-    "ov-ping-color",
-    "ov-identity-color",
-  ])
-    $("#" + id).onchange = saveOverlayColors;
+  const overlayPick = (key) => $(`#ov-${{ hp: "hptext", ttk: "ttktext" }[key] || key}-color`);
+  for (const key of Object.keys(OVERLAY_TEXT_DEFAULTS))
+    overlayPick(key).onchange = (e) => {
+      overlayChosen[key] = e.target.value;
+      saveOverlayColors();
+    };
   $("#ov-color-reset").onclick = () => {
-    $("#ov-rate-color").value = OVERLAY_TEXT_DEFAULTS.rate;
-    $("#ov-total-color").value = OVERLAY_TEXT_DEFAULTS.total;
+    overlayChosen = {};
+    for (const [key, own] of Object.entries(OVERLAY_TEXT_DEFAULTS)) overlayPick(key).value = own;
     saveOverlayColors();
   };
   const saveFont = async (key, val) => {

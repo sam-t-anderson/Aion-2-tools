@@ -15,6 +15,8 @@
   --panel: rgba(16, 22, 35, .94); --panel2: rgba(24, 32, 50, .9); --inset: rgba(6, 9, 15, .65);
   --card-a: #1c2236; --card-b: #121726; --hover: #1b2337; --icon-bg: #0b0f18;
   --line: #263048; --line2: #3a4562; --btn-a: #2b3550; --btn-b: #1c2438;
+  /* a selected tab's or segment's fill, and a main button's fill and words: the accent's (0.2.566) */
+  --on-a: #ecd79f; --on-b: #b9984f; --primary-a: #6b5523; --primary-b: #3f3215; --primary-fg: #fff3cf;
   --topbar-a: rgba(10,14,22,.97); --topbar-b: rgba(10,14,22,.85); --shadow: rgba(0,0,0,.45);
   --board-a: #18233a; --board-b: #0a0f19; --node-off: #232c42;
   --frame: rgba(206, 182, 122, .28); --frame-hi: rgba(233, 203, 128, .65);
@@ -68,11 +70,16 @@
    of whichever light/dark theme is active. No data-accent = the default gold.
    Each accent gives dark values first, then a light override that mirrors the
    theme's own light rules (OS-light-and-not-forced-dark, or forced light). */
-:root[data-accent=crimson] { --gold:#e98a8a; --gold-dim:#c37676; --accent:#ff7a7a; --note-fg:#f3c0c0; --chart-line:#e98a8a; }
-:root[data-accent=emerald] { --gold:#8fe0a8; --gold-dim:#5ab47a; --accent:#3fe0b0; --note-fg:#bdeccb; --chart-line:#8fe0a8; }
-:root[data-accent=azure]   { --gold:#8fc3e8; --gold-dim:#5c93b4; --accent:#49c8ff; --note-fg:#c0dcf3; --chart-line:#8fc3e8; }
-:root[data-accent=amethyst]{ --gold:#c6a8f0; --gold-dim:#9381c5; --accent:#b07cff; --note-fg:#ddc0f3; --chart-line:#c6a8f0; }
-:root[data-accent=rose]    { --gold:#f0a8c6; --gold-dim:#c37c9b; --accent:#ff7cae; --note-fg:#f3c0d6; --chart-line:#f0a8c6; }
+:root[data-accent=crimson] { --gold:#e98a8a; --gold-dim:#c37676; --accent:#ff7a7a; --note-fg:#f3c0c0; --chart-line:#e98a8a;
+  --on-a:#f4bcbc; --on-b:#c37676; --primary-a:#6b2a2a; --primary-b:#3f1717; --primary-fg:#ffe0e0; }
+:root[data-accent=emerald] { --gold:#8fe0a8; --gold-dim:#5ab47a; --accent:#3fe0b0; --note-fg:#bdeccb; --chart-line:#8fe0a8;
+  --on-a:#bdeccb; --on-b:#5ab47a; --primary-a:#235c3a; --primary-b:#143521; --primary-fg:#dcffe8; }
+:root[data-accent=azure]   { --gold:#8fc3e8; --gold-dim:#5c93b4; --accent:#49c8ff; --note-fg:#c0dcf3; --chart-line:#8fc3e8;
+  --on-a:#c0dcf3; --on-b:#5c93b4; --primary-a:#23506b; --primary-b:#142f3f; --primary-fg:#dcf0ff; }
+:root[data-accent=amethyst]{ --gold:#c6a8f0; --gold-dim:#9381c5; --accent:#b07cff; --note-fg:#ddc0f3; --chart-line:#c6a8f0;
+  --on-a:#ddc0f3; --on-b:#9381c5; --primary-a:#4a3570; --primary-b:#2a1d42; --primary-fg:#f0e2ff; }
+:root[data-accent=rose]    { --gold:#f0a8c6; --gold-dim:#c37c9b; --accent:#ff7cae; --note-fg:#f3c0d6; --chart-line:#f0a8c6;
+  --on-a:#f3c0d6; --on-b:#c37c9b; --primary-a:#6b2a48; --primary-b:#3f172a; --primary-fg:#ffe0ec; }
 @media (prefers-color-scheme: light) {
   :root[data-accent=crimson]:not([data-theme=dark])  { --gold:#a12b2b; --gold-dim:#9b4d4d; --accent:#b63629; --note-fg:#7a1f1f; --chart-line:#a12b2b; }
   :root[data-accent=emerald]:not([data-theme=dark])  { --gold:#1f7a44; --gold-dim:#33704b; --accent:#0b7250; --note-fg:#0b5a30; --chart-line:#1f7a44; }
@@ -169,7 +176,7 @@ main.logs-zoom { zoom: 1.25; }
   padding: 6px 12px; cursor: pointer; color: var(--text); font-weight: 600; font-size: 16px;
 }
 .btn:hover { border-color: var(--frame-hi); color: var(--gold); }
-.btn.primary { background: linear-gradient(180deg, #6b5523, #3f3215); border-color: var(--frame-hi); color: #fff3cf; }
+.btn.primary { background: linear-gradient(180deg, var(--primary-a), var(--primary-b)); border-color: var(--frame-hi); color: var(--primary-fg); }
 .btn.danger { background: linear-gradient(180deg, #a32c36, #682029); border-color: #d75c66; color: #fff; }
 .btn.small { padding: 3px 8px; font-size: 16px; }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -202,7 +209,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   border: 1px solid var(--line); background: var(--inset); color: var(--muted); padding: 7px 14px; border-radius: 4px;
   cursor: pointer; font-weight: 600; letter-spacing: .3px;
 }
-.tabs button.on { color: #10131a; background: linear-gradient(180deg, #ecd79f, #b9984f); border-color: var(--frame-hi); }
+.tabs button.on { color: #10131a; background: linear-gradient(180deg, var(--on-a), var(--on-b)); border-color: var(--frame-hi); }
 
 /* side menu of planner windows */
 .layout { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: start; }
@@ -490,12 +497,12 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 16px; backgrou
 .wstep h3 { margin: 4px 0 6px; font-size: 1em; font-family: var(--display); letter-spacing: .8px; }
 .seg { display: inline-flex; border: 1px solid var(--frame); border-radius: 5px; overflow: hidden; }
 .seg button { border: 0; background: var(--inset); color: var(--muted); padding: 6px 14px; cursor: pointer; font-weight: 600; }
-.seg button.on { background: linear-gradient(180deg, #ecd79f, #b9984f); color: #10131a; }
+.seg button.on { background: linear-gradient(180deg, var(--on-a), var(--on-b)); color: #10131a; }
 /* Settings subtabs: a row of pills that filter the visible setting rows. */
 .settabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .settabs button { border: 1px solid var(--frame); background: var(--inset); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 16px; }
 .settabs button:hover { color: var(--gold); border-color: var(--frame-hi); }
-.settabs button.on { background: linear-gradient(180deg, #ecd79f, #b9984f); color: #10131a; border-color: var(--frame-hi); }
+.settabs button.on { background: linear-gradient(180deg, var(--on-a), var(--on-b)); color: #10131a; border-color: var(--frame-hi); }
 .setrow { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .setrow > div > label { display: block; margin: 2px 0; }
 .setrow > div > .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 2px 0; }

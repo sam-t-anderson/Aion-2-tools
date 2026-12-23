@@ -86,8 +86,7 @@ class PlannerPage(QWidget):
             QLabel#stepNumber {{ color: {theme.COLORS['gold']}; font-family: serif; font-size: 19px; font-weight: 700; }}
             QLabel#stepTitle {{ font-family: serif; font-weight: 700; letter-spacing: 0.8px; }}
             QLabel#heroTitle {{ color: {theme.COLORS['gold']}; font-family: serif; font-size: 22px; letter-spacing: 2px; }}
-            QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523, stop:1 #3f3215);
-                border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; border-radius: 4px; padding: 5px 12px; font-weight: 600; }}
+            {theme.primary_button()}
             QPushButton#primary:disabled {{ color: {theme.COLORS['faint']}; }}
             """)
         self.scroll = QScrollArea()

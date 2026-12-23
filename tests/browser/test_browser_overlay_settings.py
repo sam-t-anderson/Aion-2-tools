@@ -163,21 +163,19 @@ def test_the_streaming_link_is_the_apps_overlay_and_copies_in_a_click(app_page, 
     assert "Browser Source" in row and "whole screen" in row and "will not show the overlay" in row
 
 
-def test_reset_number_colours_puts_back_the_light_defaults(app_page, app_url):
+def test_a_text_colour_saves_alone_and_reset_puts_back_the_overlays_own(app_page, app_url):
     page = app_page
     open_settings(page, app_url, "overlay")
     colour = lambda element: page.locator(f"#ov-{element}-color").input_value()
     choose = lambda element, value: page.locator(f"#ov-{element}-color").evaluate(
         "(e, v) => { e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }", value)
-    assert (colour("rate"), colour("total")) == ("#ffffff", "#9bb1c1")                  # nothing chosen yet
+    assert (colour("rate"), colour("total")) == ("#ffffff", "#f1d27c")                  # nothing chosen yet
     try:
         posted(page, lambda: choose("rate", "#000000"))
         dark = posted(page, lambda: choose("total", "#101010"))
-        assert (dark["overlay_text_colors"]["rate"], dark["overlay_text_colors"]["total"]) == ("#000000", "#101010")
-        reset = posted(page, lambda: page.click("#ov-color-reset"))["overlay_text_colors"]
-        assert (reset["rate"], reset["total"]) == ("#ffffff", "#9bb1c1")
-        assert {k: v for k, v in reset.items() if k not in ("rate", "total")} == \
-               {k: v for k, v in dark["overlay_text_colors"].items() if k not in ("rate", "total")}   # the rest as chosen
+        assert dark["overlay_text_colors"] == {"rate": "#000000", "total": "#101010"}    # the texts left alone stay so
+        assert posted(page, lambda: page.click("#ov-color-reset"))["overlay_text_colors"] == {}
+        assert (colour("rate"), colour("total"), colour("hptext")) == ("#ffffff", "#f1d27c", "#e7ecea")
     finally:
         put_back(page, {"overlay_text_colors": {}})
 
@@ -221,7 +219,31 @@ def test_a_class_colour_palette_sets_all_nine_classes_and_default_puts_them_back
         saved = posted(page, lambda: box.locator("[data-apply-palette]").click())["combat_colors"]
         assert saved == {"enabled": True, "colors": colours()} and colours()["sorcerer"] == "#56b4e9"
         box.locator("[data-palette]").select_option("Default (class colours)")
-        assert posted(page, lambda: box.locator("[data-apply-palette]").click())["combat_colors"]["colors"] == defaults
+        # the default palette: every class its own colour again, here the review's, on the overlay its tints
+        assert posted(page, lambda: box.locator("[data-apply-palette]").click())["combat_colors"] == {"enabled": True, "colors": {}}
+        assert colours() == defaults
+    finally:
+        put_back(page, {"combat_colors": {}})
+
+
+def test_the_player_bars_colours_are_the_class_colours_shown_as_the_overlay_draws_them(app_page, app_url):
+    page = app_page
+    open_settings(page, app_url, "overlay")
+    bars, review = page.locator("#ov-class-colors"), page.locator("#class-colors")
+    colours = lambda box: dict(box.locator("[data-color]").evaluate_all("es => es.map(e => [e.dataset.color, e.value])"))
+    tints, own = colours(bars), colours(review)
+    assert len(tints) == 9 and tints["ranger"] == "#b9962a" and own["ranger"] == "#aad372"    # each as it is drawn there
+    choose = lambda cls, value: bars.locator(f'[data-color="{cls}"]').evaluate(
+        "(e, v) => { e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }", value)
+    try:
+        # class colours off, then one chosen: they are on again, and that class alone is kept, in both places
+        assert posted(page, lambda: bars.locator("[data-enable]").uncheck())["combat_colors"] == {"enabled": False, "colors": {}}
+        assert not review.locator("[data-enable]").is_checked()
+        saved = posted(page, lambda: choose("ranger", "#ff00aa"))["combat_colors"]
+        assert saved == {"enabled": True, "colors": {"ranger": "#ff00aa"}} and review.locator("[data-enable]").is_checked()
+        assert colours(bars) == {**tints, "ranger": "#ff00aa"} and colours(review) == {**own, "ranger": "#ff00aa"}
+        assert posted(page, lambda: bars.locator("[data-reset]").click())["combat_colors"] == {}
+        assert colours(bars) == tints and colours(review) == own
     finally:
         put_back(page, {"combat_colors": {}})
 

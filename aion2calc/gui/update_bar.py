@@ -187,8 +187,9 @@ def stylesheet() -> str:
     return f"""
         QFrame#updbar {{ border: 1px solid {c['line']}; border-radius: 8px; background: {theme.css('panel2')}; }}
         QFrame#updbar QLabel, QFrame#updbar QCheckBox {{ background: transparent; }}
-        QFrame#updbar QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #6b5523,
-            stop:1 #3f3215); border: 1px solid {theme.css('frame_hi')}; color: #fff3cf; border-radius: 4px;
+        QFrame#updbar QPushButton#primary {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+            stop:0 {theme.COLORS['primary_a']},
+            stop:1 {theme.COLORS['primary_b']}); border: 1px solid {theme.css('frame_hi')}; color: {theme.COLORS['primary_fg']}; border-radius: 4px;
             padding: 5px 12px; font-weight: 600; }}
         QLabel#updchip {{ background: rgba(233, 203, 128, 0.12); border: 1px solid {theme.css('frame')};
             border-radius: 10px; padding: 2px 10px; margin: 6px 10px 0 10px; }}
