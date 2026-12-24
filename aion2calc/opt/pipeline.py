@@ -918,7 +918,7 @@ class Optimizer:
         """Full-simulation local search on the pool's bonus levels after the integer program: place what the
         program left unspent (``spend_remaining_bonus``), then move one level from one skill to another, or place
         one, keeping the single move that gains most, round after round, until none does (it stopped after four
-        until 0.2.567, a Chanter's boss build 8 % short). Moves go between the skills whose level curves showed a
+        until 0.2.567, a Chanter's boss build 10 % short). Moves go between the skills whose level curves showed a
         gain."""
         pool = self.bonus_pool
         if not pool:

@@ -5,11 +5,11 @@ Each class is optimized on its own median global loadout with the highest skill,
 | Class | Optimized DPS | Typical top build DPS | Gain | KR share overlap | Skill / stigma / Daevanion points | Bonus levels (most on one skill) | Report |
 |---|---:|---:|---:|---:|---:|---:|---|
 | sorcerer | 60,396 | 38,090 | +58.6% | 75% | 383 / 188 / 417 | 50 (6) | [sorcerer](sorcerer/README.md) |
-| chanter | 46,706 | 34,529 | +35.3% | 40% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
-| templar | 45,352 | 41,159 | +10.2% | 64% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
+| chanter | 51,785 | 37,862 | +36.8% | 40% | 383 / 300 / 416 | 76 (13) | [chanter](chanter/README.md) |
+| templar | 45,746 | 41,419 | +10.4% | 64% | 383 / 300 / 416 | 70 (9) | [templar](templar/README.md) |
 | ranger | 43,193 | 37,371 | +15.6% | 71% | 383 / 276 / 415 | 59 (7) | [ranger](ranger/README.md) |
+| gladiator | 37,424 | 36,174 | +3.5% | 44% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
 | assassin | 35,893 | 32,925 | +9.0% | 69% | 383 / 268 / 438 | 52 (6) | [assassin](assassin/README.md) |
-| gladiator | 34,045 | 32,668 | +4.2% | 42% | 383 / 260 / 416 | 90 (14) | [gladiator](gladiator/README.md) |
 | cleric | 33,912 | 27,352 | +24.0% | 55% | 383 / 116 / 412 | 43 (5) | [cleric](cleric/README.md) |
 | spiritmaster | 27,340 | 19,606 | +39.4% | 43% | 347 / 50 / 305 | none reported | [spiritmaster](spiritmaster/README.md) |
 

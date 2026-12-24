@@ -3620,8 +3620,44 @@ minutes.
 | Spiritmaster | 27,096 | 27,243 | +0.5 % |
 
 The Sorcerer's keeps its build with a priority searched again, which wins back 2.4 %. The other classes' boss numbers are
-the same to the last digit, and every bundled PvP build scores half of what it did. The builds are still the ones searched
-with five slots.
+the same to the last digit, and every bundled PvP build scores half of what it did. The builds were still the ones
+searched with five slots until [0.2.567](#bundled-builds-searched-with-six-stigmas-02567).
+
+### Bundled builds searched with six stigmas (0.2.567)
+
+Every bundled build is searched again with the sixth slot, at the points and bonus skill levels it had
+(`tools/export_bundled_presets.py`). A search from the typical top build can end below the build it replaces (the
+Sorcerer's boss build came out 7.6 % under it), so the tool can now start from the bundled build (`--refine`), or only
+take a search's last steps from it (`--polish`). Each build below is the best of a search from the typical build, one from
+the best build so far, and polishing until a pass gained nothing.
+
+**The bonus levels were not all placed.** The levels gear rolls and arcana cards add are first spent on each skill's level
+curve, then moved on full simulations (`Optimizer.polish_bonus`). That step stopped after four single levels, whether it
+placed them or moved them. The Templar's PvP search left 28 of its 70 levels over and got four of them placed; a Chanter's
+moves each still gained 0.5 % when it stopped. Now what is left over is placed first, by the run of levels that gains most
+per level (`spend_remaining_bonus`), and the moves go on until none gains. The community comparison's search takes the same
+steps.
+
+| Class | Boss, before | Boss, now | | Stigmas | PvP, before | PvP, now | | Stigmas |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Assassin | 35,430 | 35,893 | +1.3 % | 6 | 9,658.7 | 9,678.4 | +0.2 % | 5 |
+| Chanter | 45,230 | 51,785 | +14.5 % | 5 | 19,162.5 | 20,671.9 | +7.9 % | 4 |
+| Cleric | 33,073 | 33,912 | +2.5 % | 4 | 8,148.8 | 8,148.8 | – | 5 |
+| Gladiator | 33,207 | 37,424 | +12.7 % | 4 | 13,208.3 | 14,955.0 | +13.2 % | 6 |
+| Ranger | 42,954 | 43,193 | +0.6 % | 4 | 9,243.2 | 9,539.7 | +3.2 % | 6 |
+| Sorcerer | 59,415 | 60,396 | +1.7 % | 4 | 12,120.0 | 12,120.0 | – | 4 |
+| Spiritmaster | 27,243 | 27,340 | +0.4 % | 4 | 25,066.5 | 25,153.1 | +0.3 % | 4 |
+| Templar | 44,002 | 45,746 | +4.0 % | 6 | 7,683.9 | 7,799.5 | +1.5 % | 5 |
+
+Four of the sixteen use the sixth slot. The others do more with their points in fewer stigmas at higher levels.
+
+**Read the Chanter's and the Gladiator's gains with care.** Most of them are bonus levels gathered on fewer skills: the
+Chanter's boss build has 13 on each of four skills and the Gladiator's 14 on each of four, where both had mostly 6. The
+allowance is the most levels any contributor reported in total and the most any reported on one skill, and the search may
+reach the second on several skills at once, which no report shows. The typical top build of the class comparison gets
+the same bonus levels, and gains with them (the Gladiator's reads 36,174, 31,939 before), so the lead over it is the fairer
+number: 3.5 % for the Gladiator (4.0 % before), 36.8 % for the Chanter (36.1 %). The Sorcerer's example
+(`results/sorcerer_l45`) is the class comparison's build again (63,316 when it was last copied, before the patch).
 
 ## Bosses above 100 million HP and Corroded Decontamination Facility's final boss (0.2.514)
 

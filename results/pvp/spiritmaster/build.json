@@ -1602,14 +1602,14 @@
   "iterations": 1,
   "calibration": "disabled",
   "selection": {
-   "method": "Weighted-objective refinement of the best earlier build; retain the better",
+   "method": "Weighted-objective refinement of the bundled build; retain the better",
    "candidates": [
     {
-     "objective": "earlier build",
-     "score": 25124.14792212067,
+     "objective": "bundled build",
+     "score": 25066.45582314511,
      "dps": {
-      "pvp": 24656.92041586562,
-      "pvp_burst": 25591.37542837572
+      "pvp": 24588.31967419702,
+      "pvp_burst": 25544.5919720932
      }
     },
     {
