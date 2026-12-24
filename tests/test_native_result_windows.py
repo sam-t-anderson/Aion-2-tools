@@ -193,7 +193,7 @@ def test_the_equipment_words(view, dressed):
     rolls = r.roll_rows(view)
     assert len(rolls) == 8 and rolls[0] == ("spiritforged spellbook", "Might › Critical Hit › MP")
     assert rolls[-1] == ("spiritforged guard", "Might › Accuracy") and r.roll_rows({"equipment": {"rolls": {}}}) == []
-    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "186.2") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
+    assert r.enchant_rows(view)[0] == ("Weapon (Spiritforged / Rupture)", "176.2") and r.enchant_rows(view)[-1] == ("Armor pieces", "0.0")
     ties = r.enchant_rows({"equipment": {"enchant": [{"slot": "S", "dps": x} for x in (0.25, 0.35, 2.675, -0.04, None)]}})
     assert [dps for _slot, dps in ties] == ["0.3", "0.3", "2.7", "-0.0", "—"]              # toFixed(1), halves up
     assert r.equipment_copy(view).split("\n")[:2] == ["Main hand: Spiritforged Spellbook +10", "Off-hand: Spiritforged Guard +9"]
@@ -300,7 +300,7 @@ def test_the_equipment_window(qapp, dressed):
         assert _near(QColor(tile.grab().toImage().pixel(1, tile.height() // 2)), colour, 20)
     # the doll, the rolls and enchant priority, the gear's stats
     for words in ("SORCERER", "Example · Testserver", "Combat Power 3,512", r.ROLLS_HEAD, r.ENCHANT_HEAD,
-                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>186.2</b> DPS / level",
+                  "<b>spiritforged spellbook</b>: Might › Critical Hit › MP", "Weapon (Spiritforged / Rupture) <b>176.2</b> DPS / level",
                   r.EQUIPMENT_GRID.upper()):
         assert words in texts
     _button(windows, "Copy as text").click()
@@ -341,9 +341,9 @@ def test_the_arcana_words(view, dressed):
     assert scales[2] == ["Punishment: Destruction +10, Destiny +10", "Protection: Justice +10, Life +10",
                          "Indomitability: Life +10, Destruction +10"]
     rows = r.arcana_roll_rows(view)
-    assert [row[0] for row in rows] == ["Parchment", "Mirror", "Chalice", "Compass", "Bell"]      # the best at +5 first
-    assert rows[0] == ["Parchment", "+1.5%", "+3.9%", "Wish of Concentration +1.2% / +1.8% · Firestorm +0.1% / +1.4% · "
-                       "Hellfire +0.4% / +0.7% · Blaze +0.1% / +0.3%"]
+    assert [row[0] for row in rows] == ["Mirror", "Parchment", "Scales", "Chalice", "Compass", "Bell"]      # the best at +5 first
+    assert rows[1] == ["Parchment", "+0.5%", "+1.3%", "Hellfire +0.3% / +0.7% · Blaze +0.1% / +0.3% · "
+                       "Firestorm +0.1% / +0.2% · Flame Arrow +0.1% / +0.1%"]
     # a slot worth less than nothing keeps the web page's own sign, a skill its own
     worse = r.arcana_roll_rows({"extras": {"arcana_rolls": {"mirror": {
         "expected_unique_0": -0.1, "expected_unique_5": 0.2, "skills": {"Robe of Earth": [-0.8, -0.4]}}}}})
@@ -393,8 +393,8 @@ def test_the_arcana_window(qapp, dressed):
     for words in (r.PICKS_HEAD, r.ROLLS_TABLE_HEAD, "TOTALS"):
         assert words in texts
     rolls = _shown(windows, QTableWidget)[0]
-    assert rolls.rowCount() == 5 and [rolls.horizontalHeaderItem(c).text() for c in range(4)] == r.ROLLS_COLUMNS
-    assert (rolls.item(0, 0).text(), rolls.item(3, 1).text()) == ("Parchment", "+0.3%")
+    assert rolls.rowCount() == 6 and [rolls.horizontalHeaderItem(c).text() for c in range(4)] == r.ROLLS_COLUMNS
+    assert (rolls.item(0, 0).text(), rolls.item(3, 1).text()) == ("Mirror", "+0.5%")
     assert _rgb(rolls.item(0, 0).foreground().color()) == _rgb(QColor(theme.COLORS["gold"]))
     _button(windows, "Copy as text").click()
     assert windows.copied == [r.arcana_copy(dressed)]
@@ -441,23 +441,23 @@ def test_the_hotbar_and_macro_words(view):
     assert [number for number, _slots in many] == ["1", "0"] and many[0][1][0]["binding"] == "12"     # the last row first
     slots = view["hotbar"]["slots"]
     assert [r.hotbar_note(s) for s in slots] == ["Hold to charge"] + [
-        f"Macro key: {n} skills, cast in order" for n in (3, 4, 2, 3)]
+        f"Macro key: {n} skills, cast in order" for n in (3, 3, 2, 4)]
     assert (r.hotbar_note({"manual": True}), r.hotbar_note({"stack": [{}]}), r.hotbar_note({})) == ("Manual", "Macro", "Macro")
     assert r.hotbar_tip(slots[0]) == "Hellfire (charge 3) — Manual; hold to charge" and r.hotbar_tip({"name": "X"}) == "X — Macro"
-    assert (r.hotbar_key(slots[1]), r.hotbar_level(slots[1]), r.hotbar_level({})) == ("2", "Lv 20", "Lv —")
+    assert (r.hotbar_key(slots[1]), r.hotbar_level(slots[1]), r.hotbar_level({})) == ("2", "Lv 12", "Lv —")
     assert r.hotbar_copy(view).split("\n") == [
-        "1: Hellfire (charge 3) (manual hold to charge)", "2: Fire Wall › Element Enhancement › Bittercold Wind (macro)",
-        "3: Frost › Winter's Shackles › Cold Storm › Wish of Concentration (macro)",
-        "4: Blaze › Firestorm (macro)",
-        "5: Delayed Explosion › Frost Burst › Flame Scattershot (macro)",
+        "1: Hellfire (charge 3) (manual hold to charge)", "2: Frost › Element Enhancement › Blaze (macro)",
+        "3: Winter's Shackles › Fire Wall › Cold Storm (macro)",
+        "4: Firestorm › Bittercold Wind (macro)",
+        "5: Frost Burst › Flame Scattershot › Wish of Concentration › Delayed Explosion (macro)",
         "Suggested macro key: Right-click"]
     assert r.hotbar_reserve(view).startswith("Reserve <span style='font-family: monospace;'>Right-click</span> for the macro")
     # the macro: each key once, the skills it holds, the manual skill, the estimate and the priority
     lines = r.macro_lines(view)
-    assert [s["binding"] for s in lines] == ["2", "3", "4", "5"] and [len(r.held(s)) for s in lines] == [3, 4, 2, 3]
+    assert [s["binding"] for s in lines] == ["2", "3", "4", "5"] and [len(r.held(s)) for s in lines] == [3, 3, 2, 4]
     twice = {"rotation": {"steps": [lines[0], lines[0], {"binding": "Assign key", "key": "a"}, {"binding": "Assign key", "key": "b"},
                                     {"binding": "Assign key", "key": "a"}]}}
-    assert [s.get("key") or s["binding"] for s in r.macro_lines(twice)] == ["fire_wall", "a", "b"]
+    assert [s.get("key") or s["binding"] for s in r.macro_lines(twice)] == ["frost", "a", "b"]
     assert r.held({"stack": []}) == [] and r.held({"name": "One"}) == [{"name": "One"}]          # an empty stack holds none
     assert r.chain_note({"chain_of": "Blaze"}) == "Blaze’s chain: press Blaze again while the chain is open"
     assert [r.cast_note(i, n) for i, n in ((0, 1), (0, 4), (2, 4))] == [
@@ -466,25 +466,25 @@ def test_the_hotbar_and_macro_words(view):
     assert r.manual_words(hellfire) == "Hold this skill’s key to charge level 3, then release. Never add it as a macro tap."
     assert r.manual_words({"charged": True}) == "Hold this skill’s key to charge, then release. Never add it as a macro tap."
     assert r.manual_words({"condition": "at 60% MP"}) == "Press manually when ready. Use at 60% MP."
-    assert r.macro_estimate(view) == ("Estimated macro + manual execution: 97.2% of the ideal priority rotation. This assumes "
+    assert r.macro_estimate(view) == ("Estimated macro + manual execution: 93.8% of the ideal priority rotation. This assumes "
                                       "you use the manual skills, including their charges.")
     shares = [r.macro_estimate({"macro": m}).split(": ")[1].split(" of")[0] for m in (
         {"dps_macro": 5, "dps_priority": 0}, {"dps_macro": 0, "dps_priority": 0}, {"dps_macro": None, "dps_priority": 4},
         {"dps_priority": 4}, {"dps_macro": -1, "dps_priority": 0})]
     assert shares == ["Infinity%", "—", "0.0%", "—", "-Infinity%"]                                 # as JavaScript divides
     assert r.macro_estimate({"macro": {"needs_refresh": True}}) == r.REFRESH
-    assert r.priority_items(view)[8] == ("Bittercold Wind", []) and len(r.priority_items(view)) == 14
-    # an entry with a condition, as the optimizer writes one, has its words (the example has none since 0.2.541)
+    assert r.priority_items(view)[9] == ("Bittercold Wind", []) and len(r.priority_items(view)) == 14
+    assert r.priority_items(view)[3] == ("Winter's Shackles", ["with Element Enhancement timing"])     # the example's one
     timed = {**view, "rotation": {**view["rotation"], "priority": [
         dict(p, condition="with Delayed Explosion timing") if p["name"] == "Bittercold Wind" else p
         for p in view["rotation"]["priority"]]}}
-    assert r.priority_items(timed)[8] == ("Bittercold Wind", ["with Delayed Explosion timing"])
+    assert r.priority_items(timed)[9] == ("Bittercold Wind", ["with Delayed Explosion timing"])
     assert r.priority_items({"rotation": {"priority": [{"name": "C", "chain_of": "B", "condition": "x"}]}}) == [("C", ["B’s chain", "x"])]
     assert r.macro_copy(view).split("\n") == [
-        "1. hotbar key 2: Fire Wall > Element Enhancement > Bittercold Wind; delay 10 ms",
-        "2. hotbar key 3: Frost > Winter's Shackles > Cold Storm > Wish of Concentration; delay 10 ms",
-        "3. hotbar key 4: Blaze > Firestorm; delay 10 ms",
-        "4. hotbar key 5: Delayed Explosion > Frost Burst > Flame Scattershot; delay 10 ms",
+        "1. hotbar key 2: Frost > Element Enhancement > Blaze; delay 10 ms",
+        "2. hotbar key 3: Winter's Shackles > Fire Wall > Cold Storm; delay 10 ms",
+        "3. hotbar key 4: Firestorm > Bittercold Wind; delay 10 ms",
+        "4. hotbar key 5: Frost Burst > Flame Scattershot > Wish of Concentration > Delayed Explosion; delay 10 ms",
         "Manual: Hellfire (charge 3) (1; hold to charge)"]
     assert r.macro_instructions(view)[3].endswith("(suggested: <span style='font-family: monospace;'>Right-click</span>).")
     assert r.has_macro(view) and not r.has_macro({"macro": {}}) and r.has_macro({"macro": {}, "rotation": {}})
@@ -499,12 +499,12 @@ def test_the_hotbar_window(qapp, view):
     assert slots[0].toolTip() == "Hellfire (charge 3) — Manual; hold to charge"
     assert [l.text() for l in _shown(slots[0], QLabel)] == ["Hold to charge"] and _shown(slots[6], QLabel)[0].text() == "+"
     icons = [s.findChildren(w.HotbarIcon)[0] for s in slots[:5]]
-    assert [(i.key, i.level, i.width()) for i in icons] == [("1", "Lv 20", 58), ("2", "Lv 20", 58), ("3", "Lv 12", 58),
-                                                          ("4", "Lv 20", 58), ("5", "Lv 10", 58)]
+    assert [(i.key, i.level, i.width()) for i in icons] == [("1", "Lv 20", 58), ("2", "Lv 12", 58), ("3", "Lv 20", 58),
+                                                          ("4", "Lv 20", 58), ("5", "Lv 13", 58)]
     settle(lambda: all(i.pixmap is not None for i in icons))
     assert len({s.width() for s in slots}) == 1                                    # twelve columns alike
     name = slots[4].findChildren(w.AnywhereText)[0]
-    assert name.text == "Delayed Explosion › Frost Burst › Flame Scattershot"
+    assert name.text == "Frost Burst › Flame Scattershot › Wish of Concentration › Delayed Explosion"
     assert name.heightForWidth(40) > name.heightForWidth(400)                     # a word wider than the line breaks
     scroller = _shown(windows, w.Across)[0]
     settle(lambda: scroller.height() > 100)
@@ -516,8 +516,7 @@ def test_the_hotbar_window(qapp, view):
 
 
 def test_the_macro_window(qapp, view):
-    # one priority entry with a condition, as the optimizer writes one, for its words in the list (the example has none
-    # since 0.2.541)
+    # another priority entry with a condition, as the optimizer writes one, for its words in the list
     view = {**view, "rotation": {**view["rotation"], "priority": [
         dict(p, condition="when MP is at least 60%") if p["name"] == "Flame Arrow" else p
         for p in view["rotation"]["priority"]]}}

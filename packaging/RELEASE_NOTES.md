@@ -1,3 +1,24 @@
+## Better bundled builds, searched with six stigmas (0.2.567)
+
+**The builds the planner offers before you import a character have been searched again with the 23 December patch's six stigma slots.** 14 of the 16 got better.
+
+| Class | Boss | PvP |
+|---|---:|---:|
+| Assassin | +1.3% | +0.2% |
+| Chanter | +14.5% | +7.9% |
+| Cleric | +2.5% | no change |
+| Gladiator | +12.7% | +13.2% |
+| Ranger | +0.6% | +3.2% |
+| Sorcerer | +1.7% | no change |
+| Spiritmaster | +0.4% | +0.3% |
+| Templar | +4.0% | +1.5% |
+
+- **Six stigmas aren't always best.** Only the Assassin's and Templar's boss builds and the Gladiator's and Ranger's PvP builds use all six. The others do more damage with their points in four or five.
+- **Bonus skill levels are used fully.** The search stopped placing and moving the levels from gear rolls and arcana cards after four steps, so some builds left levels unspent or on the wrong skills. The community comparison's search has the same fix.
+- **The Chanter's and Gladiator's gains are on the optimistic side.** Most of them come from putting 13 or 14 bonus levels, the most any player has reported on one skill, on several skills at once. The typical build they're compared with gets the same levels, so the lead over it hardly changed: 3.5% for the Gladiator's boss build and 36.8% for the Chanter's.
+
+An imported character's own optimization isn't affected: it uses the bonus levels your gear really has.
+
 ## The overlay's bars take the colors you choose (0.2.566)
 
 **The meter overlay now draws each class in the color you chose for it.** The native overlay, the default since 0.2.426, ignored the class colors in Settings, so its bars kept their built-in colors whatever you picked. Its bars, emblem rings, class-colored names, player panel and graphs now follow your choice, within a few seconds while the overlay is open.

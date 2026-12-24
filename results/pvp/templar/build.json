@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 7264.410522903496,
-  "pvp_burst": 8103.400849038751
+  "pvp": 7373.592503506647,
+  "pvp_burst": 8225.353359591736
  },
- "score": 7683.905685971124,
+ "score": 7799.472931549191,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.15",
@@ -201,10 +201,10 @@
    "Punishment": 10,
    "Punishing Benediction": 10,
    "Impact Hit": 10,
-   "Poach": 5,
-   "Defiance": 10,
+   "Poach": 7,
+   "Defiance": 4,
    "Debilitating Smash": 10,
-   "Flash Rampage": 10,
+   "Flash Rampage": 8,
    "Warding Strike": 10,
    "Shield Rush": 10,
    "Enhance Health": 10,
@@ -214,33 +214,42 @@
    "Insulting Roar": 10,
    "Fury": 10,
    "Survival Willpower": 10,
-   "Block Pain": 10
+   "Block Pain": 10,
+   "Shield Smite": 10,
+   "Pummel": 2
   },
   "stigmas": {
-   "Empyrean Lord's Punishment": 20,
    "Battlefield Banner": 20,
-   "Shield of Protection": 17,
+   "Shield of Protection": 20,
+   "Executing Blade": 20,
    "Comrade in Arms": 16,
-   "Armor of Balance": 17
+   "Armor of Balance": 10
   },
   "specs": {
    "Vicious Strike": [],
    "Pummel": [],
    "Poach": [
-    "Moves to the target if target has Incapacitated Immunity"
+    "Moves to the target if target has Incapacitated Immunity",
+    "-20% Status Effect Resist for 5s on hit"
    ],
-   "Shield Smite": [],
+   "Shield Smite": [
+    "+1s Stun duration",
+    "Removes MP Cost and restores 200 MP on hit",
+    "50% chance to trigger [Debilitating Smash] on hit"
+   ],
    "Judgment": [
     "Absorbs 100, 100% HP",
     "Deals extra damage on attacking a target afflicted with Impact-type status",
     "+30% skill Critical Hit"
    ],
    "Debilitating Smash": [
-    "30% chance to inflict Stun for 3s"
+    "30% chance to inflict Stun for 3s",
+    "+3s Debilitate duration",
+    "Ignores Block and Evasion and lands as Multi-Hit"
    ],
    "Warding Strike": [
-    "+100 Block during Warding",
-    "Heal over Time during Warding"
+    "-5s cooldown",
+    "+100 Block during Warding"
    ],
    "Shield Rush": [
     "Restores 300 Stamina on hit",
@@ -257,13 +266,9 @@
     "Ignores Block and Evasion and lands as a Critical Hit"
    ],
    "Flash Rampage": [
-    "Absorbs 500, 500% HP",
-    "Restores 120 MP on hit"
+    "Absorbs 500, 500% HP"
    ],
-   "Defiance": [
-    "Adds [Capture] Chain Skill",
-    "Restores 1,000 Stamina on using [Defiance]"
-   ]
+   "Defiance": []
   },
   "daevanion_nodes": [
    210033,
@@ -427,7 +432,6 @@
    220189,
    220190,
    220191,
-   220192,
    230033,
    230039,
    230040,
@@ -484,35 +488,36 @@
    230191,
    230192,
    230193,
+   240017,
    240018,
    240019,
    240022,
    240023,
-   240024,
+   240032,
    240034,
+   240035,
+   240036,
    240037,
    240039,
    240040,
    240041,
-   240042,
    240044,
    240047,
-   240049,
    240052,
+   240053,
+   240054,
    240057,
    240059,
-   240062,
-   240063,
-   240064,
-   240065,
    240066,
    240067,
+   240069,
+   240070,
    240071,
    240072,
    240073,
    240074,
-   240079,
    240081,
+   240085,
    240093,
    240094,
    240095,
@@ -562,31 +567,36 @@
    240209
   ],
   "sp_spent": 383,
-  "stigma_spent": 295,
+  "stigma_spent": 283,
   "daevanion_cost": 416,
   "bonus": {
-   "Punishment": 6,
+   "Punishment": 9,
+   "Shield Smite": 9,
+   "Poach": 4,
    "Judgment": 9,
-   "Annihilate": 8,
-   "Punishing Benediction": 6,
+   "Debilitating Smash": 9,
+   "Annihilate": 9,
+   "Warding Strike": 2,
+   "Shield Rush": 1,
+   "Punishing Benediction": 9,
    "Impact Hit": 9
   },
   "effective_levels": {
    "Vicious Strike": 3,
    "Pummel": 4,
-   "Poach": 8,
-   "Shield Smite": 3,
+   "Poach": 14,
+   "Shield Smite": 21,
    "Judgment": 23,
-   "Flash Rampage": 12,
-   "Debilitating Smash": 11,
-   "Warding Strike": 12,
-   "Shield Rush": 13,
-   "Annihilate": 22,
-   "Punishment": 20,
-   "Defiance": 13,
+   "Flash Rampage": 9,
+   "Debilitating Smash": 20,
+   "Warding Strike": 14,
+   "Shield Rush": 15,
+   "Annihilate": 23,
+   "Punishment": 23,
+   "Defiance": 7,
    "Enhance Health": 12,
-   "Warding Shield": 14,
-   "Punishing Benediction": 20,
+   "Warding Shield": 13,
+   "Punishing Benediction": 23,
    "Ironclad Defense": 13,
    "Guarding Seal": 13,
    "Impact Hit": 23,
@@ -594,13 +604,71 @@
    "Fury": 11,
    "Survival Willpower": 13,
    "Block Pain": 12,
-   "Empyrean Lord's Punishment": 20,
    "Battlefield Banner": 20,
-   "Shield of Protection": 17,
+   "Shield of Protection": 20,
+   "Executing Blade": 20,
    "Comrade in Arms": 16,
-   "Armor of Balance": 17
+   "Armor of Balance": 10
   },
   "specialties": [
+   {
+    "id": 12300000,
+    "skill": "Annihilate",
+    "kind": "active",
+    "level": 23,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 12300010,
+      "number": 1,
+      "text": "+50% Multi-Hit Chance on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12300020,
+      "number": 2,
+      "text": "+20% Knockdown Chance",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 12300030,
+      "number": 3,
+      "text": "+100% damage to targets with Incapacitated Immunity",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12300040,
+      "number": 4,
+      "text": "-10s cooldown",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12300050,
+      "number": 5,
+      "text": "Changes to AoE skill",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
    {
     "id": 12240000,
     "skill": "Judgment",
@@ -660,68 +728,10 @@
     "free": 0
    },
    {
-    "id": 12300000,
-    "skill": "Annihilate",
-    "kind": "active",
-    "level": 22,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 12300010,
-      "number": 1,
-      "text": "+50% Multi-Hit Chance on hit",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12300020,
-      "number": 2,
-      "text": "+20% Knockdown Chance",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 12300030,
-      "number": 3,
-      "text": "+100% damage to targets with Incapacitated Immunity",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12300040,
-      "number": 4,
-      "text": "-10s cooldown",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12300050,
-      "number": 5,
-      "text": "Changes to AoE skill",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
     "id": 12090000,
     "skill": "Punishment",
     "kind": "active",
-    "level": 20,
+    "level": 23,
     "slots": 3,
     "automatic": false,
     "effects": [
@@ -776,68 +786,126 @@
     "free": 0
    },
    {
-    "id": 12260000,
-    "skill": "Defiance",
+    "id": 12100000,
+    "skill": "Shield Smite",
     "kind": "active",
-    "level": 13,
-    "slots": 2,
+    "level": 21,
+    "slots": 3,
     "automatic": false,
     "effects": [
      {
-      "id": 12260010,
+      "id": 12100010,
       "number": 1,
-      "text": "Adds [Capture] Chain Skill",
+      "text": "+1s Stun duration",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12260020,
+      "id": 12100020,
       "number": 2,
-      "text": "Restores 1,000 Stamina on using [Defiance]",
+      "text": "Removes MP Cost and restores 200 MP on hit",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12260030,
+      "id": 12100030,
       "number": 3,
-      "text": "Restores 20% HP on using [Defiance]",
+      "text": "50% chance to trigger [Debilitating Smash] on hit",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
-      "id": 12260040,
+      "id": 12100040,
       "number": 4,
-      "text": "+2s Tenacity duration",
+      "text": "+20% Stun Chance",
       "unlock": 12,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 12260050,
+      "id": 12100050,
       "number": 5,
-      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
+      "text": "AoE Stun",
       "unlock": 16,
-      "available": false,
+      "available": true,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": 16,
-    "next_slot_level": 20,
+    "next_effect_level": null,
+    "next_slot_level": null,
+    "free": 0
+   },
+   {
+    "id": 12270000,
+    "skill": "Debilitating Smash",
+    "kind": "active",
+    "level": 20,
+    "slots": 3,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 12270010,
+      "number": 1,
+      "text": "30% chance to inflict Stun for 3s",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12270020,
+      "number": 2,
+      "text": "+3s Debilitate duration",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12270030,
+      "number": 3,
+      "text": "-75% Incoming Heal and HP Potion Recovery and -37.5% HP absorption during Debilitate",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 12270040,
+      "number": 4,
+      "text": "Ignores Block and Evasion and lands as Multi-Hit",
+      "unlock": 12,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12270050,
+      "number": 5,
+      "text": "25% chance to reset cooldown on Block",
+      "unlock": 16,
+      "available": true,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": null,
+    "next_slot_level": null,
     "free": 0
    },
    {
     "id": 12430000,
     "skill": "Shield Rush",
     "kind": "active",
-    "level": 13,
+    "level": 15,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -892,53 +960,53 @@
     "free": 0
    },
    {
-    "id": 12340000,
-    "skill": "Flash Rampage",
+    "id": 12130000,
+    "skill": "Poach",
     "kind": "active",
-    "level": 12,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 12340010,
+      "id": 12130010,
       "number": 1,
-      "text": "Absorbs 500, 500% HP",
+      "text": "Moves to the target if target has Incapacitated Immunity",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12340020,
+      "id": 12130020,
       "number": 2,
-      "text": "Restores 120 MP on hit",
+      "text": "-20% Status Effect Resist for 5s on hit",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12340030,
+      "id": 12130030,
       "number": 3,
-      "text": "Changes to mobile skill",
+      "text": "Resets cooldown on defeating an enemy",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 12340040,
+      "id": 12130040,
       "number": 4,
-      "text": "Multi-Hit on hit",
+      "text": "10% Max HP Protective Shield",
       "unlock": 12,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 12340050,
+      "id": 12130050,
       "number": 5,
-      "text": "-0.5s Mastery skill cooldowns on hit",
+      "text": "50% chance to Stun for 3s",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -953,7 +1021,7 @@
     "id": 12350000,
     "skill": "Warding Strike",
     "kind": "active",
-    "level": 12,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -963,7 +1031,7 @@
       "text": "-5s cooldown",
       "unlock": 8,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
@@ -981,7 +1049,7 @@
       "text": "Heal over Time during Warding",
       "unlock": 8,
       "available": true,
-      "selected": true,
+      "selected": false,
       "free": false
      },
      {
@@ -1008,53 +1076,53 @@
     "free": 0
    },
    {
-    "id": 12270000,
-    "skill": "Debilitating Smash",
+    "id": 12340000,
+    "skill": "Flash Rampage",
     "kind": "active",
-    "level": 11,
+    "level": 9,
     "slots": 1,
     "automatic": false,
     "effects": [
      {
-      "id": 12270010,
+      "id": 12340010,
       "number": 1,
-      "text": "30% chance to inflict Stun for 3s",
+      "text": "Absorbs 500, 500% HP",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12270020,
+      "id": 12340020,
       "number": 2,
-      "text": "+3s Debilitate duration",
+      "text": "Restores 120 MP on hit",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 12270030,
+      "id": 12340030,
       "number": 3,
-      "text": "-75% Incoming Heal and HP Potion Recovery and -37.5% HP absorption during Debilitate",
+      "text": "Changes to mobile skill",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 12270040,
+      "id": 12340040,
       "number": 4,
-      "text": "Ignores Block and Evasion and lands as Multi-Hit",
+      "text": "Multi-Hit on hit",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 12270050,
+      "id": 12340050,
       "number": 5,
-      "text": "25% chance to reset cooldown on Block",
+      "text": "-0.5s Mastery skill cooldowns on hit",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1066,61 +1134,61 @@
     "free": 0
    },
    {
-    "id": 12130000,
-    "skill": "Poach",
+    "id": 12260000,
+    "skill": "Defiance",
     "kind": "active",
-    "level": 8,
-    "slots": 1,
+    "level": 7,
+    "slots": 0,
     "automatic": false,
     "effects": [
      {
-      "id": 12130010,
+      "id": 12260010,
       "number": 1,
-      "text": "Moves to the target if target has Incapacitated Immunity",
+      "text": "Adds [Capture] Chain Skill",
       "unlock": 8,
-      "available": true,
-      "selected": true,
+      "available": false,
+      "selected": false,
       "free": false
      },
      {
-      "id": 12130020,
+      "id": 12260020,
       "number": 2,
-      "text": "-20% Status Effect Resist for 5s on hit",
+      "text": "Restores 1,000 Stamina on using [Defiance]",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 12130030,
+      "id": 12260030,
       "number": 3,
-      "text": "Resets cooldown on defeating an enemy",
+      "text": "Restores 20% HP on using [Defiance]",
       "unlock": 8,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 12130040,
+      "id": 12260040,
       "number": 4,
-      "text": "10% Max HP Protective Shield",
+      "text": "+2s Tenacity duration",
       "unlock": 12,
       "available": false,
       "selected": false,
       "free": false
      },
      {
-      "id": 12130050,
+      "id": 12260050,
       "number": 5,
-      "text": "50% chance to Stun for 3s",
+      "text": "+50% PvE Damage Tolerance and +25% PvP Damage Tolerance for Tenacity duration",
       "unlock": 16,
       "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": 12,
-    "next_slot_level": 12,
+    "next_effect_level": 8,
+    "next_slot_level": 8,
     "free": 0
    },
    {
@@ -1171,64 +1239,6 @@
       "id": 12040050,
       "number": 5,
       "text": "Extra damage on landing [Punishing Strike]",
-      "unlock": 16,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 8,
-    "next_slot_level": 8,
-    "free": 0
-   },
-   {
-    "id": 12100000,
-    "skill": "Shield Smite",
-    "kind": "active",
-    "level": 3,
-    "slots": 0,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 12100010,
-      "number": 1,
-      "text": "+1s Stun duration",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 12100020,
-      "number": 2,
-      "text": "Removes MP Cost and restores 200 MP on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 12100030,
-      "number": 3,
-      "text": "50% chance to trigger [Debilitating Smash] on hit",
-      "unlock": 8,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 12100040,
-      "number": 4,
-      "text": "+20% Stun Chance",
-      "unlock": 12,
-      "available": false,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 12100050,
-      "number": 5,
-      "text": "AoE Stun",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1347,44 +1357,44 @@
     "free": 0
    },
    {
-    "id": 12310000,
-    "skill": "Empyrean Lord's Punishment",
+    "id": 12410000,
+    "skill": "Executing Blade",
     "kind": "stigma",
     "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
      {
-      "id": 12310010,
+      "id": 12410010,
       "number": 1,
-      "text": "Up to +20% damage when less targets hit",
+      "text": "-15s cooldown",
       "unlock": 5,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12310020,
+      "id": 12410020,
       "number": 2,
-      "text": "+50 Stagger Gauge Damage",
+      "text": "Inflict Exposed for 5s on hit",
       "unlock": 10,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12310030,
+      "id": 12410030,
       "number": 3,
-      "text": "+10% PvE Damage Boost and +5% PvP Damage Boost for 10s on hit",
+      "text": "Critical Hit on hit",
       "unlock": 15,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 12310040,
+      "id": 12410040,
       "number": 4,
-      "text": "+25% Stun Chance",
+      "text": "+30% damage on attacking a target afflicted with Impact-type status",
       "unlock": 20,
       "available": true,
       "selected": true,
@@ -1396,59 +1406,10 @@
     "free": 0
    },
    {
-    "id": 12200000,
-    "skill": "Armor of Balance",
-    "kind": "stigma",
-    "level": 17,
-    "slots": null,
-    "automatic": true,
-    "effects": [
-     {
-      "id": 12200010,
-      "number": 1,
-      "text": "+20% Ailment-type, Mental-type Resist for the duration",
-      "unlock": 5,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12200020,
-      "number": 2,
-      "text": "+20% Move Speed for the duration",
-      "unlock": 10,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12200030,
-      "number": 3,
-      "text": "x1.5 [Warding Shield] effect for the duration",
-      "unlock": 15,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 12200040,
-      "number": 4,
-      "text": "+50% additional Impact-type Resist",
-      "unlock": 20,
-      "available": false,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": 20,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
     "id": 12110000,
     "skill": "Shield of Protection",
     "kind": "stigma",
-    "level": 17,
+    "level": 20,
     "slots": null,
     "automatic": true,
     "effects": [
@@ -1484,12 +1445,12 @@
       "number": 4,
       "text": "+1 consecutive use",
       "unlock": 20,
-      "available": false,
-      "selected": false,
+      "available": true,
+      "selected": true,
       "free": false
      }
     ],
-    "next_effect_level": 20,
+    "next_effect_level": null,
     "next_slot_level": null,
     "free": 0
    },
@@ -1541,6 +1502,55 @@
     "next_effect_level": 20,
     "next_slot_level": null,
     "free": 0
+   },
+   {
+    "id": 12200000,
+    "skill": "Armor of Balance",
+    "kind": "stigma",
+    "level": 10,
+    "slots": null,
+    "automatic": true,
+    "effects": [
+     {
+      "id": 12200010,
+      "number": 1,
+      "text": "+20% Ailment-type, Mental-type Resist for the duration",
+      "unlock": 5,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12200020,
+      "number": 2,
+      "text": "+20% Move Speed for the duration",
+      "unlock": 10,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 12200030,
+      "number": 3,
+      "text": "x1.5 [Warding Shield] effect for the duration",
+      "unlock": 15,
+      "available": false,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 12200040,
+      "number": 4,
+      "text": "+50% additional Impact-type Resist",
+      "unlock": 20,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 15,
+    "next_slot_level": null,
+    "free": 0
    }
   ]
  },
@@ -1548,15 +1558,15 @@
   "battlefield_banner",
   "punishment",
   "annihilate",
-  "empyrean_lord_s_punishment",
+  "executing_blade",
   "judgment"
  ],
  "shares": {
-  "Judgment": 0.697209467603652,
-  "Annihilate": 0.15929497147410762,
-  "Punishment": 0.0907052047440953,
-  "Punishing Benediction": 0.04313389380665253,
-  "Empyrean Lord's Punishment": 0.009656462371494565
+  "Judgment": 0.6675245020850575,
+  "Annihilate": 0.15769719899414134,
+  "Punishment": 0.0932375273539466,
+  "Punishing Benediction": 0.04309993059468116,
+  "Executing Blade": 0.038440840972175816
  },
  "opener": [
   [
@@ -1573,7 +1583,7 @@
   ],
   [
    2.4,
-   "empyrean_lord_s_punishment"
+   "executing_blade"
   ],
   [
    3.31,
@@ -1735,34 +1745,25 @@
  },
  "candidate_generation": {
   "objective": "weighted",
-  "iterations": 1,
+  "iterations": 0,
   "calibration": "disabled",
-  "search_revision": 2,
   "selection": {
-   "method": "Two scenario seeds followed by direct weighted-objective refinement; retain the best evaluated candidate",
+   "method": "Weighted-objective refinement of the bundled build; retain the better",
    "candidates": [
     {
-     "objective": "pvp",
-     "score": 15020.958793013086,
+     "objective": "bundled build",
+     "score": 7683.905685971124,
      "dps": {
-      "pvp": 14468.713836591101,
-      "pvp_burst": 15573.20374943507
-     }
-    },
-    {
-     "objective": "pvp_burst",
-     "score": 12545.037656292716,
-     "dps": {
-      "pvp": 8948.04580343646,
-      "pvp_burst": 16142.029509148973
+      "pvp": 7264.410522903496,
+      "pvp_burst": 8103.400849038751
      }
     },
     {
      "objective": "weighted",
-     "score": 15375.688880219881,
+     "score": 7799.472931549191,
      "dps": {
-      "pvp": 14535.52279871812,
-      "pvp_burst": 16215.854961721643
+      "pvp": 7373.592503506647,
+      "pvp_burst": 8225.353359591736
      }
     }
    ]

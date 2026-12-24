@@ -158,10 +158,10 @@
  },
  "daevanion_budget": 416,
  "dps": {
-  "pvp": 17379.836110782006,
-  "pvp_burst": 20945.084148468217
+  "pvp": 18814.65818161572,
+  "pvp_burst": 22529.130420026988
  },
- "score": 19162.460129625113,
+ "score": 20671.894300821354,
  "scoring_policy": {
   "version": 2,
   "model": "0.3.15",
@@ -239,7 +239,6 @@
    ],
    "Impactful Crush": [
     "Changes to AoE damage",
-    "+1s [Impactful Crush] Stun duration",
     "+30% Skill Speed"
    ],
    "Dark Crush": [
@@ -559,43 +558,38 @@
   "stigma_spent": 300,
   "daevanion_cost": 416,
   "bonus": {
-   "Onslaught": 7,
-   "Incandescent Blow": 2,
-   "Impactful Crush": 6,
-   "Wave Blow": 5,
+   "Onslaught": 13,
    "Rushing Smash": 6,
-   "Dark Crush": 6,
+   "Dark Crush": 7,
    "Heat Wave Blow": 6,
-   "Tremor Crush": 1,
    "Spinning Strike": 6,
    "Inspiring Spell": 13,
-   "Attack Preparation": 6,
-   "Impact Hit": 6,
-   "Wind's Promise": 6
+   "Impact Hit": 12,
+   "Wind's Promise": 13
   },
   "effective_levels": {
-   "Onslaught": 21,
-   "Incandescent Blow": 16,
+   "Onslaught": 27,
+   "Incandescent Blow": 14,
    "Rushing Smash": 20,
-   "Impactful Crush": 20,
-   "Dark Crush": 20,
+   "Impactful Crush": 14,
+   "Dark Crush": 21,
    "Gust Rampage": 2,
    "Heat Wave Blow": 20,
    "Recuperation": 1,
-   "Tremor Crush": 15,
-   "Wave Blow": 19,
+   "Tremor Crush": 14,
+   "Wave Blow": 14,
    "Spinning Strike": 20,
    "Defiance": 3,
    "Blessing of Life": 5,
    "Crossguard": 13,
    "Protection Circle": 11,
    "Inspiring Spell": 27,
-   "Attack Preparation": 20,
-   "Impact Hit": 20,
+   "Attack Preparation": 14,
+   "Impact Hit": 26,
    "Raging Spell": 12,
    "Earth's Promise": 12,
    "Survival Willpower": 11,
-   "Wind's Promise": 20,
+   "Wind's Promise": 27,
    "Guardian Blessing": 20,
    "Undefeated Mantra": 20,
    "Tempest's Call": 20,
@@ -606,7 +600,7 @@
     "id": 18010000,
     "skill": "Onslaught",
     "kind": "active",
-    "level": 21,
+    "level": 27,
     "slots": 3,
     "automatic": false,
     "effects": [
@@ -664,7 +658,7 @@
     "id": 18100000,
     "skill": "Dark Crush",
     "kind": "active",
-    "level": 20,
+    "level": 21,
     "slots": 3,
     "automatic": false,
     "effects": [
@@ -766,64 +760,6 @@
       "id": 18150050,
       "number": 5,
       "text": "25% chance to reset [Heat Wave Blow] cooldown on Block",
-      "unlock": 16,
-      "available": true,
-      "selected": false,
-      "free": false
-     }
-    ],
-    "next_effect_level": null,
-    "next_slot_level": null,
-    "free": 0
-   },
-   {
-    "id": 18060000,
-    "skill": "Impactful Crush",
-    "kind": "active",
-    "level": 20,
-    "slots": 3,
-    "automatic": false,
-    "effects": [
-     {
-      "id": 18060010,
-      "number": 1,
-      "text": "Changes to AoE damage",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060020,
-      "number": 2,
-      "text": "+1s [Impactful Crush] Stun duration",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060030,
-      "number": 3,
-      "text": "Changes to mobile skill",
-      "unlock": 8,
-      "available": true,
-      "selected": false,
-      "free": false
-     },
-     {
-      "id": 18060040,
-      "number": 4,
-      "text": "+30% Skill Speed",
-      "unlock": 12,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18060050,
-      "number": 5,
-      "text": "+20% [Impactful Crush] Stun Chance",
       "unlock": 16,
       "available": true,
       "selected": false,
@@ -951,60 +887,60 @@
     "free": 0
    },
    {
-    "id": 18080000,
-    "skill": "Wave Blow",
+    "id": 18060000,
+    "skill": "Impactful Crush",
     "kind": "active",
-    "level": 19,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
      {
-      "id": 18080010,
+      "id": 18060010,
       "number": 1,
-      "text": "Multi-Hit on hit",
+      "text": "Changes to AoE damage",
       "unlock": 8,
       "available": true,
       "selected": true,
       "free": false
      },
      {
-      "id": 18080020,
+      "id": 18060020,
       "number": 2,
-      "text": "+6m Range",
-      "unlock": 8,
-      "available": true,
-      "selected": true,
-      "free": false
-     },
-     {
-      "id": 18080030,
-      "number": 3,
-      "text": "+1s Knockdown duration",
+      "text": "+1s [Impactful Crush] Stun duration",
       "unlock": 8,
       "available": true,
       "selected": false,
       "free": false
      },
      {
-      "id": 18080040,
+      "id": 18060030,
+      "number": 3,
+      "text": "Changes to mobile skill",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18060040,
       "number": 4,
-      "text": "-15% target's PvE Damage Boost and -7.5% PvP Damage Boost for 10s",
+      "text": "+30% Skill Speed",
       "unlock": 12,
       "available": true,
-      "selected": false,
+      "selected": true,
       "free": false
      },
      {
-      "id": 18080050,
+      "id": 18060050,
       "number": 5,
-      "text": "-5s cooldown",
+      "text": "+20% [Impactful Crush] Stun Chance",
       "unlock": 16,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": null,
+    "next_effect_level": 16,
     "next_slot_level": 20,
     "free": 0
    },
@@ -1012,7 +948,7 @@
     "id": 18040000,
     "skill": "Incandescent Blow",
     "kind": "active",
-    "level": 16,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -1057,12 +993,12 @@
       "number": 5,
       "text": "Multi-Hit on hit",
       "unlock": 16,
-      "available": true,
+      "available": false,
       "selected": false,
       "free": false
      }
     ],
-    "next_effect_level": null,
+    "next_effect_level": 16,
     "next_slot_level": 20,
     "free": 0
    },
@@ -1070,7 +1006,7 @@
     "id": 18210000,
     "skill": "Tremor Crush",
     "kind": "active",
-    "level": 15,
+    "level": 14,
     "slots": 2,
     "automatic": false,
     "effects": [
@@ -1114,6 +1050,64 @@
       "id": 18210050,
       "number": 5,
       "text": "+25% [Tremor Crush] Stun Chance",
+      "unlock": 16,
+      "available": false,
+      "selected": false,
+      "free": false
+     }
+    ],
+    "next_effect_level": 16,
+    "next_slot_level": 20,
+    "free": 0
+   },
+   {
+    "id": 18080000,
+    "skill": "Wave Blow",
+    "kind": "active",
+    "level": 14,
+    "slots": 2,
+    "automatic": false,
+    "effects": [
+     {
+      "id": 18080010,
+      "number": 1,
+      "text": "Multi-Hit on hit",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18080020,
+      "number": 2,
+      "text": "+6m Range",
+      "unlock": 8,
+      "available": true,
+      "selected": true,
+      "free": false
+     },
+     {
+      "id": 18080030,
+      "number": 3,
+      "text": "+1s Knockdown duration",
+      "unlock": 8,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18080040,
+      "number": 4,
+      "text": "-15% target's PvE Damage Boost and -7.5% PvP Damage Boost for 10s",
+      "unlock": 12,
+      "available": true,
+      "selected": false,
+      "free": false
+     },
+     {
+      "id": 18080050,
+      "number": 5,
+      "text": "-5s cooldown",
       "unlock": 16,
       "available": false,
       "selected": false,
@@ -1498,21 +1492,21 @@
  },
  "policy": [
   "power_of_the_storm",
-  "guardian_blessing",
-  "rushing_smash",
   "tempest_s_call",
+  "rushing_smash",
+  "guardian_blessing",
   "dark_crush",
   "spinning_strike",
   "onslaught"
  ],
  "shares": {
-  "Spinning Strike": 0.22215719645340798,
-  "Onslaught (chain)": 0.19980556945999975,
-  "Onslaught": 0.15239485962573124,
-  "Wind's Promise": 0.1265041801047878,
-  "Dark Crush (chain)": 0.11952734793180964,
-  "Dark Crush": 0.09041105377916868,
-  "Rushing Smash": 0.08919979264509255
+  "Spinning Strike": 0.21289374723415405,
+  "Onslaught (chain)": 0.20703698721664232,
+  "Onslaught": 0.15703100279476806,
+  "Wind's Promise": 0.13324870583737713,
+  "Dark Crush (chain)": 0.11554764908149405,
+  "Dark Crush": 0.08756692728033068,
+  "Rushing Smash": 0.0866749805552323
  },
  "opener": [
   [
@@ -1521,7 +1515,7 @@
   ],
   [
    0.58,
-   "guardian_blessing"
+   "tempest_s_call"
   ],
   [
    1.08,
@@ -1529,7 +1523,7 @@
   ],
   [
    1.85,
-   "tempest_s_call"
+   "guardian_blessing"
   ],
   [
    2.35,
@@ -1694,8 +1688,8 @@
   "crit_chance_vs_target": 0.48307274088995,
   "cdr": 0.0654,
   "combat_speed": 0.0824,
-  "boost_bucket": 0.15,
-  "double": 0.0652,
+  "boost_bucket": 0.135,
+  "double": 0.0832,
   "perfect": 0.32430000000000003,
   "multihit": 0.05500000000000001,
   "weapon_amp": 0.1
@@ -1707,34 +1701,25 @@
  },
  "candidate_generation": {
   "objective": "weighted",
-  "iterations": 1,
+  "iterations": 0,
   "calibration": "disabled",
-  "search_revision": 2,
   "selection": {
-   "method": "Two scenario seeds followed by direct weighted-objective refinement; retain the best evaluated candidate",
+   "method": "Weighted-objective refinement of the bundled build; retain the better",
    "candidates": [
     {
-     "objective": "pvp",
-     "score": 34169.017345419146,
+     "objective": "bundled build",
+     "score": 19162.460129625113,
      "dps": {
-      "pvp": 31350.355191339044,
-      "pvp_burst": 36987.67949949925
-     }
-    },
-    {
-     "objective": "pvp_burst",
-     "score": 30400.784799762,
-     "dps": {
-      "pvp": 18934.09998488016,
-      "pvp_burst": 41867.469614643844
+      "pvp": 17379.836110782006,
+      "pvp_burst": 20945.084148468217
      }
     },
     {
      "objective": "weighted",
-     "score": 38353.800049285404,
+     "score": 20671.894300821354,
      "dps": {
-      "pvp": 34786.275546766396,
-      "pvp_burst": 41921.32455180442
+      "pvp": 18814.65818161572,
+      "pvp_burst": 22529.130420026988
      }
     }
    ]

@@ -9,7 +9,14 @@ was made with (the highest the community server's contributors had reported on 5
 optimizer iterations on the boss fight, the PvP build with the community comparison's three-candidate search. The class
 comparison's index is written again from every class's build.
 
+That search starts from the typical top player's build and can end in a weaker place than the build it replaces: the
+Sorcerer's, searched with six stigma slots, came out 7.6 % under the build searched with five. ``--refine`` (0.2.567)
+starts from the bundled build instead, with the same settings, and keeps it when nothing better turns up. ``--polish``
+does that too, but only the search's last steps (the points left, the bonus levels, the effects and the priority), in a
+few minutes a class: repeat it until a build stops gaining.
+
     PYTHONPATH=. python tools/export_bundled_presets.py chanter ranger assassin
+    PYTHONPATH=. python tools/export_bundled_presets.py --refine sorcerer
 """
 from __future__ import annotations
 
@@ -29,25 +36,38 @@ def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def pve(cls: str) -> dict:
-    """The class comparison's boss build, searched again with the budgets its build was made with."""
-    from aion2calc.report import run_report
+def pve(cls: str, refine: bool = False, iterations: int = 2) -> dict:
+    """The class comparison's boss build, searched again with the budgets its build was made with: from the typical top
+    build, or from the bundled one (``refine``: the result is never below it); ``iterations`` 0 only polishes it."""
+    from aion2calc.report import build_from_summary, run_report
     old = _read(RESULTS / "compare" / cls / "build.json")
     budgets = old["budgets"]
-    return run_report(cls, str(RESULTS / "compare" / cls), scenario_name="boss", iterations=2, verbose=False,
+    start = dict(zip(("initial_build", "initial_policy"), build_from_summary(old))) if refine else {}
+    return run_report(cls, str(RESULTS / "compare" / cls), scenario_name="boss", iterations=iterations, verbose=False,
                       daev_budget=budgets["daevanion"], sp_budget=budgets["skill"], stigma_points=budgets["stigma"],
-                      bonus_pool=old.get("bonus_allowance"))
+                      bonus_pool=old.get("bonus_allowance"), **start)
 
 
-def pvp(cls: str) -> dict:
-    """The PvP build, searched again under the scoring policy its build was made with."""
-    from aion2calc.app.community_comparison import search
+def pvp(cls: str, refine: bool = False, iterations: int = 1) -> dict:
+    """The PvP build, searched again under the scoring policy its build was made with; ``refine`` optimizes the bundled
+    one on the weighted objective instead (``iterations`` 0 only polishes it), and keeps it when that finds nothing
+    better."""
+    from aion2calc.app import community_comparison
     from aion2calc.canonical_presets import scoring_policy
     folder = RESULTS / "pvp" / cls
     old = _read(folder / "build.json")
     budgets = {key: old["budgets"][key] for key in ("skill", "stigma", "daevanion")}
     policy = scoring_policy(cls, "pvp", budgets, old["scoring_policy"].get("bonus"))
-    winner = search(cls, "pvp", policy)
+    if refine:
+        winner = community_comparison.refine(cls, "pvp", policy, old, iterations=iterations)
+        if winner["score"] <= old["score"] * (1 + 1e-6):
+            return old
+        winner["candidate_generation"]["selection"] = {
+            "method": "Weighted-objective refinement of the bundled build; retain the better",
+            "candidates": [{"objective": what, "score": item["score"], "dps": item["dps"]}
+                           for what, item in (("bundled build", old), ("weighted", winner))]}
+    else:
+        winner = community_comparison.search(cls, "pvp", policy)
     winner["preset_source"] = "bundled-example"
     (folder / "build.json").write_text(json.dumps(winner, indent=1, ensure_ascii=False), encoding="utf-8")
     (folder / "README.md").write_text(pvp_readme(cls, winner), encoding="utf-8")
@@ -92,15 +112,18 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     parser.add_argument("classes", nargs="+")
     parser.add_argument("--only", choices=("pve", "pvp"), help="search one of the two presets")
+    parser.add_argument("--refine", action="store_true", help="start from the bundled build, not the typical top build")
+    parser.add_argument("--polish", action="store_true", help="only the last steps of --refine, in a few minutes a class")
     args = parser.parse_args(argv)
+    start = {"refine": args.refine or args.polish, **({"iterations": 0} if args.polish else {})}
     for cls in args.classes:
         if args.only != "pvp":
             t = time.time()
-            summary = pve(cls)
+            summary = pve(cls, **start)
             print(f"{cls} boss: {summary['dps']['boss']:,.0f} DPS ({time.time() - t:.0f} s)", flush=True)
         if args.only != "pve":
             t = time.time()
-            summary = pvp(cls)
+            summary = pvp(cls, **start)
             print(f"{cls} pvp: {summary['score']:,.1f} weighted ({time.time() - t:.0f} s)", flush=True)
     (RESULTS / "compare" / "README.md").write_text(compare_index(), encoding="utf-8")
     return 0

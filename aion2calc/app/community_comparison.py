@@ -63,40 +63,66 @@ def generate(cls: str, mode: str, progress=None) -> tuple[dict, bool]:
     return winner, False
 
 
+def _described(cls: str, build, scenario: str, rotation) -> dict:
+    """A build as the comparison's candidates name it."""
+    from ..kit.base import ClassData
+    from ..opt.rotation import describe
+    from ..report import _spec_text
+    cd = ClassData(cls)
+    return {"class": cls, "scenario": scenario, "policy": describe(rotation),
+            "build": {"sp": {cd.skills[k]["name"]: v for k, v in build.sp.items()},
+                      "stigmas": {cd.skills[k]["name"]: v for k, v in build.stigmas.items()},
+                      "specs": {cd.skills[k]["name"]: [_spec_text(cd, k, x) for x in v]
+                                for k, v in build.specs.items()},
+                      "daevanion_nodes": sorted(build.daevanion),
+                      "bonus": {cd.skills[k]["name"]: v for k, v in sorted(build.bonus.items()) if v > 0}}}
+
+
+def _observed(policy: dict) -> tuple:
+    return policy["budgets"] if policy["version"] == 2 else None, policy.get("bonus")
+
+
+@bundled_model_data
+def refine(cls: str, mode: str, policy: dict, seed: dict, progress=None, iterations: int = 1) -> dict:
+    """``seed`` (a build summary legal under ``policy``) optimized on the weighted objective across the mode's
+    scenarios, and evaluated; ``iterations`` 0 only polishes its points, bonus levels, effects and priority."""
+    from ..learn import uncalibrated
+    from ..model.character import load_loadout
+    from ..opt.weighted import WeightedOptimizer
+    from ..presets import parse
+    from ..scenarios import SCENARIOS
+    budgets, bonus = _observed(policy)
+    lo, primary = load_loadout(policy["loadout"]), MODES[mode][0]
+    with uncalibrated():
+        build, rotation = parse({"format": "a2preset", "version": 1, "class": cls,
+                                 "build": candidate(seed, policy)["build"]}, scenario_name=primary, loadout_snapshot=lo,
+                                budgets=policy["budgets"], bonus=bonus)
+        if progress:
+            progress("Common comparison refinement: optimizing the weighted objective across both scenarios")
+        scenarios = [(policy["weights"][name], SCENARIOS[name](lo, duration=policy["durations"][name])) for name in MODES[mode]]
+        opt = WeightedOptimizer(cls, scenarios, verbose=False, progress=progress,
+                                sp_budget=policy["budgets"]["skill"], stigma_points=policy["budgets"]["stigma"],
+                                daev_budget=policy["budgets"]["daevanion"], bonus_pool=bonus)
+        result = opt.run(iterations=iterations, initial_build=build, initial_policy=rotation)
+        scored = evaluate(candidate(_described(cls, result.build, primary, result.policy), policy), budgets, bonus)
+    scored["candidate_generation"] = {"objective": "weighted", "iterations": iterations, "calibration": "disabled"}
+    return scored
+
+
 @bundled_model_data
 def search(cls: str, mode: str, policy: dict, progress=None) -> dict:
     """The common comparison's search under ``policy`` (the class and mode's scoring policy): a build optimized for
     each scenario, then the stronger refined on the weighted objective; the best evaluated candidate, with how it
     was found. The bundled PvP presets come from it too (0.2.384), under a policy with the highest budgets the
     community server reported."""
-    from ..kit.base import ClassData
     from ..learn import uncalibrated
     from ..model.character import load_loadout
     from ..opt.pipeline import Optimizer
-    from ..opt.weighted import WeightedOptimizer
-    from ..presets import parse
-    from ..opt.rotation import describe
-    from ..report import _spec_text
     from ..scenarios import SCENARIOS
 
-    observed_budgets = policy["budgets"] if policy["version"] == 2 else None
-    observed_bonus = policy.get("bonus")
-
-    def score(document):
-        return evaluate(document, observed_budgets, observed_bonus)
-
-    cd = ClassData(cls)
+    observed_budgets, observed_bonus = _observed(policy)
     lo = load_loadout(policy["loadout"])
     scores = []
-
-    def described(build, scenario, rotation):
-        return {"class": cls, "scenario": scenario, "policy": describe(rotation),
-                "build": {"sp": {cd.skills[k]["name"]: v for k, v in build.sp.items()},
-                          "stigmas": {cd.skills[k]["name"]: v for k, v in build.stigmas.items()},
-                          "specs": {cd.skills[k]["name"]: [_spec_text(cd, k, x) for x in v]
-                                    for k, v in build.specs.items()},
-                          "daevanion_nodes": sorted(build.daevanion),
-                          "bonus": {cd.skills[k]["name"]: v for k, v in sorted(build.bonus.items()) if v > 0}}}
 
     with uncalibrated():
         for index, objective in enumerate(MODES[mode], 1):
@@ -106,27 +132,11 @@ def search(cls: str, mode: str, policy: dict, progress=None) -> dict:
                             sp_budget=policy["budgets"]["skill"], stigma_points=policy["budgets"]["stigma"],
                             daev_budget=policy["budgets"]["daevanion"], bonus_pool=observed_bonus)
             result = opt.run(iterations=1)
-            summary = described(result.build, objective, result.policy)
-            scored = score(candidate(summary, policy))
+            summary = _described(cls, result.build, objective, result.policy)
+            scored = evaluate(candidate(summary, policy), observed_budgets, observed_bonus)
             scored["candidate_generation"] = {"objective": objective, "iterations": 1, "calibration": "disabled"}
             scores.append(scored)
-        seed = max(scores, key=lambda item: item["score"])
-        primary = MODES[mode][0]
-        document = candidate(seed, policy)
-        build, rotation = parse({"format": "a2preset", "version": 1, "class": cls,
-                                 "build": document["build"]}, scenario_name=primary, loadout_snapshot=lo, budgets=policy["budgets"],
-                                bonus=observed_bonus)
-        if progress:
-            progress("Common comparison refinement: optimizing the weighted objective across both scenarios")
-        scenarios = [(policy["weights"][name], SCENARIOS[name](lo, duration=policy["durations"][name])) for name in MODES[mode]]
-        opt = WeightedOptimizer(cls, scenarios, verbose=False, progress=progress,
-                                sp_budget=policy["budgets"]["skill"], stigma_points=policy["budgets"]["stigma"],
-                                daev_budget=policy["budgets"]["daevanion"], bonus_pool=observed_bonus)
-        result = opt.run(iterations=1, initial_build=build, initial_policy=rotation)
-        refined = described(result.build, primary, result.policy)
-        scored = score(candidate(refined, policy))
-        scored["candidate_generation"] = {"objective": "weighted", "iterations": 1, "calibration": "disabled"}
-        scores.append(scored)
+        scores.append(refine(cls, mode, policy, max(scores, key=lambda item: item["score"]), progress))
     winner = max(scores, key=lambda item: item["score"])
     winner["candidate_generation"]["search_revision"] = 2
     winner["candidate_generation"]["selection"] = {

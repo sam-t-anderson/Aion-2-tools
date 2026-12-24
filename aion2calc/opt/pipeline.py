@@ -882,22 +882,55 @@ class Optimizer:
         # skills without a value curve keep level 1 (no points)
         return b2, sol, curves, weights
 
-    def polish_bonus(self, build: Build, policy: list, rounds: int = 4) -> Build:
-        """Full-simulation local search on the pool's bonus levels after the integer program: move one
-        level from one skill to another, or place one the program left unspent, keeping the single move
-        that gains most, round after round, until none does. Moves go between the skills whose level
-        curves showed a gain."""
+    def _placed_bonus(self, build: Build) -> dict:
+        """The pool's levels on each skill, without the fixed gear bonus."""
+        return {sid: n - self.gear_bonus.get(sid, 0) for sid, n in build.bonus.items()
+                if n - self.gear_bonus.get(sid, 0) > 0}
+
+    def spend_remaining_bonus(self, build: Build, policy: list) -> Build:
+        """The pool's levels the integer program left unspent, on full simulations (0.2.567): the run of levels on one
+        skill that gains most per level, run after run, until none gains or none is left. Its curves price a skill's
+        level alone, so where the points moved after them they can leave a third of the pool, more than the rounds of
+        ``polish_bonus`` place one at a time."""
+        pool, cd = self.bonus_pool, self.cd
+        best = self.evaluate(build, policy)
+        while True:
+            placed = self._placed_bonus(build)
+            slack = pool["levels"] - sum(placed.values())
+            eff = self._with_gear(build).effective_levels(cd)
+            jobs = [((sid, run),) for sid, s in sorted(cd.skills.items())
+                    if s["kind"] in ("active", "passive") and (s.get("unlock") or 1) <= self.level and eff.get(sid, 1) >= 1
+                    for run in range(1, min(slack, pool["per_skill"] - placed.get(sid, 0),
+                                            (s.get("max") or 40) - eff.get(sid, 1)) + 1)]
+            if not jobs:
+                return build
+            _CTX["bonus"] = (self, build, policy)
+            tried = _pmap(_bonus_worker, jobs, ctx={"bonus": _CTX["bonus"]}, fallback=self.log)
+            gains = [(v - best, moves, v, b2) for moves, v, b2 in tried if v > best * (1 + 1e-4)]     # above the noise
+            if not gains:
+                return build
+            _, moves, v, b2 = max(gains, key=lambda g: g[0] / g[1][0][1])
+            (sid, run), = moves
+            self.log(f"bonus levels left over: {cd.skills[sid]['name']} +{run} of {slack} -> {v:.0f} (was {best:.0f})")
+            build, best = b2, v
+
+    def polish_bonus(self, build: Build, policy: list, rounds: int = 60) -> Build:
+        """Full-simulation local search on the pool's bonus levels after the integer program: place what the
+        program left unspent (``spend_remaining_bonus``), then move one level from one skill to another, or place
+        one, keeping the single move that gains most, round after round, until none does (it stopped after four
+        until 0.2.567, a Chanter's boss build 10 % short). Moves go between the skills whose level curves showed a
+        gain."""
         pool = self.bonus_pool
         if not pool:
             return build
+        build = self.spend_remaining_bonus(build, policy)
         cd = self.cd
         skills = sorted(sid for sid, s in cd.skills.items()
                         if s["kind"] in ("active", "passive") and (s.get("unlock") or 1) <= self.level
                         and (not self._curve_sids or sid in self._curve_sids))
         best = self.evaluate(build, policy)
         for round_no in range(1, rounds + 1):
-            placed = {sid: n - self.gear_bonus.get(sid, 0) for sid, n in build.bonus.items()
-                      if n - self.gear_bonus.get(sid, 0) > 0}
+            placed = self._placed_bonus(build)
             slack = pool["levels"] - sum(placed.values())
             eff = self._with_gear(build).effective_levels(cd)
             jobs = []
