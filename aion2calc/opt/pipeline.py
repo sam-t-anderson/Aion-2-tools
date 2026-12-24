@@ -914,11 +914,12 @@ class Optimizer:
             self.log(f"bonus levels left over: {cd.skills[sid]['name']} +{run} of {slack} -> {v:.0f} (was {best:.0f})")
             build, best = b2, v
 
-    def polish_bonus(self, build: Build, policy: list, rounds: int = 4) -> Build:
+    def polish_bonus(self, build: Build, policy: list, rounds: int = 60) -> Build:
         """Full-simulation local search on the pool's bonus levels after the integer program: place what the
         program left unspent (``spend_remaining_bonus``), then move one level from one skill to another, or place
-        one, keeping the single move that gains most, round after round, until none does. Moves go between the
-        skills whose level curves showed a gain."""
+        one, keeping the single move that gains most, round after round, until none does (it stopped after four
+        until 0.2.567, a Chanter's boss build 8 % short). Moves go between the skills whose level curves showed a
+        gain."""
         pool = self.bonus_pool
         if not pool:
             return build

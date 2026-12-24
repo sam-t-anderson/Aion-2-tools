@@ -114,3 +114,7 @@ def test_the_bonus_levels_left_over_are_all_placed_while_they_gain(monkeypatch):
     assert placed == {a: 6, b: 2, c: 6}                       # c's run of six first, though its first two gain nothing
     opt.bonus_pool = {"levels": 40, "per_skill": 6}
     assert opt._placed_bonus(opt.spend_remaining_bonus(build, [])) == {a: 6, b: 6, c: 6}     # none on what gains nothing
+    # a full pool on the skill worth least: moved level by level until no move gains, not four at most
+    opt.bonus_pool = {"levels": 6, "per_skill": 6}
+    build.bonus = {**opt.gear_bonus, b: opt.gear_bonus.get(b, 0) + 6}
+    assert opt._placed_bonus(opt.polish_bonus(build, [])) == {a: 6}
