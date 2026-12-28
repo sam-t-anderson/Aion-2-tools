@@ -134,7 +134,7 @@ def roadmap_words(r: dict) -> str:
     if not r.get("enabled"):
         moments = ", ".join(str(v) for v in (r.get("items") or {}).values()).lower()
         return ("Off. Turned on, it records raw TCP in every capture and uploads only the captures holding one of "
-                f"these: {moments}.")
+                f"these, or a note you saved: {moments}.")
     e = r.get("eligibility") or {}
     parts = [f"Uploading to {e.get('server')} as {e.get('role') or 'tester'}" if e.get("allowed")
              else "Not uploading: " + (e.get("reason") or "this account isn't approved")]
@@ -153,7 +153,8 @@ NOTE_SUB = "during a capture: the Artifact UI's numbers, a Kibelisk's name"
 NOTE_SAVE = "Save note"
 NOTE_SAVING = "Saving…"
 NOTE_SAVED = "Note saved with the capture"
-NOTE_HELP = "A note is a mark with what you saw, on the capture's clock; it goes with the capture's upload."
+NOTE_HELP = ("A note is a mark with what you saw, on the capture's clock. A capture with a saved note is uploaded even "
+             "when the app didn't recognize the moment itself.")
 REPORT_HEAD = "Report a hands-on test"
 REPORT_SUB = "RTSS, Hidden Cube radar, an overlay screenshot, the arcana sets"
 REPORT_SHOT = "Choose screenshot…"

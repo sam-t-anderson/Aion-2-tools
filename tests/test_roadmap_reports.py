@@ -115,6 +115,26 @@ def test_a_note_rides_in_the_capture_as_a_mark_with_its_values(home, monkeypatch
 
 
 # ------------------------------------------------------------------------------------------------- the test reports
+def test_a_note_alone_gets_its_capture_uploaded(home, monkeypatch):
+    """0.2.568: no moment recognised, Record TCP payloads off: the note still sends the capture."""
+    sent = []
+    monkeypatch.setattr(MR, "capture_packets", lambda *args, **kwargs: None)
+    monkeypatch.setattr(RD, "process_in_background", lambda: sent.append(True))
+    _settings(roadmap_diagnostics=True, meter_record_packets=False)
+    r = MR.Runner()
+    try:
+        _start(r)
+        monkeypatch.setattr(r, "recording_active", lambda: True)
+        r.note_value("abyss-corridor", {"when": "At exit", "usage_time": "4:32 left, 5 keys"})
+        assert r.roadmap_rows == []
+    finally:
+        r.stop()
+    export = r.diagnostic_export
+    assert export["roadmap"] == {"queued": True, "items": ["abyss-corridor"], "dropped": 0} and sent == [True]
+    with zipfile.ZipFile(export["file"]) as z:
+        assert b"4:32 left, 5 keys" in z.read("marks.jsonl")
+
+
 def test_a_report_is_a_zip_with_its_answers_its_settings_and_the_screenshot(home):
     settings = {"rtss_enabled": True, "rtss_style": "tags", "overlay_scale": 1.2, "meter_record_packets": True}
     path = RR.build_report("rtss", {"position": "Right", "size": "Needs adjusting", "colour_tags": "Right",
@@ -208,6 +228,16 @@ def test_the_native_page_asks_the_same_questions(home, tmp_path):
     assert page.note_item.currentData() == "teleport"                               # the asked note comes first
     name = page.note_form.inputs["name"]
     assert isinstance(name, QLineEdit) and isinstance(page.note_form.inputs["region"], QComboBox)
+    assert name.placeholderText() == ""
+    page.note_item.setCurrentIndex(page.note_item.findData("abyss-corridor"))
+    page._note_item_chosen(False)
+    corridor = page.note_form.inputs                                                # examples of what to type
+    assert corridor["holders"].placeholderText() == "e.g. left Elyos, middle Asmodian, right Elyos"
+    assert corridor["usage_time"].placeholderText() == "e.g. 4:32 left, 5 keys"
+    assert corridor["abyss_points"].placeholderText() == "a number"
+    page.note_item.setCurrentIndex(page.note_item.findData("teleport"))
+    page._note_item_chosen(False)
+    name = page.note_form.inputs["name"]
     name.setText("Ishalgen Kibelisk")
     region = page.note_form.inputs["region"]
     region.setCurrentIndex(region.findData("Verteron"))

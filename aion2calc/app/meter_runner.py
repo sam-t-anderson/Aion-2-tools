@@ -1004,8 +1004,8 @@ class Runner:
 
     def _roadmap_after_capture(self) -> None:
         """Roadmap diagnostics on: the ended capture's ZIP goes in the private upload queue when it held a roadmap
-        moment (it is deleted otherwise, unless Record TCP payloads keeps every ZIP), and the queue is sent in the
-        background. Nothing here may cost the capture."""
+        moment or a saved on-screen note (it is deleted otherwise, unless Record TCP payloads keeps every ZIP), and
+        the queue is sent in the background. Nothing here may cost the capture."""
         if not self._roadmap_setting() or not self.diagnostic_export:
             return
         if getattr(self, "_roadmap_generation", None) == self._capture_generation:
@@ -1015,7 +1015,8 @@ class Runner:
             from .. import __version__
             from . import roadmap_diagnostics
             done = roadmap_diagnostics.after_capture(self.diagnostic_export, list(self.roadmap_rows),
-                                                     keep_local=self._record_packets_only(), app_version=__version__)
+                                                     keep_local=self._record_packets_only(), app_version=__version__,
+                                                     marks=[dict(m) for m in self.marks])
             self.diagnostic_export = {**self.diagnostic_export, "roadmap": done}
             if done.get("queued"):
                 roadmap_diagnostics.process_in_background()

@@ -37,8 +37,11 @@ PROMPTS = {
         "fields": [
             {"id": "when", "label": "Seen", "type": CHOICE, "options": ["At entry", "At exit", "During the run"],
              "required": True},
-            {"id": "holders", "label": "Artifact holders the Artifact UI shows", "type": TEXT},
-            {"id": "usage_time", "label": "Corridor usage time it shows", "type": TEXT},
+            {"id": "holders", "label": "Who holds each artifact in the Artifact UI", "type": TEXT,
+             "hint": "left Elyos, middle Asmodian, right Elyos"},
+            # "usage_time" since 0.2.560; the 16 December rework gave the corridors a five-minute limit and keys
+            {"id": "usage_time", "label": "Corridor time and keys shown, if any", "type": TEXT,
+             "hint": "4:32 left, 5 keys"},
             {"id": "abyss_points", "label": "Abyss Points (character window)", "type": NUMBER},
         ],
     },
@@ -156,6 +159,14 @@ def note_for(item: str, values) -> tuple[str, str, dict]:
     labels = {f["id"]: f["label"] for f in prompt["fields"]}
     note = "; ".join(f"{labels[k]}: {v}" for k, v in clean.items())[:200]
     return prompt["label"], note, clean
+
+
+def noted_items(marks: list[dict]) -> list[str]:
+    """The items a capture holds a saved on-screen note for (0.2.568): the note says the moment happened, whether
+    or not the scanner recognised it (a reworked corridor can sit on a map it doesn't know)."""
+    labels = {prompt["label"]: item for item, prompt in PROMPTS.items()}
+    return sorted({labels[m["label"]] for m in marks
+                   if m.get("source") == "roadmap" and m.get("values") and m.get("label") in labels})
 
 
 def due(rows: list[dict], marks: list[dict]) -> list[dict]:
