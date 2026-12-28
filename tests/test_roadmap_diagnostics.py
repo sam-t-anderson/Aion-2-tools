@@ -85,6 +85,58 @@ def test_only_a_capture_holding_a_moment_is_queued_and_the_rest_deleted(home):
     assert [p["file"] for p in queue["pending"]] == [str(held)] and queue["pending"][0]["app_version"] == "0.2.559"
 
 
+def test_a_saved_note_uploads_the_capture_whatever_the_scanner_saw(home):
+    """0.2.568: the reworked corridor can sit on a map the scanner doesn't know, and the note says it happened."""
+    note = {"kind": "mark", "label": "artifact-ui", "source": "roadmap", "values": {"when": "At entry"}}
+    noted = _zip(home / "noted.zip")
+    out = RD.after_capture({"file": str(noted)}, [], keep_local=False, marks=[note])
+    assert out == {"queued": True, "items": ["abyss-corridor"], "dropped": 0} and noted.exists()
+    both = _zip(home / "both.zip")                                             # beside a moment, each item once
+    rows = [{"kind": "roadmap", "label": "abyss-corridor"}, {"kind": "roadmap", "label": "arena"}]
+    kibelisk = {"kind": "mark", "label": "kibelisk", "source": "roadmap", "values": {"name": "Ishalgen"}}
+    assert RD.after_capture({"file": str(both)}, rows, keep_local=False, marks=[note, note, kibelisk])["items"] == [
+        "abyss-corridor", "arena", "teleport"]
+    plain = _zip(home / "plain.zip")                                           # an ordinary mark is no such note
+    marks = [{"kind": "mark", "label": "shield", "source": "button"},
+             {"kind": "mark", "label": "artifact-ui", "source": "button"}]
+    assert RD.after_capture({"file": str(plain)}, [], keep_local=False, marks=marks)["queued"] is False
+    assert not plain.exists()
+
+
+def test_what_waited_when_the_app_closed_is_sent_after_the_next_launch(home, monkeypatch):
+    sent = []
+    monkeypatch.setattr(RD, "process_in_background", lambda: sent.append(True))
+    assert RD.send_waiting(True) is False and not sent                         # nothing waits
+    RD.after_capture({"file": str(_zip(home / "w.zip"))}, [{"kind": "roadmap", "label": "arena"}], keep_local=False)
+    assert RD.send_waiting(False) is False and not sent                        # turned off since: nothing leaves
+    assert RD.send_waiting(True) is True and sent == [True]
+
+
+def test_two_senders_never_send_the_same_capture(home, monkeypatch):
+    import threading
+    monkeypatch.setattr(RD, "_account", lambda: ("https://logs.test", "token"))
+    monkeypatch.setattr(RD, "eligibility", lambda refresh=False: {"allowed": True})
+    path = _zip(home / "once.zip")
+    RD.after_capture({"file": str(path)}, [{"kind": "roadmap", "label": "arena"}], keep_local=False)
+    inside, go, sent = threading.Event(), threading.Event(), []
+
+    def upload(server, token, p, items, version, kind="capture"):
+        sent.append(p)
+        inside.set()
+        assert go.wait(5)
+        return {"id": "dc_1", "size": 1}
+    first = threading.Thread(target=RD.process, args=(upload,))
+    second = threading.Thread(target=RD.process, args=(upload,))
+    first.start()
+    assert inside.wait(5)
+    second.start()
+    second.join(0.3)
+    assert second.is_alive()                                                   # it waits for the first
+    go.set()
+    first.join(5), second.join(5)
+    assert sent == [path] and not path.exists() and RD.status(False)["pending"] == 0
+
+
 def test_captures_waiting_to_upload_are_capped_oldest_first(home, monkeypatch):
     monkeypatch.setattr(RD, "MAX_PENDING", 3)
     rows = [{"kind": "roadmap", "label": "arena"}]
@@ -233,6 +285,23 @@ def test_the_setting_is_kept_on_this_computer():
     from aion2calc.app.settings_backup import LOCAL_ONLY
     assert "roadmap_diagnostics" in LOCAL_ONLY
     assert ui_settings().get("roadmap_diagnostics") is False
+
+
+def test_the_option_stays_on_between_launches_until_it_is_turned_off(home):
+    """Read back by a separate process, as the next launch would."""
+    import os
+    import subprocess
+    import sys
+    read = ("from aion2calc.app.meter_runner import Runner as R; "
+            "print(R._roadmap_setting(), R._record_packets_setting())")
+
+    def next_launch():
+        return subprocess.run([sys.executable, "-c", read], env=dict(os.environ), capture_output=True, text=True,
+                              timeout=60, check=True).stdout.strip()
+    _settings(roadmap_diagnostics=True, meter_record_packets=False)
+    assert next_launch() == "True True"
+    _settings(roadmap_diagnostics=False, meter_record_packets=False)
+    assert next_launch() == "False False"
 
 
 def test_the_status_line_reads_the_same_in_the_native_page():

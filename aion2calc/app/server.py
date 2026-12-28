@@ -2313,6 +2313,14 @@ def serve(port: int = 8765, open_browser: bool = True, sync: bool = True, host: 
             except Exception:
                 pass
         threading.Timer(20.0, _catch_up_uploads).start()
+
+        def _send_waiting_diagnostics():      # Roadmap diagnostics' queue (0.2.568), while the option is on
+            try:
+                from .roadmap_diagnostics import send_waiting
+                send_waiting(ui_settings().get("roadmap_diagnostics") is True)
+            except Exception:
+                pass
+        threading.Timer(25.0, _send_waiting_diagnostics).start()
     # Open the transparent overlay alongside the app on launch (on by default). It
     # waits for the game and still follows the AION 2 window when that appears. Only
     # on a real user-facing launch — never a headless/render/CI server — and a no-op

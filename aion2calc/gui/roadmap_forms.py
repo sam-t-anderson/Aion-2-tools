@@ -38,6 +38,8 @@ class FieldForm(QWidget):
                 widget.setMaxLength(300)
                 if field.get("type") == "number":
                     widget.setPlaceholderText("a number")
+                elif field.get("hint"):
+                    widget.setPlaceholderText(f"e.g. {field['hint']}")
             widget.setAccessibleName(label)
             self.form.addRow(label, widget)
             self.inputs[field["id"]] = widget

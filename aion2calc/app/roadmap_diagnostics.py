@@ -5,8 +5,10 @@ The roadmap's remaining protocol items wait on captures of particular moments (d
 the owner"). With **Roadmap diagnostics** on, every capture records raw TCP (as Record TCP payloads does), this
 module's scanner marks those moments as they happen, and when the capture ends its diagnostic ZIP is uploaded to
 the account's log server, where only accounts the server's operator approved may upload and nothing is published
-(server 0.2.185). A capture with none of the moments is not uploaded; its ZIP is deleted unless Record TCP payloads
-is on too, which keeps every ZIP as before.
+(server 0.2.185). A capture the player saved an on-screen note in (roadmap_reports.py) is uploaded too, whether or
+not the scanner recognised its moment (0.2.568). One with neither is not uploaded; its ZIP is deleted unless Record
+TCP payloads is on too, which keeps every ZIP as before. What the app couldn't send before it closed is sent after
+the next launch (0.2.568).
 
 The moments:
 
@@ -48,6 +50,7 @@ MAX_PENDING = 10
 MAX_PENDING_BYTES = 2 * 1024 ** 3
 ELIGIBILITY_AGE = 300.0
 _LOCK = threading.Lock()
+_SENDING = threading.Lock()                  # one sender at a time: a second waits, then reads the queue afresh
 _ELIGIBILITY: dict = {}
 
 
@@ -169,17 +172,21 @@ def _write_queue(data: dict) -> None:
     tmp.replace(path)
 
 
-def after_capture(export: dict | None, rows: list[dict], keep_local: bool, app_version: str = "") -> dict:
+def after_capture(export: dict | None, rows: list[dict], keep_local: bool, app_version: str = "",
+                  marks: list[dict] | None = None) -> dict:
     """A capture ended with its diagnostic ZIP written (``export["file"]``): queue it for upload when it holds a
-    roadmap moment, else delete the ZIP unless Record TCP payloads keeps it. Returns what was done."""
+    roadmap moment or a saved on-screen note, else delete the ZIP unless Record TCP payloads keeps it. Returns what
+    was done."""
+    from .roadmap_reports import noted_items
     path = Path(str((export or {}).get("file") or ""))
     if not path.name or not path.is_file():
         return {"queued": False, "reason": "no diagnostic ZIP"}
-    items = sorted({r["label"] for r in rows if r.get("kind") == "roadmap" and r.get("label") in ITEMS})
+    items = sorted({r["label"] for r in rows if r.get("kind") == "roadmap" and r.get("label") in ITEMS}
+                   | set(noted_items(marks or [])))
     if not items:
         if not keep_local:
             path.unlink(missing_ok=True)
-        return {"queued": False, "deleted": not keep_local, "reason": "no roadmap moment in this capture"}
+        return {"queued": False, "deleted": not keep_local, "reason": "no roadmap moment or note in this capture"}
     with _LOCK:
         data = _read_queue()
         if not any(p["file"] == str(path) for p in data["pending"]):
@@ -249,7 +256,11 @@ def process(upload=None) -> dict:
     """Upload the queued captures to the signed-in account's server, oldest first. A capture uploaded (or one the
     server already had) leaves the queue, and its ZIP is deleted unless it is kept; one refused for good (too big,
     not a ZIP) leaves the queue and its ZIP stays; anything else stays queued for the next try."""
-    upload = upload or _upload
+    with _SENDING:
+        return _process(upload or _upload)
+
+
+def _process(upload) -> dict:
     found = _account()
     with _LOCK:
         data = _read_queue()
@@ -298,6 +309,18 @@ def process_in_background() -> threading.Thread:
     thread = threading.Thread(target=lambda: _quiet(process), name="roadmap-upload", daemon=True)
     thread.start()
     return thread
+
+
+def send_waiting(enabled: bool) -> bool:
+    """After launch: send what an earlier launch queued and couldn't send (the app closed first, the server was
+    unreachable), while Roadmap diagnostics is still on. Returns whether anything was waiting."""
+    if not enabled:
+        return False
+    with _LOCK:
+        waiting = bool(_read_queue()["pending"])
+    if waiting:
+        process_in_background()
+    return waiting
 
 
 def _quiet(work):

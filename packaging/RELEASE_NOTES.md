@@ -1,3 +1,12 @@
+## Notes in Roadmap diagnostics always reach the server (0.2.568)
+
+**A capture you saved a note in is now always uploaded.** With Roadmap diagnostics on (Live Meter → Advanced capture → Capture diagnostics), the app used to upload a capture only when it recognized the situation itself. A corridor run on a map it doesn't know could be deleted, along with your note.
+
+- **Closing the app no longer strands an upload.** A capture still waiting when you quit is sent shortly after the next launch, as long as the option is on.
+- **The note boxes show an example of what to type,** and the corridor one asks for the time and keys the reworked corridors use. Leave a box empty if the game doesn't show it.
+
+The option stays on between launches until you turn it off, as before. It still works only for accounts the log server's owner approved.
+
 ## Better bundled builds, searched with six stigmas (0.2.567)
 
 **The builds the planner offers before you import a character have been searched again with the 23 December patch's six stigma slots.** 14 of the 16 got better.
