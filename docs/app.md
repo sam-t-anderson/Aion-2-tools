@@ -466,10 +466,10 @@ With the time-to-kill shown (**Settings → Live meter overlay**), a boss with a
 left before it enrages beside it: *Enrage 3m14s*, counted on the fight clock the time-to-kill uses, from the first
 hit of the pull. It turns red when the time-to-kill runs past it, and reads *ENRAGED* once the timer has passed. The
 dungeon final bosses enrage 5 minutes after the pull, Conquest Hard after 4, the raids after 8 to 10; Exploration
-tiers and mini-bosses have no timer. 71 bosses are known ([methodology](methodology.md#estimated-time-to-enrage-02386)).
-Season 2's Cradle of Nihility and Submerged Life Temple follow the patch notes since 0.2.517. Ludra on Easy has no
-timer since the 16 December update, but the meter can't tell Easy from Normal or Hard there, so the overlay still shows
-one on Easy ([method](methodology.md#season-2s-dungeons-their-last-bosses-and-frenzy-timers-02517)).
+tiers and mini-bosses have no timer. 72 are known ([methodology](methodology.md#estimated-time-to-enrage-02386)).
+Season 2's Cradle of Nihility and Submerged Life Temple follow the patch notes since 0.2.517. The
+Ludra raid has one on Normal and Hard, 10 minutes, and none on Easy since the 16 December update; the meter tells the
+three apart since 0.2.570 ([method](methodology.md#the-ludra-raid-on-easy-and-hard-02570)).
 
 ### Odyle Energy
 

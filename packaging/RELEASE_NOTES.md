@@ -1,3 +1,13 @@
+## The Ludra raid on Hard and Easy (0.2.570)
+
+**The Live Meter now recognizes Abyssal Forge: Ludra on Hard and Easy.** It only knew Normal, so fights on the other two were recorded as "Combat 1", "Combat 2" and so on, with no boss or dungeon name.
+
+- **Bosses, dungeon and difficulty are named** on all three, and killing Eternal Ludra completes the run.
+- **Hard has its 10-minute Frenzy timer.** Easy has none, as in the game.
+- **97 more NPC names,** mostly event traders and ordinary monsters.
+
+Fights you recorded earlier stay as they were saved.
+
 ## Game icons come with the app (0.2.569)
 
 **Items, skills and classes show the icons the app ships with,** instead of asking metabot.gg for each one the first time you see it. They appear sooner, and also when you're offline or the site is down.
