@@ -105,6 +105,43 @@ def test_an_icon_the_snapshot_holds_is_kept_when_checking_it_again_is_refused(tm
     assert "could not be checked again" in capsys.readouterr().out
 
 
+def _refused(request, timeout=0):
+    raise urllib.request.HTTPError(request.full_url, 403, "Forbidden", {}, None)
+
+
+def test_an_item_without_an_icon_is_skipped(tmp_path, monkeypatch):
+    # metabot.gg shows no icon for some items, which the build catalog lists as null since 0.2.548: the weekly
+    # refresh crashed on them on 24 and 31 December 2026 and published nothing.
+    held = SKILL.format(1)
+    script, static, _name = _exporter_tree(tmp_path, held, held)
+    catalog = json.loads((static / "build-catalog.json").read_text(encoding="utf-8"))
+    icon = "https://metabot.gg/web/aion2/items/icon_test.webp"
+    catalog["items"] = [{"slug": "null", "icon": None}, {"slug": "empty", "icon": ""}, {"slug": "absent"},
+                        {"slug": "pictured", "icon": icon}]
+    (static / "build-catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
+    monkeypatch.setattr(urllib.request, "urlopen", _refused)
+    monkeypatch.setattr("sys.argv", [str(script)])
+    runpy.run_path(str(script), run_name="__main__")
+    manifest = json.loads((static / "game-assets.json").read_text(encoding="utf-8"))
+    assert [k for k in manifest["references"] if k.startswith("metabot:item-slug:")] == ["metabot:item-slug:pictured"]
+    assert icon in manifest["missing"]      # asked for, unlike the three without one
+
+
+def test_the_icon_export_reads_the_bundled_catalogs(tmp_path, monkeypatch):
+    # Runs on the catalogs the app ships, without the network, so new data the export cannot read fails here and not
+    # only in the weekly refresh.
+    script, static, _name = _exporter_tree(tmp_path, SKILL.format(1), SKILL.format(2))
+    for name in ("build-catalog.json", "crafting-catalog.json"):
+        shutil.copy(ROOT / "aion2calc/app/static" / name, static / name)
+    monkeypatch.setattr(urllib.request, "urlopen", _refused)
+    monkeypatch.setattr("sys.argv", [str(script)])
+    runpy.run_path(str(script), run_name="__main__")
+    references = json.loads((static / "game-assets.json").read_text(encoding="utf-8"))["references"]
+    items = json.loads((static / "build-catalog.json").read_text(encoding="utf-8"))["items"]
+    assert {k.split(":", 2)[2] for k in references if k.startswith("metabot:item-slug:")} == \
+        {item["slug"] for item in items if item["icon"]}
+
+
 # DBAion2 (dbaion2.ru) as the second source for skill icons.
 
 def _dbaion2_table(*rows):

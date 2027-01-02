@@ -334,6 +334,8 @@ def test_choosing_a_region_and_a_korean_group_keeps_them_and_works_the_schedule_
     assert page.region_box.currentData() == "" and not page.no_region.isHidden()
     assert page.no_region.text() == timers.NO_REGION and page.cards == []
     page.region_box.setCurrentIndex(page.region_box.findData("kr"))
+    # A choice is sent from the page's own request thread: wait for it to arrive.
+    settle(lambda: ("POST", "/api/ui", {"event_region": "kr", "event_group": ""}) in app.calls)
     assert ("POST", "/api/ui", {"event_region": "kr", "event_group": ""}) in app.calls   # the overlay reads it too
     assert not page.group_box.isHidden() and len(page.cards) == 8                # Korea has no Siege Bosses
     assert [page.group_box.itemText(i) for i in range(page.group_box.count())] == [
@@ -341,6 +343,7 @@ def test_choosing_a_region_and_a_korean_group_keeps_them_and_works_the_schedule_
     waiting = [card for card in page.cards if card.item["unavailable"]]
     assert len(waiting) == 2 and all(not card.unavailable.isHidden() and card.countdown.isHidden() for card in waiting)
     page.group_box.setCurrentIndex(page.group_box.findData("2"))
+    settle(lambda: ("POST", "/api/ui", {"event_region": "kr", "event_group": "2"}) in app.calls)
     assert ("POST", "/api/ui", {"event_region": "kr", "event_group": "2"}) in app.calls
     kept = json.loads(page.store.value(CHOICES_KEY))                              # with the web page's choices
     assert (kept["region"], kept["group"], kept["killFaction"]) == ("kr", "2", "mine")
