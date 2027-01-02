@@ -55,6 +55,16 @@ def sized(picture: QPixmap, width: float, height: float, ratio: float = 1.0,
     return out
 
 
+def reduced(painter, picture: QPixmap, width: float, height: float) -> QPixmap:
+    """``picture`` shrunk to ``width`` x ``height`` in ``painter``'s own pixels when that is under half its size
+    (0.2.569): the painter's smoothing reads only the nearest pixels, so a 256 px icon drawn at 52 looked jagged."""
+    ratio = painter.device().devicePixelRatioF() or 1.0
+    wide, tall = max(1, round(width * ratio)), max(1, round(height * ratio))
+    if picture.width() <= 2 * wide or picture.height() <= 2 * tall:
+        return picture
+    return picture.scaled(wide, tall, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+
+
 def draw_cover(painter, rect: QRectF, picture: QPixmap) -> None:
     """``picture`` over ``rect`` as ``background-size: cover`` with ``background-position: center``: its middle, its
     shorter side filling the rect (0.2.507). The painter scales it to the screen's own pixels, where a copy scaled to
@@ -65,6 +75,7 @@ def draw_cover(painter, rect: QRectF, picture: QPixmap) -> None:
         return
     scale = max(rect.width() / wide, rect.height() / tall)
     width, height = wide * scale, tall * scale
+    picture = reduced(painter, picture, width, height)
     painter.drawPixmap(QRectF(rect.center().x() - width / 2, rect.center().y() - height / 2, width, height),
                        picture, QRectF(picture.rect()))
 
