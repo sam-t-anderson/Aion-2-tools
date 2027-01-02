@@ -5,93 +5,93 @@
     "format": "a2catalog-source",
     "version": 1,
     "repository": "taengu/A2Tools-DPS-Meter",
-    "revision": "b3ecc0d9acbe9d2942900f51add2e78261e55efb",
-    "checked_at": "2026-12-18T19:06:03.113359+00:00",
+    "revision": "234b6523d47d4354a95cdb6145e52001ddbb85e9",
+    "checked_at": "2027-01-02T00:14:06.536848+00:00",
     "game_build": null,
     "files": [
       {
         "file": "npcs/de.json",
-        "records": 15521,
-        "sha256": "c9438c88919b05ae2257928a4ea80eefdfda20b37fab00727a6d4b3d7d68d165",
-        "source_sha256": "fdee009263b03fc4404fda6d2ed92b920c83f0b005ef08d27723c1b95c711eaf"
+        "records": 15725,
+        "sha256": "573121321794bb1d21c1851669307349a6f7e2a86711147a0197159612573062",
+        "source_sha256": "867ac16431ccbf24ddce74f7c58724983d7e3b3883085e864755bd3821c4e43d"
       },
       {
         "file": "npcs/en.json",
-        "records": 15521,
-        "sha256": "715daf27bdcbeffd9015f861b57450c4dcfbd7ca3e5ace42d4a6e3c6515ddc8e",
-        "source_sha256": "b27631683b179534996590ff351c924280cbf9ee335b34591a73ecf27ecda1bc"
+        "records": 15725,
+        "sha256": "9ab9974cb6d26087f3052b07c44d7cd48d30f1492e94c10c87221d69106f478c",
+        "source_sha256": "209064222e2b8812212e9a1c9ced7e2a2d448095af9708c19fd35ae10b973617"
       },
       {
         "file": "npcs/es.json",
-        "records": 15521,
-        "sha256": "15d2295d0e282d235f1a9a52fcf0d24b6b7939646109213d1d2fe49053c23711",
-        "source_sha256": "788031d33680b56502b7f33b1562ce932c8a8a6ec56f10bde764cb5a6cc72bde"
+        "records": 15725,
+        "sha256": "76a5bbc460ea2d3418a25bac2d461c4ef7f082c4c8df80dd8f02823a1f133678",
+        "source_sha256": "a7458542e06401e036ffba936b2215edb89bfeb6fed4885edefdd017d4cde87d"
       },
       {
         "file": "npcs/fr.json",
-        "records": 15521,
-        "sha256": "57923e3dfbea361a2ba9fd4a01950e7624048381033e37c638c1fe5ed972d035",
-        "source_sha256": "87d778b247ed171cd72509a2068a183d9f1230098dfee13a1a315503e8da61c0"
+        "records": 15725,
+        "sha256": "74fcda27a1218070ce62bfa6fab4d223d0c98234030895413e4a485d87526f51",
+        "source_sha256": "a9edac7378394af807b85d1f88c33cd1399712b74e965f7134a31cac9e15155e"
       },
       {
         "file": "npcs/ja.json",
-        "records": 15521,
-        "sha256": "1a95a11eaa9c8cbc5c8b498c40c3a1246cc2679d176a07876c7099ab212b7ee7",
-        "source_sha256": "7e4a450469cc0cf93e2a80b7a36f70072828f61aa9d134770dc6b67f196170f9"
+        "records": 15725,
+        "sha256": "d8018f08a75295224cb844e03fcaf5853c7836b67f0eba8404b0d8f39c61dd96",
+        "source_sha256": "66ff3e6a3822d1f3fa22efbe6f49bdc2f4022f756ab76aedc223a524b6929980"
       },
       {
         "file": "npcs/ko.json",
-        "records": 15521,
-        "sha256": "74187fb009daae30c5e89995589a875692ca502d6350f5d1d4049bb662d94d9b",
-        "source_sha256": "f27e54b7f041fdadf036f170c1087fc7238348e09dfcb4544dfb0d96b809146a"
+        "records": 15725,
+        "sha256": "f27fde87d0ff79aaf997e28500fce35f966cac8b4e49040ddb993793f8f666f3",
+        "source_sha256": "6885aab51e97cedf10e32005b1d7acd7532b2d15da506f192a0b711e8998f937"
       },
       {
         "file": "npcs/pt.json",
-        "records": 15521,
-        "sha256": "c909b7925320de3158b4fd4037eb799bf23e1ba9f1bd4098a9d387a356e1f85e",
-        "source_sha256": "b089d134d0e851de828b0826edda181a0b062757df7cca5921c481a6f0e8fa27"
+        "records": 15725,
+        "sha256": "572213c729b2fdb3e3f55d24b704c93ac3f0ef00bff3d9640f0005f933d4bd0b",
+        "source_sha256": "8dce15b76862ba1d6eaaafb123a3799cdd2a0b262dbb354d9a77e9a72dbc8287"
       },
       {
         "file": "npcs/ru.json",
-        "records": 15521,
-        "sha256": "cc8bccd478532c0644c6523337d07a2cb24eb86d7da44babe70f3575c1fa52e7",
-        "source_sha256": "b886e7c975c8fbb322af33e3383ab457faab317d54cf71086e1b19164a35c387"
+        "records": 15725,
+        "sha256": "85195fd732bdb3c44e0c033e022b80b0458d42b1158b75e14f3837a06e2b3646",
+        "source_sha256": "4cda6a975a74ccdc5c4c4f27cc79047eba5d352247b03a8e1d39cd03f15f6939"
       },
       {
         "file": "npcs/zh-Hans.json",
-        "records": 15521,
-        "sha256": "160019f12883fd8a6e9d0710819ed6ca925c72178260867b202e989700b0cd06",
-        "source_sha256": "ebdcd01fdaee5d608177578bc22432cb2586894ee81033f77ba4311d47a66043"
+        "records": 15725,
+        "sha256": "8c4284111c9e8238bd5439d6a9d7659252bf1b8d43ddbb79d16670923a544792",
+        "source_sha256": "88b187e72bc3feb1465b01dc00609ba4a30678625db5c04d812b1840cf910eab"
       },
       {
         "file": "npcs/zh-Hant.json",
-        "records": 15521,
-        "sha256": "faa796d674bb963cd803cedd89c0ae129cc8e55e286e2778f27f203b71cfc47f",
-        "source_sha256": "c64fe9022f37125e2cf3d4b831157b23ca505343efabe3b1d64aa70d367bf214"
+        "records": 15725,
+        "sha256": "f99f26365495309e32a323bf0b753693a404421ad41b469627ed18548c883cba",
+        "source_sha256": "01ce3940b8370121da760be12106eb0a9c6f4eef5c9e6e825da91cfef9b8154e"
       },
       {
         "file": "dungeons/en.json",
-        "records": 103,
-        "sha256": "4191b8780e8e93d2e291ff7264393db3a9fbeb427b47cff5cacde02a8fbf2771",
-        "source_sha256": "8f0365805ab32a6e73429171da34fe3754c2209d993f97cc56536e366d0d3e7b"
+        "records": 112,
+        "sha256": "e2b04ee346aadc59e526f0d98df7e12cfefb62eb7c6e3fd586d05ea8ada542f8",
+        "source_sha256": "3fedca70afc8489ba28e9428394c663cecbd670913460005368a9bb4cbff1de1"
       },
       {
         "file": "dungeons/ko.json",
-        "records": 103,
-        "sha256": "5244fa10fbb8733f01ac688c680e9795aa0537900a8a3b37782ff96dc3d75865",
-        "source_sha256": "a213a4204dcfa849d24b88f484fedcfafd838f4164380ecb26675417a95a8ea3"
+        "records": 112,
+        "sha256": "bc5635d323ec834fed41cce27fc0d5b218916cd7f18d424848ad0ad3e533dfe7",
+        "source_sha256": "0d00f1eeae32c7d7898f6ce34352e9900a183f4e39c03e05d05e6ae0cf87a458"
       },
       {
         "file": "dungeons/zh-Hans.json",
-        "records": 103,
-        "sha256": "9e3e8e5e37677b6163096c58b7a02f2d5d6996ad5a3dbd0f5644890eabedd098",
-        "source_sha256": "c6a94ed0ddb329d553e6c944b182e4c6b017960eecc71d5fc615ceb56cd26077"
+        "records": 112,
+        "sha256": "340c4ec35e77982cacb2cab8b26ea8264965b6010d86b55d524275edc478d55c",
+        "source_sha256": "000fb26a6e20f375a9a187ab120a2442185e0d0915c5b38a818ee3745725abf5"
       },
       {
         "file": "dungeons/zh-Hant.json",
-        "records": 103,
-        "sha256": "dcac2d5009c2491fef7a6422499ae2b750bb3c30f568fd591488837fc70c4af4",
-        "source_sha256": "72d3745a169611cbb186ceffc68de5b5789ba7378c0ec8507efce05653eddca5"
+        "records": 112,
+        "sha256": "c8dd844d9c6768afed2020642c021a867def351c8cae615e35f1537ff2f84916",
+        "source_sha256": "8cf67b02bbbee0e309c2b3c44f9c40f9e05c00e6cbe1431c157107b704d2e6b6"
       }
     ],
     "note": "Community parser catalog, not an official game-build mapping. Broad boss flags may include minibosses. No inferred IDs, portraits or difficulty values."
@@ -99,9 +99,9 @@
   "diffs": [
     {
       "file": "npcs/de.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 109,
+      "changed": 163,
       "changes": [
         {
           "id": "2081100",
@@ -504,13 +504,13 @@
           "change": "added"
         }
       ],
-      "omitted": 5750
+      "omitted": 6008
     },
     {
       "file": "npcs/en.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 112,
+      "changed": 172,
       "changes": [
         {
           "id": "2081100",
@@ -913,13 +913,13 @@
           "change": "added"
         }
       ],
-      "omitted": 5753
+      "omitted": 6017
     },
     {
       "file": "npcs/es.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 476,
+      "changed": 530,
       "changes": [
         {
           "id": "2081100",
@@ -1322,13 +1322,13 @@
           "change": "added"
         }
       ],
-      "omitted": 6117
+      "omitted": 6375
     },
     {
       "file": "npcs/fr.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 313,
+      "changed": 372,
       "changes": [
         {
           "id": "2081100",
@@ -1731,13 +1731,13 @@
           "change": "added"
         }
       ],
-      "omitted": 5954
+      "omitted": 6217
     },
     {
       "file": "npcs/ja.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 106,
+      "changed": 160,
       "changes": [
         {
           "id": "2081100",
@@ -2140,13 +2140,13 @@
           "change": "added"
         }
       ],
-      "omitted": 5747
+      "omitted": 6005
     },
     {
       "file": "npcs/ko.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 56,
+      "changed": 116,
       "changes": [
         {
           "id": "2081100",
@@ -2549,13 +2549,13 @@
           "change": "added"
         }
       ],
-      "omitted": 5697
+      "omitted": 5961
     },
     {
       "file": "npcs/pt.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 458,
+      "changed": 524,
       "changes": [
         {
           "id": "2081100",
@@ -2958,13 +2958,13 @@
           "change": "added"
         }
       ],
-      "omitted": 6099
+      "omitted": 6369
     },
     {
       "file": "npcs/ru.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 716,
+      "changed": 792,
       "changes": [
         {
           "id": "2081100",
@@ -3367,13 +3367,13 @@
           "change": "added"
         }
       ],
-      "omitted": 6357
+      "omitted": 6637
     },
     {
       "file": "npcs/zh-Hans.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 976,
+      "changed": 1036,
       "changes": [
         {
           "id": "2081100",
@@ -3776,13 +3776,13 @@
           "change": "added"
         }
       ],
-      "omitted": 6617
+      "omitted": 6881
     },
     {
       "file": "npcs/zh-Hant.json",
-      "added": 5741,
+      "added": 5945,
       "removed": 0,
-      "changed": 976,
+      "changed": 1036,
       "changes": [
         {
           "id": "2081100",
@@ -4185,11 +4185,11 @@
           "change": "added"
         }
       ],
-      "omitted": 6617
+      "omitted": 6881
     },
     {
       "file": "dungeons/en.json",
-      "added": 43,
+      "added": 52,
       "removed": 0,
       "changed": 3,
       "changes": [
@@ -4219,6 +4219,30 @@
         },
         {
           "id": "600049",
+          "change": "added"
+        },
+        {
+          "id": "600081",
+          "change": "added"
+        },
+        {
+          "id": "600082",
+          "change": "added"
+        },
+        {
+          "id": "600083",
+          "change": "added"
+        },
+        {
+          "id": "600084",
+          "change": "added"
+        },
+        {
+          "id": "600182",
+          "change": "added"
+        },
+        {
+          "id": "600183",
           "change": "added"
         },
         {
@@ -4351,6 +4375,18 @@
         },
         {
           "id": "610073",
+          "change": "added"
+        },
+        {
+          "id": "610090",
+          "change": "added"
+        },
+        {
+          "id": "610091",
+          "change": "added"
+        },
+        {
+          "id": "610092",
           "change": "added"
         },
         {
@@ -4391,7 +4427,7 @@
     },
     {
       "file": "dungeons/ko.json",
-      "added": 43,
+      "added": 52,
       "removed": 0,
       "changed": 3,
       "changes": [
@@ -4421,6 +4457,30 @@
         },
         {
           "id": "600049",
+          "change": "added"
+        },
+        {
+          "id": "600081",
+          "change": "added"
+        },
+        {
+          "id": "600082",
+          "change": "added"
+        },
+        {
+          "id": "600083",
+          "change": "added"
+        },
+        {
+          "id": "600084",
+          "change": "added"
+        },
+        {
+          "id": "600182",
+          "change": "added"
+        },
+        {
+          "id": "600183",
           "change": "added"
         },
         {
@@ -4553,6 +4613,18 @@
         },
         {
           "id": "610073",
+          "change": "added"
+        },
+        {
+          "id": "610090",
+          "change": "added"
+        },
+        {
+          "id": "610091",
+          "change": "added"
+        },
+        {
+          "id": "610092",
           "change": "added"
         },
         {
@@ -4593,7 +4665,7 @@
     },
     {
       "file": "dungeons/zh-Hans.json",
-      "added": 43,
+      "added": 52,
       "removed": 0,
       "changed": 3,
       "changes": [
@@ -4623,6 +4695,30 @@
         },
         {
           "id": "600049",
+          "change": "added"
+        },
+        {
+          "id": "600081",
+          "change": "added"
+        },
+        {
+          "id": "600082",
+          "change": "added"
+        },
+        {
+          "id": "600083",
+          "change": "added"
+        },
+        {
+          "id": "600084",
+          "change": "added"
+        },
+        {
+          "id": "600182",
+          "change": "added"
+        },
+        {
+          "id": "600183",
           "change": "added"
         },
         {
@@ -4755,6 +4851,18 @@
         },
         {
           "id": "610073",
+          "change": "added"
+        },
+        {
+          "id": "610090",
+          "change": "added"
+        },
+        {
+          "id": "610091",
+          "change": "added"
+        },
+        {
+          "id": "610092",
           "change": "added"
         },
         {
@@ -4795,7 +4903,7 @@
     },
     {
       "file": "dungeons/zh-Hant.json",
-      "added": 43,
+      "added": 52,
       "removed": 0,
       "changed": 3,
       "changes": [
@@ -4825,6 +4933,30 @@
         },
         {
           "id": "600049",
+          "change": "added"
+        },
+        {
+          "id": "600081",
+          "change": "added"
+        },
+        {
+          "id": "600082",
+          "change": "added"
+        },
+        {
+          "id": "600083",
+          "change": "added"
+        },
+        {
+          "id": "600084",
+          "change": "added"
+        },
+        {
+          "id": "600182",
+          "change": "added"
+        },
+        {
+          "id": "600183",
           "change": "added"
         },
         {
@@ -4957,6 +5089,18 @@
         },
         {
           "id": "610073",
+          "change": "added"
+        },
+        {
+          "id": "610090",
+          "change": "added"
+        },
+        {
+          "id": "610091",
+          "change": "added"
+        },
+        {
+          "id": "610092",
           "change": "added"
         },
         {

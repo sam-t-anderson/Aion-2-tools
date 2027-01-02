@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-12-18T09:48:35.699870+00:00",
+  "retrieved_at": "2027-01-02T00:14:06.637697+00:00",
   "sources": [
     "https://metabot.gg/",
     "https://gamers4.life/aion-2/database/en/crafting-calculator/"
@@ -144,12 +144,6 @@
       "id": "13800000",
       "url": "https://metabot.gg/web/aion2/skills/13800000.webp"
     },
-    "metabot:skill:13370000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "13370000",
-      "url": "https://metabot.gg/web/aion2/skills/13370000.webp"
-    },
     "metabot:skill:13180000": {
       "namespace": "metabot",
       "kind": "skill",
@@ -161,6 +155,12 @@
       "kind": "skill",
       "id": "13270000",
       "url": "https://metabot.gg/web/aion2/skills/13270000.webp"
+    },
+    "metabot:skill:13370000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "13370000",
+      "url": "https://metabot.gg/web/aion2/skills/13370000.webp"
     },
     "metabot:skill:13700000": {
       "namespace": "metabot",
@@ -180,6 +180,12 @@
       "id": "13020000",
       "url": "https://metabot.gg/web/aion2/skills/13020000.webp"
     },
+    "metabot:skill:13300000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "13300000",
+      "url": "https://metabot.gg/web/aion2/skills/13300000.webp"
+    },
     "metabot:skill:13140000": {
       "namespace": "metabot",
       "kind": "skill",
@@ -192,23 +198,17 @@
       "id": "13250000",
       "url": "https://metabot.gg/web/aion2/skills/13250000.webp"
     },
-    "metabot:skill:13300000": {
+    "metabot:skill:13080000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "13300000",
-      "url": "https://metabot.gg/web/aion2/skills/13300000.webp"
+      "id": "13080000",
+      "url": "https://metabot.gg/web/aion2/skills/13080000.webp"
     },
     "metabot:skill:13230000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "13230000",
       "url": "https://metabot.gg/web/aion2/skills/13230000.webp"
-    },
-    "metabot:skill:13080000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "13080000",
-      "url": "https://metabot.gg/web/aion2/skills/13080000.webp"
     },
     "metabot:skill:13310000": {
       "namespace": "metabot",
@@ -348,17 +348,17 @@
       "id": "18800000",
       "url": "https://metabot.gg/web/aion2/skills/18800000.webp"
     },
-    "metabot:skill:18330000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "18330000",
-      "url": "https://metabot.gg/web/aion2/skills/18330000.webp"
-    },
     "metabot:skill:18420000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "18420000",
       "url": "https://metabot.gg/web/aion2/skills/18420000.webp"
+    },
+    "metabot:skill:18330000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "18330000",
+      "url": "https://metabot.gg/web/aion2/skills/18330000.webp"
     },
     "metabot:skill:18220000": {
       "namespace": "metabot",
@@ -366,11 +366,11 @@
       "id": "18220000",
       "url": "https://metabot.gg/web/aion2/skills/18220000.webp"
     },
-    "metabot:skill:18190000": {
+    "metabot:skill:18240000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "18190000",
-      "url": "https://metabot.gg/web/aion2/skills/18190000.webp"
+      "id": "18240000",
+      "url": "https://metabot.gg/web/aion2/skills/18240000.webp"
     },
     "metabot:skill:18700000": {
       "namespace": "metabot",
@@ -378,11 +378,11 @@
       "id": "18700000",
       "url": "https://metabot.gg/web/aion2/skills/18700000.webp"
     },
-    "metabot:skill:18240000": {
+    "metabot:skill:18190000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "18240000",
-      "url": "https://metabot.gg/web/aion2/skills/18240000.webp"
+      "id": "18190000",
+      "url": "https://metabot.gg/web/aion2/skills/18190000.webp"
     },
     "metabot:skill:18440000": {
       "namespace": "metabot",
@@ -402,17 +402,17 @@
       "id": "18230000",
       "url": "https://metabot.gg/web/aion2/skills/18230000.webp"
     },
-    "metabot:skill:18170000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "18170000",
-      "url": "https://metabot.gg/web/aion2/skills/18170000.webp"
-    },
     "metabot:skill:18160000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "18160000",
       "url": "https://metabot.gg/web/aion2/skills/18160000.webp"
+    },
+    "metabot:skill:18170000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "18170000",
+      "url": "https://metabot.gg/web/aion2/skills/18170000.webp"
     },
     "metabot:skill:18250000": {
       "namespace": "metabot",
@@ -558,17 +558,17 @@
       "id": "17800000",
       "url": "https://metabot.gg/web/aion2/skills/17800000.webp"
     },
-    "metabot:skill:17300000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "17300000",
-      "url": "https://metabot.gg/web/aion2/skills/17300000.webp"
-    },
     "metabot:skill:17400000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "17400000",
       "url": "https://metabot.gg/web/aion2/skills/17400000.webp"
+    },
+    "metabot:skill:17300000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "17300000",
+      "url": "https://metabot.gg/web/aion2/skills/17300000.webp"
     },
     "metabot:skill:17280000": {
       "namespace": "metabot",
@@ -582,17 +582,17 @@
       "id": "17290000",
       "url": "https://metabot.gg/web/aion2/skills/17290000.webp"
     },
-    "metabot:skill:17270000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "17270000",
-      "url": "https://metabot.gg/web/aion2/skills/17270000.webp"
-    },
     "metabot:skill:17700000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "17700000",
       "url": "https://metabot.gg/web/aion2/skills/17700000.webp"
+    },
+    "metabot:skill:17270000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "17270000",
+      "url": "https://metabot.gg/web/aion2/skills/17270000.webp"
     },
     "metabot:skill:17440000": {
       "namespace": "metabot",
@@ -768,11 +768,11 @@
       "id": "11800000",
       "url": "https://metabot.gg/web/aion2/skills/11800000.webp"
     },
-    "metabot:skill:11080000": {
+    "metabot:skill:11240000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11080000",
-      "url": "https://metabot.gg/web/aion2/skills/11080000.webp"
+      "id": "11240000",
+      "url": "https://metabot.gg/web/aion2/skills/11240000.webp"
     },
     "metabot:skill:11430000": {
       "namespace": "metabot",
@@ -780,23 +780,11 @@
       "id": "11430000",
       "url": "https://metabot.gg/web/aion2/skills/11430000.webp"
     },
-    "metabot:skill:11240000": {
+    "metabot:skill:11080000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11240000",
-      "url": "https://metabot.gg/web/aion2/skills/11240000.webp"
-    },
-    "metabot:skill:11400000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "11400000",
-      "url": "https://metabot.gg/web/aion2/skills/11400000.webp"
-    },
-    "metabot:skill:11380000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "11380000",
-      "url": "https://metabot.gg/web/aion2/skills/11380000.webp"
+      "id": "11080000",
+      "url": "https://metabot.gg/web/aion2/skills/11080000.webp"
     },
     "metabot:skill:11700000": {
       "namespace": "metabot",
@@ -804,17 +792,17 @@
       "id": "11700000",
       "url": "https://metabot.gg/web/aion2/skills/11700000.webp"
     },
-    "metabot:skill:11450000": {
+    "metabot:skill:11380000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11450000",
-      "url": "https://metabot.gg/web/aion2/skills/11450000.webp"
+      "id": "11380000",
+      "url": "https://metabot.gg/web/aion2/skills/11380000.webp"
     },
-    "metabot:skill:11250000": {
+    "metabot:skill:11400000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11250000",
-      "url": "https://metabot.gg/web/aion2/skills/11250000.webp"
+      "id": "11400000",
+      "url": "https://metabot.gg/web/aion2/skills/11400000.webp"
     },
     "metabot:skill:11340000": {
       "namespace": "metabot",
@@ -822,11 +810,17 @@
       "id": "11340000",
       "url": "https://metabot.gg/web/aion2/skills/11340000.webp"
     },
-    "metabot:skill:11390000": {
+    "metabot:skill:11250000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11390000",
-      "url": "https://metabot.gg/web/aion2/skills/11390000.webp"
+      "id": "11250000",
+      "url": "https://metabot.gg/web/aion2/skills/11250000.webp"
+    },
+    "metabot:skill:11450000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "11450000",
+      "url": "https://metabot.gg/web/aion2/skills/11450000.webp"
     },
     "metabot:skill:11110000": {
       "namespace": "metabot",
@@ -834,17 +828,23 @@
       "id": "11110000",
       "url": "https://metabot.gg/web/aion2/skills/11110000.webp"
     },
-    "metabot:skill:11410000": {
+    "metabot:skill:11390000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "11410000",
-      "url": "https://metabot.gg/web/aion2/skills/11410000.webp"
+      "id": "11390000",
+      "url": "https://metabot.gg/web/aion2/skills/11390000.webp"
     },
     "metabot:skill:11130000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "11130000",
       "url": "https://metabot.gg/web/aion2/skills/11130000.webp"
+    },
+    "metabot:skill:11410000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "11410000",
+      "url": "https://metabot.gg/web/aion2/skills/11410000.webp"
     },
     "metabot:skill:14020000": {
       "namespace": "metabot",
@@ -984,23 +984,17 @@
       "id": "14360000",
       "url": "https://metabot.gg/web/aion2/skills/14360000.webp"
     },
-    "metabot:skill:14150000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "14150000",
-      "url": "https://metabot.gg/web/aion2/skills/14150000.webp"
-    },
     "metabot:skill:14270000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "14270000",
       "url": "https://metabot.gg/web/aion2/skills/14270000.webp"
     },
-    "metabot:skill:14310000": {
+    "metabot:skill:14150000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "14310000",
-      "url": "https://metabot.gg/web/aion2/skills/14310000.webp"
+      "id": "14150000",
+      "url": "https://metabot.gg/web/aion2/skills/14150000.webp"
     },
     "metabot:skill:14190000": {
       "namespace": "metabot",
@@ -1014,6 +1008,18 @@
       "id": "14700000",
       "url": "https://metabot.gg/web/aion2/skills/14700000.webp"
     },
+    "metabot:skill:14310000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "14310000",
+      "url": "https://metabot.gg/web/aion2/skills/14310000.webp"
+    },
+    "metabot:skill:14160000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "14160000",
+      "url": "https://metabot.gg/web/aion2/skills/14160000.webp"
+    },
     "metabot:skill:14380000": {
       "namespace": "metabot",
       "kind": "skill",
@@ -1026,11 +1032,11 @@
       "id": "14220000",
       "url": "https://metabot.gg/web/aion2/skills/14220000.webp"
     },
-    "metabot:skill:14160000": {
+    "metabot:skill:14350000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "14160000",
-      "url": "https://metabot.gg/web/aion2/skills/14160000.webp"
+      "id": "14350000",
+      "url": "https://metabot.gg/web/aion2/skills/14350000.webp"
     },
     "metabot:skill:14120000": {
       "namespace": "metabot",
@@ -1038,23 +1044,17 @@
       "id": "14120000",
       "url": "https://metabot.gg/web/aion2/skills/14120000.webp"
     },
-    "metabot:skill:14350000": {
+    "metabot:skill:14180000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "14350000",
-      "url": "https://metabot.gg/web/aion2/skills/14350000.webp"
+      "id": "14180000",
+      "url": "https://metabot.gg/web/aion2/skills/14180000.webp"
     },
     "metabot:skill:14060000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "14060000",
       "url": "https://metabot.gg/web/aion2/skills/14060000.webp"
-    },
-    "metabot:skill:14180000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "14180000",
-      "url": "https://metabot.gg/web/aion2/skills/14180000.webp"
     },
     "metabot:skill:15210000": {
       "namespace": "metabot",
@@ -1188,6 +1188,12 @@
       "id": "15800000",
       "url": "https://metabot.gg/web/aion2/skills/15800000.webp"
     },
+    "metabot:skill:15360000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "15360000",
+      "url": "https://metabot.gg/web/aion2/skills/15360000.webp"
+    },
     "metabot:skill:15130000": {
       "namespace": "metabot",
       "kind": "skill",
@@ -1200,17 +1206,11 @@
       "id": "15120000",
       "url": "https://metabot.gg/web/aion2/skills/15120000.webp"
     },
-    "metabot:skill:15360000": {
+    "metabot:skill:15200000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "15360000",
-      "url": "https://metabot.gg/web/aion2/skills/15360000.webp"
-    },
-    "metabot:skill:15700000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "15700000",
-      "url": "https://metabot.gg/web/aion2/skills/15700000.webp"
+      "id": "15200000",
+      "url": "https://metabot.gg/web/aion2/skills/15200000.webp"
     },
     "metabot:skill:15160000": {
       "namespace": "metabot",
@@ -1218,11 +1218,11 @@
       "id": "15160000",
       "url": "https://metabot.gg/web/aion2/skills/15160000.webp"
     },
-    "metabot:skill:15200000": {
+    "metabot:skill:15700000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "15200000",
-      "url": "https://metabot.gg/web/aion2/skills/15200000.webp"
+      "id": "15700000",
+      "url": "https://metabot.gg/web/aion2/skills/15700000.webp"
     },
     "metabot:skill:15400000": {
       "namespace": "metabot",
@@ -1242,17 +1242,17 @@
       "id": "15390000",
       "url": "https://metabot.gg/web/aion2/skills/15390000.webp"
     },
-    "metabot:skill:15300000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "15300000",
-      "url": "https://metabot.gg/web/aion2/skills/15300000.webp"
-    },
     "metabot:skill:15140000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "15140000",
       "url": "https://metabot.gg/web/aion2/skills/15140000.webp"
+    },
+    "metabot:skill:15300000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "15300000",
+      "url": "https://metabot.gg/web/aion2/skills/15300000.webp"
     },
     "metabot:skill:15230000": {
       "namespace": "metabot",
@@ -1398,12 +1398,6 @@
       "id": "16780000",
       "url": "https://metabot.gg/web/aion2/skills/16780000.webp"
     },
-    "metabot:skill:16360000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "16360000",
-      "url": "https://metabot.gg/web/aion2/skills/16360000.webp"
-    },
     "metabot:skill:16260000": {
       "namespace": "metabot",
       "kind": "skill",
@@ -1416,17 +1410,17 @@
       "id": "16240000",
       "url": "https://metabot.gg/web/aion2/skills/16240000.webp"
     },
+    "metabot:skill:16360000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "16360000",
+      "url": "https://metabot.gg/web/aion2/skills/16360000.webp"
+    },
     "metabot:skill:16190000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "16190000",
       "url": "https://metabot.gg/web/aion2/skills/16190000.webp"
-    },
-    "metabot:skill:16700000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "16700000",
-      "url": "https://metabot.gg/web/aion2/skills/16700000.webp"
     },
     "metabot:skill:16060000": {
       "namespace": "metabot",
@@ -1434,17 +1428,23 @@
       "id": "16060000",
       "url": "https://metabot.gg/web/aion2/skills/16060000.webp"
     },
-    "metabot:skill:16170000": {
+    "metabot:skill:16700000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "16170000",
-      "url": "https://metabot.gg/web/aion2/skills/16170000.webp"
+      "id": "16700000",
+      "url": "https://metabot.gg/web/aion2/skills/16700000.webp"
     },
     "metabot:skill:16370000": {
       "namespace": "metabot",
       "kind": "skill",
       "id": "16370000",
       "url": "https://metabot.gg/web/aion2/skills/16370000.webp"
+    },
+    "metabot:skill:16170000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "16170000",
+      "url": "https://metabot.gg/web/aion2/skills/16170000.webp"
     },
     "metabot:skill:16080000": {
       "namespace": "metabot",
@@ -1626,11 +1626,11 @@
       "id": "12310000",
       "url": "https://metabot.gg/web/aion2/skills/12310000.webp"
     },
-    "metabot:skill:12320000": {
+    "metabot:skill:12070000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "12320000",
-      "url": "https://metabot.gg/web/aion2/skills/12320000.webp"
+      "id": "12070000",
+      "url": "https://metabot.gg/web/aion2/skills/12070000.webp"
     },
     "metabot:skill:12700000": {
       "namespace": "metabot",
@@ -1638,11 +1638,17 @@
       "id": "12700000",
       "url": "https://metabot.gg/web/aion2/skills/12700000.webp"
     },
-    "metabot:skill:12070000": {
+    "metabot:skill:12320000": {
       "namespace": "metabot",
       "kind": "skill",
-      "id": "12070000",
-      "url": "https://metabot.gg/web/aion2/skills/12070000.webp"
+      "id": "12320000",
+      "url": "https://metabot.gg/web/aion2/skills/12320000.webp"
+    },
+    "metabot:skill:12230000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "12230000",
+      "url": "https://metabot.gg/web/aion2/skills/12230000.webp"
     },
     "metabot:skill:12450000": {
       "namespace": "metabot",
@@ -1655,12 +1661,6 @@
       "kind": "skill",
       "id": "12110000",
       "url": "https://metabot.gg/web/aion2/skills/12110000.webp"
-    },
-    "metabot:skill:12230000": {
-      "namespace": "metabot",
-      "kind": "skill",
-      "id": "12230000",
-      "url": "https://metabot.gg/web/aion2/skills/12230000.webp"
     },
     "metabot:skill:12410000": {
       "namespace": "metabot",
@@ -10644,6 +10644,72 @@
       "id": "aed-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0110_t01_shoulder.webp"
     },
+    "metabot:item-slug:afflicted-bakarma-claymore": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-claymore",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-dogma": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-dogma",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_sun_09.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-jewel": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-jewel",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-kukri": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-kukri",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-longbow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-longbow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_sun_09.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_sun_09.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0106_t06.webp"
+    },
+    "metabot:item-slug:afflicted-bakarma-sword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "afflicted-bakarma-sword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0106_t06.webp"
+    },
     "metabot:item-slug:alluring-diamond-earrings": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -10661,6 +10727,120 @@
       "kind": "item-slug",
       "id": "alluring-sapphire-ring",
       "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0073.webp"
+    },
+    "metabot:item-slug:ancient-spirit-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_boots.webp"
+    },
+    "metabot:item-slug:ancient-spirit-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_torso.webp"
+    },
+    "metabot:item-slug:ancient-spirit-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_cape.webp"
+    },
+    "metabot:item-slug:ancient-spirit-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0088.webp"
+    },
+    "metabot:item-slug:ancient-spirit-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_gloves.webp"
+    },
+    "metabot:item-slug:ancient-spirit-greatsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-greatsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_pants.webp"
+    },
+    "metabot:item-slug:ancient-spirit-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_e_001.webp"
+    },
+    "metabot:item-slug:ancient-spirit-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_helmet.webp"
+    },
+    "metabot:item-slug:ancient-spirit-longsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-longsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0088.webp"
+    },
+    "metabot:item-slug:ancient-spirit-orb": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-orb",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_shoulder.webp"
+    },
+    "metabot:item-slug:ancient-spirit-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0088.webp"
+    },
+    "metabot:item-slug:ancient-spirit-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0137_t06.webp"
+    },
+    "metabot:item-slug:ancient-spirit-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ancient-spirit-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0137_t06.webp"
     },
     "metabot:item-slug:anguish-boots": {
       "namespace": "metabot",
@@ -10805,6 +10985,66 @@
       "kind": "item-slug",
       "id": "ansas-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0021_t03_shoulder.webp"
+    },
+    "metabot:item-slug:apex-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_boots.webp"
+    },
+    "metabot:item-slug:apex-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_torso.webp"
+    },
+    "metabot:item-slug:apex-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_cape.webp"
+    },
+    "metabot:item-slug:apex-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0090.webp"
+    },
+    "metabot:item-slug:apex-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_gloves.webp"
+    },
+    "metabot:item-slug:apex-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_pants.webp"
+    },
+    "metabot:item-slug:apex-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_helmet.webp"
+    },
+    "metabot:item-slug:apex-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0090.webp"
+    },
+    "metabot:item-slug:apex-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_shoulder.webp"
+    },
+    "metabot:item-slug:apex-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "apex-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0090.webp"
     },
     "metabot:item-slug:argo-boots": {
       "namespace": "metabot",
@@ -11952,6 +12192,30 @@
       "id": "barthien-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0002_t04_shoulder.webp"
     },
+    "metabot:item-slug:bell-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp"
+    },
+    "metabot:item-slug:bell-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp"
+    },
+    "metabot:item-slug:bell-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp"
+    },
+    "metabot:item-slug:bell-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp"
+    },
     "metabot:item-slug:bell-of-magic": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -11975,6 +12239,54 @@
       "kind": "item-slug",
       "id": "bell-of-magic-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp"
+    },
+    "metabot:item-slug:bell-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp"
+    },
+    "metabot:item-slug:bell-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp"
+    },
+    "metabot:item-slug:bell-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp"
+    },
+    "metabot:item-slug:bell-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp"
+    },
+    "metabot:item-slug:bell-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp"
+    },
+    "metabot:item-slug:bell-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp"
+    },
+    "metabot:item-slug:bell-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp"
+    },
+    "metabot:item-slug:bell-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "bell-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp"
     },
     "metabot:item-slug:bell-of-vigor": {
       "namespace": "metabot",
@@ -12228,6 +12540,30 @@
       "id": "brave-warrior-earrings",
       "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0007.webp"
     },
+    "metabot:item-slug:chalice-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp"
+    },
+    "metabot:item-slug:chalice-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp"
+    },
+    "metabot:item-slug:chalice-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp"
+    },
+    "metabot:item-slug:chalice-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp"
+    },
     "metabot:item-slug:chalice-of-magic": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -12251,6 +12587,54 @@
       "kind": "item-slug",
       "id": "chalice-of-magic-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp"
+    },
+    "metabot:item-slug:chalice-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp"
+    },
+    "metabot:item-slug:chalice-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp"
+    },
+    "metabot:item-slug:chalice-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp"
+    },
+    "metabot:item-slug:chalice-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp"
+    },
+    "metabot:item-slug:chalice-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp"
+    },
+    "metabot:item-slug:chalice-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp"
+    },
+    "metabot:item-slug:chalice-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp"
+    },
+    "metabot:item-slug:chalice-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "chalice-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp"
     },
     "metabot:item-slug:chalice-of-vigor": {
       "namespace": "metabot",
@@ -12606,6 +12990,30 @@
       "id": "comet-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0066_t04.webp"
     },
+    "metabot:item-slug:compass-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp"
+    },
+    "metabot:item-slug:compass-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp"
+    },
+    "metabot:item-slug:compass-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp"
+    },
+    "metabot:item-slug:compass-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp"
+    },
     "metabot:item-slug:compass-of-magic": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -12629,6 +13037,54 @@
       "kind": "item-slug",
       "id": "compass-of-magic-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp"
+    },
+    "metabot:item-slug:compass-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp"
+    },
+    "metabot:item-slug:compass-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp"
+    },
+    "metabot:item-slug:compass-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp"
+    },
+    "metabot:item-slug:compass-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp"
+    },
+    "metabot:item-slug:compass-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp"
+    },
+    "metabot:item-slug:compass-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp"
+    },
+    "metabot:item-slug:compass-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp"
+    },
+    "metabot:item-slug:compass-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "compass-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp"
     },
     "metabot:item-slug:compass-of-vigor": {
       "namespace": "metabot",
@@ -13518,6 +13974,12 @@
       "id": "destruction-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0039_t05.webp"
     },
+    "metabot:item-slug:devotion-rune": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "devotion-rune",
+      "url": "https://metabot.gg/web/aion2/items/icon_equip_acc_rune_r_004.webp"
+    },
     "metabot:item-slug:diamond-earrings": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -13836,6 +14298,66 @@
       "id": "division-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0017_t05.webp"
     },
+    "metabot:item-slug:dramata-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_boots.webp"
+    },
+    "metabot:item-slug:dramata-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_torso.webp"
+    },
+    "metabot:item-slug:dramata-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_cape.webp"
+    },
+    "metabot:item-slug:dramata-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0041.webp"
+    },
+    "metabot:item-slug:dramata-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_gloves.webp"
+    },
+    "metabot:item-slug:dramata-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_pants.webp"
+    },
+    "metabot:item-slug:dramata-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_helmet.webp"
+    },
+    "metabot:item-slug:dramata-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0041.webp"
+    },
+    "metabot:item-slug:dramata-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_shoulder.webp"
+    },
+    "metabot:item-slug:dramata-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "dramata-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0041.webp"
+    },
     "metabot:item-slug:drifter-boots": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -13955,6 +14477,54 @@
       "kind": "item-slug",
       "id": "drifter-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0033_t05.webp"
+    },
+    "metabot:item-slug:durvati-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_boots.webp"
+    },
+    "metabot:item-slug:durvati-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_torso.webp"
+    },
+    "metabot:item-slug:durvati-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_cape.webp"
+    },
+    "metabot:item-slug:durvati-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_gloves.webp"
+    },
+    "metabot:item-slug:durvati-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_pants.webp"
+    },
+    "metabot:item-slug:durvati-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_007.webp"
+    },
+    "metabot:item-slug:durvati-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_helmet.webp"
+    },
+    "metabot:item-slug:durvati-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "durvati-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_shoulder.webp"
     },
     "metabot:item-slug:dusk-diamond-earrings": {
       "namespace": "metabot",
@@ -16050,6 +16620,12 @@
       "id": "hardirun-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0056_t03_shoulder.webp"
     },
+    "metabot:item-slug:heart-of-nahma": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "heart-of-nahma",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_010.webp"
+    },
     "metabot:item-slug:high-commander-lagta-boots": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -16205,6 +16781,120 @@
       "kind": "item-slug",
       "id": "holy-spirit-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0058_t04.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-greatsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-greatsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-longsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-longsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-orb": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-orb",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp"
+    },
+    "metabot:item-slug:horned-dragon-lord-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "horned-dragon-lord-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp"
     },
     "metabot:item-slug:ignus-guard": {
       "namespace": "metabot",
@@ -17100,6 +17790,120 @@
       "id": "layla-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0054_t03_shoulder.webp"
     },
+    "metabot:item-slug:leaping-daeva-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_boots.webp"
+    },
+    "metabot:item-slug:leaping-daeva-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_torso.webp"
+    },
+    "metabot:item-slug:leaping-daeva-claymore": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-claymore",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_cape.webp"
+    },
+    "metabot:item-slug:leaping-daeva-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0072.webp"
+    },
+    "metabot:item-slug:leaping-daeva-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_gloves.webp"
+    },
+    "metabot:item-slug:leaping-daeva-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_pants.webp"
+    },
+    "metabot:item-slug:leaping-daeva-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_003.webp"
+    },
+    "metabot:item-slug:leaping-daeva-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_helmet.webp"
+    },
+    "metabot:item-slug:leaping-daeva-jewel": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-jewel",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0072.webp"
+    },
+    "metabot:item-slug:leaping-daeva-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0028_t05_shoulder.webp"
+    },
+    "metabot:item-slug:leaping-daeva-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0072.webp"
+    },
+    "metabot:item-slug:leaping-daeva-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0028_t05.webp"
+    },
+    "metabot:item-slug:leaping-daeva-sword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "leaping-daeva-sword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0028_t05.webp"
+    },
     "metabot:item-slug:liberator-boots": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -17273,6 +18077,12 @@
       "kind": "item-slug",
       "id": "ludras-blade-of-extinction",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0108_t06.webp"
+    },
+    "metabot:item-slug:ludras-bracelet": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "ludras-bracelet",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_bracelet_r_026.webp"
     },
     "metabot:item-slug:ludras-claw": {
       "namespace": "metabot",
@@ -17508,6 +18318,30 @@
       "id": "lunatic-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0079_t05.webp"
     },
+    "metabot:item-slug:mirror-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp"
+    },
+    "metabot:item-slug:mirror-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp"
+    },
+    "metabot:item-slug:mirror-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp"
+    },
+    "metabot:item-slug:mirror-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp"
+    },
     "metabot:item-slug:mirror-of-magic": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -17531,6 +18365,54 @@
       "kind": "item-slug",
       "id": "mirror-of-magic-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp"
+    },
+    "metabot:item-slug:mirror-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp"
+    },
+    "metabot:item-slug:mirror-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp"
+    },
+    "metabot:item-slug:mirror-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp"
+    },
+    "metabot:item-slug:mirror-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp"
+    },
+    "metabot:item-slug:mirror-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp"
+    },
+    "metabot:item-slug:mirror-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp"
+    },
+    "metabot:item-slug:mirror-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp"
+    },
+    "metabot:item-slug:mirror-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "mirror-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp"
     },
     "metabot:item-slug:mirror-of-vigor": {
       "namespace": "metabot",
@@ -17705,6 +18587,120 @@
       "kind": "item-slug",
       "id": "noble-belt-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_acc_belt_c_018.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-greatsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-greatsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-longsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-longsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-orb": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-orb",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp"
+    },
+    "metabot:item-slug:noble-dragon-lord-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "noble-dragon-lord-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp"
     },
     "metabot:item-slug:nuakum-boots": {
       "namespace": "metabot",
@@ -18294,6 +19290,30 @@
       "id": "pact-bound-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0025_t04.webp"
     },
+    "metabot:item-slug:parchment-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp"
+    },
+    "metabot:item-slug:parchment-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp"
+    },
+    "metabot:item-slug:parchment-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp"
+    },
+    "metabot:item-slug:parchment-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp"
+    },
     "metabot:item-slug:parchment-of-magic": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -18317,6 +19337,54 @@
       "kind": "item-slug",
       "id": "parchment-of-magic-rare",
       "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp"
+    },
+    "metabot:item-slug:parchment-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp"
+    },
+    "metabot:item-slug:parchment-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp"
+    },
+    "metabot:item-slug:parchment-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp"
+    },
+    "metabot:item-slug:parchment-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp"
+    },
+    "metabot:item-slug:parchment-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp"
+    },
+    "metabot:item-slug:parchment-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp"
+    },
+    "metabot:item-slug:parchment-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp"
+    },
+    "metabot:item-slug:parchment-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "parchment-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp"
     },
     "metabot:item-slug:parchment-of-vigor": {
       "namespace": "metabot",
@@ -19350,6 +20418,78 @@
       "id": "saursus-pauldrons",
       "url": "https://metabot.gg/web/aion2/items/icon_gm_0098_t02_shoulder.webp"
     },
+    "metabot:item-slug:scales-of-indomitability": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-indomitability",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp"
+    },
+    "metabot:item-slug:scales-of-indomitability-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-indomitability-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp"
+    },
+    "metabot:item-slug:scales-of-indomitability-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-indomitability-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp"
+    },
+    "metabot:item-slug:scales-of-indomitability-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-indomitability-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp"
+    },
+    "metabot:item-slug:scales-of-protection": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-protection",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp"
+    },
+    "metabot:item-slug:scales-of-protection-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-protection-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp"
+    },
+    "metabot:item-slug:scales-of-protection-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-protection-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp"
+    },
+    "metabot:item-slug:scales-of-protection-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-protection-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp"
+    },
+    "metabot:item-slug:scales-of-punishment": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-punishment",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp"
+    },
+    "metabot:item-slug:scales-of-punishment-common": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-punishment-common",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp"
+    },
+    "metabot:item-slug:scales-of-punishment-legend": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-punishment-legend",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp"
+    },
+    "metabot:item-slug:scales-of-punishment-rare": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "scales-of-punishment-rare",
+      "url": "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp"
+    },
     "metabot:item-slug:sealed-will": {
       "namespace": "metabot",
       "kind": "item-slug",
@@ -19589,6 +20729,126 @@
       "kind": "item-slug",
       "id": "sky-messenger",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0030_t05.webp"
+    },
+    "metabot:item-slug:soaring-daeva-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_boots.webp"
+    },
+    "metabot:item-slug:soaring-daeva-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_torso.webp"
+    },
+    "metabot:item-slug:soaring-daeva-claymore": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-claymore",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_cape.webp"
+    },
+    "metabot:item-slug:soaring-daeva-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0053.webp"
+    },
+    "metabot:item-slug:soaring-daeva-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_gloves.webp"
+    },
+    "metabot:item-slug:soaring-daeva-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_pants.webp"
+    },
+    "metabot:item-slug:soaring-daeva-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_012.webp"
+    },
+    "metabot:item-slug:soaring-daeva-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_helmet.webp"
+    },
+    "metabot:item-slug:soaring-daeva-jewel": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-jewel",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0053.webp"
+    },
+    "metabot:item-slug:soaring-daeva-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_idris_01_shoulder.webp"
+    },
+    "metabot:item-slug:soaring-daeva-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0053.webp"
+    },
+    "metabot:item-slug:soaring-daeva-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daeva-sword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daeva-sword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0041_t06.webp"
+    },
+    "metabot:item-slug:soaring-daevas-bracelet": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "soaring-daevas-bracelet",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_bracelet_n_02.webp"
     },
     "metabot:item-slug:sorcerers-spellbook": {
       "namespace": "metabot",
@@ -19997,6 +21257,234 @@
       "kind": "item-slug",
       "id": "splendent-ebony-dragon-lord-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0100_t06.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-greatsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-greatsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-longsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-longsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-orb": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-orb",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-horned-dragon-lord-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-horned-dragon-lord-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-boots": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-boots",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-bow": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-bow",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-breastplate": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-breastplate",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-cloak": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-cloak",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-dagger": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-dagger",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-earrings": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-earrings",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-gloves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-gloves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-greatsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-greatsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-greaves": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-greaves",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-guard": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-guard",
+      "url": "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-helm": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-helm",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-longsword": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-longsword",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-mace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-mace",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-necklace": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-necklace",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-orb": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-orb",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-pauldrons": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-pauldrons",
+      "url": "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-ring": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-ring",
+      "url": "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-spellbook": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-spellbook",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp"
+    },
+    "metabot:item-slug:splendent-noble-dragon-lord-staff": {
+      "namespace": "metabot",
+      "kind": "item-slug",
+      "id": "splendent-noble-dragon-lord-staff",
+      "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp"
     },
     "metabot:item-slug:splendent-orichalcum-boots": {
       "namespace": "metabot",
@@ -22625,6 +24113,216 @@
       "kind": "item-slug",
       "id": "yggdrasil-staff",
       "url": "https://metabot.gg/web/aion2/items/icon_wp_st_0052_t04.webp"
+    },
+    "metabot:skill:19010000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19010000",
+      "url": "https://metabot.gg/web/aion2/skills/19010000.webp"
+    },
+    "metabot:skill:19040000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19040000",
+      "url": "https://metabot.gg/web/aion2/skills/19040000.webp"
+    },
+    "metabot:skill:19130000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19130000",
+      "url": "https://metabot.gg/web/aion2/skills/19130000.webp"
+    },
+    "metabot:skill:19070000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19070000",
+      "url": "https://metabot.gg/web/aion2/skills/19070000.webp"
+    },
+    "metabot:skill:19420000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19420000",
+      "url": "https://metabot.gg/web/aion2/skills/19420000.webp"
+    },
+    "metabot:skill:19250000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19250000",
+      "url": "https://metabot.gg/web/aion2/skills/19250000.webp"
+    },
+    "metabot:skill:19170000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19170000",
+      "url": "https://metabot.gg/web/aion2/skills/19170000.webp"
+    },
+    "metabot:skill:19090000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19090000",
+      "url": "https://metabot.gg/web/aion2/skills/19090000.webp"
+    },
+    "metabot:skill:19230000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19230000",
+      "url": "https://metabot.gg/web/aion2/skills/19230000.webp"
+    },
+    "metabot:skill:19200000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19200000",
+      "url": "https://metabot.gg/web/aion2/skills/19200000.webp"
+    },
+    "metabot:skill:19160000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19160000",
+      "url": "https://metabot.gg/web/aion2/skills/19160000.webp"
+    },
+    "metabot:skill:19450000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19450000",
+      "url": "https://metabot.gg/web/aion2/skills/19450000.webp"
+    },
+    "metabot:skill:19730000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19730000",
+      "url": "https://metabot.gg/web/aion2/skills/19730000.webp"
+    },
+    "metabot:skill:19710000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19710000",
+      "url": "https://metabot.gg/web/aion2/skills/19710000.webp"
+    },
+    "metabot:skill:19720000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19720000",
+      "url": "https://metabot.gg/web/aion2/skills/19720000.webp"
+    },
+    "metabot:skill:19740000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19740000",
+      "url": "https://metabot.gg/web/aion2/skills/19740000.webp"
+    },
+    "metabot:skill:19750000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19750000",
+      "url": "https://metabot.gg/web/aion2/skills/19750000.webp"
+    },
+    "metabot:skill:19760000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19760000",
+      "url": "https://metabot.gg/web/aion2/skills/19760000.webp"
+    },
+    "metabot:skill:19780000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19780000",
+      "url": "https://metabot.gg/web/aion2/skills/19780000.webp"
+    },
+    "metabot:skill:19770000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19770000",
+      "url": "https://metabot.gg/web/aion2/skills/19770000.webp"
+    },
+    "metabot:skill:19790000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19790000",
+      "url": "https://metabot.gg/web/aion2/skills/19790000.webp"
+    },
+    "metabot:skill:19800000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19800000",
+      "url": "https://metabot.gg/web/aion2/skills/19800000.webp"
+    },
+    "metabot:skill:19390000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19390000",
+      "url": "https://metabot.gg/web/aion2/skills/19390000.webp"
+    },
+    "metabot:skill:19290000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19290000",
+      "url": "https://metabot.gg/web/aion2/skills/19290000.webp"
+    },
+    "metabot:skill:19280000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19280000",
+      "url": "https://metabot.gg/web/aion2/skills/19280000.webp"
+    },
+    "metabot:skill:19330000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19330000",
+      "url": "https://metabot.gg/web/aion2/skills/19330000.webp"
+    },
+    "metabot:skill:19380000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19380000",
+      "url": "https://metabot.gg/web/aion2/skills/19380000.webp"
+    },
+    "metabot:skill:19350000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19350000",
+      "url": "https://metabot.gg/web/aion2/skills/19350000.webp"
+    },
+    "metabot:skill:19370000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19370000",
+      "url": "https://metabot.gg/web/aion2/skills/19370000.webp"
+    },
+    "metabot:skill:19460000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19460000",
+      "url": "https://metabot.gg/web/aion2/skills/19460000.webp"
+    },
+    "metabot:skill:19400000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19400000",
+      "url": "https://metabot.gg/web/aion2/skills/19400000.webp"
+    },
+    "metabot:skill:19300000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19300000",
+      "url": "https://metabot.gg/web/aion2/skills/19300000.webp"
+    },
+    "metabot:skill:19320000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19320000",
+      "url": "https://metabot.gg/web/aion2/skills/19320000.webp"
+    },
+    "metabot:skill:19360000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19360000",
+      "url": "https://metabot.gg/web/aion2/skills/19360000.webp"
+    },
+    "metabot:skill:19310000": {
+      "namespace": "metabot",
+      "kind": "skill",
+      "id": "19310000",
+      "url": "https://metabot.gg/web/aion2/skills/19310000.webp"
     },
     "parser:npc:2090027": {
       "namespace": "parser",
@@ -32525,6 +34223,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_0030.webp": "game-assets/750a8d15ffce35436ae4725f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_0071.webp": "game-assets/a88bc4d6f8fcae1ad93e01c4.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_n_02.webp": "game-assets/db30735effcdda2ad98c8c35.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_bracelet_r_026.webp": "game-assets/6efc8bac557f8fae771e700c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_r_027.webp": "game-assets/e1c8b9583122ad665d86fc4d.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0006.webp": "game-assets/f5048329573ade27d071f6f9.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0007.webp": "game-assets/f0948f6a4ab9f426958174fa.webp",
@@ -32538,6 +34237,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0019.webp": "game-assets/b247e6bca211ad97fcc2086a.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0020.webp": "game-assets/0b186e817b2841123c0e670f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0021.webp": "game-assets/6218eb060bcba4b81c043b89.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp": "game-assets/5ccc28c8ed4a368eb34e0978.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0027.webp": "game-assets/bab070bbd07aff909789776e.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0030.webp": "game-assets/79ad45dd7e59b3e7395ac1d8.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0031.webp": "game-assets/1fa40f6ae8101f16407a9526.webp",
@@ -32545,6 +34245,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0035.webp": "game-assets/0c15c4dbe84e1ea8c5f026c4.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0036.webp": "game-assets/9d270002a9878508f772a1dd.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0037.webp": "game-assets/1105c11087207c9cc2f18cdc.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0041.webp": "game-assets/bc2e65a4972509827a015285.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0044.webp": "game-assets/1511cecfde60ad87fa1d835e.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0047.webp": "game-assets/a2035ff4f4227a0ed0d913bc.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0048.webp": "game-assets/8b995c12ea93520e46444d7b.webp",
@@ -32565,10 +34266,13 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0079.webp": "game-assets/981130d67f143654be114fb7.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0081.webp": "game-assets/b89575d5b74d79427d13bad0.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0084.webp": "game-assets/085246d0a32031dc089feaa3.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0088.webp": "game-assets/aca8be9f29c1afc9ce2d6826.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0090.webp": "game-assets/92e93cf4c8bfd810f7e7b21b.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0091.webp": "game-assets/362a5c07c6926bc583c18418.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0093.webp": "game-assets/0ee7fa164ce4d4120d191ae0.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0096.webp": "game-assets/6204c8ff362e7225f7110d1c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_er_sun_02.webp": "game-assets/69e617a9770f3f78eb09f245.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_sun_09.webp": "game-assets/ff735e3ac1830f5bbeccec7b.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0006.webp": "game-assets/548d2940f4f8173fd82838f8.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0009.webp": "game-assets/97334c4037de0fb70c39b774.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0011.webp": "game-assets/22f52b2989c8763fc99ca7fb.webp",
@@ -32580,6 +34284,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0019.webp": "game-assets/bbc6c4f72326e9604bf5c4de.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0020.webp": "game-assets/4f589a8aa6aeba0c6d40a395.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0021.webp": "game-assets/e8d7543e585f0bd78ef276f5.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp": "game-assets/0a74825210adba2305451fce.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0027.webp": "game-assets/0d6bd5becda07f8dc5cad824.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0030.webp": "game-assets/c06297d0119994b66b722ee9.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0031.webp": "game-assets/1976db767d063e83eefa0a7e.webp",
@@ -32587,6 +34292,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0035.webp": "game-assets/2cedb179071c9e2447261c1a.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0036.webp": "game-assets/3285c0c2e49bcc28f7479b90.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0037.webp": "game-assets/31a13f656802d55acfb33df4.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0041.webp": "game-assets/775807cc9eaa7bbc1aa3cb9c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0044.webp": "game-assets/0e2984366016e58e166cce4f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0047.webp": "game-assets/2b973cb29a13b086f527be2d.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0048.webp": "game-assets/aecdcca41aab677458e8ee7e.webp",
@@ -32607,10 +34313,13 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0079.webp": "game-assets/288ed718fc23f957e985505f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0081.webp": "game-assets/f8fdfb16c765313ecd118fca.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0084.webp": "game-assets/510fd97804b16acaea259c97.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0088.webp": "game-assets/0682c4353b24a937d205e5c0.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0090.webp": "game-assets/3dc5f110a3e777f4cf0a590b.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0091.webp": "game-assets/ebff5e2469ad3bb50eb3d20f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0093.webp": "game-assets/e88820597fa700f5f86a8f50.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0096.webp": "game-assets/b052c5f9d9bdfdb97f156bde.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_sun_02.webp": "game-assets/54c6394c754fb4f02ba10756.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_sun_09.webp": "game-assets/2f767f7dc9105be321b06897.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0006.webp": "game-assets/9ff8fef0e6166cae03c0756c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0009.webp": "game-assets/0d1b1f1df60d5cd089f4969c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0011.webp": "game-assets/7778bbb06a91283fae4eec69.webp",
@@ -32621,6 +34330,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0018.webp": "game-assets/2af55c6d51a11bb19310a19f.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0019.webp": "game-assets/be58fac3669f2294b3fcaa45.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0021.webp": "game-assets/b5b79eaa9b2cc17ed964774b.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp": "game-assets/8c6bc16d5ae17008c0cc8198.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0027.webp": "game-assets/638d540bb6b056e26a51cfb0.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0030.webp": "game-assets/45b5278f00e857c672a1bf74.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0031.webp": "game-assets/7f9ef10b27c4e7f83ab2af2d.webp",
@@ -32628,6 +34338,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0035.webp": "game-assets/2ef22d22174b6bea352c3431.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0036.webp": "game-assets/3b430afbe04a446d8b5c424e.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0037.webp": "game-assets/a55b9d7bf479318c8aec6551.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0041.webp": "game-assets/549c77539fb734083f3af20c.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0044.webp": "game-assets/08cfd98e499f0bc3e96e5d1b.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0047.webp": "game-assets/0bcc7e1c06a0a1845163d78b.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0049.webp": "game-assets/1d0b755073017f0e4258fb30.webp",
@@ -32646,6 +34357,8 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0079.webp": "game-assets/b8b589893f91f35ee39ebe8a.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0081.webp": "game-assets/4f76e1f69e1e45cc852407c1.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0084.webp": "game-assets/001ede0f827e201a5041c8b8.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0088.webp": "game-assets/a1798ab7a3cc53ba9c41b617.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0090.webp": "game-assets/27313e82c1d74f848584319e.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0091.webp": "game-assets/82a6461ec9d761451a779f46.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0093.webp": "game-assets/eeec91fe41a3f8a3bffbb828.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0096.webp": "game-assets/3da0c1bcefe99c0737f69b23.webp",
@@ -32653,17 +34366,37 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_partydungeon_002.webp": "game-assets/454381abba78c4a2f1f931c2.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_partydungeon_003.webp": "game-assets/46363702394b4f7ec195d0d7.webp",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_ring.webp": "game-assets/2b35da03ce15d18c7b12e388.webp",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_sun_09.webp": "game-assets/1152d3301e7448e8797d537f.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp": "game-assets/e0ba78b2855e7b030a07728b.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp": "game-assets/3c9bd17df6c84a340aa812f3.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp": "game-assets/3ba93da1cab5122f0665370b.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp": "game-assets/85f5717541cde179fec19a95.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp": "game-assets/ded958eeea98b912d8a7bd1f.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp": "game-assets/f452766167e1922b8b866aca.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp": "game-assets/9a7e654c0c55cbc1a6b30f53.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp": "game-assets/86547703e68dbfc3bc9a909b.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp": "game-assets/c446de38322458000a77ead0.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp": "game-assets/fbda1c9b2ad15452c144792b.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp": "game-assets/af71969a194a59631df1b884.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp": "game-assets/3d1efb669ff010971355ac80.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp": "game-assets/3bf5d7a3f6c8f7b8578c782b.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp": "game-assets/ec0c913f960fe8a360fd7561.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp": "game-assets/fd0229569c0159e9039a90a5.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp": "game-assets/a0ef1b54966a0668f14a344c.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp": "game-assets/babad7cb16af7f3216ac1898.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp": "game-assets/2784f8a20608acaab318dd1a.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp": "game-assets/a5b2048c15c14a932a1d8dd6.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp": "game-assets/a5851a8a8cf93a5b640ac4e8.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp": "game-assets/57ce4acfc0e402db465dd9af.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp": "game-assets/2a3ea7994958a050f1c09ec5.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp": "game-assets/b4992b25cf18dffba85d2f2a.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp": "game-assets/98841c65f39e6289d8b1f623.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp": "game-assets/190ad0440d1da5dcc0354cef.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp": "game-assets/ed210d7a7df1b054bd48e428.webp",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp": "game-assets/2a4bbea1d701b8024184b9d6.webp",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp": "game-assets/8e1ef6b2eb1e53459ba34e71.webp",
     "https://metabot.gg/web/aion2/items/icon_equip_acc_rune_r_002.webp": "game-assets/81f5e2ce6bfc1bb150be7371.webp",
+    "https://metabot.gg/web/aion2/items/icon_equip_acc_rune_r_004.webp": "game-assets/dd88899d888a85ae0b503f33.webp",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_001.webp": "game-assets/437c5cacfe986604269fec04.webp",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_002.webp": "game-assets/4380b7bbca8dead5e27f3b1a.webp",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_003.webp": "game-assets/4702899e819243969f9f8595.webp",
@@ -32961,6 +34694,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_pants.webp": "game-assets/759996f2dcdb05af706e22e1.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_shoulder.webp": "game-assets/af665804a58d51ba37f47d06.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_torso.webp": "game-assets/98162fb14c5a17f5da7bb31f.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_boots.webp": "game-assets/546fd4df87a02aa08b602c64.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_cape.webp": "game-assets/d67a38945706af9edd0c7f5b.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_gloves.webp": "game-assets/157b27845537e3c434ad1967.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_helmet.webp": "game-assets/24981be07eec22d791a87d67.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_pants.webp": "game-assets/5ee5e9b7318c667d0cc42d05.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_shoulder.webp": "game-assets/1301bf8638e8a1adc9be01d6.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_torso.webp": "game-assets/b8dd969bf5804d0967cb9851.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_boots.webp": "game-assets/e55f3bd2332f16d04ef71ed4.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_cape.webp": "game-assets/9fba71d5c44c72228c5b3b7c.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_gloves.webp": "game-assets/add8cab409055c5c01d96e92.webp",
@@ -32968,6 +34708,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_pants.webp": "game-assets/5028686215fa12ec1ad6f6ca.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_shoulder.webp": "game-assets/26a7c92433d0f1915a0905bf.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_torso.webp": "game-assets/3cbac70500f4120cb46d196a.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_boots.webp": "game-assets/5868b359c9ed9821570de635.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_cape.webp": "game-assets/0b84c967c481e2050d6ccd23.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_gloves.webp": "game-assets/88670c000931450712a9b54b.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_helmet.webp": "game-assets/ac2163890bd395dcd5f6c6c2.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_pants.webp": "game-assets/6f870127fac904b9ebf69b4b.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_shoulder.webp": "game-assets/bbf738d9b4a0edafac804dd4.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_torso.webp": "game-assets/9832b2d994e90a1e02346efc.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_boots.webp": "game-assets/f912764f9b5f836fa74cf1bf.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_cape.webp": "game-assets/28169d987e03c2ed49392ec3.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_gloves.webp": "game-assets/922772949c2f1d946a35420a.webp",
@@ -33062,6 +34809,7 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp": "game-assets/bba37c145389e0461120f7a8.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp": "game-assets/98549d255f3bdbe4e978655e.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp": "game-assets/8b875a70f9bbe1e9647d9c41.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp": "game-assets/a1511c6a0c3b194317ea6b08.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp": "game-assets/369ce76b34698c2e78bd1080.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp": "game-assets/4012aebbae7cdc9e06f75d39.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp": "game-assets/9c61b0b5083852a6a7ff298d.webp",
@@ -33303,6 +35051,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_pants.webp": "game-assets/58944b42bdf0febf2fd510f7.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_shoulder.webp": "game-assets/8a81af39a12c7d0d57a6a8fd.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_torso.webp": "game-assets/86aefcd15ddf261cc9577fdc.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_boots.webp": "game-assets/ec4b1c45babd304de1f204f9.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_cape.webp": "game-assets/b4616d17d22ee31166e85180.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_gloves.webp": "game-assets/1d1550fe357600dbc5da2d72.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_helmet.webp": "game-assets/f4f1593de99633376e452213.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_pants.webp": "game-assets/62e50337e305f8c7ee74a3a7.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_shoulder.webp": "game-assets/444299b8b033419fea091f78.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_torso.webp": "game-assets/1f9ee995b5ef9fcc8ef7977b.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_boots.webp": "game-assets/4051543ca19270f842bf839b.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_cape.webp": "game-assets/7543a1ccf378c5ddeb426a47.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_gloves.webp": "game-assets/85675d2f18b62178a10af122.webp",
@@ -33338,6 +35093,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_pants.webp": "game-assets/1caf2d54cead9a79273971f6.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_shoulder.webp": "game-assets/a725a02ad6413409c3ee1cc7.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_torso.webp": "game-assets/6b0907ec68eddfa2635bd401.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_boots.webp": "game-assets/bced84f90d5d32d6dc85237e.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_cape.webp": "game-assets/fabff0db0a41b0e9cb246d1d.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_gloves.webp": "game-assets/92df0d175c3fb58b1956cdc8.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_helmet.webp": "game-assets/cdd55e69a735ff24dd89edf1.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_pants.webp": "game-assets/5f525c02ef5bae41cb852309.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_shoulder.webp": "game-assets/63d0f2d4889cd9fcef4525f6.webp",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_torso.webp": "game-assets/5d4a9fe0cfa041cf30b6d061.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_boots.webp": "game-assets/56f463dd2c56f3d3f7d243df.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_cape.webp": "game-assets/69a659d5aafdf8dd3d083d19.webp",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_gloves.webp": "game-assets/00d52b4d4ba230124c278514.webp",
@@ -33391,6 +35153,7 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_023.webp": "game-assets/ab04a41734f2e78ea9f64676.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_024.webp": "game-assets/236c89dd1723444c65606a98.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_028.webp": "game-assets/b343af346142a802b1834353.webp",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_e_001.webp": "game-assets/a19ea629d30cd7ecd78c9565.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_001.webp": "game-assets/c32011a99d2226fa51208d80.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_002.webp": "game-assets/b09c15e73759b95938fb514c.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_005.webp": "game-assets/24b9caff767e4e15a1278519.webp",
@@ -33409,6 +35172,7 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_007.webp": "game-assets/f35b63ed38dedd295adf268c.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_008.webp": "game-assets/f663814acc6510c980cda247.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_009.webp": "game-assets/a9c98e7ba5714fb520e98abb.webp",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_010.webp": "game-assets/b6dd947150f42b733a7aaffe.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_011.webp": "game-assets/a4c403e0d67fab85e8339f0c.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_012.webp": "game-assets/122c51cf16c462a3ab65ebbf.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_013.webp": "game-assets/11f7524ded5fd4355e6aa5e6.webp",
@@ -33427,8 +35191,10 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_003.webp": "game-assets/9ff65c3b214dfa4e481964ed.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_005.webp": "game-assets/8c40b6911ec9f019f4fc1ae1.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_006.webp": "game-assets/2ebab8aa06f5d07a37646e04.webp",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_007.webp": "game-assets/3d69629c94a0426ad84cae0a.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_009.webp": "game-assets/9abdaf094c575f51c6f7918a.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_010.webp": "game-assets/937dc548aeffa6080cd1ba17.webp",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp": "game-assets/50b6e98543990eaa8383f7b3.webp",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_013.webp": "game-assets/7d5932fa06ae901f6db2bdad.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0001_t03.webp": "game-assets/f8c3230542ca7164297192db.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0002_t03.webp": "game-assets/567f037d5e599a310fe50501.webp",
@@ -33482,7 +35248,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0086_t06.webp": "game-assets/86ba02641d10c79cd2600fa9.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0097_t04.webp": "game-assets/f1bfc949fc4f8162a28f3823.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0100_t06.webp": "game-assets/b7be3075a286ed82550df5cc.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0106_t06.webp": "game-assets/df24ae6825c96f5b78c02708.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0108_t06.webp": "game-assets/075dfaa351a12ce52cecb991.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp": "game-assets/e5556a05db5d91d83c435716.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0137_t06.webp": "game-assets/35e172f460fc3a84129a5f20.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0001_t03.webp": "game-assets/ff87c51aab3df43b0fa603e1.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0002_t03.webp": "game-assets/1ab873439ad203f28dc59f21.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0006_t04.webp": "game-assets/8aef277f81475f198af08ae0.webp",
@@ -33534,8 +35303,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_da_0086_t06.webp": "game-assets/bc9910e7811a116bccca6846.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0097_t04.webp": "game-assets/9c9fb82bc4f8cc13d7f2d7e6.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0100_t06.webp": "game-assets/cfcbc8a86bbda2e414203c38.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0106_t06.webp": "game-assets/0317626cefc49d708a65c392.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0108_t06.webp": "game-assets/33f6fc62ded7dce9a7e4acb4.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp": "game-assets/a77a0b9d6c16533404020b6b.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_da_012_t01.webp": "game-assets/0664391ddd6b0ab824348446.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0137_t06.webp": "game-assets/1de88bc721a02ee9e7cb270a.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0001_t03.webp": "game-assets/5876eb6e8f0f04915bf3080c.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0002_t03.webp": "game-assets/9dc63f525b0fc79f5e83d7ff.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0006_t04.webp": "game-assets/a15602fd3c50d08a722e77cf.webp",
@@ -33588,7 +35360,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0097_t04.webp": "game-assets/bd3bd53e64bef0c162895197.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_009_t01.webp": "game-assets/ceb98cab5db608b56a3db77e.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0100_t06.webp": "game-assets/dace3a24a72484cab85bfee1.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0106_t06.webp": "game-assets/d2e1121007068d9b46af115c.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0108_t06.webp": "game-assets/c8c15cdf9d82b4a6594b1dc8.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp": "game-assets/984dbc9367bcfd47e62f2458.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0137_t06.webp": "game-assets/5246b5cd02244904e0a53c4f.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0001_t03.webp": "game-assets/34a7f1cf4bfce5291cc589b4.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0002_t03.webp": "game-assets/650b817ab6f9c291bd1d4e61.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0006_t04.webp": "game-assets/6df870334a5e4fc21de19b9b.webp",
@@ -33640,8 +35415,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0086_t06.webp": "game-assets/ebac5baa0c0880c8dcbb1873.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0097_t04.webp": "game-assets/7bde0b1c8ceea302ddabd697.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0100_t06.webp": "game-assets/75e82e4b5765c57c901be153.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0106_t06.webp": "game-assets/57c6a02c0257ab14ab3bb4e0.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0108_t06.webp": "game-assets/10efe2dc736b36fdf07b6fc4.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp": "game-assets/07871a4407b81ce29ec75ace.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_011_t01.webp": "game-assets/5987d3724cea065bad68e08e.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0137_t06.webp": "game-assets/2a3f6203a1e7756cb5295aa2.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0001_t03.webp": "game-assets/9fb3596e3a36e8b2e1d12487.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0002_t03.webp": "game-assets/923bf79d116101cacda20ccc.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0006_t04.webp": "game-assets/e9fcb27eaaf932416236ee27.webp",
@@ -33694,7 +35472,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0086_t06.webp": "game-assets/d714fc2976afe1cf535686ce.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0097_t04.webp": "game-assets/86aac7bdb4cc3356b59e306a.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0100_t06.webp": "game-assets/c989443c76fec7beab58e674.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0106_t06.webp": "game-assets/4d35afd32cb0ddba08497c97.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0108_t06.webp": "game-assets/2785702c4c9be143d5aa307c.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp": "game-assets/a0c482de2cea2afbe59f7c6e.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0137_t06.webp": "game-assets/3e6951b4b385259e78a9fa65.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0001_t03.webp": "game-assets/7469d81aef790ecbd9db7d63.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0002_t03.webp": "game-assets/e8a38207eabdab55ee802751.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0006_t04.webp": "game-assets/5b10c57d68acefd0ae05b390.webp",
@@ -33747,7 +35528,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_or_0086_t06.webp": "game-assets/b03a25a4403bf65d0a7d43f4.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0097_t04.webp": "game-assets/8e7f9a8a302727bde704f1ea.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0100_t06.webp": "game-assets/d0e339d24ea181bd7e865d94.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0106_t06.webp": "game-assets/7dbce26638d1626fd208841a.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0108_t06.webp": "game-assets/daab05b94fb3235761136789.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp": "game-assets/1df6ab6eb0f5937c2acca2bb.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0137_t06.webp": "game-assets/a5e6a29c9f098fd88aa4f154.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0001_t03.webp": "game-assets/77907baaa754e293a1b63ee2.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0002_t03.webp": "game-assets/29ccd65d38d9987a5d0b7412.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0006_t04.webp": "game-assets/1f8c039804d660d3263716d9.webp",
@@ -33800,7 +35584,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_st_0086_t06.webp": "game-assets/0d8f1ffdc597e92764bb4aa3.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0097_t04.webp": "game-assets/09169bca784042c172f50cd5.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0100_t06.webp": "game-assets/318341a5ec6bc873f922c2d4.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0106_t06.webp": "game-assets/756f4d9896b9edd5a6db0be8.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0108_t06.webp": "game-assets/b4073d483253df11364327e6.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp": "game-assets/a143b41cdaede2bac6c78f5c.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0137_t06.webp": "game-assets/76625283a454f849decf3768.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0001_t03.webp": "game-assets/43a710d413248cdc5bf5f8c7.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0002_t03.webp": "game-assets/15429e8b0c0d7d63fff3302e.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0006_t04.webp": "game-assets/861d34f86b478558a0fd0715.webp",
@@ -33852,8 +35639,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0086_t06.webp": "game-assets/a7c76dd1c03d81138e38f154.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0097_t04.webp": "game-assets/2730de607a07b679f72a19b9.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0100_t06.webp": "game-assets/6a67f454c1f0d78a5f8146a9.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0106_t06.webp": "game-assets/5de2c989529f68f71563c37e.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0108_t06.webp": "game-assets/f404ee0c0632d0d89a4f400e.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp": "game-assets/b731a2418970e0ed966321ca.webp",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_011_t01.webp": "game-assets/7bee6b961f7b54c4701eceba.webp",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0137_t06.webp": "game-assets/85aeba19b7f21fcb1dc71e57.webp",
     "https://metabot.gg/web/aion2/skills/11010000.webp": "game-assets/aad5d29b34262230f7b3e063.webp",
     "https://metabot.gg/web/aion2/skills/11020000.webp": "game-assets/3bba8eacf0e58a9b56976979.webp",
     "https://metabot.gg/web/aion2/skills/11050000.webp": "game-assets/ab278e924bcbdc4d4b2e9cf0.webp",
@@ -34132,13 +35922,48 @@
     "https://metabot.gg/web/aion2/skills/18760000.webp": "game-assets/11151de565a45f2c4aeca6fe.webp",
     "https://metabot.gg/web/aion2/skills/18770000.webp": "game-assets/61b2900fbe7c578a86c0b249.webp",
     "https://metabot.gg/web/aion2/skills/18780000.webp": "game-assets/2cbf680335852f9512e3f95a.webp",
-    "https://metabot.gg/web/aion2/skills/18800000.webp": "game-assets/ff890f363dba18c676abdef6.webp"
+    "https://metabot.gg/web/aion2/skills/18800000.webp": "game-assets/ff890f363dba18c676abdef6.webp",
+    "https://metabot.gg/web/aion2/skills/19010000.webp": "game-assets/2aa58d5372efb2842df5dbf2.webp",
+    "https://metabot.gg/web/aion2/skills/19040000.webp": "game-assets/edfabe8d9dbd81e9c5674f8e.webp",
+    "https://metabot.gg/web/aion2/skills/19070000.webp": "game-assets/07c86ab9375d0d8210fffdd8.webp",
+    "https://metabot.gg/web/aion2/skills/19090000.webp": "game-assets/7c9ff9dc64e267db4d5f09b3.webp",
+    "https://metabot.gg/web/aion2/skills/19130000.webp": "game-assets/bd587a6b775dda503054a7e0.webp",
+    "https://metabot.gg/web/aion2/skills/19160000.webp": "game-assets/fbc83e251e5d9c49a67d0ce0.webp",
+    "https://metabot.gg/web/aion2/skills/19170000.webp": "game-assets/c08b4b76c1a6ca32d8bf31f7.webp",
+    "https://metabot.gg/web/aion2/skills/19200000.webp": "game-assets/3ed008c1aaf033fa40c7c5ee.webp",
+    "https://metabot.gg/web/aion2/skills/19230000.webp": "game-assets/49acbae10d539fc2f031085b.webp",
+    "https://metabot.gg/web/aion2/skills/19250000.webp": "game-assets/751121180bb8518842a85ee8.webp",
+    "https://metabot.gg/web/aion2/skills/19280000.webp": "game-assets/f453cb18baf23bcabb96390d.webp",
+    "https://metabot.gg/web/aion2/skills/19290000.webp": "game-assets/61f7cfbbd626b8371bfabbfd.webp",
+    "https://metabot.gg/web/aion2/skills/19300000.webp": "game-assets/5aa45526d91cd030ffa643d0.webp",
+    "https://metabot.gg/web/aion2/skills/19310000.webp": "game-assets/d07ccb20e31d3a9d982d6420.webp",
+    "https://metabot.gg/web/aion2/skills/19320000.webp": "game-assets/3e4253c3b1b17463507130af.webp",
+    "https://metabot.gg/web/aion2/skills/19330000.webp": "game-assets/ea70ca097f70357510f3abe5.webp",
+    "https://metabot.gg/web/aion2/skills/19350000.webp": "game-assets/c2f89cbfece295291534c47d.webp",
+    "https://metabot.gg/web/aion2/skills/19360000.webp": "game-assets/020667e249f78f3909522bd7.webp",
+    "https://metabot.gg/web/aion2/skills/19370000.webp": "game-assets/e14fc68a74f4408785c2e91e.webp",
+    "https://metabot.gg/web/aion2/skills/19380000.webp": "game-assets/929a776031abb7bd5de7a7b0.webp",
+    "https://metabot.gg/web/aion2/skills/19390000.webp": "game-assets/e206dfd6a6d9cea7d9f82c9b.webp",
+    "https://metabot.gg/web/aion2/skills/19400000.webp": "game-assets/e2357df67dc9cfc0138acd36.webp",
+    "https://metabot.gg/web/aion2/skills/19420000.webp": "game-assets/53adac5618e041a03cc230e5.webp",
+    "https://metabot.gg/web/aion2/skills/19450000.webp": "game-assets/e3a96c93a59e545151c8d329.webp",
+    "https://metabot.gg/web/aion2/skills/19460000.webp": "game-assets/d4dc72d6e4c97dd4f79028a7.webp",
+    "https://metabot.gg/web/aion2/skills/19710000.webp": "game-assets/0450554f664a964d1803853a.webp",
+    "https://metabot.gg/web/aion2/skills/19720000.webp": "game-assets/e8b74d20757d5b04e1ea5ccf.webp",
+    "https://metabot.gg/web/aion2/skills/19730000.webp": "game-assets/9070caa0f8237154bbcc5560.webp",
+    "https://metabot.gg/web/aion2/skills/19740000.webp": "game-assets/113f7678a6c32cbe93b5b28a.webp",
+    "https://metabot.gg/web/aion2/skills/19750000.webp": "game-assets/311191720c17a7fce1b2312d.webp",
+    "https://metabot.gg/web/aion2/skills/19760000.webp": "game-assets/4b7c0b840a9616e5a3b02722.webp",
+    "https://metabot.gg/web/aion2/skills/19770000.webp": "game-assets/c956661bd1d08516e1deebf3.webp",
+    "https://metabot.gg/web/aion2/skills/19780000.webp": "game-assets/aecf25fcb34de3fb3e38eee0.webp",
+    "https://metabot.gg/web/aion2/skills/19790000.webp": "game-assets/2a600c3248d61f663e66ee95.webp",
+    "https://metabot.gg/web/aion2/skills/19800000.webp": "game-assets/3b3dd5e2ad2b5479ed587452.webp"
   },
   "missing": [],
   "npc_portrait_source": {
     "url": "https://dbaion2.ru/data-en/npcs.json",
-    "sha256": "03b9270f04bcf49d8a4a20c95c8108d24268ac46830972e309dd9d1069c40d1b",
-    "retrieved_at": "2026-12-18T09:48:31.631128+00:00",
+    "sha256": "e24000c6b15e8124ccf36f33bd7ee550b6c07035886fc3ba338e656c2b9654b4",
+    "retrieved_at": "2027-01-02T00:14:02.397657+00:00",
     "matched_npcs": 1324,
     "rule": "Only existing boss-category NPC IDs with exact case-insensitive English name agreement. Portraits do not alter NPC roles, zone, difficulty or game build."
   },
@@ -36098,6 +37923,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_0030.webp": "f8701929c90067439e9e7badc982a88053e8fb0f2cb61faabebb23322d55869a",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_0071.webp": "93ae48163f74084c5065485d64c1a95dffcaadc8b630694a437e9918f172c55e",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_n_02.webp": "7d356d1d387fd89abf01dad2554dfd470f375ef795d9dd0d800859ef2ff509eb",
+    "https://metabot.gg/web/aion2/items/icon_acc_bracelet_r_026.webp": "1af6f2e23cfcc9d2ded8cdd613cf038bed7bcf959d3045e63bb15d8fde46a93b",
     "https://metabot.gg/web/aion2/items/icon_acc_bracelet_r_027.webp": "f25d3fa22e0eaf81454c234ad89e75093133009e1de96d3b97dad9f366daa3f9",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0006.webp": "855e8e03ef351431b5efea194b58eace15d102e11bf77341572177ed197787c1",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0007.webp": "b73376045beb3c1298d9802a508bd541e9964336caf0ad01c708ef0cd01a290d",
@@ -36111,6 +37937,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0019.webp": "2c56fb081db8cddb67465dfa3c872b5d5c0d99f22db98b9017ce5fa56c26c6d0",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0020.webp": "fe68a4ae1cfe7422bdb73b15060c6f9f28ed871d3d1c3ea2836ba1693af6f59f",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0021.webp": "1eb1bdbc9ee1a4020e3aab2f053eabde0cb12b9c94f7b7c0ce713b4324571efa",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0025.webp": "f2280c238a04de6e15f641e2c54c98c8e70201808d28e6e90cf017d2b151399a",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0027.webp": "c8b9efea4aa1aa877222c06576a5855558186da601aa701dfba9492d8c777caf",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0030.webp": "3732fc6551fa87bfaa0985ea73509683ca964d2db3e74b632af92183fc3c3571",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0031.webp": "9c82141cdd9a679626600ba345677c14b03217e78cb025a6f5458829efb4486c",
@@ -36118,6 +37945,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0035.webp": "4f29dc7f201d89293fc2ea250bf66f157faa9831e7a41fb4ca463e2daaf9b43d",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0036.webp": "9a70321d5628212091c1acc286ad5f07e96a00f30fcc199457a634a47980c2c2",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0037.webp": "f03286386ab93f1424975030c8df780faeb9710a874b8226e610c415d6770930",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0041.webp": "eb9e05466f72d9586d655770508f6aabdd476d6dabaf6bbf7954cb79c5537504",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0044.webp": "3874bcf73ed2eed09d39afce1bcbe1eb6ee8a2932b070e872143ad7c59af17dc",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0047.webp": "b9ea093d959bab57dd790bf1465fb9d999f01363d2ab429ac62346a046ebd425",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0048.webp": "4cfea109fd0359b7e3c9327bf894855660ffd0ed099b13090ce1a5c919c6a561",
@@ -36138,10 +37966,13 @@
     "https://metabot.gg/web/aion2/items/icon_acc_er_0079.webp": "93b671988d5eda21a16fe3ad6c7680b0b6211f4e2eec60e0cee995a9721c1584",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0081.webp": "0ebcc6c1850bb3c8860d61091643d01dfd709d508fbab7ec7954880abb451a71",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0084.webp": "0c6040161ab3240974cb9c49a2d174e6b9fe367e9c806ff49e41b38e6e200e45",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0088.webp": "a0b9bc9fe5ea677ca975af6c5a3344952c53d7c8fc7c9512f83a725c047e8aa5",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_0090.webp": "66d664b00847628b7f403d9453933c07c88ab281e5393acf680ec4f4d4cb0915",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0091.webp": "095dbdb0cc3f5a515972ae0666cf5627a3d69b730566ea1b5a8f1a2756768f2c",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0093.webp": "5658a7a150f9766c2a6047f727c220cea7eb2d8977eb026d9707810a86b58999",
     "https://metabot.gg/web/aion2/items/icon_acc_er_0096.webp": "3d4d2e3586b0e725951b5d4c3a3c0bb467dee890991bf0e5e56132ad82fbb13e",
     "https://metabot.gg/web/aion2/items/icon_acc_er_sun_02.webp": "ce90053afaf47372df409b9510581bbe1b566dc11cb16982444e53fbf1159be5",
+    "https://metabot.gg/web/aion2/items/icon_acc_er_sun_09.webp": "a56dd8696c9960b2f069490b361fb862cf7e579862da87661f607249afd21bb9",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0006.webp": "a54f6aa6e892415096e514e545a8797f0b895cf63f1b7d42526935a50af0a30d",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0009.webp": "f42a04d83e40bd39f9ac63b87510d1f2e1ac417d8210e0145ff1267060b9baf8",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0011.webp": "9b82534c70c525af16cec6e5e971043b29e4fb8fbf37a5eca87aeffefe0b2ef1",
@@ -36153,6 +37984,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0019.webp": "a6e401b643ff131ff8c78fe31cb54692432545f769b72ca37647124f7411d6df",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0020.webp": "21a332e3218939b0a771e1fced05beaa3b1c854e5657884d7eacd6cdc6bb20ec",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0021.webp": "12e8fec9d4a17a9b6f1b51b3e397bbdae287a4192b65156535f2ed0c8f59d3b7",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0025.webp": "72f29d48c15f5fc8183c7bdf75b7dd3feb5889464c7e0308a3009df8649fe4a9",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0027.webp": "772039a5a719f9465e7b63c05d6c99b02e82a87e1cfce4c2aa4ebd121fd2cb52",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0030.webp": "41c5f8059c1756b8c3bcb051f22322355bd542e4fca59380419ae52401ce50f3",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0031.webp": "3636212b3373387447a9c3ce20ae777a999ecd8fadd369103c9793aa4f2a64a5",
@@ -36160,6 +37992,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0035.webp": "295433844eba792b7d3a62040ece2c777c477651cb614016ed6e4e1863b83bf1",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0036.webp": "7f531872abbcd66a78244064462a27fa2a058479bdcd51c7b51c0570a8731ac9",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0037.webp": "12aec602292d1b42792610b7af76677bde2c66a01372ee87211c40c131f3e58a",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0041.webp": "63609ecd8023e42b1d54183be3c69aadd6c48340fbd9a5927574f5a0580f79a1",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0044.webp": "250fa2a0323359283604e32e98f5bb42b4035f720febae1bb5aa75a1c07a6f7e",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0047.webp": "9f860e856b7541efd0f8076e0409a2d6e0701b6ecf9c6fe985d63a1459282402",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0048.webp": "a2dbb94527d45d96018124107e14f908c72503ed612e5b4fe8e4a27fa45c9da4",
@@ -36180,10 +38013,13 @@
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0079.webp": "c6c0039640ba519ae97cdb3653be0e0390b1a81ca65a5e37e0907f11fa1e526f",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0081.webp": "c642e7054b5b6cace9176bdabc8d1bccf12a46912c6c39d48c9dd885b01a40c9",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0084.webp": "387af4ee90ca62a5d03a21a5183f22006ae8f7c0c5b499dc2b15af2e88efc0be",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0088.webp": "509aaabda2f76fda1a077c3a1833644065195c6a6a39d84bc0954304fd5208d2",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_0090.webp": "a032746a7c0b01e3324f98fe97c2b2c52542e4ac01039781e766b3182a6c06ad",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0091.webp": "588065b34fd81ebefcd676ff7b6df2e459be2c370e2e8efc1950cff2f9ad6d03",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0093.webp": "9de2a580ed1b44f39b67d8a4deeeb5781850bd854d2b5571add263c6a1058f1a",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_0096.webp": "a366baaedf55cbbeded44833a1936f239b17bb23e2776126dca661b34e8b6853",
     "https://metabot.gg/web/aion2/items/icon_acc_nl_sun_02.webp": "ae9ee6808902e25c3c25ef9144fdc06d424c2a7d513528cd2a242b412e92c30a",
+    "https://metabot.gg/web/aion2/items/icon_acc_nl_sun_09.webp": "3cf6ffe01bbce689be8bf7e6c9b9ddcace4a40e7b690d1999c00d68d75d458b1",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0006.webp": "7b5137b533b241271ec3a28a8d962fe9ee33e768eaade1d8edbed6c3b72ccad2",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0009.webp": "82c4bcd58097620ff9cbe4db040e8d84e2ccc247e6d93b4c6ea8d7b14337004b",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0011.webp": "1fa611c3841256adbe2141f067b158ce5bcad1645c1b51d6de175f02a080eefd",
@@ -36194,6 +38030,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0018.webp": "dde259dd66afcb03385c73f6580cf9c6e2ca0cfce34362f963e8f20ce81adae0",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0019.webp": "574755611188dc7644625b222cdbbf5309be2d18c7572bea165db135685abec9",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0021.webp": "bdab4ac12506aef574f38b254c887a509722d83e38e61de611cc5f876ad5c5a4",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0025.webp": "d834ec8fbd380c2665d0986775897f83c94612bbd7d7494e3eba84654f5ced0f",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0027.webp": "36813fc89192ce4622a070eec5fd00332b9fe4ddf8ab1e522e2b8acaf72d3323",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0030.webp": "92f8648b60e7e4b861ff6f68e3dc66c74db27909822fddd9821497b115a1504d",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0031.webp": "50743f5ad519757750517953bed97f8927cd50a7441a4c93595f2a474d46cdf6",
@@ -36201,6 +38038,7 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0035.webp": "ac13349a2fc3ced5626c816fe87cb352d4ded500d10d8a85fd6cb8c3e83df733",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0036.webp": "3235c1c02c37db98f94ab5b2ca31dd2321aac067be41d97ae39d262bda2d0404",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0037.webp": "f5472eb86b5468252b6f415282eeb6a43a0b5ac1f313e2d86766a05d29020d25",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0041.webp": "ae70488824f6c7dbb1876a92b293a186c1fc16a520f675889a5695d4757f30e1",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0044.webp": "338bd05efb52fe09c9e44ac70761f02112110d3902ada19428ea0e683b55e5dd",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0047.webp": "8ac947dd2b2b0b83b1d8586a9241763c199d5c543845399a82c2fadf67081ebb",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0049.webp": "5f27272c88bfe11e653dcf0f8205716bf9a5dc48b950349f980eedd382f4b687",
@@ -36219,6 +38057,8 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0079.webp": "ec4ddb3194dba9112010f8898f05148ab6a71c90646aeec167912d2100cabe20",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0081.webp": "b2dedde7cda5d054af44e080fc4924b28570780598d3e4c7859b74e7ae2e8118",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0084.webp": "bd44ca57d6ec98d51df0c3776b58d9f609f569a728834fd267461d8e96da2877",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0088.webp": "5e342bf5cafc01079e255f6565af8622e867b5b67aba164c946a3573b6691f49",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_0090.webp": "0b2d6dcda8b3cc12193192f66b45a2db648c42e0b2a90c60f18147b75feadbab",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0091.webp": "b233a05de70bbb50196a9511ef1f545f01b539e7a234712a6771efe8b8bcce6d",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0093.webp": "87dff71ae8407003623568bbe69da829c8d0f2f633ec17bb04f972e73a6a5a00",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_0096.webp": "5c6f26571115e750adcfa8d4a4a5a15d4913bf00907e59a965b84e1754f035e3",
@@ -36226,17 +38066,37 @@
     "https://metabot.gg/web/aion2/items/icon_acc_ring_partydungeon_002.webp": "38ccab5bc8c28fbad76006f3d55de0fca317533a8676787af73673fd7a4a7fa7",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_partydungeon_003.webp": "254adf125d948832d389ee134a358923791ee7c48a87b2d22fd5978b701ecb4f",
     "https://metabot.gg/web/aion2/items/icon_acc_ring_ring.webp": "1713f0934835575cfe0977c545b8c964ab760d95c86fef7c2060ebbb80296566",
+    "https://metabot.gg/web/aion2/items/icon_acc_ring_sun_09.webp": "b73ed6d42b0ac26f27a4fb1952ebd2075078d38c412b84c26f4768fdc0e5ad09",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp": "c77a4a56dff21ba3ce33fae782cc0fd90d3d1ec692e7c5de70630da0aecb019b",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp": "ac839e94a0e28480d785a36fb60d92b4cfa155f5dcf7acc678695c3594fcc6df",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp": "de22186e1fd257ed016dde8f5e278c696c79490f2ae893031a677f27ffab8b38",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp": "4a71fe3218139c8fb6e77512879c3c3c570f2fd2686a1985a628d5fdff291f4f",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp": "4676b9e1bccbb5c6661612ca489190f35b17d252a58bd01e02730b4231836f4f",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp": "1ddfad059e2ad8d79cb84663992b9bb398c7d36796b5f12cf596a1f9c1350adb",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp": "1547e558d358fd647a9d69eff3da942940da7ba9ad2452b8c19646801c57a81f",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp": "b4c1ac266981932662320a5924081543c43bcf341f91869ed949250436468d98",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp": "77651884878939ec74efffa74ce377fe72a3b5572563ed265b8510aa73381702",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp": "9c849c824e8072add373274a9b35e51775c138cfadd19832b96e14bcffd49281",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp": "7de76e16b46ea75de3fca8db844bf49663a99014ca29322323223ebf8a82e862",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp": "cbbdd3abe0d0254cca6dd22ba399bc139ae8033c2dea1a1e0172ecc53701c3ad",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp": "22cce143e2d266e4437793ca3cd0d793e58a243205abc0952e693068bd7db006",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp": "cb344c6fbcf6e268c5339461f91a0fe494be27211a7d7b75f99ea007d687eab9",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp": "3ac0c439cb5da7db07b0b8aedfd767b9c6a70e301a5f1c160c4539b0e12f157d",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp": "2f4d5ce2f176cf80d8f522335727ec5c6496381cf376591f5f67aee73a909d30",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp": "3f6e209154541923c6d2bc75920133c3c2cbac75a380ab2ad467c0c152200d26",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp": "0b52a0b761ce06a27f74ea2cc395208ff4429cf92adfa0dfc47f813ce21accb6",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp": "7e237d910fdba17681fc24d4f1c1bad1ec82b5bba94a3268bb3ce0f640fdf429",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp": "7437d1241aed6501bc911d2edf9ecaaa2d9e8ca7af81d4d5237aa9ac0df46302",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp": "a2bb468efc84191d6319d5a223ef98b5a9c0080295e64c76140231b8166bb574",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp": "83b48b96a3dde9b471b95782ef1504c60195e566aefe592d268a3c21912fc8d6",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp": "b2579eaf571120bc1a096c0298ebe2a8492f2a6398081c418e9385035069bf9b",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp": "1586064efac2af88fa41c04be9eb64428ad9c869575ba4938321328bbe435c00",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp": "fd35c15081c607f7a24401a506e6f2abc16b2cb9335515149884b592db3dea2d",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp": "8ab31af2150d99bc94a116de6c3064b92ad8be8b53471f98a38a60a4e081beb9",
     "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp": "5c8ceee646045975c030fec53e20b57de974e848d008922d2ed8f8f1a45909e6",
+    "https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp": "5abe77e887908f636ca4621645d63006233e7b93fd8439ee10310d198dbee4f9",
     "https://metabot.gg/web/aion2/items/icon_equip_acc_rune_r_002.webp": "db2cd6f211bd3ad43ae945aebb6160dd5333fc8dd44bba953512cbe9df48e576",
+    "https://metabot.gg/web/aion2/items/icon_equip_acc_rune_r_004.webp": "dd84117a568d7e684ee5c80a57b58cd79bebadc3408d7ee8c81dac4e1de808f8",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_001.webp": "5d105c1f19fb7a8b861491ae6021356ab80416c608c7b85e7a78a204d46c263b",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_002.webp": "eb66f5b62314ffc3933ce86ff16bc6e49a0e21cb4fefb2e949353c9d8d2e8a15",
     "https://metabot.gg/web/aion2/items/icon_equip_eb_emblemd_mi_abyssshop_l_u_003.webp": "a809356117f005fbc56f7c24835ec64f70ef7baac73c399bea6ac97c0c368cd3",
@@ -36534,6 +38394,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_pants.webp": "8bf2fe7e0c6ff678dc6790ab36d01faf6716b282f46f37389c24fed48b3c56e6",
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_shoulder.webp": "d5bf7917293ad146884eb53a81734395e417bc97c50bd25163e2c14698df5ebe",
     "https://metabot.gg/web/aion2/items/icon_gm_0046_t05_torso.webp": "39259e8982ba05909ef214ef5009fef7db83c364497b0ed30a1d160316fc6b74",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_boots.webp": "27e934b8b29fe3679873ffc446948ec05170203e06d290d045311050cd25f940",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_cape.webp": "a6406724d3585089b9927d81ad64c4acb84e9a00b152de6caf167630d8393a4f",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_gloves.webp": "a370f16469d1bb3b76403626d430b9bffcb008cb96e5e8d22ebfd0fb5ba48814",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_helmet.webp": "7c178e678c6bf1f988d66cd1c88341f04ebc7a777dfe2a3f27b71a946117b23a",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_pants.webp": "be7a45868a6511d70be970550f5b584177a3ab48bb40cf30efb4263d35edad69",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_shoulder.webp": "222e05de689d55d675017b839fc3ddbab7c3684ddf4126d83a399d53f5379e43",
+    "https://metabot.gg/web/aion2/items/icon_gm_0048_t04_torso.webp": "bdbec9768a83ff2646570f988c040ef915ad102292f312d252a134f75939808f",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_boots.webp": "0cf26bded63ff936f26e6f1587b1fe695fa35ef0fbc7a30e8e3df8d2de75169d",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_cape.webp": "1039267b7dd16d4a4f00305390070bb96b1464cfc993ffc7395905c399be2809",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_gloves.webp": "42438644fd42f7e26733b4979ff2d19b5ae3b4cb3060ea0c53a85487fd88e026",
@@ -36541,6 +38408,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_pants.webp": "1dde93342c2c88ec7b8b5e5e05dbf10d763b24c0560c6eca1a7ed74a17c033c0",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_shoulder.webp": "54bcf17453efdf9cf97394086a3c13fca67d8ee4eb0e0e3cfdf1047386a6bf6e",
     "https://metabot.gg/web/aion2/items/icon_gm_0049_t05_torso.webp": "3ea523ae5bbdecfbd816348e250c78fb1a8322d07eaf471ca50e2aced1a714ca",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_boots.webp": "8775a7617d36f9b23c07864123dc2f9212850654735f7982eff80c70965719cc",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_cape.webp": "393ebb650ea717327e6b0eefe534779db9c8261cf39de9c6e2ee2f4f79a45e0c",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_gloves.webp": "cbfdf43c203577121f508a27b375c2bec5fe1befbdda28a654ec0d75c6e7475b",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_helmet.webp": "428006dad765734e9b199d1c8e0444862be87998368ffa54a685fdaa6c03e028",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_pants.webp": "904d98ca9efe15a0d442d181d3a426a03c11809685d7b79a59a07fcfb40db9a5",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_shoulder.webp": "72bcde340372d360a9552c52a9ce4f1342cd10262c0ac0e7630009a013bc4eee",
+    "https://metabot.gg/web/aion2/items/icon_gm_0050_t05_torso.webp": "5f63e52030d5e5afa694b3253c14a62bbf4833eb7a9df7ee368041f8ce9f610b",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_boots.webp": "6500e047a4a5133288095ab8a82d75ed5fb5e1a3ebe69a0e6a118921652864b6",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_cape.webp": "9fd0ddf493f2ff9fec50ebf3ba46c514104e727e2ecb3ebb1e6e7daa07152ebf",
     "https://metabot.gg/web/aion2/items/icon_gm_0052_t03_gloves.webp": "3f4abec88759de3a3154e902d1511241a7487b7395aacaedcfa704f5db0df6c6",
@@ -36635,6 +38509,7 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_boots.webp": "a7ebcde64a79446b68c6fda2f62de98eb20923b50606c0864e49a192463e489f",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_cape.webp": "eb44d0c7400e7ea637fd56eb0866491f1f7fe5ee88289741724bb2c40d2fc9be",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_gloves.webp": "2bebdc6d18fc7ea8b3cf6b8a4a3160ea86d7ce88e7ed6000139fa4bd44cf91de",
+    "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_helmet.webp": "d26bf24d6486cbc66dcac56b79c2f93625042e959c6c48e1d7794056092e9859",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_pants.webp": "3b1e28c7e5cbb84750b776dca45b47ab76f9f866ff756774c6e8371dee6fadf0",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_shoulder.webp": "45b490068f41951b835dafb7fd625883c2fc6287912d5dbaf15f0ccf5fc5d35d",
     "https://metabot.gg/web/aion2/items/icon_gm_0071_t06_torso.webp": "5b2a04c007df0da0108161c3c1ef2d6b8e0f075554782cd94495da9d181120c8",
@@ -36876,6 +38751,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_pants.webp": "486e874feb32e5124b0c3528629f88a8ef45f0c9c83b4b550277e60daa0759c8",
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_shoulder.webp": "a179a285616ec1fb2390cc071d9c6c0708ebce3bd5efb7fcce65cd91f428c06f",
     "https://metabot.gg/web/aion2/items/icon_gm_0158_t02_torso.webp": "7e7d08ba46b7727d07f4a1a1859c39f131eba4c8ac6191a937d64df2889ef052",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_boots.webp": "8dc44d520a05d282858358b5bcd03af1847ec61f244558b97f77424fb4c48ce5",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_cape.webp": "b67e5b0b24701513966abfcd7564e79a2cd2fb6ca7c65d613df15cb610aab64f",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_gloves.webp": "79ea2ac9abd357660ff39c0eb6044fc6ce01d07ea9876314961357aa6917e48e",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_helmet.webp": "3feb2c8497dd35c55d35f06eb7d1d69e3b4df109f896dc6fe683b263d6f672d4",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_pants.webp": "abf8849c99a4dd40a58c030605ebcc164c2c00b4a23a039077462109bd66577c",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_shoulder.webp": "71a8492b191914cf3825552bc3908e7ac42d5700a849fcb760323020d353e8c7",
+    "https://metabot.gg/web/aion2/items/icon_gm_0161_t03_torso.webp": "18dfd3cf9479bfdebe4d3f7276b0dbb582d73cf518eb0936599b5434268b0f9a",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_boots.webp": "08dd07376879e032e3f58fa9c92b0b07738262f611fd81965f8236652228dd99",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_cape.webp": "eeacfe547772ac2a72dbbe0c6dc824d60ac4a5c6ffd76053bd0533ac6a63aac4",
     "https://metabot.gg/web/aion2/items/icon_gm_0164_t03_gloves.webp": "461dff1865087c2936d02fb0e09d3953e729d395e367ffe93b9ff3fe2c3aabdd",
@@ -36911,6 +38793,13 @@
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_pants.webp": "71592a9561c83ff9f555f7064a87e2eb5679ac46db732f6be2d33dcb2ea7b227",
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_shoulder.webp": "6cc099e400d186d6027d402dabf65ff0d0056e1305d4c9563eb07951ab33a9b1",
     "https://metabot.gg/web/aion2/items/icon_gm_debguard_03_torso.webp": "9f132a62fc96fc8f392ed1be06182e9a894c8c0cbad13c4ee44e1e511ddbd113",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_boots.webp": "7679129fa4a86b1f65a9b92c153971f2193e074faa745ef7eda04b9fd26fef8f",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_cape.webp": "06dfb93819b53757338674f1edf3504841c08ad443eb291e11cac1c5fb71d983",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_gloves.webp": "0785eb21890e58eb34f01aa79391ad953795464f22c7c3b250b3ca61006b1b4c",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_helmet.webp": "54a213e48c60a26668290c0ae76fd924a7dbfdf2f394d0e4c7178bf34b3ae2c8",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_pants.webp": "706a9bcf4471f82029bd09a8d3ca50a69c2f42e2a2f3b3934d1864553e1250ea",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_shoulder.webp": "0fb126b4f5e07091acb4ae058215d64234f3ef23dffff8c0ec711758d16538d7",
+    "https://metabot.gg/web/aion2/items/icon_gm_hugo_01_torso.webp": "2ea6529f2c287a830daccaa46a982198b04e9e2af6919faa563b44bcbf3dc3c3",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_boots.webp": "651d66c08e1fced87e5cc236700f46453810406a25652c6a5f772dee96ccf377",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_cape.webp": "5702480bb93598934a5f1d2e7161a33fcb2d5117164f4402eaba086b23e1b78c",
     "https://metabot.gg/web/aion2/items/icon_gm_idris_01_gloves.webp": "d7f7661ddd9d9d0b28790197d0b7ce999f4f5de3db8107b8ecf91c5e3c319b18",
@@ -36964,6 +38853,7 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_023.webp": "4d94234ecfbcf94b1db789e744d383b206e851d7bfd4665ee7baaf73e2510a16",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_024.webp": "b6ca729e6325fec5ff027185b342f231d068104b917a64248b2867b36d004cf6",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_c_028.webp": "14c04e08e5a005541c97c8bef8872eae42ba37076fc5cb3c0ce6cdd1ab966776",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_e_001.webp": "f921721728d9c204b03caaf5628449c38894465ac6ebb3df3bf22b05d0eeac14",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_001.webp": "c9ec5ab2760d330f23f63bbfdc2e68ee39f4d553d47e379fb9b5158a70043b38",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_002.webp": "3e4d3ca9d39141e07254dabedfd25393e72442e353237665e40eb747019c8321",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_l_005.webp": "cc20d0b3bdc5fea4fe060a6f4d185f0d4cf62f27ee393549fdc2b41a37d49145",
@@ -36982,6 +38872,7 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_007.webp": "a72be517ea42f752c2e2fde793e04075575e37c6c4b0569f5020c0a6e617ef4b",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_008.webp": "97842b2c00f6a5b2d0d9394c6b19f4584843c32efb02b71979291418ad188feb",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_009.webp": "d20f463e521bb0a4009946836cbf0d8078a564b161cdc6e1520125c5eb8033dd",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_010.webp": "b7f73f4668e0e235988e8823b2d4a0101877c751d06b5bbf5abd824b32af399d",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_011.webp": "6476e0fd6fbadc31e27178f4483bafebd6872ee51d1ca9b449c384cef300be51",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_012.webp": "2ecf9f88ea225e5bb34fe69333311e701b3894ab9a6e5e18a639406800338bdf",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_r_013.webp": "97145d4f442fe67763fbb98539141678fb3e8cd99ebd2a0fcef89309dded705f",
@@ -37000,8 +38891,10 @@
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_003.webp": "8502acada9ba876871aba112e818e02c887c79e9f9ad19ba887a1cb5fdf0ee94",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_005.webp": "5278a37c6bff7bc1794b801713021a7155b578316b7232993ffe7e872d4df6ef",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_006.webp": "c96251200208b60a147efe2e50c1da116e4eb4417b5510ba4f9e4d310ff0c06d",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_007.webp": "084a7d1aa65c8095fb739c2cf0b16fe6305594e185e04b2cf972f5ea73f2301c",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_009.webp": "efaf8e4fe98e27003397015642af7f3933ea9cbb3ae323dd662a48bf702e930d",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_010.webp": "c16fd6eea0a51f7b59ec8ea3fc63117d8edaa77cc72a71ebc65dca77c8ad860f",
+    "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_011.webp": "75d0a53aabaff6e3636d1fb3085e0bb070c1964ae523feb70fe918afe872e724",
     "https://metabot.gg/web/aion2/items/icon_weapon_guarder_u_013.webp": "ee2573f4e344f7415796d7343a53811e427efca9b09674081f99cb6ac5c939ab",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0001_t03.webp": "b8fea2df1a774df9d0fcabfb6f9d9fa8a3ebb6a4d25886b63e12bff27f2caa24",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0002_t03.webp": "9a9bc28dfb1a50770354a15510119ba313a8ba141ad953bb03e91619f4efc17e",
@@ -37055,7 +38948,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0086_t06.webp": "30cc60b4532e369d31a1553832846214b14e08dc9d3b79e71a73d4b24ef0871b",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0097_t04.webp": "7a3c77902e9ed33e8392a101eddc79d1283200fda27512ec118bc8896e2f536e",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0100_t06.webp": "0ffed8c37d297a0b513b7c87f0397f719eafdc12e5d0d5ba528c2c3db669190a",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0106_t06.webp": "f5b04c5b5e3175f8939c1e25cc4b57ee2705a6392a11e1454b4044c51024f4af",
     "https://metabot.gg/web/aion2/items/icon_wp_bw_0108_t06.webp": "3ffc83e7457ed9e40697d0b4eb5b402c976fbc09e6aa140ac2a90b0cd6c1d373",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0110_t05.webp": "12a22aee71f9942f9eac4af95b06e816b324f10619c6657e1f874ebbbab18a32",
+    "https://metabot.gg/web/aion2/items/icon_wp_bw_0137_t06.webp": "5185633534a5be7488d1a74bc7b5fc5a147d14dad3d2cb33bac23a780253efd1",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0001_t03.webp": "0d6efea7938a2e451e83fefbca7ebff72bd0ff0be6b36b11e7b97b02a320bdf6",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0002_t03.webp": "aff649a4a32d9e6e484725e02d0d56811e6be0839853620fa44bdeb8c6dcc2f3",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0006_t04.webp": "eeda9d97fb1c5905071cab5d45fba64fa5274c8cc80b8d6ace5f273ecaff5153",
@@ -37107,8 +39003,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_da_0086_t06.webp": "4b5eec9d3e23f3f2eb2b4be23889a354bcc5f6ff521da7f7a1fee300b04cdf90",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0097_t04.webp": "2f392d1b0c2f6e1be92d0ae7ecea1e3f0d7ea06233c55c0dca820b9dc86c0b4e",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0100_t06.webp": "bb14806dc1ccd54743a7fe881bfad34e5cbb9abdee45f05724158bf341b670b8",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0106_t06.webp": "90f48c1011798b902ea847e8371b3523095aa5dd968fa21771d3b73b6e3b4cf1",
     "https://metabot.gg/web/aion2/items/icon_wp_da_0108_t06.webp": "a7abc364809709e2a88ca53187929c65e52249dfcc67e9842f1d345e2864bdfd",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0110_t05.webp": "67e3965ff0ee1969b8effac8f1811445830856147bcfb58d4c2b8859bf66ecba",
     "https://metabot.gg/web/aion2/items/icon_wp_da_012_t01.webp": "7fb3f0139d9d5af8bcb9b3a937a30e182e8a6b09e5025cc89ed87f8e3cec05d4",
+    "https://metabot.gg/web/aion2/items/icon_wp_da_0137_t06.webp": "7558d7cb42fa9fdba9e215a8aefc0b9b066bccecad8d04913b57144e8566bb2c",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0001_t03.webp": "8bf702125bfab583117c5a25bca20dce17c11bef73a4de377266bdedaa51b30f",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0002_t03.webp": "5ac07e9f43029c0a37c6cb610e5e6cfd89f6a5ff35030a9ebbdf51ba0bb292d8",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0006_t04.webp": "b4ef5147a05637856e5608d2eccc3633bcb5910b4d021fd0938f164a24771194",
@@ -37161,7 +39060,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0097_t04.webp": "5fb6e6827a4651f4cbb45fa3d21d8d6479fdf92ec4d8ba1181409d50c513eb8f",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_009_t01.webp": "3c84dc74b749e71bb3cbc1b087d19be1e0ccd40d6567fa4ec6a670a9c9e23a0b",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0100_t06.webp": "a47eac7f2bedf3cd2e9d0d3221b892b417ba2bd87bcdf5f13d7de9ace7be56d6",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0106_t06.webp": "db96b9680d88316d055331c81b525ec0b2dfbbe3e640a5fadf3de276356d1149",
     "https://metabot.gg/web/aion2/items/icon_wp_gs_0108_t06.webp": "35fbc0594ae513fc7aab9bc32343526b8f142ef7bff919f4f43607c44ae90614",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0110_t05.webp": "e0a7efe8d8df75dab558aa5ee561ab6f8ca27a36e613860ce11503c053831870",
+    "https://metabot.gg/web/aion2/items/icon_wp_gs_0137_t06.webp": "388514b8e2c86e8cb96081c56da441cd3109c0671ca569efacd9146c19b9e528",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0001_t03.webp": "a27ca80b56a5af7e44b504591aaabbbe6eed7d5dbe2f85120a4fb325d554231d",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0002_t03.webp": "17b8f85b18756bed8490bb6a216c35dcad6bd6195a366e0cadb8e5e748caf733",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0006_t04.webp": "3f70a2ef597efb5bf564c7a1fa2825e066b46071f97039b7dd79dad34a862699",
@@ -37213,8 +39115,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0086_t06.webp": "585d36c167e7cf3a251ffcf891ab820122f3290f8796b48418262212dbe9ce4d",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0097_t04.webp": "c662719ac72a15c89c2f96ba79d40370c253028f4437b15a60f8b4b74ef092c3",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0100_t06.webp": "3f2d7fa4fe962f219fde1fc474939e4bfda22152a196fb7e5459e63d294cea8d",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0106_t06.webp": "d6e25a8f930d826079dc48ef479790f4e4eaa94e34bdbdb2505054b2dded5d3e",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_0108_t06.webp": "dcf8fce47f2250aefa08b7e85998c1da851e266e21c5ffe15935a6fc57115ebf",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0110_t05.webp": "a9d83ab1aabdc77a376cc2fbc1640c5278f21b61abdc8a7586a35c966b01cedf",
     "https://metabot.gg/web/aion2/items/icon_wp_ma_011_t01.webp": "1ae092fda29a10037d7332a19de973cfb1d94bd6bd33c93691e233cbd4d41428",
+    "https://metabot.gg/web/aion2/items/icon_wp_ma_0137_t06.webp": "aabc6f1146939d1cb451059d0401c05b7f03e78dac36e5c952c596ef3d33d26a",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0001_t03.webp": "6a7c2a4312dab4f41723dac163f92011bdd30bf0f18bb30b98277e9002bd3286",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0002_t03.webp": "a78b93b692dd3939753dfb28fc7dbf5e92e9edf3061d7fcfd01719b78186ed59",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0006_t04.webp": "6cb690867f9e5d5b520faa2c5171b388b850d64ae89eac297558bd6b6025b6c9",
@@ -37267,7 +39172,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0086_t06.webp": "9fd75b313ada81b07481e5f24d6905fcd27349b8a0d2a0a653f5459dee66986d",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0097_t04.webp": "eef28f77855d78c5859bf1beab216fe11297ac85593c18e4558d5843c14a67ce",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0100_t06.webp": "c4a2158a282e8e49328afb75c933190b4ac11ea2e4a946487f385c57d5acb3bd",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0106_t06.webp": "d16c6a9c348a8ebf629f6dac1acfd653bd293c450bd74efdb43c1fac3035a971",
     "https://metabot.gg/web/aion2/items/icon_wp_mb_0108_t06.webp": "0ab8eff987f07d273ebda74d514840122b919f653918951a9211053b1a8c4bee",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0110_t05.webp": "c9815c2f7272e76755234cad0305b7985a74ca493958f7939b7b2c31eb53fa35",
+    "https://metabot.gg/web/aion2/items/icon_wp_mb_0137_t06.webp": "44f5f18c09de47e77b7edea16917143861164d9d5e9e565659e48b57975f8e3e",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0001_t03.webp": "8de25ef330ecba9e33641c3c0fdfdb599fbd5109e13efc1f224ed2e3acfc052c",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0002_t03.webp": "d9d82bb9552be20fe41795efef66681560857ff16d64bc1a912286effb4998bb",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0006_t04.webp": "6e292dc112441565d65e84dfe8e53c84d5a0f27cfc32bb32cacf6ac05cca1656",
@@ -37320,7 +39228,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_or_0086_t06.webp": "b1a05dcd91fcd93a536a3cf4abd2448cb1d102881029fc264aeeefc3c5560e63",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0097_t04.webp": "36334e40d32a399e0b4e182f4453f101ecd823c79d16515a3804ed6ea7ef0cb4",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0100_t06.webp": "161b1212146e168a123f4a3e9f734708e18c0fc9ee98284f9698b5030a44a463",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0106_t06.webp": "de37925bf4a7043891138bf6d10788c4451ac0284628269860fd05bfc0c2e548",
     "https://metabot.gg/web/aion2/items/icon_wp_or_0108_t06.webp": "54a9e922edecf2f3e9aaf720f1102e05ddf74874596bc2a25e50ff616b721270",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0110_t05.webp": "138180b75d5a67d05c8c59dccaa7e56566607c0f9f8948c24808b803dac86272",
+    "https://metabot.gg/web/aion2/items/icon_wp_or_0137_t06.webp": "a6fb01a50808aba1601592d123e335f906a2cdd4aadd29a8c440262cfdcc856b",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0001_t03.webp": "a5a455ffd9b0ef8da10c806fbf98f2d3865ff11ca4af15fd1b3c78194441eb03",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0002_t03.webp": "4449d1f46ae3ddc789b346ae70b1d4cc5a5b037e318ccfde3e8f5482f12fe618",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0006_t04.webp": "0529f41cfdc27e48b14d2f0841ada2f7d80d0fd49523e378dc1b80a958d90924",
@@ -37373,7 +39284,10 @@
     "https://metabot.gg/web/aion2/items/icon_wp_st_0086_t06.webp": "0bd02502dc0198888672c72944800a3543b7d85f5790e08b115a63e4a4704e53",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0097_t04.webp": "2cde9cd771ed6a90d9e92211ed3f1458051ea028b45c2c799707928582a15fa9",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0100_t06.webp": "7e711f7471fd06d70f9dd9fcb033170d7ad8d97d1cf4965678d304e9129c0de9",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0106_t06.webp": "7a8a628e13ede3337342f4dafcedf6f582e596515d0f6e71c408a35147e7793c",
     "https://metabot.gg/web/aion2/items/icon_wp_st_0108_t06.webp": "4b3f0e63509b0a2deee78a564a33ae7ab6d6a4507ad38df08081d12ec149b6ca",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0110_t05.webp": "c7ea37a6157ce1a55bfc67d6b9d4cb1d7249d1848c57ebaf3fb722f947e65d3e",
+    "https://metabot.gg/web/aion2/items/icon_wp_st_0137_t06.webp": "bd614c9e10c299afe2460aa2be7dea06f0015ea4e5566f743b6f19fa7d64ca3d",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0001_t03.webp": "9f2b5e542f5a4dc09d73eec47ad11596f831f8d481522a3779f2917921d4a5cb",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0002_t03.webp": "fa4fcc64a6868671dbe825d1568b0ba0b93b7cf16058e7c138e46b19baa6b814",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0006_t04.webp": "e46e762fe2bdbe21372b7b25a0a55bc2cbabce46d66737116d65acb24edba008",
@@ -37425,8 +39339,11 @@
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0086_t06.webp": "e5942d33967f4224ce37faa4e45660c7669f15786954c8a1f8857121c3762469",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0097_t04.webp": "3da94c8ad3c1dc93e55a12265071c70089c53af6c3bfffa32adeca2d8888554c",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0100_t06.webp": "f6d5a9687500fd77666509fa8d9a04c89d1544e4748808a6f61396c947a4cbc5",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0106_t06.webp": "c1997123b1bbc2bfd820e3e0972453710e9ec8c995e0c27f3c77dc6d07e5be6b",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_0108_t06.webp": "01d523ac5c69180d8484465d0dde4a534c8faf2adea504e72870294d5cedb1a2",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0110_t05.webp": "21c1388c66718e809e867fbf8207dfb743ff4ab684a749094d9d7ce17ad43d12",
     "https://metabot.gg/web/aion2/items/icon_wp_sw_011_t01.webp": "a2cd90bec83eb4249ac25614ddb9b071f3044ff5120c6f66000dcaa239b68d22",
+    "https://metabot.gg/web/aion2/items/icon_wp_sw_0137_t06.webp": "5361aabd9fdd4a65e22d3b4b9d0ef3bf852febeb98a781fbe254233643b5bdde",
     "https://metabot.gg/web/aion2/skills/11010000.webp": "ff49a14d61f304d0144912d892574362e15ed1b38436d126657353c9f29b25c3",
     "https://metabot.gg/web/aion2/skills/11020000.webp": "327c067d7182c01e3c0970f832992ee0285b356ba74770ad1a877ab3e34a4aa7",
     "https://metabot.gg/web/aion2/skills/11050000.webp": "b747911fc38e4803757abf4698ae682a5e3857b2d3a63ef63ae7b9fac3c4e8fa",
@@ -37705,7 +39622,42 @@
     "https://metabot.gg/web/aion2/skills/18760000.webp": "a3548e2278d3f6733df920eb589ae18cb82b7022b8eda272777767d99cb58629",
     "https://metabot.gg/web/aion2/skills/18770000.webp": "2be2f1fda5105a215c034e6dc2e232f9a8ba7f6e5a14e9679469aeedcad09e47",
     "https://metabot.gg/web/aion2/skills/18780000.webp": "841154c03e927b0f8020147e16575e5430e1d81f25ac0a369d6d13779aa0e6e8",
-    "https://metabot.gg/web/aion2/skills/18800000.webp": "2d98e9956484b768f46c19b692896be11e4ad65af5e481c05060b8613a945594"
+    "https://metabot.gg/web/aion2/skills/18800000.webp": "2d98e9956484b768f46c19b692896be11e4ad65af5e481c05060b8613a945594",
+    "https://metabot.gg/web/aion2/skills/19010000.webp": "0c32c57751448255dff59a244eddd61ba3b9153a1a98db28c1830ffede38d0e5",
+    "https://metabot.gg/web/aion2/skills/19040000.webp": "d7e155d7a6a48b8e69f28aefb910cb04ce4423ee78328a530bc7de5f00d95e4d",
+    "https://metabot.gg/web/aion2/skills/19070000.webp": "691eb6d8f97ad40aaecb28a160c2c200714ba1fcebe0d39934c62aa9c67abd6a",
+    "https://metabot.gg/web/aion2/skills/19090000.webp": "0668524e15671c2f8d7e35c916cbccba5dd842b8f88834b4fbbbb36a0b890c6b",
+    "https://metabot.gg/web/aion2/skills/19130000.webp": "2f4f095863f91a0b62978ff8969bdcf16a9e1268100d51d6ba10ae08c016e8dc",
+    "https://metabot.gg/web/aion2/skills/19160000.webp": "bbcb07050e40f4333dcfbaa8a1ade371ab7c5b5b0dcb768311708f0d296d66d8",
+    "https://metabot.gg/web/aion2/skills/19170000.webp": "a85bad404a841a674155763b5485dc5d318ffdd92d1315a231dc7d6e6b3a44be",
+    "https://metabot.gg/web/aion2/skills/19200000.webp": "2e81845330c39e9e7de9d7c530649b250b9028b8ea248460355bdb8304d96c42",
+    "https://metabot.gg/web/aion2/skills/19230000.webp": "522bdf39a1d8f100ff4147c2161e95f9007b880e9e6eca09632691f2995f4ebc",
+    "https://metabot.gg/web/aion2/skills/19250000.webp": "010e8870f34d5f13df27af20f915b8fdad73aa7cb6bc6a1370e625f77468c986",
+    "https://metabot.gg/web/aion2/skills/19280000.webp": "b523d1476f51cb5ece7261c7f34b82fc576d7eb5823c7fda959e64438fea05ca",
+    "https://metabot.gg/web/aion2/skills/19290000.webp": "f871308153c3451eb8627f593f634014df14b350fb25d5043147ec7e6f3c05a1",
+    "https://metabot.gg/web/aion2/skills/19300000.webp": "30d43940496c3633d2719f95ad7cf7b7407d1b12e64d56ed7d72811967bac8e2",
+    "https://metabot.gg/web/aion2/skills/19310000.webp": "325ec66e4e9253d1af0b5ef5988f9e89d37dddbd4127c5aa0bf23b397c0415f2",
+    "https://metabot.gg/web/aion2/skills/19320000.webp": "04e6b9fdfa6b236ad723a7baa87ebdb6596ef6fa80aa784d4a5831c9dfd3649d",
+    "https://metabot.gg/web/aion2/skills/19330000.webp": "c4c8e1317a9e179a0276852a03d4088412066377c37e4eeac7957e4d1925080a",
+    "https://metabot.gg/web/aion2/skills/19350000.webp": "fbc7bfc9d4a153f410688b84df8caedcad2b4f19bdfb32348c1212fad5459ee6",
+    "https://metabot.gg/web/aion2/skills/19360000.webp": "64d69b8a3357a57cbabc720bae0f4a0f3d135c79d7971830d407bcf3bfd345a0",
+    "https://metabot.gg/web/aion2/skills/19370000.webp": "1406167e4e468aa85a5864a48367e5af5ff7c1e24c1138a900957d4c2697315f",
+    "https://metabot.gg/web/aion2/skills/19380000.webp": "e0a0b4e79a6885b5d653557356e3c735b1ac4286a4fae5420bb088bdf38115c7",
+    "https://metabot.gg/web/aion2/skills/19390000.webp": "3478baf823965090226e9c222e2883612fc4f523efc7f1ccaf8a6a1da8d26664",
+    "https://metabot.gg/web/aion2/skills/19400000.webp": "8ddd371929ece84cad86e2a871af4198eb7bee2021ff1117e77329a477957bd9",
+    "https://metabot.gg/web/aion2/skills/19420000.webp": "1d47ed35b43d0c47bdca84b4e5b28e44eeebedadb6c6b9dc65d3eb32a28fe120",
+    "https://metabot.gg/web/aion2/skills/19450000.webp": "066f6502bb66f7ec96807852843bd4cdf3ef986f4b4eef74f4660febf32d10e9",
+    "https://metabot.gg/web/aion2/skills/19460000.webp": "a907637b37953d605d47ca8326fd9384cd0e930f5c3dda31930a5afe9cd84a26",
+    "https://metabot.gg/web/aion2/skills/19710000.webp": "17a1dfdee2b109bb1b246aa8d09f6e481adabe9a6b9439b5418ab5437c927c06",
+    "https://metabot.gg/web/aion2/skills/19720000.webp": "be1a08dc9991fc99779f5b2c714175db423fe7379b9482b8dc67232a353d4e4f",
+    "https://metabot.gg/web/aion2/skills/19730000.webp": "2a9f5c6fcba48af03a73dad89a802a8452fae4cdeb37febea3127374bbf86645",
+    "https://metabot.gg/web/aion2/skills/19740000.webp": "843d951fac27d5f8996b2e1061f120b91058d79eaab9c75b500db22839f75e69",
+    "https://metabot.gg/web/aion2/skills/19750000.webp": "98f12ae5a7634230d7ea976163b8f051e5568c6791415b9d3f9e1a44834974bf",
+    "https://metabot.gg/web/aion2/skills/19760000.webp": "18a421cb88d6ec4e6efe90bbb9e1ed50d8a27ace22b41f04678a456067638a09",
+    "https://metabot.gg/web/aion2/skills/19770000.webp": "f533131b467d7170a67ca46d4b0053ece75d94700f5e324f331990c4e1882922",
+    "https://metabot.gg/web/aion2/skills/19780000.webp": "dcc0142c10a77fdd108692090160e3fcf352d0d3781951b15a1cc0e81c136b0c",
+    "https://metabot.gg/web/aion2/skills/19790000.webp": "b731ba969a9328d810426ce5bc5fb80c9bb32d3c3cf708ff5d66b7674578433f",
+    "https://metabot.gg/web/aion2/skills/19800000.webp": "cc85c86459a9ab4c3872e4ac29a893e1268d1f7e7727fa3af041aab3ded49895"
   },
   "collection_context": {
     "observed_build": null,
