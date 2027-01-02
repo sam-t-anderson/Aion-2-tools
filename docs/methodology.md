@@ -1909,7 +1909,7 @@ wins back 0.9 % for a Spiritmaster (the Sorcerer's 0.3 % and the Chanter's nothi
 ### Estimated time-to-enrage (0.2.386)
 
 The live meter's target card carries the boss's enrage timer and the seconds left before it
-(`meter/enrage.py`, `data/global/boss_enrage.json`): 71 bosses by 352 NPC codes, seconds from the pull. The dungeon
+(`meter/enrage.py`, `data/global/boss_enrage.json`): 72 entries by 353 NPC codes, seconds from the pull. The dungeon
 final bosses enrage at 300 s (metabot.gg's read of the global client, build 0.0.4387.0, and guides agree),
 Conquest Hard at 240 s (the official patch notes of 21 and 28 October 2026), the raids at 480–600 s; Exploration
 tiers and mini-bosses have none. In 4,040 boss attempts on the log server, split into single pulls at the boss's
@@ -3809,8 +3809,9 @@ until the pin moves to a release with this table.
 Nihility 5 min on Normal and 4 min on Hard; the table had 5 min for both, from metabot.gg's read of the client before
 the dungeon came to the global game, and Hard is now 240 s. Submerged Life Temple's 5 min on every stage, which the table
 had, is now the patch notes' as well. Exploration tiers and the bosses before the last have no timer, as elsewhere.
-Ludra on Easy has no Frenzy timer since the update, but Easy, Normal and Hard share its instance (600082) and Eternal
-Ludra's code, and its logs name no difficulty, so the overlay still shows the 10-minute timer on Easy; the entry says so.
+Ludra on Easy has no Frenzy timer since the update. Until 0.2.570 this page said that Easy, Normal and Hard share an
+instance and Eternal Ludra's code, which is wrong: each has its own
+([below](#the-ludra-raid-on-easy-and-hard-02570)).
 
 The table's other entries were read again from the metabot.gg boss pages they came from (18 December). All match
 but Terminator Bargott, left as it is: its page now says 10:00 where the table has 480 s, and its raid, Corroded
@@ -4436,3 +4437,39 @@ class comparison's typical build at the reported budgets carry Zikel's Blessing 
 Still not modelled: Zikel's Blessing's +100 Accuracy (a buff's Accuracy doesn't reach the parry chance, and the
 recorded Gladiators are parried 0.04 % of the time) and Lunge Stance's options (its Double Chance, its ×1.5 Identify
 Weakness and its cooldown cut).
+
+## The Ludra raid on Easy and Hard (0.2.570)
+
+Abyssal Forge: Ludra is three instances, one a difficulty, each with its own copy of the raid's 22 NPCs:
+
+| Difficulty | Instance | Rahu, Ketu, the Central Reactor, Eternal Ludra | Frenzy timer |
+| --- | --- | --- | --- |
+| Easy (Exploration) | 600081 | 2301030, 2301031, 2301032, 2301038 | none |
+| Normal (Conquest) | 600082 | 2301006, 2301007, 2301008, 2301014 | 10 min |
+| Hard (Conquest [Hard]) | 600083 | 2300282, 2300283, 2300284, 2300290 | 10 min |
+
+The community catalog the meter reads has Normal only. A fight on Hard or Easy was recorded as "Combat 1", "Combat 2" and
+so on, without a boss, a dungeon or the raid type: among the 100 public uploads listed on 2 January 2027, 51 fights carry
+Hard's instance and 2 carry Easy's, and none has a name.
+
+**Evidence.** DBAion2's tables of 30 December 2026 give the three instances their difficulties and list the 22 NPCs three
+times in the same order, with the same names, levels and grades. The internal names of the raid's stones carry the
+difficulty: `M_PD_ReforgedAbyss_Hard_AbyssStone_01` (2300291), `M_PD_ReforgedAbyss_AbyssStone_01` (2301015) and
+`M_PD_ReforgedAbyss_Easy_AbyssStone_01` (2301039). Two public uploads of 21 December fight Hard's Central Reactor, Ketu and
+Eternal Ludra in instance 600083. No recording shows an Easy boss yet, so Easy's codes rest on DBAion2 alone. The timers
+are metabot.gg's for the raid, 10:00 on Normal and on Hard; no recorded pull has shown Hard's yet.
+
+**How they are added.** `meter/a2parser/data/npc_additions.json` holds rows the catalog lacks, apart from its generated
+tables. A row names the same NPC on another difficulty and takes over its name in every language, its boss flag, category
+and portrait; the dungeon and the tier are its own. Whatever the catalog has for a code wins, so a catalog that gains these
+rows replaces them. Normal's bosses get their tier the same way, so the raid's difficulty is told apart on all three.
+
+**The name list.** The NPC names of `catalog-supplement.json` are DBAion2's of 30 December too: 97 more, event traders,
+ordinary monsters and internal names for the most part. Its dungeon names stay those of 30 October but for Ludra's two
+rows. The new table files other dungeons' Transcendence ids under Krao Cave, Submerged Life Temple's first tier (610010)
+and Mirror of Scarlet Desire's (610020) among them, and taking it whole would also renumber the stages of the dungeons it
+took them from.
+
+**Recorded fights.** A log saved in the app before this version stays as it was recorded. An upload keeps its fights'
+titles and results too, but the log server works out the dungeon, type and difficulty from the recorded ids, and fills
+those in once its analyzer moves to this version (checked with its code on the two uploads above).

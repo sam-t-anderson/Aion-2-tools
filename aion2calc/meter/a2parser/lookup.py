@@ -30,13 +30,49 @@ def class_key_of(job) -> str | None:
     return JOB_CLASS_KEYS.get(key, key) or None
 
 
-@lru_cache(maxsize=32)
-def _table(category: str, locale: str):
+def catalog_table(category: str, locale: str):
+    """A bundled table as its source publishes it, without the app's additions (``_table`` adds them)."""
     resource = files(__package__).joinpath("data", "i18n", category, f"{locale}.json")
     try:
         return json.loads(resource.read_text(encoding="utf-8"))
     except (FileNotFoundError, ModuleNotFoundError):
         return {}
+
+
+@lru_cache(maxsize=1)
+def _npc_additions() -> dict:
+    """NPC rows the community catalog lacks (``npc_additions.json``, 0.2.570), by mob code string. ``like`` is the
+    code of the same NPC on another difficulty, whose row and portrait it takes over but for the dungeon and the
+    tier; the other fields are its own. A missing or malformed file adds nothing."""
+    resource = files(__package__).joinpath("data", "npc_additions.json")
+    try:
+        doc = json.loads(resource.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ModuleNotFoundError, ValueError):
+        return {}
+    rows = doc.get("npcs") if isinstance(doc, dict) else None
+    return {code: row for code, row in rows.items() if isinstance(row, dict)} if isinstance(rows, dict) else {}
+
+
+#: What an added row never takes over from the NPC it is like: where that one is fought.
+_OWN_PLACE = ("dungeonId", "tier")
+
+
+@lru_cache(maxsize=32)
+def _table(category: str, locale: str):
+    table = catalog_table(category, locale)
+    if not table or category not in ("npcs", "npc-portraits"):
+        return table
+    out = dict(table)
+    for code, added in _npc_additions().items():
+        like = table.get(str(added.get("like")))
+        row = {k: v for k, v in like.items() if k not in _OWN_PLACE} if isinstance(like, dict) else {}
+        if category == "npcs":
+            row.update((k, v) for k, v in added.items() if k != "like")
+        # What the catalog has for the code itself always wins.
+        row.update(table.get(code) or {})
+        if row.get("name"):
+            out[code] = row
+    return out
 
 
 #: The HP a target's Regeneration gave back of a hit (0.2.406). The hit's own record carries it after its modifiers

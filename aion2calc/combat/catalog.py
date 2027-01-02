@@ -5,7 +5,8 @@ from importlib.resources import files
 import hashlib
 import json
 
-from ..meter.a2parser.lookup import _supplement, _table, dungeon_final_bosses, npc_info, supplement_dungeon
+from ..meter.a2parser.lookup import (
+    _supplement, _table, catalog_table, dungeon_final_bosses, npc_info, supplement_dungeon)
 from ..meter.context import CURATED_ZONES, OBSERVED_ZONES, PVP_MAPS
 
 LIMIT = 100
@@ -28,7 +29,7 @@ def source():
         return {}
     recorded = {row["file"]: row.get("sha256") for row in manifest.get("files", [])}
     matches = all(recorded.get(f"{category}/en.json") == hashlib.sha256(json.dumps(
-        _table(category, "en"), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+        catalog_table(category, "en"), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
         for category in ("npcs", "dungeons"))
     return {**{key: manifest.get(key) for key in ("repository", "revision", "checked_at", "game_build", "note")},
             "english_tables_match_source": matches}

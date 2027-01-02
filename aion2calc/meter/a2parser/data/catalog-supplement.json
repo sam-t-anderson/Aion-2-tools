@@ -7,16 +7,17 @@
    "npcs": "https://dbaion2.ru/data-en/npcs.json",
    "dungeons": "https://dbaion2.ru/data-en/dungeons.json"
   },
-  "retrieved_at": "2026-10-30T09:56:34.351202+00:00",
+  "retrieved_at": "2027-01-02T01:08:23.520665+00:00",
   "sha256": {
-   "npcs": "c17a4cfe8c7ab5f726820b910e817a9793d8f182e54b2aa14ea5e4515dbce7f9",
+   "npcs": "e24000c6b15e8124ccf36f33bd7ee550b6c07035886fc3ba338e656c2b9654b4",
    "dungeons": "3cf163fd7a339598a5f226a6ade4630af6af8a386d3b71687baf78cbbcfa7a8f"
   },
   "records": {
-   "npcs": 13496,
+   "npcs": 13638,
    "dungeons": 35
   },
-  "note": "Names for NPC and dungeon ids the community catalog has no row for, from DBAion2's English tables (dbaion2.ru). Names, NPC types and content types only: boss flags, categories, tiers, difficulties and dungeon links stay the community catalog's. A community row always wins. labels: every dungeon id's in-game difficulty label, numbered by boss level when a dungeon has several ids of one difficulty, for display only."
+  "note": "Names for NPC and dungeon ids the community catalog has no row for, from DBAion2's English tables (dbaion2.ru). Names, NPC types and content types only: boss flags, categories, tiers, difficulties and dungeon links stay the community catalog's. A community row always wins. labels: every dungeon id's in-game difficulty label, numbered by boss level when a dungeon has several ids of one difficulty, for display only. The dungeon names and labels are those of 30 October 2026 plus Abyssal Forge: Ludra on Easy (600081) and Hard (600083): DBAion2's table of 30 December 2026 files other dungeons' Transcendence ids under Krao Cave (610010, Submerged Life Temple's first tier, among them), so the rest of it is not taken.",
+  "dungeons_retrieved_at": "2026-10-30T09:56:34.351202+00:00"
  },
  "npcs": {
   "2081100": {
@@ -945,6 +946,18 @@
    "name": "Monster (Specimen)",
    "type": "Citizen"
   },
+  "2090723": {
+   "name": "Kromede's Desire",
+   "type": "Summon"
+  },
+  "2200255": {
+   "name": "Ruins Klaw",
+   "type": "Monster"
+  },
+  "2200256": {
+   "name": "Ruins Stripe Bee",
+   "type": "Monster"
+  },
   "2290003": {
    "name": "Dredgion",
    "type": "Etc"
@@ -999,6 +1012,14 @@
    "name": "Dredgion",
    "type": "Etc"
   },
+  "2500181": {
+   "name": "Cave Moss Spider",
+   "type": "Monster"
+  },
+  "2500182": {
+   "name": "Cave Moss Dionae",
+   "type": "Monster"
+  },
   "2590108": {
    "name": "Dredgion",
    "type": "Etc"
@@ -1022,6 +1043,166 @@
   "2680031": {
    "name": "M_BF_C_1_DOM_Site_3",
    "type": "Etc"
+  },
+  "2680048": {
+   "name": "M_ABO_A_1_Map_Mid_Control",
+   "type": "Monster"
+  },
+  "2680049": {
+   "name": "M_ABO_A_1_Map_Mid_A",
+   "type": "Monster"
+  },
+  "2680050": {
+   "name": "M_ABO_A_1_Map_Mid_B",
+   "type": "Monster"
+  },
+  "2680051": {
+   "name": "M_ABO_A_1_Map_Mid_C",
+   "type": "Monster"
+  },
+  "2680052": {
+   "name": "M_ABO_A_1_Map_Mid_D",
+   "type": "Monster"
+  },
+  "2680053": {
+   "name": "M_ABO_A_1_Map_Mid_E",
+   "type": "Monster"
+  },
+  "2680054": {
+   "name": "M_ABO_A_1_Map_Mid_F",
+   "type": "Monster"
+  },
+  "2680055": {
+   "name": "M_ABO_A_1_Map_Top",
+   "type": "Monster"
+  },
+  "2680056": {
+   "name": "M_ABO_A_1_Map_Start",
+   "type": "Monster"
+  },
+  "2680057": {
+   "name": "M_ABO_A_1_Hotzone",
+   "type": "Etc"
+  },
+  "2680058": {
+   "name": "Beritra Air Raiders Captain",
+   "type": "Monster"
+  },
+  "2680059": {
+   "name": "Division Commander Radbima",
+   "type": "Monster"
+  },
+  "2680060": {
+   "name": "High Commander Nahid",
+   "type": "Monster"
+  },
+  "2680061": {
+   "name": "Beritra Strike Force Captain",
+   "type": "Monster"
+  },
+  "2680062": {
+   "name": "M_ABO_A_1_Map_Low_EnvVol",
+   "type": "Monster"
+  },
+  "2680063": {
+   "name": "M_ABO_A_1_Map_Mid_EnvVol",
+   "type": "Monster"
+  },
+  "2680064": {
+   "name": "M_ABO_A_1_Map_High_EnvVol",
+   "type": "Monster"
+  },
+  "2680065": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680066": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680067": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680068": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680069": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680070": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680071": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680072": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680073": {
+   "name": "Poison",
+   "type": "Monster"
+  },
+  "2680074": {
+   "name": "M_ABO_A_1_Map_StartPoint_Invincible",
+   "type": "Monster"
+  },
+  "2680075": {
+   "name": "M_ABO_A_1_Map_Phase1_Message",
+   "type": "Monster"
+  },
+  "2680076": {
+   "name": "M_ABO_A_1_Map_Phase2_Message",
+   "type": "Monster"
+  },
+  "2680077": {
+   "name": "M_ABO_A_1_Map_Phase3_Message",
+   "type": "Monster"
+  },
+  "2680078": {
+   "name": "M_ABO_A_1_Map_Phase4_Message",
+   "type": "Monster"
+  },
+  "2680079": {
+   "name": "M_ABO_A_1_Map_Phase5_Message",
+   "type": "Monster"
+  },
+  "2680080": {
+   "name": "M_ABO_A_1_Map_Phase6_Message",
+   "type": "Monster"
+  },
+  "2680081": {
+   "name": "M_ABO_A_1_Springboard_Alert",
+   "type": "Etc"
+  },
+  "2680082": {
+   "name": "M_ABO_A_1_Map_Phase3_DT_Message",
+   "type": "Monster"
+  },
+  "2680083": {
+   "name": "M_ABO_A_1_Map_Phase5_DT_Message",
+   "type": "Monster"
+  },
+  "2680084": {
+   "name": "Training Scarecrow",
+   "type": "Monster"
+  },
+  "2680085": {
+   "name": "M_ABO_A_1_Map_Prepare_Message",
+   "type": "Monster"
+  },
+  "2680086": {
+   "name": "M_ABO_A_1_Map_Prepare",
+   "type": "Monster"
+  },
+  "2680087": {
+   "name": "M_ABO_A_1_Map_Low_Check",
+   "type": "Monster"
   },
   "2900208": {
    "name": "Hugo (Specimen)",
@@ -3172,6 +3353,30 @@
    "type": "Summon"
   },
   "2921434": {
+   "type": "Summon"
+  },
+  "2921505": {
+   "name": "Eternal Ludra",
+   "type": "Summon"
+  },
+  "2921506": {
+   "name": "Eternal Ludra",
+   "type": "Summon"
+  },
+  "2921645": {
+   "name": "Outland_Item_Skill_5001021_Caster_HasAbnormalId_4000420_FALSE",
+   "type": "Summon"
+  },
+  "2921646": {
+   "name": "Outland_Item_Skill_5001031_Caster_HasAbnormalId_4000420_FALSE",
+   "type": "Summon"
+  },
+  "2921647": {
+   "name": "Outland_Item_Skill_5001070_Caster_HasAbnormalId_4000420_FALSE",
+   "type": "Summon"
+  },
+  "2921653": {
+   "name": "Outland_Item_Skill_5001070_Caster_HasAbnormalId_4000420_TRUE",
    "type": "Summon"
   },
   "2930000": {
@@ -7698,6 +7903,10 @@
    "name": "Latesran Southern Ridge Guard",
    "type": "Citizen"
   },
+  "2944108": {
+   "name": "Command Merchant",
+   "type": "Citizen"
+  },
   "2944111": {
    "name": "Storage Manager",
    "type": "Citizen"
@@ -7720,6 +7929,10 @@
   },
   "2944116": {
    "name": "Latesran Northern Ridge Guard",
+   "type": "Citizen"
+  },
+  "2944118": {
+   "name": "Command Merchant",
    "type": "Citizen"
   },
   "2950000": {
@@ -12286,6 +12499,90 @@
    "name": "Halloween Pumpkin Coin Trader",
    "type": "Citizen"
   },
+  "2959492": {
+   "name": "Halloween Pumpkin Coin Trader",
+   "type": "Citizen"
+  },
+  "2959493": {
+   "name": "N_D1_FQ_Event_Recorder_01",
+   "type": "Citizen"
+  },
+  "2959494": {
+   "name": "Torukiki",
+   "type": "Citizen"
+  },
+  "2959495": {
+   "name": "N_D1_Housingcrafting_Shop_01",
+   "type": "Citizen"
+  },
+  "2959496": {
+   "name": "Tobikhi",
+   "type": "Citizen"
+  },
+  "2959506": {
+   "name": "N_D1_FQ_Event_Host_01",
+   "type": "Citizen"
+  },
+  "2959507": {
+   "name": "N_D1_1st_Anniversary_Cake_001",
+   "type": "Citizen"
+  },
+  "2959508": {
+   "name": "N_D2_1st_Anniversary_Cake_001",
+   "type": "Citizen"
+  },
+  "2959509": {
+   "name": "N_D1_1st_ShugoGameM_01_01",
+   "type": "Citizen"
+  },
+  "2959510": {
+   "name": "N_D2_1st_ShugoGameM_01_01",
+   "type": "Citizen"
+  },
+  "2959513": {
+   "name": "Strange Old Man",
+   "type": "Citizen"
+  },
+  "2959514": {
+   "name": "Lato",
+   "type": "Citizen"
+  },
+  "2959515": {
+   "name": "Odylla",
+   "type": "Citizen"
+  },
+  "2959516": {
+   "name": "Feena",
+   "type": "Citizen"
+  },
+  "2959517": {
+   "name": "Lurudolph",
+   "type": "Citizen"
+  },
+  "2959518": {
+   "name": "Santaru",
+   "type": "Citizen"
+  },
+  "2959519": {
+   "name": "Messenger of Holiday Blessings",
+   "type": "Citizen"
+  },
+  "2959520": {
+   "name": "Messenger of Holiday Blessings",
+   "type": "Citizen"
+  },
+  "2959521": {
+   "name": "Festive Bell Trader",
+   "type": "Citizen"
+  },
+  "2959522": {
+   "name": "Festive Bell Trader",
+   "type": "Citizen"
+  },
+  "2959526": {
+   "name": "Happy New Year Coin Trader",
+   "type": "Citizen"
+  },
   "2960001": {
    "name": "Phazkhi",
    "type": "Citizen"
@@ -12916,6 +13213,10 @@
   },
   "2968359": {
    "name": "Psychologist's Lugi",
+   "type": "Citizen"
+  },
+  "2968360": {
+   "name": "Shugo Ecologist",
    "type": "Citizen"
   },
   "2969000": {
@@ -13564,6 +13865,14 @@
   },
   "2970249": {
    "name": "Nikos",
+   "type": "Citizen"
+  },
+  "2989000": {
+   "name": "Cute Little Snowman",
+   "type": "Citizen"
+  },
+  "2989001": {
+   "name": "Cute Little Snowman",
    "type": "Citizen"
   },
   "2989249": {
@@ -14704,6 +15013,86 @@
   },
   "2989661": {
    "name": "Halloween Pumpkin Coin Trader",
+   "type": "Citizen"
+  },
+  "2989663": {
+   "name": "N_L1_FQ_Event_Recorder_01",
+   "type": "Citizen"
+  },
+  "2989664": {
+   "name": "Koh",
+   "type": "Citizen"
+  },
+  "2989665": {
+   "name": "N_L1_Housingcrafting_Shop_01",
+   "type": "Citizen"
+  },
+  "2989666": {
+   "name": "Bing",
+   "type": "Citizen"
+  },
+  "2989677": {
+   "name": "N_L1_FQ_Event_Host_01",
+   "type": "Citizen"
+  },
+  "2989678": {
+   "name": "N_L1_1st_Anniversary_Cake_001",
+   "type": "Citizen"
+  },
+  "2989679": {
+   "name": "N_L2_1st_Anniversary_Cake_001",
+   "type": "Citizen"
+  },
+  "2989680": {
+   "name": "N_L1_1st_ShugoGameM_01_01",
+   "type": "Citizen"
+  },
+  "2989681": {
+   "name": "N_L2_1st_ShugoGameM_01_01",
+   "type": "Citizen"
+  },
+  "2989685": {
+   "name": "Strange Old Man",
+   "type": "Citizen"
+  },
+  "2989686": {
+   "name": "Darkan",
+   "type": "Citizen"
+  },
+  "2989687": {
+   "name": "Arsena",
+   "type": "Citizen"
+  },
+  "2989688": {
+   "name": "Miles",
+   "type": "Citizen"
+  },
+  "2989689": {
+   "name": "Lurudolph",
+   "type": "Citizen"
+  },
+  "2989690": {
+   "name": "Santaru",
+   "type": "Citizen"
+  },
+  "2989691": {
+   "name": "Messenger of Holiday Blessings",
+   "type": "Citizen"
+  },
+  "2989692": {
+   "name": "Messenger of Holiday Blessings",
+   "type": "Citizen"
+  },
+  "2989693": {
+   "name": "Festive Bell Trader",
+   "type": "Citizen"
+  },
+  "2989694": {
+   "name": "Festive Bell Trader",
+   "type": "Citizen"
+  },
+  "2989698": {
+   "name": "Happy New Year Coin Trader",
    "type": "Citizen"
   },
   "2990000": {
@@ -17784,10 +18173,20 @@
    "name": "Fafnite Amphitheater",
    "type": "Growth"
   },
+  "600081": {
+   "name": "Abyssal Forge: Ludra",
+   "type": "Raid",
+   "difficulty_name": "Exploration"
+  },
   "600082": {
    "name": "Abyssal Forge: Ludra",
    "type": "Raid",
    "difficulty_name": "Conquest"
+  },
+  "600083": {
+   "name": "Abyssal Forge: Ludra",
+   "type": "Raid",
+   "difficulty_name": "Conquest [Hard]"
   },
   "610010": {
    "name": "Submerged Life Temple",
@@ -18228,9 +18627,19 @@
    "difficulty_name": "Transcendence",
    "level": 70
   },
+  "600081": {
+   "name": "Abyssal Forge: Ludra",
+   "difficulty_name": "Exploration",
+   "level": 75
+  },
   "600082": {
    "name": "Abyssal Forge: Ludra",
    "difficulty_name": "Conquest",
+   "level": 75
+  },
+  "600083": {
+   "name": "Abyssal Forge: Ludra",
+   "difficulty_name": "Conquest [Hard]",
    "level": 75
   },
   "600091": {

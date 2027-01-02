@@ -79,4 +79,4 @@ def test_the_frenzy_timers_are_the_patch_notes():
     for order in list(CRADLE.values()) + list(TEMPLE.values()):
         assert all(enrage_timer(code) is None for code in order[:-1])            # the bosses before the last: none
     ludra = enrage_timer(2301014)
-    assert ludra["enrage_s"] == 600 and "Easy has no Frenzy timer" in ludra["note"]
+    assert ludra["enrage_s"] == 600 and "no Frenzy timer" in ludra["note"] and enrage_timer(2301038) is None   # Easy
