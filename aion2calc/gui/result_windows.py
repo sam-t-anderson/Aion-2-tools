@@ -230,6 +230,9 @@ def _cover(painter: QPainter, target: QRectF, pixmap: QPixmap) -> None:
     if source.isEmpty():
         return
     scale = max(target.width() / source.width(), target.height() / source.height())
+    pixmap = pictures.reduced(painter, pixmap, source.width() * scale, source.height() * scale)
+    source = QRectF(pixmap.rect())
+    scale = max(target.width() / source.width(), target.height() / source.height())
     width, height = target.width() / scale, target.height() / scale
     painter.drawPixmap(target, pixmap, QRectF(source.center().x() - width / 2, source.center().y() - height / 2,
                                               width, height))

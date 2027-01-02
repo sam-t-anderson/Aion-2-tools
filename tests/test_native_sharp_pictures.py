@@ -129,3 +129,25 @@ def test_on_a_screen_of_twice_the_pixels_the_pictures_are_drawn_at_twice_the_pix
     assert shown["featured portrait"] == [2.0, 76, 76]
     assert shown["skill placeholder"] == [2.0, 36, 36]
     assert shown["pet portrait"] == [2.0, "#000000", "#ffffff"]       # stripes, not blurred into grey
+
+
+def test_a_large_icon_drawn_small_keeps_all_its_pixels_in_the_mix(qapp):
+    # 0.2.569: the icons the app ships are 256 px. Fine black and white stripes average to grey when every pixel counts;
+    # the painter alone read only the nearest ones and drew them striped.
+    from aion2calc.gui import result_windows
+
+    striped = QImage(256, 256, QImage.Format_RGB32)
+    for x in range(256):
+        for y in range(256):
+            striped.setPixel(x, y, 0xFFFFFFFF if x % 4 < 2 else 0xFF000000)
+    picture = QPixmap.fromImage(striped)
+    for draw in (pictures.draw_cover, result_windows._cover):
+        page = QPixmap(60, 60)
+        page.fill("#808080")
+        painter = QPainter(page)
+        painter.setRenderHint(QPainter.SmoothPixmapTransform)
+        draw(painter, QRectF(4, 4, 52, 52), picture)
+        painter.end()
+        drawn = page.toImage()
+        greys = [drawn.pixelColor(x, 30).red() for x in range(8, 52)]
+        assert max(greys) - min(greys) < 90, draw.__name__

@@ -1,3 +1,11 @@
+## Game icons come with the app (0.2.569)
+
+**Items, skills and classes show the icons the app ships with,** instead of asking metabot.gg for each one the first time you see it. They appear sooner, and also when you're offline or the site is down.
+
+- **Season 2's item icons are included:** 185 more items have their icon in the app, such as the Afflicted Bakarma and Ancient Spirit gear.
+- **Small icons look smoother.** Large pictures drawn small, such as gear icons, had jagged edges.
+- **An icon the app doesn't have** is still fetched once and kept, as before.
+
 ## Notes in Roadmap diagnostics always reach the server (0.2.568)
 
 **A capture you saved a note in is now always uploaded.** With Roadmap diagnostics on (Live Meter → Advanced capture → Capture diagnostics), the app used to upload a capture only when it recognized the situation itself. A corridor run on a map it doesn't know could be deleted, along with your note.

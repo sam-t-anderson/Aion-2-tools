@@ -46,6 +46,17 @@ def icon_allowed(u: str) -> bool:
                 and not parsed.username and bool(AION2HUB_ICON.fullmatch(parsed.path)))
     return any(host == h or host.endswith("." + h) for h in ICON_HOSTS)
 
+
+def bundled_icon(u: str) -> Path | None:
+    """The copy of an icon the app ships, named for its address by tools/export_game_assets.py, or None. The class data
+    names skill icons by metabot.gg's image resizer, whose ``src`` is that address."""
+    parsed = urllib.parse.urlparse(u)
+    if parsed.hostname == "metabot.gg" and parsed.path == "/api/image":
+        u = urllib.parse.parse_qs(parsed.query).get("src", [u])[0]
+    f = STATIC / "game-assets" / (hashlib.sha256(u.encode()).hexdigest()[:24] + ".webp")
+    return f if f.is_file() else None
+
+
 SYNC = {"sync": None, "thread": None}
 JOBS: dict[str, dict] = {}
 _jobs_lock = threading.RLock()
@@ -1698,11 +1709,14 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, path.read_bytes(), "image/png", cache=3600)
 
     def _icon(self, u: str):
-        """Fetch and cache game icons locally so the UI keeps working offline."""
+        """An icon from the app's own copies (0.2.569), else fetched once and cached, so the UI keeps working offline."""
         from .image_health import record
         host = urllib.parse.urlparse(u).hostname or ""
         if not icon_allowed(u):
             raise FileNotFoundError(u)
+        bundled = bundled_icon(u)
+        if bundled:
+            return self._send(200, bundled.read_bytes(), "image/webp", cache=86400 * 7)
         cache = home() / "icons"
         cache.mkdir(exist_ok=True)
         f = cache / (hashlib.sha1(u.encode()).hexdigest() + Path(urllib.parse.urlparse(u).path).suffix)
